@@ -1,0 +1,11 @@
+# Godot
+.godot/
+/android/
+
+# Rust
+target/
+
+# Builds and downloads
+/build/
+/data/raw
+node_modules/
