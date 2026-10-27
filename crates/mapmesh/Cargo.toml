@@ -1,0 +1,14 @@
+[package]
+name = "portolan-mapmesh"
+description = "The map's meshes from the shapes scripts/map/export.ts writes: county fills, lakes and border lines, per tile. No Godot in it."
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+earcut = "0.4.11"
+
+[dev-dependencies]
+ruzstd = "0.9.1"

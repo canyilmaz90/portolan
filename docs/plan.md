@@ -18,6 +18,8 @@ Agreed with the user on 27 October 2026. Each step ends green and committed.
 
 If only Rust on Android fails, the stub is retried in C++; if Godot itself disappoints, we decide again (Unity next).
 
+Result (27 October): every item works. The county-id image looked blocky on the laptop (lakes became hexagons) and left dark triangles where three counties meet, so the map is now drawn from learn-cc's vector shapes: four detail levels triangulated in Rust at load (`crates/mapmesh`), and borders as lines a fixed number of screen pixels wide whose style the shader takes from the county-to-holder table, so a conquest still only rewrites that table. The id image stays for picking. On the server a frame takes 2.2 ms and a batch of 500 applies in 0.05 ms. The laptop ran the first version at 60 fps; the vector version still needs a run there. Android runs on the emulator (SwiftShader Vulkan; frame pacing off there, since it hangs the emulator); pinch needs `disable_scroll_deadzone`. The phone is still to try.
+
 ## Step 2: The design (plan mode, with the user)
 
 The core loop (what a year of play is), the first version's scope, art direction (from pictures the user likes), the UI for desktop and tablet, the start date. Output: `docs/design.md` and a roadmap.

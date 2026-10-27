@@ -1,0 +1,13 @@
+; The Rust bridge (crates/bridge), built into bin/ by scripts/build-bridge.sh.
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.7
+reloadable = true
+
+[libraries]
+linux.debug.x86_64 = "res://bin/linux/libportolan_bridge.so"
+linux.release.x86_64 = "res://bin/linux/libportolan_bridge.so"
+android.debug.arm64 = "res://bin/android/arm64/libportolan_bridge.so"
+android.release.arm64 = "res://bin/android/arm64/libportolan_bridge.so"
+android.debug.x86_64 = "res://bin/android/x86_64/libportolan_bridge.so"
+android.release.x86_64 = "res://bin/android/x86_64/libportolan_bridge.so"

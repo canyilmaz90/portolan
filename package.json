@@ -1,0 +1,13 @@
+{
+  "name": "portolan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portolan's tools: the map export (step 3 ports learn-cc's whole pipeline here).",
+  "type": "module",
+  "scripts": {
+    "map:export": "node scripts/map/export.ts --from ../learn-cc"
+  },
+  "devDependencies": {
+    "mapshaper": "0.7.88"
+  }
+}

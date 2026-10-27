@@ -1,0 +1,16 @@
+[package]
+name = "portolan-bridge"
+description = "The thin layer between Godot and the sim: runs the sim on its own thread and hands Godot its changes."
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+godot = { version = "=0.5.5", features = ["api-4-7"] }
+portolan-sim = { path = "../sim" }
+portolan-mapmesh = { path = "../mapmesh" }

@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["crates/sim", "crates/mapmesh", "crates/bridge"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.94"
+license = "proprietary"
+publish = false
+
+[profile.release]
+lto = "thin"
+
+# Dependencies optimized in debug too: tests triangulate the whole world.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.test]
+opt-level = 1

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- A wind rose with rhumb lines, as on a portolan chart. -->
+  <rect width="128" height="128" rx="20" fill="#e9dfc7"/>
+  <g stroke="#7a5a3a" stroke-width="1.5" opacity="0.55">
+    <path d="M64 0V128M0 64H128M0 0L128 128M128 0L0 128M64 64L0 37.5M64 64L128 90.5M64 64L0 90.5M64 64L128 37.5M64 64L37.5 0M64 64L90.5 128M64 64L90.5 0M64 64L37.5 128"/>
+  </g>
+  <circle cx="64" cy="64" r="34" fill="none" stroke="#7a5a3a" stroke-width="3"/>
+  <path d="M64 18L72 56L64 64L56 56Z" fill="#a8322d"/>
+  <path d="M64 110L56 72L64 64L72 72Z" fill="#2b4a6b"/>
+  <path d="M18 64L56 56L64 64L56 72Z" fill="#2b4a6b"/>
+  <path d="M110 64L72 72L64 64L72 56Z" fill="#2b4a6b"/>
+  <circle cx="64" cy="64" r="4" fill="#e9dfc7" stroke="#7a5a3a" stroke-width="2"/>
+</svg>
