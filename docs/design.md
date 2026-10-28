@@ -1,0 +1,192 @@
+# Design
+
+The source of truth for what Portolan is and how it's built. Made with the user in step 2 (28 October 2026). Read it before a structural change; update it when a structural decision changes. The roadmap is in `docs/plan.md`.
+
+## The game
+
+A grand strategy game on the real world map, in real time with pause, from 1 January 1483 until one nation holds the world. A realm is run the way Europa Universalis runs one: war is one tool among equals, beside the economy, trade, diplomacy, subjects and stability. The world is the one of 1483 as it was. Each nation knows only its part of it, and who can cross an ocean depends on ships and knowledge. History is likely, not certain. From afar the map is a sailing chart of the age; up close it is painted terrain, in the spirit of EU5's map or Total War's campaign map. Battles resolve on the map.
+
+| Topic | Decision |
+|---|---|
+| Start | 1 January 1483, a single start |
+| Time | Real time with pause: daily ticks at several speeds, pause at any time; open-ended, with no end date |
+| Players | Single player against the AI. The sim is deterministic, so multiplayer stays possible |
+| Victory | World domination: one nation controls every land county. Whether its subjects' land counts is settled with the diplomacy rules |
+| Core loop | A balanced realm: economy, trade, diplomacy, subjects, stability and war each take real attention |
+| Nations | The 249 states of 1483. A country is one realm with all its land, and its vassals and tributaries are subject nations inside it. Only the major countries (46) are playable |
+| Unowned land | Peoples with no state live on land no one holds, named by their people. It can be explored, settled and conquered |
+| Known world | Terra incognita: each nation knows its own region and the lands it dealt with in 1483. The rest is blank until explorers, ships and contact reveal it. The AI plays by the same rule |
+| Economy | The nation's, on two levels: each province runs a market, and its counties contribute their people, resources, production and taxes. The nation draws its own provinces, of any size |
+| People | Pops: each county's people form a few groups by culture and religion |
+| Knowledge | A graph of fields shaped like modern disciplines. Each nation starts with its 1483 endowment and can grow in any direction its choices take it; new fields (engineering, chemistry, statistics, electricity...) emerge as their parents grow; no region is fated to lead |
+| History | Big movements emerge from conditions; historical events add flavor and choices when their conditions hold |
+| Battles | Resolved on the map over days; no tactical battle screen |
+| Look | A portolan chart from afar and painted terrain up close; the desktop UI comes first |
+| First version (v1) | Economy, war and diplomacy, plus pops and unrest, markets and trade, and seas and discovery. Rulers and heirs, and movements and events, come after it |
+
+## The world of 1483
+
+- **Counties** (4,534) are what changes hands: conquered, ceded, settled or revolting one by one. Each has its land, its towns, its people and its buildings.
+- **Provinces** (1,236 in 1483) are how a nation runs its counties, and each runs a market. They aren't independent: the economy is the nation's.
+  - The nation draws its provinces as it likes, with no limit on size or shape. The whole country can be one province, every county run directly by the central government, or it can be cut into many small ones.
+  - It can move a county to another of its provinces, make a new province, rename one, or choose its capital (as learn-cc did).
+  - The game starts with the provinces of 1483.
+  - What each layout costs comes from the systems, not from a rule (proposed): a province's capital reaches its far counties less well, and goods pay transport by distance to its market. One big province is cheap to run but loose; many small ones cost more administration but hold tighter.
+- **Nations:**
+  - 249 of them, from learn-cc's `data/content/nations/`: name, color, capital, overlord, playable or not, banner.
+  - The Holy Roman Empire is one nation on its main soil; the members drawn apart (Austria, Bohemia, Milan, the Swiss...) are its subjects. The Ottomans' vassals and tributaries (Wallachia, Moldavia, Crimea, Ragusa) are subjects too.
+- **Unowned land:** 315 of the 1,236 provinces of 1483 belong to no state: most of North America, Siberia, Australia, and much of Africa and the Amazon. Their people are there and are named.
+- **Towns** (14,434) name the places of each county and hold its people. Players don't manage them one by one.
+- **Accuracy matters to the user.** Borders are checked against several sources. Departures from the reference map are argued in learn-cc's lessons, and its open calls (Corvinus's Austrian conquests, Astrakhan in the Great Horde, the Lordship of the Isles) wait for the user.
+
+## Systems
+
+Each system says what v1 has. Numbers are tuned when the system is built.
+
+### Economy
+
+- **The economy is the nation's.** It keeps a treasury of integer money, collects taxes and tariffs, and pays for armies, fleets and buildings.
+- **Counties produce.** Their people work the land's resources (from the towns' resources and richness) and the county's buildings. They pay taxes to the holder and give manpower.
+- **Provinces trade.** Each province's market, at its capital town, buys its counties' output and sells them what they need; the farther a county, the more its goods pay to get there. Prices follow supply and demand. Market buildings raise what a market can handle.
+- **Step 5's lean version:** counties yield money and manpower to their holder. Markets arrive in M7.
+
+### Markets and trade
+
+- **Goods** start from learn-cc's 42 resources, in three kinds:
+  - needs that people and construction use up: food, timber, stone, iron;
+  - coin, gold and silver, minted into the treasury;
+  - trade goods: cotton, wool, silk, spices, wine, salt, furs, horses...
+- **Trade between markets:** goods flow from where they're cheap to where they're dear, along land links between neighboring provinces and sea routes between port provinces. Each route has a transport cost, and each border a tariff.
+- **Trade income** goes to the holders of the markets and routes it passes through.
+
+### Pops and unrest
+
+- **Pops:** each county's people are a few groups, each a culture, a religion and a size.
+- **What pops do:**
+  - grow with food and prosperity;
+  - migrate toward better land and into colonies;
+  - convert toward the state religion with effort;
+  - assimilate toward the ruling culture over time;
+  - pay taxes and fill armies.
+- **Unrest** rises with foreign rule, a different religion, taxes, occupation and war exhaustion. Revolts raise rebel armies, and a county can break away.
+- **New content:** each county's culture and religion in 1483, authored with checkers and reviewed by the user. The peoples of unowned land are already in learn-cc's content.
+- **Later:** classes and needs.
+
+### War
+
+- **Armies** are stacks of regiments raised from the pops' manpower, led by generals, and paid each month. The regiment types are infantry, cavalry, and artillery once knowledge allows.
+- **Movement:** armies march county to county over land links, in days, slower in rough terrain. A county can feed only so many men; beyond that, attrition.
+- **Battles:** two hostile armies in one county fight over several days. The outcome comes from numbers, quality, terrain, leaders and morale, with a small random band.
+- **Sieges:** a county's seat must be besieged before the county is occupied. Fortifications make that slower.
+- **War score** comes from occupation, battles and the war's goal.
+- **Peace** takes counties, makes subjects, takes money or releases nations, and is followed by a truce. Long wars bring war exhaustion.
+- **Claims and reasons for war** (casus belli) decide what a war may take.
+
+### Diplomacy
+
+- Opinion between nations; alliances that are called into wars; truces.
+- **Subjects:** vassals and tributaries, which can be annexed over time.
+- **Aggressive expansion** angers the neighbors of the land taken, and anger raises coalitions. This is the brake on snowballing toward world domination.
+- Personal unions come with rulers, after v1.
+
+### Seas and discovery
+
+The starting point is 1483 as it was: Portugal is working down Africa's coast in ships that could cross the Atlantic, the Indian Ocean already trades from Africa to Malacca, and Ming China has stopped sailing far. What happens next is played, not scripted.
+
+- **Seas:** learn-cc's sea zones and coastal waters, ported with the map pipeline. Each coastal province owns the waters within 50 km of its coast.
+- **Fleets:**
+  - galleys, cogs, carracks and caravels to begin with, and more as knowledge grows;
+  - how far a ship can sail on open sea depends on its type and on the nation's navigation;
+  - fleets carry armies and fight battles resolved like those on land;
+  - ports and coasts can be blockaded.
+- **Map knowledge per nation:**
+  - the counties and sea zones a nation knows, set for 1483 by sphere: Christendom, the Islamic world, the Indian Ocean, East Asia, Mesoamerica, the Andes...;
+  - widened by exploring fleets and armies, by contact and by trade.
+- **Colonies:**
+  - a nation settles an unowned county it can reach by land or sea;
+  - the natives stay and may resist, trade or mix;
+  - a colony grows into a full county.
+
+### Knowledge and infrastructure
+
+The user's model: every nation starts with the knowledge and infrastructure it really had in 1483, such as Portugal's navigation, the Ottomans' artillery, or Ming China's manufacturing and administration. Any nation can develop in any area, and the player's choices set the direction: an Asian port can become an industrial hub before any in Europe.
+
+- **Knowledge is a graph of fields**, shaped like modern disciplines. Each nation has its own level in each field it knows.
+- **The fields of 1483:** navigation, shipbuilding, metallurgy, fortification, agriculture, administration, commerce and manufacturing. Astronomy, mathematics and medicine join them (proposed), since they were sciences already: Portugal's pilots steered by astronomers' tables.
+- **New fields emerge** from their parents as those grow. For example:
+  - engineering from fortification, manufacturing and mathematics;
+  - chemistry from metallurgy and medicine;
+  - statistics from administration and mathematics;
+  - life sciences from medicine and agriculture;
+  - physics from astronomy and mathematics, then electricity from physics and chemistry;
+  - computer science from mathematics, statistics and electricity.
+
+  The first nation to meet a field's conditions founds it. Others learn it through contact and trade, or found it themselves. The graph is authored when the system is built.
+- **It grows** by investment (patronage, schools, academies) and by practice: building ships raises shipbuilding, and wars raise the military fields.
+- **Infrastructure** is the buildings in each county and province.
+- **Advances unlock** when a field reaches its level and the infrastructure is there. Ships that cross oceans need a shipyard; bastion forts need fortification; factories need a manufactory first.
+- **v1 is lean:** the fields of 1483 with their endowments, investment and practice, and the advances the v1 systems need. The fields that emerge later, and the eras beyond the age of sail, come version by version.
+
+### After v1
+
+- **Rulers and heirs:**
+  - a ruler has a few skills, an heir and a dynasty;
+  - successions, regencies and royal marriages;
+  - personal unions, such as Poland–Lithuania, already joined in 1483;
+  - admirals lead fleets beside the generals.
+- **Movements and events:**
+  - big currents arise from conditions in plausible places rather than on fixed dates: a reformation where the church is rich and the printing press has spread, a new dynasty where a realm is weak;
+  - historical events add flavor and choices when their conditions hold.
+
+## Art direction
+
+- **From afar, a portolan chart:**
+  - parchment, ink coastlines, rhumb lines from compass roses;
+  - realms washed in color, names in period lettering;
+  - land a nation doesn't know is blank parchment, with no coast drawn where none is known.
+- **Up close, painted terrain:**
+  - real heights with the camera's tilt;
+  - painted ground, with learn-cc's ideas: water by depth, forests from land cover, a snowline by latitude, and detail that fades by pixel footprint;
+  - towns as models.
+- **Between the two:** the chart gives way to the terrain as you zoom in.
+- **Borders** stay crisp vector lines at every zoom.
+- **Reference pictures** (the user's, 28 October), in `docs/art/` on the server. They're other games' screenshots, so they stay out of git:
+  - Europa Universalis V: Japan (`eu5-japan-1337.jpg`), Rome and Lazio flat and tilted (`eu5-rome-1517*.jpg`), Cairo and the Nile delta (`eu5-cairo-1337.jpg`), Poland at war (`eu5-poland-1337-war.png`);
+  - Total War: Attila: Ravenna and the Adriatic (`attila-ravenna.jpg`), Britain from above (`attila-britain.jpg`); Empire: Total War's campaign map (`empire-total-war.jpg`).
+- **What the pictures share,** and the look takes:
+  - **Painted terrain with real relief:** shaded mountains, forests as many small trees, fields and dry plains, rivers that widen toward the sea, beaches and cliffs, water lighter in the shallows and dark in the deep.
+  - **Life up close:** towns as clusters of roofs that grow with the town, roads between them, ships under sail, smoke.
+  - **Names painted on the land** in large ink serif letters that bend to fit the region: a realm's name across the realm, smaller names for provinces and counties.
+  - **Thin borders** in the realm's color, occupied land hatched in the occupier's color, the selection outlined in a bright line.
+  - **Atmosphere:** clouds and storms over the sea, haze toward the horizon when the camera tilts. Up close, land a nation doesn't know lies under cloud, as in Attila (proposed); from afar it is blank parchment.
+  - **Markers:** a place's name on a small plate with its holder's flag; an army as a flag with its strength and a bar; a siege as a ring that fills.
+- **Cost:** these looks are heavy for the Iris Xe and the Adreno 740. Each piece is measured on the laptop and the phone as it's built; what doesn't fit in 60 fps becomes a graphics setting.
+- **UI:**
+  - desktop first, dense panels in the manner of EU5;
+  - EU5's dark navy panels with gold edges, close to learn-cc's look (dark panels, bronze edges, gold accents), with Cinzel and EB Garamond;
+  - from the pictures: a top bar of resources, alerts as hanging pennants, a side panel with a painted picture of the selected town, demography as colored bars by class, culture and religion, an event log at the bottom right, and a minimap drawn as the chart;
+  - touch layouts come after v1, and Android keeps building as a check.
+
+## Architecture
+
+- **The sim** (`crates/sim`) is a Rust library with no Godot in it, ported from learn-cc's design:
+  - **Content and state are separate.** Content (the world of 1483 and the rules) is compiled at build time into a compact form the sim loads, never validated at start-up. State is what changes, and it is the save.
+  - **State holds integers only:** money in hundredths, shares in basis points. Runtime ids are dense indices; content and saves keep stable string ids. Collections are iterated in id order, never in hash order.
+  - **Orders are commands.** Each has a `validate` and an `apply` and is queued as (day, issuer, sequence). The UI calls the same `validate` to grey out a button and show the reason.
+  - **A day's step** applies that day's commands, then the systems in a fixed order, each on its own cadence (daily, monthly, yearly).
+  - **Randomness** comes from streams seeded by (seed, tag, keys), so the systems don't disturb each other's draws.
+  - **Saves and replays:** a save is the format, the content's hash, the seed and the state. A replay is the seed plus the command log. Both reload to the same state hash.
+  - **The AI** runs on the sim thread outside `step`. It reads the same view a player has, terra incognita included, and gives orders through the same queue.
+- **The bridge** (`crates/bridge`) runs the sim on its own thread (`runner.rs`). It takes commands in and sends changes out, as `SimHost.poll()` does already, plus snapshots for the panels on request. Speed and pause are settings of the session, not commands.
+- **Godot** draws, takes input and shows the UI; no game rule lives there.
+  - The map is learn-cc's vector shapes triangulated at load (`crates/mapmesh`), with borders as lines a fixed number of pixels wide, styled on the GPU from small tables (who holds each county; later, what each nation knows).
+  - Picking uses the county-id image.
+  - On 3D terrain, land colors will be baked from the vector shapes into a texture, and borders will follow the heights.
+- **The content pipeline** is learn-cc's `scripts/map/` and `scripts/terrain/`, ported by copying, with its checks. It writes the map data for Godot and the content for the sim. No build depends on learn-cc.
+- **Performance targets:**
+  - 60 fps on the laptop (Iris Xe) and on the S23 Ultra;
+  - the top speed holds with every nation's AI running;
+  - a batch of changes never stutters the map.
+- **Checks before every commit:**
+  - `cargo test` (including the golden hash), clippy with warnings as errors, and rustfmt;
+  - the Godot bench (`-- --bench`) runs and an export succeeds.

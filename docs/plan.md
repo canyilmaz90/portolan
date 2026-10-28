@@ -24,18 +24,29 @@ Result (27 October): every item works. The county-id image looked blocky on the 
 
 The core loop (what a year of play is), the first version's scope, art direction (from pictures the user likes), the UI for desktop and tablet, the start date. Output: `docs/design.md` and a roadmap.
 
+Done on 28 October: `docs/design.md`, and the roadmap below from step 3 on.
+
 ## Step 3: Foundation
 
 The repo's skeleton (the Godot project; a Rust sim crate with no Godot in it and a bridge crate; learn-cc's pipeline ported), the deterministic core in Rust (randomness, fixed-point, hashing, the calendar, saves) with golden tests, and automatic checks.
 
 ## Step 4: The world of 1483 in Godot
 
-The political map at learn-cc's level (country-first selection, subject bands, names on the land, tooltips, the side panel), the terrain map with real heights and painted ground, the camera with tilt; desktop and Android builds.
+The political map at learn-cc's level (country-first selection, subject bands, names on the land, tooltips, the side panel); from afar the portolan chart, up close the terrain of the reference pictures with real heights and painted ground (land colors baked from the vector shapes into a texture, borders following the heights), the camera with tilt; desktop and Android builds.
 
 ## Step 5: The core loop, early
 
-The economy, armies moving between counties, war with occupation and peace treaties that take counties, subjects and alliances, and an AI that plays it all. The slice: the Ottomans for ten years against their neighbors.
+A lean economy (counties yield money and manpower), armies moving between counties, war with occupation and peace treaties that take counties, subjects and alliances, and an AI that plays it all. The slice: the Ottomans for ten years against their neighbors.
 
-## Later
+## v1
 
-Population, trade, technology, a deeper AI; the art pass (3D cities, units on the map, trees, water); the 1483 content (towns, populations, landmarks); phone and tablet layouts; Steam and Play Store builds.
+- **M6: Pops and unrest.** Culture and religion groups per county, growth, migration, conversion, assimilation, revolts. New content: each county's culture and religion in 1483, written with checkers and reviewed by the user.
+- **M7: Markets and trade.** Goods, a market per province with prices, trade between markets along land links.
+- **M8: Knowledge and infrastructure, lean.** The field graph with the fields of 1483, their endowments, investment and practice, and what v1 needs unlocked (ships that cross oceans, bastion forts, buildings).
+- **M9: Seas and discovery.** Sea zones and coastal waters, fleets, naval battles, sea routes, terra incognita and its 1483 content, exploration, colonies.
+- **M10: The whole world.** All 46 playable nations, the AI for every system, 249 nations at top speed on the laptop and the phone, and a balance harness.
+- **M11: Polish.** The art pass on the chart and the terrain, the UI pass, saves and settings.
+
+## After v1
+
+Rulers and heirs; movements and events; new fields of knowledge emerging, and the eras beyond the age of sail; the art beyond the map (3D cities, units on the map); touch layouts and an Android release; Steam and Play Store builds; perhaps multiplayer.

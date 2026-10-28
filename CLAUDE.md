@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Portolan is a real-time-with-pause grand strategy game on the real world map: 1 January 1483 to world domination, with the look of EU5 or Total War's campaign map (no battles). It runs on Ubuntu first and Android later. Claude writes the code and explains key decisions; the user steers.
 
-`docs/plan.md` is the action plan. The design (step 2) will live in `docs/design.md`; read it before any structural change once it exists, and update it when a structural decision changes.
+`docs/plan.md` is the action plan and the roadmap. `docs/design.md` is the design; read it before any structural change, and update it when a structural decision changes.
 
 ## Where things come from
 
