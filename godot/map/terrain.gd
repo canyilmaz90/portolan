@@ -1,0 +1,139 @@
+class_name Terrain
+extends Node3D
+## The ground up close (terrain.gdshader): heights, painted ground and water, drawn as square chunks of one grid mesh,
+## finer near the camera. Each time the view changes, chunks are picked from a quadtree over the map, splitting while
+## a chunk is large for its distance, and drawn as one MultiMesh. The heights are also kept on the CPU (the bridge's
+## Heights), so the camera finds the ground it sees.
+
+const DATA := "res://data/terrain/"
+## The coast field written by scripts/map/export.ts: 128 + 8 x the signed distance to the shore (as the shader reads it).
+const COAST := "res://data/map/coast.r8.zst"
+## Quads along a chunk's side, and the largest and smallest chunks' sides in map pixels.
+const QUADS := 32
+const ROOT := 1024.0
+const LEAF := 16.0
+## A chunk splits while its side is more than this times its distance from the camera: its quads then span at most
+## about 63 x SPLIT screen pixels on a view 1080 pixels high (30° field of view).
+const SPLIT := 0.2
+const MAX_CHUNKS := 4096
+
+var heights := Heights.new()
+var material := ShaderMaterial.new()
+var height_texture: ImageTexture
+var coast_texture: ImageTexture
+var depth_texture: Texture2D
+## Chunks drawn now.
+var chunks := 0
+var _map_size: Vector2
+var _multimesh := MultiMesh.new()
+var _buffer := PackedFloat32Array()
+
+
+func load_terrain(map_size: Vector2, lat_top: float) -> void:
+	_map_size = map_size
+	var w := int(map_size.x)
+	var h := int(map_size.y)
+	var raw := FileAccess.get_file_as_bytes(DATA + "height.i16.zst").decompress(w * h * 2, FileAccess.COMPRESSION_ZSTD)
+	var error := heights.load(raw, w, h)
+	if error:
+		push_error("terrain heights: " + error)
+	var image := Image.create_from_data(w, h, false, Image.FORMAT_RH, heights.half_floats())
+	image.generate_mipmaps()
+	height_texture = ImageTexture.create_from_image(image)
+	var coast := Image.create_from_data(w, h, false, Image.FORMAT_R8,
+		FileAccess.get_file_as_bytes(COAST).decompress(w * h, FileAccess.COMPRESSION_ZSTD))
+	coast.generate_mipmaps()
+	coast_texture = ImageTexture.create_from_image(coast)
+
+	material.shader = load("res://map/terrain.gdshader")
+	material.set_shader_parameter("height_map", height_texture)
+	material.set_shader_parameter("coast_map", coast_texture)
+	material.set_shader_parameter("ground", load(DATA + "ground.webp"))
+	material.set_shader_parameter("cover", load(DATA + "cover.webp"))
+	depth_texture = load(DATA + "depth.webp")
+	material.set_shader_parameter("depth_map", depth_texture)
+	material.set_shader_parameter("map_size", map_size)
+	material.set_shader_parameter("lat_top", lat_top)
+
+	_multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	_multimesh.mesh = _grid()
+	_multimesh.instance_count = MAX_CHUNKS
+	_multimesh.visible_instance_count = 0
+	_buffer.resize(MAX_CHUNKS * 12)
+	var instance := MultiMeshInstance3D.new()
+	instance.multimesh = _multimesh
+	instance.material_override = material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The shader lifts the ground, and chunks reach a map's width either side for the wrap.
+	instance.custom_aabb = AABB(Vector3(-map_size.x, -100.0, 0.0), Vector3(3.0 * map_size.x, 200.0, map_size.y))
+	add_child(instance)
+
+
+## Sets how high the ground stands (world units a metre) for every shader that uses terrain.gdshaderinc.
+func set_height_scale(scale: float) -> void:
+	material.set_shader_parameter("height_scale", scale)
+
+
+## Picks the chunks that cover `region` (map pixels, x may run past the map's edges) for a camera at `eye`.
+func update(eye: Vector3, region: Rect2) -> void:
+	chunks = 0
+	for rx in range(floori(region.position.x / ROOT), ceili(region.end.x / ROOT)):
+		for ry in ceili(_map_size.y / ROOT):
+			_visit(Vector2(rx * ROOT, ry * ROOT), ROOT, eye, region)
+	_multimesh.buffer = _buffer
+	_multimesh.visible_instance_count = chunks
+
+
+func _visit(origin: Vector2, size: float, eye: Vector3, region: Rect2) -> void:
+	var rect := Rect2(origin, Vector2(size, size))
+	if not rect.intersects(region) or chunks >= MAX_CHUNKS:
+		return
+	var nearest := Vector2(clampf(eye.x, rect.position.x, rect.end.x), clampf(eye.z, rect.position.y, rect.end.y))
+	var distance := Vector3(nearest.x - eye.x, eye.y, nearest.y - eye.z).length()
+	if size > LEAF and size > SPLIT * distance:
+		var half := size / 2.0
+		for corner in [Vector2.ZERO, Vector2(half, 0.0), Vector2(0.0, half), Vector2(half, half)]:
+			_visit(origin + corner, half, eye, region)
+		return
+	# A 3 x 4 transform, row by row: scaled by the chunk's side across the ground, moved to its corner.
+	var i := chunks * 12
+	_buffer[i] = size
+	_buffer[i + 3] = origin.x
+	_buffer[i + 5] = 1.0
+	_buffer[i + 10] = size
+	_buffer[i + 11] = origin.y
+	chunks += 1
+
+
+## A unit square of QUADS x QUADS quads on the ground, with a skirt (y = -1) along its edges.
+func _grid() -> ArrayMesh:
+	var n := QUADS + 1
+	var vertices := PackedVector3Array()
+	var indices := PackedInt32Array()
+	for j in n:
+		for i in n:
+			vertices.append(Vector3(i / float(QUADS), 0.0, j / float(QUADS)))
+	for j in QUADS:
+		for i in QUADS:
+			var a := j * n + i
+			indices.append_array([a, a + 1, a + n, a + 1, a + n + 1, a + n])
+	# Each edge's vertices in order, and a hanging copy of each.
+	var edges := [[], [], [], []]
+	for k in n:
+		edges[0].append(k)
+		edges[1].append(QUADS * n + k)
+		edges[2].append(k * n)
+		edges[3].append(k * n + QUADS)
+	for edge in edges:
+		var base := vertices.size()
+		for v in edge:
+			vertices.append(Vector3(vertices[v].x, -1.0, vertices[v].z))
+		for k in QUADS:
+			indices.append_array([edge[k], edge[k + 1], base + k, edge[k + 1], base + k + 1, base + k])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh

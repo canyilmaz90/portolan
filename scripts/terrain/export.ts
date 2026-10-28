@@ -1,0 +1,268 @@
+// The terrain Godot draws up close, on the map's own grid (Miller cylindrical, 8192 x 4096, as scripts/map/export.ts):
+//
+//   npm run terrain:export
+//
+// Reads the raw rasters in data/raw/terrain (as scripts/terrain/build.ts does) and the map export's county image,
+// coast and lakes, and writes godot/data/terrain/:
+//   height.i16.zst whole metres as little-endian 16-bit integers, row-major from the top, each the difference from
+//                  the pixel before it in its row (the first of a row as it is): land's height, 0 at sea, and a lake's
+//                  surface over the whole lake. Near the shore the land is eased down to the water it meets, so the
+//                  drawn shore (where the coast field crosses 0) lies at the water's edge.
+//   depth.webp     a quarter of the map's size: the sea's depth, as 255 x sqrt(metres / MAX_DEPTH_M) (grey).
+//   ground.webp    Natural Earth II's land colors without its shaded relief (the terrain shades itself), spread out
+//                  over the water and over land the source paints as sea.
+//   cover.webp     half the map's size: red the share of the land under trees, green under crops, blue the share of
+//                  the trees that are conifers (Copernicus land cover, scripts/terrain/cover.ts).
+//   lakes.json     each lake's surface in metres, in the shapes file's order of lakes.
+// Each map pixel is the mean of 3 x 3 samples of the sources (a minute of arc each, about 2.6 per map pixel at the
+// equator).
+
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { constants, zstdCompressSync, zstdDecompressSync } from "node:zlib";
+import { fromFile } from "geotiff";
+import sharp from "sharp";
+import { OUT_DIR, ROOT } from "../map/paths.ts";
+import { coverGrid } from "./cover.ts";
+
+const RAW = join(ROOT, "data/raw/terrain");
+const MAP = join(ROOT, "godot/data/map");
+const OUT = join(ROOT, "godot/data/terrain");
+/** The sources' grid: a minute of arc a cell, from 180°W and 90°N. */
+const [SW, SH] = [21600, 10800];
+
+interface Table {
+  image: { file: string; width: number; height: number; latTop: number };
+  coast: { file: string; zero: number; stepsPerPixel: number };
+}
+const table = JSON.parse(readFileSync(join(MAP, "counties.json"), "utf8")) as Table;
+const { width: W, height: H, latTop } = table.image;
+const unpack = (file: string, bytes: number): Buffer => {
+  const out = zstdDecompressSync(readFileSync(file));
+  if (out.length !== bytes) throw new Error(`${file}: ${out.length} bytes, expected ${bytes}`);
+  return out;
+};
+const asU16 = (b: Buffer): Uint16Array => new Uint16Array(b.buffer, b.byteOffset, b.length / 2);
+const ids = asU16(unpack(join(MAP, table.image.file), W * H * 2));
+const lakes = asU16(unpack(join(OUT_DIR, "lake_ids.r16.zst"), W * H * 2));
+const coastBytes = unpack(join(MAP, table.coast.file), W * H);
+/** Signed distance to the shore in map pixels, positive on land. */
+const coast = (i: number): number => (coastBytes[i]! - table.coast.zero) / table.coast.stepsPerPixel;
+
+// --- Sampling ----------------------------------------------------------------------------------------------------
+
+const RAD = Math.PI / 180;
+const miller = (lat: number): number => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * RAD));
+const SCALE = W / (2 * Math.PI);
+const Y_TOP = miller(latTop);
+/** Samples per map pixel along each axis. */
+const SUB = 3;
+
+/**
+ * A source raster on the sources' grid (sw x sh, any multiple of the minute grid) resampled to a w x h map: each
+ * map pixel the mean of SUB x SUB bilinear samples, per channel. Wraps east-west.
+ */
+function resample(src: ArrayLike<number>, channels: number, sw: number, sh: number, w: number, h: number): Float32Array {
+  const xs = Float64Array.from({ length: w * SUB }, (_, k) => ((k + 0.5) / (w * SUB)) * sw - 0.5);
+  const ys = Float64Array.from({ length: h * SUB }, (_, k) => {
+    const lat = (2.5 * Math.atan(Math.exp(0.8 * (Y_TOP - ((k + 0.5) / SUB) * (H / h) / SCALE))) - 0.625 * Math.PI) / RAD;
+    return Math.max(0, Math.min(sh - 1.001, ((90 - lat) / 180) * sh - 0.5));
+  });
+  const out = new Float32Array(w * h * channels);
+  const sum = new Float64Array(channels);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      sum.fill(0);
+      for (let j = 0; j < SUB; j++) {
+        const fy = ys[y * SUB + j]!;
+        const y0 = Math.floor(fy);
+        const ty = fy - y0;
+        for (let i = 0; i < SUB; i++) {
+          const fx = xs[x * SUB + i]!;
+          const x0 = Math.floor(fx);
+          const tx = fx - x0;
+          const a = ((x0 + sw) % sw) + y0 * sw;
+          const b = ((x0 + 1) % sw) + y0 * sw;
+          for (let c = 0; c < channels; c++) {
+            const top = src[a * channels + c]! * (1 - tx) + src[b * channels + c]! * tx;
+            const bottom = src[(a + sw) * channels + c]! * (1 - tx) + src[(b + sw) * channels + c]! * tx;
+            sum[c]! += top * (1 - ty) + bottom * ty;
+          }
+        }
+      }
+      for (let c = 0; c < channels; c++) out[(y * w + x) * channels + c] = sum[c]! / (SUB * SUB);
+    }
+  }
+  return out;
+}
+
+const time = (label: string, t0: number) => console.log(`${label} in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+
+// --- Heights -----------------------------------------------------------------------------------------------------
+
+let t0 = performance.now();
+const etopoImage = await (await fromFile(join(RAW, "ETOPO_2022_v1_60s_N90W180_surface.tif"))).getImage();
+if (etopoImage.getWidth() !== SW || etopoImage.getHeight() !== SH) throw new Error("ETOPO isn't a minute-of-arc grid");
+const etopo = resample((await etopoImage.readRasters({ interleave: true })) as unknown as ArrayLike<number>, 1, SW, SH, W, H);
+time("heights resampled", t0);
+
+/** Pixels over which land eases down to the water it meets, and the least it rises per pixel from the shore (m). */
+const EASE_PX = 2;
+const SHORE_RISE_M = 10;
+
+// Each lake's surface: a low quantile of the land along its shore (the water itself may carry its bed).
+const lakeCount = lakes.reduce((m, v) => Math.max(m, v), 0);
+const shores: number[][] = Array.from({ length: lakeCount + 1 }, () => []);
+for (let y = 1; y < H - 1; y++) {
+  for (let x = 0; x < W; x++) {
+    const i = y * W + x;
+    if (ids[i] === 0) continue;
+    for (const j of [y * W + ((x + 1) % W), y * W + ((x + W - 1) % W), i - W, i + W]) {
+      if (lakes[j]! > 0) shores[lakes[j]!]!.push(etopo[i]!);
+    }
+  }
+}
+const lakeLevels = shores.map((s) => {
+  if (s.length === 0) return 0;
+  s.sort((a, b) => a - b);
+  return Math.round(s[Math.floor(s.length * 0.25)]!);
+});
+lakeLevels[0] = 0;
+
+// The level of the water each pixel is, or (for land within EASE_PX + 1 of the shore) meets: the sea's 0 or a lake's
+// surface, carried in from the water breadth first.
+const level = new Float32Array(W * H);
+const reached = new Uint8Array(W * H);
+let frontier: number[] = [];
+for (let i = 0; i < W * H; i++) {
+  if (ids[i] !== 0) continue;
+  level[i] = lakeLevels[lakes[i]!]!;
+  reached[i] = 1;
+  frontier.push(i);
+}
+for (let step = 0; step <= EASE_PX; step++) {
+  const next: number[] = [];
+  for (const i of frontier) {
+    const x = i % W;
+    for (const j of [i - x + ((x + 1) % W), i - x + ((x + W - 1) % W), i - W, i + W]) {
+      if (j < 0 || j >= W * H || reached[j]) continue;
+      reached[j] = 1;
+      level[j] = level[i]!;
+      next.push(j);
+    }
+  }
+  frontier = next;
+}
+
+/** The depth that counts as the deep sea. */
+const MAX_DEPTH_M = 6000;
+
+const smoothstep = (a: number, b: number, v: number): number => {
+  const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+const height = new Int16Array(W * H);
+const seaDepth = new Float32Array(W * H);
+for (let i = 0; i < W * H; i++) {
+  const d = coast(i);
+  const e = etopo[i]!;
+  if (ids[i] !== 0) {
+    height[i] = Math.round(d >= EASE_PX ? e : level[i]! + Math.max(SHORE_RISE_M * d, (e - level[i]!) * smoothstep(0, EASE_PX, d)));
+  } else if (lakes[i]! > 0) {
+    height[i] = level[i]!;
+  } else {
+    // The sea's depth, at least a little deeper away from the shore wherever the source has land.
+    seaDepth[i] = Math.max(-e, SHORE_RISE_M * Math.max(0.1, -d));
+  }
+}
+// Rows as differences, which pack far smaller.
+for (let y = 0; y < H; y++) for (let x = W - 1; x > 0; x--) height[y * W + x] = height[y * W + x]! - height[y * W + x - 1]!;
+// The depth at a quarter size: the mean over each 4 x 4 block's sea.
+const depth = new Uint8Array((W / 4) * (H / 4));
+for (let y = 0; y < H / 4; y++) {
+  for (let x = 0; x < W / 4; x++) {
+    let [sum, n] = [0, 0];
+    for (let j = 0; j < 4; j++) {
+      for (let i = 0; i < 4; i++) {
+        const k = (4 * y + j) * W + 4 * x + i;
+        if (ids[k] === 0 && lakes[k] === 0) [sum, n] = [sum + seaDepth[k]!, n + 1];
+      }
+    }
+    depth[y * (W / 4) + x] = n ? Math.round(255 * Math.sqrt(Math.min(1, sum / n / MAX_DEPTH_M))) : 0;
+  }
+}
+
+// --- Ground and cover --------------------------------------------------------------------------------------------
+
+t0 = performance.now();
+const read = async (file: string, channels: number): Promise<Uint8Array> => {
+  const { data, info } = await sharp(join(RAW, file), { limitInputPixels: false }).raw().toBuffer({ resolveWithObject: true });
+  if (info.width !== SW || info.height !== SH || info.channels !== channels) throw new Error(`${file}: unexpected ${info.width}x${info.height}x${info.channels}`);
+  return new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+};
+const source = await read("NE2_HR_LC/NE2_HR_LC.tif", 3);
+// The source paints the sea white: its own coast, which isn't the map's. Those cells count out of the mean: alpha
+// 0, and their color with it.
+const weighted = new Uint8Array(SW * SH * 4);
+for (let i = 0; i < SW * SH; i++) {
+  if (source[3 * i]! >= 245 && source[3 * i + 1]! >= 245 && source[3 * i + 2]! >= 245) continue;
+  weighted.set(source.subarray(3 * i, 3 * i + 3), 4 * i);
+  weighted[4 * i + 3] = 1;
+}
+const colorSum = resample(weighted, 4, SW, SH, W, H);
+time("ground resampled", t0);
+
+// Land colors spread over the water and over land the source left white, breadth first from good land pixels.
+const ground = new Uint8Array(W * H * 3);
+const done = new Uint8Array(W * H);
+frontier = [];
+for (let i = 0; i < W * H; i++) {
+  const weight = colorSum[4 * i + 3]!;
+  if (ids[i] === 0 || weight < 0.5) continue;
+  for (let c = 0; c < 3; c++) ground[3 * i + c] = Math.round(colorSum[4 * i + c]! / weight);
+  done[i] = 1;
+  frontier.push(i);
+}
+while (frontier.length > 0) {
+  const next: number[] = [];
+  for (const i of frontier) {
+    const x = i % W;
+    for (const j of [i - x + ((x + 1) % W), i - x + ((x + W - 1) % W), i - W, i + W]) {
+      if (j < 0 || j >= W * H || done[j]) continue;
+      done[j] = 1;
+      ground.copyWithin(3 * j, 3 * i, 3 * i + 3);
+      next.push(j);
+    }
+  }
+  frontier = next;
+}
+
+t0 = performance.now();
+const lc = await coverGrid(join(RAW, "LC100_discrete_2019.tif"));
+time("land cover reduced", t0);
+const coverSource = new Uint8Array(SW * SH * 3);
+for (let i = 0; i < SW * SH; i++) {
+  coverSource[3 * i] = lc.trees[i]!;
+  coverSource[3 * i + 1] = lc.crops[i]!;
+  coverSource[3 * i + 2] = lc.conifers[i]!;
+}
+const coverOut = Uint8Array.from(resample(coverSource, 3, SW, SH, W / 2, H / 2), (v) => Math.round(v));
+
+// --- Output ------------------------------------------------------------------------------------------------------
+
+mkdirSync(OUT, { recursive: true });
+const heightPacked = zstdCompressSync(Buffer.from(height.buffer), { params: { [constants.ZSTD_c_compressionLevel]: 19 } });
+writeFileSync(join(OUT, "height.i16.zst"), heightPacked);
+const depthFile = await sharp(depth, { raw: { width: W / 4, height: H / 4, channels: 1 } }).webp({ quality: 90 }).toBuffer();
+writeFileSync(join(OUT, "depth.webp"), depthFile);
+const groundFile = await sharp(ground, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 85 }).toBuffer();
+writeFileSync(join(OUT, "ground.webp"), groundFile);
+const coverFile = await sharp(coverOut, { raw: { width: W / 2, height: H / 2, channels: 3 } }).webp({ quality: 80 }).toBuffer();
+writeFileSync(join(OUT, "cover.webp"), coverFile);
+writeFileSync(join(OUT, "lakes.json"), JSON.stringify({ surfaceMetres: lakeLevels.slice(1) }) + "\n");
+
+const mb = (n: number) => (n / 1e6).toFixed(1);
+console.log(
+  `godot/data/terrain: height ${mb(heightPacked.length)} MB, depth ${mb(depthFile.length)} MB, ground ${mb(groundFile.length)} MB, cover ${mb(coverFile.length)} MB; ` +
+    `${lakeCount} lakes (Victoria ${lakeLevels[3]} m, Titicaca ${lakeLevels[20]} m)`,
+);

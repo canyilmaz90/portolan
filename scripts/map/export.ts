@@ -4,12 +4,17 @@
 //   npm run map:export [-- --preview <png>]
 //
 // Reads build/map/world-{lo,mid,hi,max}.topo.json and meta.json, and the 1483 content (data/content/), and writes
-// godot/data/map/: shapes_<level>.bin.zst, county_ids.rg8.zst and counties.json.
+// godot/data/map/: shapes_<level>.bin.zst, county_ids.rg8.zst, coast.r8.zst and counties.json; and for the terrain's
+// export (scripts/terrain/export.ts), build/map/lake_ids.r16.zst.
 //
 // Everything is in the image's pixels: Miller cylindrical, east-west wrapping, 84°N to about 57.8°S, WIDTH x HEIGHT.
 // County n is counties[n - 1] in the table, the counties sorted by id as the sim numbers them; 0 is water.
 //
-// The image: row-major from the top, two bytes per pixel (low byte, high byte) of a county number.
+// The image: row-major from the top, two bytes per pixel (low byte, high byte) of a county number. The lakes' image
+// is the same with a lake's number (its place among the shapes file's lakes, from 1).
+//
+// The coast: one byte per pixel, 128 + COAST_STEPS x the signed distance in pixels from the pixel's center to the
+// nearest shore of the sea or a lake (positive on land), clamped to 0..255.
 //
 // A shapes file (one per detail level, read by crates/mapmesh): little-endian i32s throughout.
 //   "PSH1", points per pixel, county count, lake count, arc count;
@@ -22,7 +27,7 @@ import { join } from "node:path";
 import { crc32, deflateSync, zstdCompressSync } from "node:zlib";
 import mapshaper from "mapshaper";
 import { loadContent } from "../content/load.ts";
-import { OUT_META, OUT_TOPO, ROOT } from "./paths.ts";
+import { OUT_DIR, OUT_META, OUT_TOPO, ROOT } from "./paths.ts";
 
 const WIDTH = 8192;
 const HEIGHT = 4096;
@@ -94,7 +99,7 @@ const rings = (g: Geometry): Ring[] => polygonsOf(g).flatMap((p) => p.map(ring))
 const ids = new Uint16Array(WIDTH * HEIGHT);
 
 /** Paints every pixel whose center lies inside `shape` (even-odd over all its rings) with `value`; returns the count. */
-function fill(shape: Ring[], value: number): number {
+function fill(shape: Ring[], value: number, target = ids): number {
   const crossings = new Map<number, number[]>();
   for (const r of shape) {
     const pts = r.map(project);
@@ -119,7 +124,7 @@ function fill(shape: Ring[], value: number): number {
     for (let i = 0; i + 1 < xs.length; i += 2) {
       const from = Math.max(0, Math.ceil(xs[i]! - 0.5));
       const to = Math.min(WIDTH, Math.ceil(xs[i + 1]! - 0.5));
-      if (to > from) ids.fill(value, row * WIDTH + from, row * WIDTH + to);
+      if (to > from) target.fill(value, row * WIDTH + from, row * WIDTH + to);
       painted += Math.max(0, to - from);
     }
   }
@@ -157,12 +162,100 @@ counties.forEach((c, i) => {
 });
 const rasterMs = performance.now() - t0;
 
+// --- The coast -------------------------------------------------------------------------------------------------
+
+/** Pixels per step of the coast's distance, and the distance it reaches either side of the shore (pixels). */
+const COAST_STEPS = 8;
+const COAST_REACH = 16;
+
+const lakeIds = new Uint16Array(WIDTH * HEIGHT);
+topo.objects.lakes!.geometries.forEach((g, i) => fill(rings(g), i + 1, lakeIds));
+
+/**
+ * Each pixel's signed distance to the nearest shore (positive on land, as the county image has it): exact within a
+ * pixel and a half of the shore, from the shore's own segments, and carried further by handing each pixel's nearest
+ * shore point on to its neighbors in two passes over the image. Shores are the arcs only one county uses (the
+ * antimeridian aside) and the lakes' arcs.
+ */
+function coastField(): Float32Array {
+  const shore = new Set<number>();
+  const uses = new Map<number, number>();
+  for (const g of topo.objects.subregions!.geometries) {
+    for (const i of polygonsOf(g).flat(2)) uses.set(i < 0 ? ~i : i, (uses.get(i < 0 ? ~i : i) ?? 0) + 1);
+  }
+  for (const [arc, n] of uses) if (n === 1) shore.add(arc);
+  for (const g of topo.objects.lakes!.geometries) for (const i of polygonsOf(g).flat(2)) shore.add(i < 0 ? ~i : i);
+
+  // Squared distance to the nearest shore point found so far, and that point relative to the pixel's center.
+  const d2 = new Float32Array(WIDTH * HEIGHT).fill(Infinity);
+  const ox = new Float32Array(WIDTH * HEIGHT);
+  const oy = new Float32Array(WIDTH * HEIGHT);
+  for (const arc of shore) {
+    const pts = arcs[arc]!.map(project);
+    if (pts.every((p) => p[0] <= 0) || pts.every((p) => p[0] >= WIDTH)) continue;
+    for (let k = 0; k + 1 < pts.length; k++) {
+      const [x0, y0] = pts[k]!;
+      const [x1, y1] = pts[k + 1]!;
+      const [dx, dy] = [x1 - x0, y1 - y0];
+      const length2 = dx * dx + dy * dy;
+      for (let y = Math.max(0, Math.floor(Math.min(y0, y1) - 1.5)); y <= Math.min(HEIGHT - 1, Math.floor(Math.max(y0, y1) + 1.5)); y++) {
+        for (let x = Math.floor(Math.min(x0, x1) - 1.5); x <= Math.floor(Math.max(x0, x1) + 1.5); x++) {
+          const [cx, cy] = [x + 0.5, y + 0.5];
+          const t = length2 > 0 ? Math.max(0, Math.min(1, ((cx - x0) * dx + (cy - y0) * dy) / length2)) : 0;
+          const [qx, qy] = [x0 + t * dx - cx, y0 + t * dy - cy];
+          const i = y * WIDTH + ((x % WIDTH) + WIDTH) % WIDTH;
+          if (qx * qx + qy * qy < d2[i]!) {
+            d2[i] = qx * qx + qy * qy;
+            ox[i] = qx;
+            oy[i] = qy;
+          }
+        }
+      }
+    }
+  }
+  const pass = (neighbors: [number, number][], forward: boolean) => {
+    for (let n = 0; n < HEIGHT; n++) {
+      const y = forward ? n : HEIGHT - 1 - n;
+      for (let m = 0; m < WIDTH; m++) {
+        const x = forward ? m : WIDTH - 1 - m;
+        const i = y * WIDTH + x;
+        for (const [nx, ny] of neighbors) {
+          if (y + ny < 0 || y + ny >= HEIGHT) continue;
+          const j = (y + ny) * WIDTH + ((x + nx + WIDTH) % WIDTH);
+          if (d2[j] === Infinity) continue;
+          // The neighbor's nearest point, seen from this pixel.
+          const [qx, qy] = [ox[j]! + nx, oy[j]! + ny];
+          if (qx * qx + qy * qy < d2[i]!) {
+            d2[i] = qx * qx + qy * qy;
+            ox[i] = qx;
+            oy[i] = qy;
+          }
+        }
+      }
+    }
+  };
+  pass([[-1, -1], [0, -1], [1, -1], [-1, 0]], true);
+  pass([[1, 1], [0, 1], [-1, 1], [1, 0]], false);
+  const out = new Float32Array(WIDTH * HEIGHT);
+  for (let i = 0; i < out.length; i++) out[i] = (ids[i] !== 0 ? 1 : -1) * Math.min(COAST_REACH, Math.sqrt(d2[i]!));
+  return out;
+}
+
+const t1 = performance.now();
+const coastDistance = coastField();
+const coast = new Uint8Array(WIDTH * HEIGHT);
+for (let i = 0; i < coast.length; i++) coast[i] = Math.max(0, Math.min(255, Math.round(128 + COAST_STEPS * coastDistance[i]!)));
+const coastMs = performance.now() - t1;
+
 // --- Output ----------------------------------------------------------------------------------------------------
 
 mkdirSync(outDir, { recursive: true });
 const raw = Buffer.from(ids.buffer, ids.byteOffset, ids.byteLength);
 const packed = zstdCompressSync(raw);
 writeFileSync(join(outDir, "county_ids.rg8.zst"), packed);
+const coastPacked = zstdCompressSync(coast);
+writeFileSync(join(outDir, "coast.r8.zst"), coastPacked);
+writeFileSync(join(OUT_DIR, "lake_ids.r16.zst"), zstdCompressSync(Buffer.from(lakeIds.buffer)));
 
 const holderOf = (countyId: string): number | null => {
   const holder = holderOfCounty.get(countyId) ?? null;
@@ -172,7 +265,7 @@ const holderOf = (countyId: string): number | null => {
   return i;
 };
 const table = {
-  format: 1,
+  format: 2,
   source: "the map and content of 1483",
   image: {
     file: "county_ids.rg8.zst",
@@ -182,6 +275,7 @@ const table = {
     latTop: LAT_TOP,
     latBottom: Number(latBottom.toFixed(4)),
   },
+  coast: { file: "coast.r8.zst", zero: 128, stepsPerPixel: COAST_STEPS },
   holders: nations.map((n) => ({
     id: n.id,
     name: n.name,
@@ -268,7 +362,8 @@ writeFileSync(join(outDir, "counties.json"), JSON.stringify({ ...table, shapes: 
 const sizes = Array.from(pixels.subarray(1)).sort((a, b) => a - b);
 console.log(
   `${counties.length} counties, ${nations.length} holders, ${WIDTH}x${HEIGHT} (${latBottom.toFixed(1)}° to ${LAT_TOP}°) ` +
-    `in ${(rasterMs / 1000).toFixed(1)} s; county_ids ${(packed.length / 1e6).toFixed(1)} MB zstd`,
+    `in ${(rasterMs / 1000).toFixed(1)} s; county_ids ${(packed.length / 1e6).toFixed(1)} MB zstd; ` +
+    `coast in ${(coastMs / 1000).toFixed(1)} s, ${(coastPacked.length / 1e6).toFixed(1)} MB zstd`,
 );
 console.log(
   `pixels per county: min ${sizes[0]}, 1% ${sizes[Math.floor(sizes.length / 100)]}, median ${sizes[sizes.length >> 1]}; ` +

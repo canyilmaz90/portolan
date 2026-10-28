@@ -2,16 +2,33 @@ class_name WorldMap
 extends Node3D
 ## The political map, drawn from the counties' shapes in four detail levels (built by crates/mapmesh through the
 ## bridge): fills in each county's holder's color (fill.gdshader), lakes (lake.gdshader), and borders and coasts
-## (line.gdshader). Colors come from each county's holder and the holders' colors, so a conquest only rewrites a
-## small texture. One world unit is one pixel of the county-id image, which is kept for picking; x runs east and
-## wraps, z runs south from the image's top edge. Three copies of the map side by side keep the wrap seamless.
+## (line.gdshader). Fills and lakes fade out as the terrain comes in up close; lines lie on its ground. Colors and
+## borders come from small textures (map.gdshaderinc): each county's holder and province, each holder's color, overlord
+## and realm, so a conquest only rewrites a few bytes. One world unit is one pixel of the county-id image, which is
+## kept for picking; x runs east and wraps, z runs south from the image's top edge. Three copies of the map side by
+## side keep the wrap seamless.
 
 const DATA := "res://data/map/"
 const LEVELS := ["lo", "mid", "hi", "max"]
 ## The screen pixels per map pixel from which each level shows: learn-cc's detail levels in this map's pixels.
 const LEVEL_FROM := [0.0, 0.35, 1.1, 3.5]
 const TILE := 1024.0
-## Counties per row of the county-to-holder texture, and holders per row of the color texture (as in the shaders).
+## The chart's compass roses: longitude, latitude, and how far their rhumb lines reach (map pixels).
+const ROSES := [
+	[18.0, 35.5, 900.0], # the Mediterranean
+	[3.0, 57.0, 600.0], # the North Sea
+	[34.5, 43.3, 420.0], # the Black Sea
+	[-32.0, 38.0, 1300.0], # the North Atlantic
+	[-22.0, -14.0, 1300.0], # the South Atlantic
+	[-70.0, 22.0, 700.0], # the Antilles
+	[70.0, -4.0, 1300.0], # the Indian Ocean
+	[89.0, 14.0, 650.0], # the Bay of Bengal
+	[114.0, 14.0, 900.0], # the South China Sea
+	[155.0, 25.0, 1300.0], # the western Pacific
+	[-150.0, 12.0, 1400.0], # the eastern Pacific
+	[-110.0, -28.0, 1400.0], # the southern Pacific
+]
+## Counties per row of the county texture, and holders per row of the holders' textures (as in map.gdshaderinc).
 const COUNTY_ROW := 128
 const HOLDER_ROW := 256
 
@@ -24,43 +41,62 @@ var holders: Array
 var level := -1
 ## Milliseconds each level took to build.
 var build_ms := {}
-var _lat_top: float
+## The latitude of the map's top edge.
+var lat_top: float
+## Each nation's overlord and the head of its realm (0 for none), nation 1 at index 1.
+var overlords := PackedInt32Array()
+var realms := PackedInt32Array()
 ## The county-id image, two bytes per pixel, for picking.
-var _ids: PackedByteArray
-## County n's holder at bytes 2n and 2n + 1.
-var _holder_bytes: PackedByteArray
-var _holder_image: Image
-var _holder_texture: ImageTexture
+var ids: PackedByteArray
+## County n's holder at bytes 4n and 4n + 1, its province at 4n + 2 and 4n + 3.
+var _county_bytes: PackedByteArray
+var _county_image: Image
+var _county_texture: ImageTexture
+## Holder h's overlord at bytes 4h and 4h + 1, its realm's head at 4h + 2 and 4h + 3.
+var _ties_bytes: PackedByteArray
+var _ties_texture: ImageTexture
 var _levels: Array[Node3D] = []
+var _materials := {}
+## The fills' and lakes' mesh instances, hidden once the terrain shows alone.
+var _flat: Array[MeshInstance3D] = []
+var _chart: MeshInstance3D
 
 
 func load_map() -> void:
 	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA + "counties.json"))
 	width = int(table.image.width)
 	height = int(table.image.height)
-	_lat_top = table.image.latTop
+	lat_top = table.image.latTop
 	counties = table.counties
 	holders = table.holders
-	_ids = FileAccess.get_file_as_bytes(DATA + table.image.file).decompress(width * height * 2, FileAccess.COMPRESSION_ZSTD)
+	ids = FileAccess.get_file_as_bytes(DATA + table.image.file).decompress(width * height * 2, FileAccess.COMPRESSION_ZSTD)
 
 	var rows := ceili((counties.size() + 1) / float(COUNTY_ROW))
-	_holder_bytes.resize(COUNTY_ROW * rows * 2)
+	_county_bytes.resize(COUNTY_ROW * rows * 4)
 	for n in range(1, counties.size() + 1):
 		var h = counties[n - 1].holder
-		_set_holder(n, 0 if h == null else int(h) + 1)
-	_holder_image = Image.create_from_data(COUNTY_ROW, rows, false, Image.FORMAT_RG8, _holder_bytes)
-	_holder_texture = ImageTexture.create_from_image(_holder_image)
-	var colors := Image.create_empty(HOLDER_ROW, ceili((holders.size() + 1) / float(HOLDER_ROW)), false, Image.FORMAT_RGBA8)
+		_set_pair(_county_bytes, 4 * n, 0 if h == null else int(h) + 1)
+	_county_image = Image.create_from_data(COUNTY_ROW, rows, false, Image.FORMAT_RGBA8, _county_bytes)
+	_county_texture = ImageTexture.create_from_image(_county_image)
+	var holder_rows := ceili((holders.size() + 1) / float(HOLDER_ROW))
+	var colors := Image.create_empty(HOLDER_ROW, holder_rows, false, Image.FORMAT_RGBA8)
 	for h in range(1, holders.size() + 1):
 		colors.set_pixel(h % HOLDER_ROW, h / HOLDER_ROW, Color.html(holders[h - 1].color))
 	var color_texture := ImageTexture.create_from_image(colors)
+	_ties_bytes.resize(HOLDER_ROW * holder_rows * 4)
+	_ties_texture = ImageTexture.create_from_image(Image.create_from_data(HOLDER_ROW, holder_rows, false, Image.FORMAT_RGBA8, _ties_bytes))
+	var start_overlords := PackedInt32Array([0])
+	for holder in holders:
+		start_overlords.append(0 if holder.overlord == null else int(holder.overlord) + 1)
+	set_overlords(start_overlords.slice(1))
 
-	var materials := {}
+	var materials := _materials
 	for kind in ["fills", "lakes", "lines"]:
 		var material := ShaderMaterial.new()
 		material.shader = load("res://map/%s.gdshader" % {"fills": "fill", "lakes": "lake", "lines": "line"}[kind])
-		material.set_shader_parameter("county_holders", _holder_texture)
+		material.set_shader_parameter("county_data", _county_texture)
 		material.set_shader_parameter("holder_colors", color_texture)
+		material.set_shader_parameter("holder_ties", _ties_texture)
 		materials[kind] = material
 	# Lakes over the fills, lines over both.
 	materials.lakes.render_priority = 1
@@ -83,6 +119,8 @@ func load_map() -> void:
 				instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				instance.position.x = copy * width
 				node.add_child(instance)
+				if part.kind != "lines":
+					_flat.append(instance)
 		_levels.append(node)
 		build_ms[name] = Time.get_ticks_msec() - start
 
@@ -100,24 +138,109 @@ func show_level_for(pixels_per_map_pixel: float) -> void:
 		level = wanted
 
 
-## Sets every county's holder (0 for no one), county 1 first, as the sim has them.
-func set_holders(numbers: PackedInt32Array) -> void:
-	for n in range(1, numbers.size() + 1):
-		_set_holder(n, numbers[n - 1])
-	_holder_image.set_data(COUNTY_ROW, _holder_image.get_height(), false, Image.FORMAT_RG8, _holder_bytes)
-	_holder_texture.update(_holder_image)
+## Lays the lines on the terrain's ground (terrain.gdshaderinc), and spreads the chart's sea (chart.gdshader) by the
+## terrain's coast and depths.
+func set_ground(terrain: Terrain) -> void:
+	_materials.lines.set_shader_parameter("height_map", terrain.height_texture)
+	_materials.lines.set_shader_parameter("map_size", Vector2(width, height))
+	var material := ShaderMaterial.new()
+	material.shader = load("res://map/chart.gdshader")
+	material.set_shader_parameter("coast_map", terrain.coast_texture)
+	material.set_shader_parameter("depth_map", terrain.depth_texture)
+	material.set_shader_parameter("map_size", Vector2(width, height))
+	var roses := PackedVector3Array()
+	for rose in ROSES:
+		var at := project(rose[0], rose[1])
+		roses.append(Vector3(at.x, at.y, rose[2]))
+	material.set_shader_parameter("roses", roses)
+	material.set_shader_parameter("rose_count", roses.size())
+	# Under the fills.
+	material.render_priority = -1
+	_materials.chart = material
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(3.0 * width, height)
+	_chart = MeshInstance3D.new()
+	_chart.mesh = plane
+	_chart.material_override = material
+	_chart.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_chart.position = Vector3(0.5 * width, 0.0, 0.5 * height)
+	add_child(_chart)
+
+
+## Fades the fills and lakes to `opacity` over the terrain, and stands the lines on ground `height_scale` world units a
+## metre high.
+func set_view(opacity: float, height_scale: float) -> void:
+	_materials.fills.set_shader_parameter("opacity", opacity)
+	_materials.lakes.set_shader_parameter("opacity", opacity)
+	_materials.lines.set_shader_parameter("height_scale", height_scale)
+	_materials.lines.set_shader_parameter("chart", opacity)
+	for instance in _flat:
+		instance.visible = opacity > 0.004
+	if _chart:
+		_materials.chart.set_shader_parameter("opacity", opacity)
+		_chart.visible = opacity > 0.004
+
+
+## Sets every county's holder (0 for no one) and province, county 1 first, as the sim has them.
+func set_politics(holder_numbers: PackedInt32Array, province_numbers: PackedInt32Array) -> void:
+	for n in range(1, holder_numbers.size() + 1):
+		_set_pair(_county_bytes, 4 * n, holder_numbers[n - 1])
+		_set_pair(_county_bytes, 4 * n + 2, province_numbers[n - 1])
+	_upload_counties()
+
+
+## Sets each nation's overlord (0 for none), nation 1 first, and works out the realms.
+func set_overlords(numbers: PackedInt32Array) -> void:
+	overlords = PackedInt32Array([0])
+	overlords.append_array(numbers)
+	realms.resize(overlords.size())
+	for h in range(1, overlords.size()):
+		var head := h
+		# Content forbids circles; the bound keeps a bad table from hanging the game.
+		for i in 16:
+			if overlords[head] == 0:
+				break
+			head = overlords[head]
+		realms[h] = head
+		_set_pair(_ties_bytes, 4 * h, overlords[h])
+		_set_pair(_ties_bytes, 4 * h + 2, head)
+	var image := _ties_texture.get_image()
+	image.set_data(HOLDER_ROW, image.get_height(), false, Image.FORMAT_RGBA8, _ties_bytes)
+	_ties_texture.update(image)
 
 
 func holder_of(county: int) -> int:
-	return _holder_bytes[county * 2] | (_holder_bytes[county * 2 + 1] << 8)
+	return _county_bytes[county * 4] | (_county_bytes[county * 4 + 1] << 8)
 
 
-## Applies changes as flat pairs (county, holder, ...) and uploads the county-to-holder texture once.
-func apply_changes(changes: PackedInt32Array) -> void:
-	for i in range(0, changes.size(), 2):
-		_set_holder(changes[i], changes[i + 1])
-	_holder_image.set_data(COUNTY_ROW, _holder_image.get_height(), false, Image.FORMAT_RG8, _holder_bytes)
-	_holder_texture.update(_holder_image)
+func province_of(county: int) -> int:
+	return _county_bytes[county * 4 + 2] | (_county_bytes[county * 4 + 3] << 8)
+
+
+## The head of a holder's realm: up its overlords to one that answers to no one (0 for no one).
+func realm_of(holder: int) -> int:
+	return realms[holder] if holder > 0 and holder < realms.size() else 0
+
+
+## Applies what the sim's poll changed ({holders, provinces}, each flat pairs of county and number) and uploads the
+## county texture once.
+func apply_changes(changes: Dictionary) -> void:
+	var holder_pairs: PackedInt32Array = changes.holders
+	var province_pairs: PackedInt32Array = changes.provinces
+	for i in range(0, holder_pairs.size(), 2):
+		_set_pair(_county_bytes, 4 * holder_pairs[i], holder_pairs[i + 1])
+	for i in range(0, province_pairs.size(), 2):
+		_set_pair(_county_bytes, 4 * province_pairs[i] + 2, province_pairs[i + 1])
+	_upload_counties()
+
+
+## Lights a nation with its subjects and a province, and the province under the pointer (0 for none).
+func set_highlight(nation: int, province: int, hovered: int) -> void:
+	for kind in ["fills", "lines"]:
+		var material: ShaderMaterial = _materials[kind]
+		material.set_shader_parameter("selected_nation", nation)
+		material.set_shader_parameter("selected_province", province)
+		material.set_shader_parameter("hovered_province", hovered)
 
 
 ## The county under a point of the map (in its pixels), 0 for water.
@@ -125,13 +248,13 @@ func county_at(point: Vector2) -> int:
 	var x := posmod(floori(point.x), width)
 	var y := clampi(floori(point.y), 0, height - 1)
 	var i := (y * width + x) * 2
-	return _ids[i] | (_ids[i + 1] << 8)
+	return ids[i] | (ids[i + 1] << 8)
 
 
 ## Where a longitude and latitude fall on the map, in its pixels (Miller cylindrical, as scripts/map/export.ts).
 func project(lon: float, lat: float) -> Vector2:
 	var scale := width / TAU
-	return Vector2((lon + 180.0) / 360.0 * width, (_miller(_lat_top) - _miller(lat)) * scale)
+	return Vector2((lon + 180.0) / 360.0 * width, (_miller(lat_top) - _miller(lat)) * scale)
 
 
 func _mesh(part: Dictionary) -> ArrayMesh:
@@ -152,9 +275,14 @@ func _mesh(part: Dictionary) -> ArrayMesh:
 	return mesh
 
 
-func _set_holder(county: int, holder: int) -> void:
-	_holder_bytes[county * 2] = holder & 0xff
-	_holder_bytes[county * 2 + 1] = holder >> 8
+func _upload_counties() -> void:
+	_county_image.set_data(COUNTY_ROW, _county_image.get_height(), false, Image.FORMAT_RGBA8, _county_bytes)
+	_county_texture.update(_county_image)
+
+
+static func _set_pair(bytes: PackedByteArray, at: int, value: int) -> void:
+	bytes[at] = value & 0xff
+	bytes[at + 1] = value >> 8
 
 
 static func _miller(lat: float) -> float:

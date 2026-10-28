@@ -115,3 +115,66 @@ fn every_county_is_covered_by_its_triangles() {
     }
     assert!(report.is_empty(), "{}", report.join("\n"));
 }
+
+/// The county image (county_ids.rg8.zst): a county number per pixel, 0 for water.
+fn county_image() -> Vec<u16> {
+    let path = format!("{}/../../godot/data/map/county_ids.rg8.zst", env!("CARGO_MANIFEST_DIR"));
+    let mut bytes = Vec::new();
+    ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(&path).unwrap())
+        .unwrap()
+        .read_to_end(&mut bytes)
+        .unwrap();
+    bytes.as_chunks::<2>().0.iter().map(|b| u16::from_le_bytes(*b)).collect()
+}
+
+#[test]
+fn each_border_knows_which_county_lies_on_which_side() {
+    // Points just off a line to either side, where the image tells the two sides apart: the side its plus vertex is
+    // pushed toward is the plus county's, the other the minus county's (0 is water), not the other way round. A point
+    // can land in a pixel the border cuts whose center is across it, so many points tell nothing either way.
+    let ids = county_image();
+    let width = MAP_WIDTH as usize;
+    let at = |x: f32, y: f32| {
+        ids[(y.floor().clamp(0.0, 4095.0) as usize) * width + (x.floor().rem_euclid(MAP_WIDTH) as usize)]
+    };
+    let (mut right, mut swapped) = (0, 0);
+    for tile in build(&load("max"), MAP_WIDTH, 1024.0) {
+        let (p, c) = (&tile.lines.positions, &tile.lines.custom);
+        for v in (0..p.len()).step_by(2 * 7) {
+            let (plus, minus) = (c[4 * v + 2] as u16, c[4 * v + 3] as u16);
+            if plus == 0 && minus == 0 {
+                continue;
+            }
+            let push = [c[4 * v], c[4 * v + 1]];
+            let length = (push[0] * push[0] + push[1] * push[1]).sqrt();
+            let (dx, dy) = (0.7 * push[0] / length, 0.7 * push[1] / length);
+            let (x, y) = (p[v][0], p[v][2]);
+            let (ahead, behind) = (at(x + dx, y + dy), at(x - dx, y - dy));
+            right += usize::from(ahead == plus && behind == minus);
+            swapped += usize::from(ahead == minus && behind == plus);
+        }
+    }
+    assert!(swapped * 50 < right, "{right} points agree with the county image, {swapped} have its sides swapped");
+}
+
+#[test]
+fn every_county_gets_a_name_on_its_own_land() {
+    let ids = county_image();
+    let bytes: Vec<u8> = ids.iter().flat_map(|v| v.to_le_bytes()).collect();
+    let counties = *ids.iter().max().unwrap() as usize;
+    let map = portolan_mapmesh::LabelMap::new(&bytes, MAP_WIDTH as usize, 4096, counties).unwrap();
+    let start = std::time::Instant::now();
+    let groups: Vec<u32> = (0..=counties as u32).collect();
+    let labels = map.place(&groups, &groups[1..]);
+    let took = start.elapsed();
+    assert_eq!(labels.len(), counties);
+    let on_land = labels
+        .iter()
+        .filter(|l| {
+            let (x, y) = (l.origin[0].rem_euclid(MAP_WIDTH) as usize, l.origin[1] as usize);
+            u32::from(ids[y * MAP_WIDTH as usize + x]) == l.group
+        })
+        .count();
+    assert!(on_land * 100 > labels.len() * 95, "{on_land} of {} names start on their county", labels.len());
+    assert!(took.as_secs_f32() < 2.0, "placing took {took:?}");
+}

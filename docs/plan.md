@@ -50,6 +50,22 @@ Result (28 October):
 
 The political map at learn-cc's level (country-first selection, subject bands, names on the land, tooltips, the side panel); from afar the portolan chart, up close the terrain of the reference pictures with real heights and painted ground (land colors baked from the vector shapes into a texture, borders following the heights), the camera with tilt; desktop and Android builds.
 
+Result (28 October):
+- **The terrain's data:** `npm run terrain:export` puts heights, depth, painted ground and land cover on the map's grid (13 MB), and the map export adds a coast field.
+- **Up close, terrain:**
+  - chunks of one mesh, finer near the camera;
+  - real heights, 12 times exaggerated, rising as the camera comes down;
+  - painted ground, forests as clumps of trees, snow by latitude, relief finer than the data where the land is rough;
+  - water by depth with foam at the shore.
+- **From afar, the portolan chart:** parchment sea, water lining, rhumb lines from twelve compass roses, inked coasts, realms washed on the paper. Between the two, the chart fades into the terrain.
+- **The political map:**
+  - borders that know their sides: subject bands in the overlord's color, the selected nation edged in gold, provinces lit under the pointer;
+  - country-first selection;
+  - curved names for realms, provinces and counties, each over its own band of zoom;
+  - tooltips, a side panel (nation, or province and county with towns and landmarks), a top bar, the navy-and-gold theme with Cinzel and EB Garamond.
+- **The bridge** mirrors who holds what each changed day and answers the UI's questions; names are placed again on a thread after conquests.
+- **Numbers on the server:** the map loads in 0.9 s, its names in another second. A frame takes 3 ms, and the GPU 0.6 ms. While 500 conquests a half second are applied, the worst frame takes 13 ms (99 ms before names moved off the frame). The Android build runs on the emulator (SwiftShader) with the same picture.
+
 ## Step 5: The core loop, early
 
 A lean economy (counties yield money and manpower), armies moving between counties, war with occupation and peace treaties that take counties, subjects and alliances, and an AI that plays it all. The slice: the Ottomans for ten years against their neighbors.

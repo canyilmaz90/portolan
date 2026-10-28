@@ -9,6 +9,7 @@ use portolan_sim::command::{Check, Command};
 use portolan_sim::event::Event;
 use portolan_sim::ids::NationId;
 use portolan_sim::session::Session;
+use portolan_sim::state::{CountyState, ProvinceState, State};
 
 pub enum Request {
     /// Speed and pause are the session's settings, not commands: they don't change the game.
@@ -29,10 +30,30 @@ pub enum Request {
     Stop,
 }
 
-/// What the sim did: the day it reached and what happened on the way.
+/// What the sim did: the day it reached and what happened on the way, with who holds what if that changed.
 pub struct Update {
     pub day: u32,
     pub events: Vec<Event>,
+    pub politics: Option<Politics>,
+}
+
+/// Who holds what: each county's holder and province, the provinces, and each nation's overlord. The map and the UI
+/// read it between days.
+#[derive(Clone, Debug, Default)]
+pub struct Politics {
+    pub counties: Vec<CountyState>,
+    pub provinces: Vec<Option<ProvinceState>>,
+    pub overlords: Vec<Option<NationId>>,
+}
+
+impl Politics {
+    pub fn of(state: &State) -> Self {
+        Self {
+            counties: state.counties.clone(),
+            provinces: state.provinces.clone(),
+            overlords: state.nations.iter().map(|n| n.overlord).collect(),
+        }
+    }
 }
 
 pub struct Runner {
@@ -130,7 +151,9 @@ fn run(
                 next_day = next_day.max(Instant::now() - Duration::from_millis(100));
             }
         }
-        if outbox.send(Update { day: session.state().day, events }).is_err() {
+        let changed = events.iter().any(|e| matches!(e, Event::CountyTaken { .. } | Event::ProvincesChanged { .. }));
+        let politics = changed.then(|| Politics::of(session.state()));
+        if outbox.send(Update { day: session.state().day, events, politics }).is_err() {
             return;
         }
     }

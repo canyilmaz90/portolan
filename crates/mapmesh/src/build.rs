@@ -9,8 +9,9 @@ use crate::shapes::Shapes;
 #[derive(Debug, Default)]
 pub struct Mesh {
     pub positions: Vec<[f32; 3]>,
-    /// Per vertex: the county (fills), nothing (lakes), or the direction to push the vertex out and the counties on
-    /// either side (lines: dx, dy, a, b, with b = 0 for a coast and a = b = 0 for a lake shore).
+    /// Per vertex: the county (fills), the lake (lakes, from 1), or the direction to push the vertex out and the
+    /// counties on either side (lines: dx, dy, plus, minus: the county the push direction points into, then the one
+    /// behind it; 0 for water on that side, both 0 for a lake shore).
     pub custom: Vec<f32>,
     pub indices: Vec<u32>,
 }
@@ -70,29 +71,36 @@ pub fn build(shapes: &Shapes, map_width: f32, tile_size: f32) -> Vec<Tile> {
                 let mesh = if kind == Kind::County { &mut t.fills } else { &mut t.lakes };
                 let base = mesh.positions.len() as u32;
                 mesh.positions.extend(points.iter().map(|p| [p[0], 0.0, p[1]]));
-                if kind == Kind::County {
-                    mesh.custom.extend(std::iter::repeat_n((i + 1) as f32, points.len()));
-                }
+                mesh.custom.extend(std::iter::repeat_n((i + 1) as f32, points.len()));
                 mesh.indices.extend(triangles.iter().map(|&v| base + v));
             }
         }
     }
 
-    // Borders and coasts: each arc a county uses, once, with the counties on either side.
+    // Borders and coasts: each arc a county uses, once, with the county on each side of it. A ring that turns
+    // clockwise on the map (y south) has its inside on its right; a hole's county lies outside the hole.
     let mut sides = vec![[0u32; 2]; shapes.arcs.len()];
     for (i, shape) in shapes.counties.iter().enumerate() {
-        for &r in shape.iter().flatten().flatten() {
-            let side = &mut sides[if r >= 0 { r as usize } else { !r as usize }];
-            let slot = usize::from(side[0] != 0);
-            side[slot] = (i + 1) as u32;
+        for polygon in shape {
+            for (k, refs) in polygon.iter().enumerate() {
+                shapes.ring(refs, &mut ring);
+                let inside_right = (signed_area(&ring) > 0.0) != (k > 0);
+                for &r in refs {
+                    let forward = r >= 0;
+                    let arc = if forward { r as usize } else { !r as usize };
+                    // The right of the arc's own direction is where `strip` pushes its plus side.
+                    sides[arc][usize::from(inside_right != forward)] = (i + 1) as u32;
+                }
+            }
         }
     }
-    for (arc, &[a, b]) in shapes.arcs.iter().zip(&sides) {
+    for (arc, &[plus, minus]) in shapes.arcs.iter().zip(&sides) {
         // Not a county's, the same county on both sides, or the antimeridian, where the map wraps.
-        if a == 0 || a == b || arc.iter().all(|p| p[0] <= 0.0) || arc.iter().all(|p| p[0] >= map_width) {
+        let unused = plus == 0 && minus == 0;
+        if unused || plus == minus || arc.iter().all(|p| p[0] <= 0.0) || arc.iter().all(|p| p[0] >= map_width) {
             continue;
         }
-        strip(&mut tile(&mut tiles, tile_of(arc[0])).lines, arc, false, a as f32, b as f32);
+        strip(&mut tile(&mut tiles, tile_of(arc[0])).lines, arc, false, plus as f32, minus as f32);
     }
     // Lake shores.
     for refs in shapes.lakes.iter().flatten().flatten() {
@@ -159,6 +167,11 @@ fn strip(mesh: &mut Mesh, points: &[[f32; 2]], closed: bool, a: f32, b: f32) {
     }
 }
 
+/// Twice a closed ring's area, positive when it turns clockwise on the map (y south).
+fn signed_area(ring: &[[f32; 2]]) -> f64 {
+    ring.windows(2).map(|w| w[0][0] as f64 * w[1][1] as f64 - w[1][0] as f64 * w[0][1] as f64).sum()
+}
+
 /// The direction to push a corner out so both sides keep their width; capped at sharp turns.
 fn miter(u: [f32; 2], v: [f32; 2]) -> [f32; 2] {
     let s = [u[0] + v[0], u[1] + v[1]];
@@ -218,12 +231,19 @@ mod tests {
     fn lines_know_the_counties_on_either_side() {
         let tiles = build(&two_counties(), 64.0, 64.0);
         let sides: Vec<[f32; 2]> = tiles[0].lines.custom.chunks(4).map(|c| [c[2], c[3]]).collect();
-        // The shared border, the left county's coast and its hole's (both coasts, as the hole is no one's), the
-        // right county's coast, and the lake shore.
+        // The shared border, the left county's coast, its hole's (the hole is no one's: water on the side the push
+        // points into), the right county's coast, and the lake shore.
         assert_eq!(sides.iter().filter(|s| **s == [1.0, 2.0]).count(), 4);
-        assert_eq!(sides.iter().filter(|s| **s == [1.0, 0.0]).count(), 2 * 4 + 2 * 5);
+        assert_eq!(sides.iter().filter(|s| **s == [1.0, 0.0]).count(), 2 * 4);
+        assert_eq!(sides.iter().filter(|s| **s == [0.0, 1.0]).count(), 2 * 5);
         assert_eq!(sides.iter().filter(|s| **s == [2.0, 0.0]).count(), 2 * 4);
         assert_eq!(sides.iter().filter(|s| **s == [0.0, 0.0]).count(), 2 * 4);
+        // Along the shared border (x = 10), the plus side's vertex is pushed west, into the left county.
+        let lines = &tiles[0].lines;
+        let plus = (0..lines.positions.len())
+            .step_by(2)
+            .find(|&v| lines.custom[4 * v + 2] == 1.0 && lines.custom[4 * v + 3] == 2.0);
+        assert!(lines.custom[4 * plus.unwrap()] < 0.0);
     }
 
     #[test]

@@ -1,12 +1,15 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://main.gd" id="1_main"]
 [ext_resource type="Script" path="res://map/world_map.gd" id="2_map"]
 [ext_resource type="Script" path="res://map/map_camera.gd" id="3_camera"]
+[ext_resource type="Script" path="res://map/terrain.gd" id="4_terrain"]
+[ext_resource type="Script" path="res://map/names.gd" id="5_names"]
+[ext_resource type="Script" path="res://ui/hud.gd" id="6_hud"]
 
 [sub_resource type="Environment" id="Environment_sea"]
 background_mode = 1
-background_color = Color(0.17, 0.27, 0.38, 1)
+background_color = Color(0.11, 0.09, 0.07, 1)
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -14,59 +17,26 @@ script = ExtResource("1_main")
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_sea")
 
+[node name="Terrain" type="Node3D" parent="."]
+script = ExtResource("4_terrain")
+
 [node name="Map" type="Node3D" parent="."]
 script = ExtResource("2_map")
+
+[node name="Names" type="Node3D" parent="."]
+script = ExtResource("5_names")
 
 [node name="Camera" type="Camera3D" parent="."]
 script = ExtResource("3_camera")
 
 [node name="Hud" type="CanvasLayer" parent="."]
 
-[node name="Info" type="Label" parent="Hud"]
-offset_left = 14.0
-offset_top = 10.0
-offset_right = 1200.0
-offset_bottom = 90.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 18
-
-[node name="Hover" type="Label" parent="Hud"]
-offset_left = 14.0
-offset_top = 92.0
-offset_right = 1200.0
-offset_bottom = 120.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 18
-
-[node name="Buttons" type="HBoxContainer" parent="Hud"]
-anchors_preset = 2
-anchor_top = 1.0
+[node name="Ui" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 14.0
-offset_top = -70.0
-offset_right = 600.0
-offset_bottom = -14.0
-grow_vertical = 0
-theme_override_constants/separation = 10
-
-[node name="Pause" type="Button" parent="Hud/Buttons"]
-custom_minimum_size = Vector2(110, 56)
-theme_override_font_sizes/font_size = 20
-text = "Pause"
-
-[node name="Slower" type="Button" parent="Hud/Buttons"]
-custom_minimum_size = Vector2(56, 56)
-theme_override_font_sizes/font_size = 24
-text = "−"
-
-[node name="Faster" type="Button" parent="Hud/Buttons"]
-custom_minimum_size = Vector2(56, 56)
-theme_override_font_sizes/font_size = 24
-text = "+"
-
-[node name="Conquer" type="Button" parent="Hud/Buttons"]
-custom_minimum_size = Vector2(200, 56)
-theme_override_font_sizes/font_size = 20
-text = "500 conquests"
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_hud")

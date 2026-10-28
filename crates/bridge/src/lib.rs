@@ -5,7 +5,7 @@
 
 mod runner;
 
-use std::sync::Arc;
+use std::sync::{Arc, mpsc};
 
 use godot::prelude::*;
 use portolan_sim::calendar;
@@ -14,7 +14,7 @@ use portolan_sim::content::{Content, World};
 use portolan_sim::event::Event;
 use portolan_sim::ids::{CountyId, NationId, ProvinceId};
 use portolan_sim::session::Session;
-use runner::{Request, Runner};
+use runner::{Politics, Request, Runner};
 
 struct Portolan;
 
@@ -27,8 +27,8 @@ struct SimHost {
     runner: Option<Runner>,
     world: Option<Arc<World>>,
     day: u32,
-    /// Each county's holder as GDScript numbers it, as of the last poll.
-    holders: Vec<i32>,
+    /// Who holds what as of the last poll.
+    politics: Politics,
     /// What happened that GDScript hasn't taken yet, in words.
     messages: Vec<String>,
 }
@@ -70,10 +70,109 @@ impl SimHost {
         }
     }
 
-    /// Each county's holder as of the last poll, county 1 first.
+    /// Each county's holder as of the last poll (0 for no one), county 1 first.
     #[func]
     fn holders(&self) -> PackedInt32Array {
-        PackedInt32Array::from(self.holders.as_slice())
+        self.politics.counties.iter().map(|c| c.holder.map_or(0, |h| number(h.0))).collect()
+    }
+
+    /// Each county's province as of the last poll, county 1 first.
+    #[func]
+    fn province_numbers(&self) -> PackedInt32Array {
+        self.politics.counties.iter().map(|c| number(c.province.0)).collect()
+    }
+
+    /// Each province's name as of the last poll ("" for one that's gone), province 1 first.
+    #[func]
+    fn province_names(&self) -> PackedStringArray {
+        self.politics.provinces.iter().map(|p| GString::from(p.as_ref().map_or("", |p| p.name.as_str()))).collect()
+    }
+
+    /// Each nation's overlord (0 for none), nation 1 first.
+    #[func]
+    fn overlords(&self) -> PackedInt32Array {
+        self.politics.overlords.iter().map(|o| o.map_or(0, |n| number(n.0))).collect()
+    }
+
+    /// A nation as of the last poll: {id, name, color, overlord, subjects, capital (a county), playable, counties,
+    /// provinces (how many it holds)}; empty if there's no such nation.
+    #[func]
+    fn nation(&self, n: i32) -> VarDictionary {
+        let (Some(world), Some(id)) = (&self.world, nation_of(n)) else { return VarDictionary::new() };
+        let Some(nation) = world.content.nations.get(id.index()) else { return VarDictionary::new() };
+        let p = &self.politics;
+        let subjects: PackedInt32Array =
+            (p.overlords.iter().enumerate()).filter(|(_, o)| **o == Some(id)).map(|(i, _)| number(i as u32)).collect();
+        let [r, g, b] = nation.color;
+        vdict! {
+            "id" => &nation.id.to_variant(),
+            "name" => &nation.name.to_variant(),
+            "color" => &Color::from_rgba8(r, g, b, 255).to_variant(),
+            "overlord" => &p.overlords[id.index()].map_or(0, |o| number(o.0)).to_variant(),
+            "subjects" => &subjects.to_variant(),
+            "capital" => &number(nation.capital.0).to_variant(),
+            "playable" => &nation.playable.to_variant(),
+            "counties" => &(p.counties.iter().filter(|c| c.holder == Some(id)).count() as i64).to_variant(),
+            "provinces" => &(p.provinces.iter().flatten().filter(|pr| pr.holder == Some(id)).count() as i64).to_variant(),
+        }
+    }
+
+    /// A province as of the last poll: {name, holder, capital (a county), counties}; empty if it's gone.
+    #[func]
+    fn province(&self, p: i32) -> VarDictionary {
+        let Some(Some(province)) = (p > 0).then(|| self.politics.provinces.get(p as usize - 1)).flatten() else {
+            return VarDictionary::new();
+        };
+        let counties: PackedInt32Array = (self.politics.counties.iter().enumerate())
+            .filter(|(_, c)| number(c.province.0) == p)
+            .map(|(i, _)| number(i as u32))
+            .collect();
+        vdict! {
+            "name" => &province.name.to_variant(),
+            "holder" => &province.holder.map_or(0, |h| number(h.0)).to_variant(),
+            "capital" => &number(province.capital.0).to_variant(),
+            "counties" => &counties.to_variant(),
+        }
+    }
+
+    /// A county as of the last poll: {id, name, holder, province, terrain, people (who lives there, where no state
+    /// holds it), pop, towns ([{name, pop, port}], the leading town first), landmarks}; empty if there's no such
+    /// county.
+    #[func]
+    fn county(&self, c: i32) -> VarDictionary {
+        let Some(world) = &self.world else { return VarDictionary::new() };
+        let Some((county, state)) = (c > 0)
+            .then(|| world.content.counties.get(c as usize - 1).zip(self.politics.counties.get(c as usize - 1)))
+            .flatten()
+        else {
+            return VarDictionary::new();
+        };
+        let towns: Array<VarDictionary> = county
+            .towns
+            .iter()
+            .map(|t| {
+                let town = &world.content.towns[t.index()];
+                vdict! {
+                    "name" => &town.name.to_variant(),
+                    "pop" => &(town.pop as i64).to_variant(),
+                    "port" => &town.port.to_variant(),
+                }
+            })
+            .collect();
+        let pop: i64 = county.towns.iter().map(|t| world.content.towns[t.index()].pop as i64).sum();
+        let landmarks: PackedStringArray =
+            county.landmarks.iter().map(|l| GString::from(&world.content.landmarks[l.index()].name)).collect();
+        vdict! {
+            "id" => &county.id.to_variant(),
+            "name" => &county.name.to_variant(),
+            "holder" => &state.holder.map_or(0, |h| number(h.0)).to_variant(),
+            "province" => &number(state.province.0).to_variant(),
+            "terrain" => &format!("{:?}", county.terrain).to_lowercase().to_variant(),
+            "people" => &county.people.clone().unwrap_or_default().to_variant(),
+            "pop" => &pop.to_variant(),
+            "towns" => &towns.to_variant(),
+            "landmarks" => &landmarks.to_variant(),
+        }
     }
 
     /// A nation's number by its content id ("ottomans"), or 0.
@@ -126,27 +225,37 @@ impl SimHost {
         self.send(Request::Paused(paused));
     }
 
-    /// The counties that changed hands since the last poll, as flat pairs: county, holder, county, holder...
+    /// What changed since the last poll: {holders, provinces}, each as flat pairs (county, holder, county, holder...
+    /// and county, province...), oldest first.
     #[func]
-    fn poll(&mut self) -> PackedInt32Array {
-        let mut flat = Vec::new();
-        let Some(runner) = &self.runner else {
-            return PackedInt32Array::new();
-        };
-        for update in runner.drain() {
-            self.day = update.day;
-            for event in update.events {
-                match event {
-                    Event::CountyTaken { county, to, .. } => {
-                        self.holders[county.index()] = number(to.0);
-                        flat.extend([number(county.0), number(to.0)]);
+    fn poll(&mut self) -> VarDictionary {
+        let (mut holders, mut provinces) = (Vec::new(), Vec::new());
+        let mut latest = None;
+        if let Some(runner) = &self.runner {
+            for update in runner.drain() {
+                self.day = update.day;
+                for event in update.events {
+                    match event {
+                        Event::CountyTaken { county, to, .. } => holders.extend([number(county.0), number(to.0)]),
+                        Event::CommandRejected { reason, .. } => self.messages.push(format!("Order refused: {reason}")),
+                        Event::ProvincesChanged { .. } => {}
                     }
-                    Event::CommandRejected { reason, .. } => self.messages.push(format!("Order refused: {reason}")),
-                    Event::ProvincesChanged { .. } => {}
                 }
+                latest = update.politics.or(latest);
             }
         }
-        PackedInt32Array::from(flat.as_slice())
+        if let Some(now) = latest {
+            for (i, (before, after)) in self.politics.counties.iter().zip(&now.counties).enumerate() {
+                if before.province != after.province {
+                    provinces.extend([number(i as u32), number(after.province.0)]);
+                }
+            }
+            self.politics = now;
+        }
+        vdict! {
+            "holders" => &PackedInt32Array::from(holders.as_slice()).to_variant(),
+            "provinces" => &PackedInt32Array::from(provinces.as_slice()).to_variant(),
+        }
     }
 
     /// Messages for the player since the last call, oldest first.
@@ -185,7 +294,7 @@ impl SimHost {
     fn run(&mut self, session: Session, world: Arc<World>, days_per_second: i32, paused: bool) {
         self.runner = None;
         self.day = session.state().day;
-        self.holders = session.state().counties.iter().map(|c| c.holder.map_or(0, |h| number(h.0))).collect();
+        self.politics = Politics::of(session.state());
         self.world = Some(world);
         self.runner = Some(Runner::start(session, days_per_second.max(0) as u32, paused));
     }
@@ -270,4 +379,140 @@ impl MapMeshes {
         }
         out
     }
+}
+
+/// The terrain's heights (crates/mapmesh), for map/terrain.gd: the texture's data, and the ground under a point or a
+/// ray, as the terrain shader draws it.
+#[derive(GodotClass)]
+#[class(base = RefCounted, init)]
+struct Heights {
+    field: Option<portolan_mapmesh::HeightField>,
+}
+
+#[godot_api]
+impl Heights {
+    /// Reads data/terrain/height.i16.zst after zstd. Returns what went wrong, or "".
+    #[func]
+    fn load(&mut self, bytes: PackedByteArray, width: i32, height: i32) -> GString {
+        match portolan_mapmesh::HeightField::from_row_deltas(bytes.as_slice(), width as usize, height as usize) {
+            Ok(field) => {
+                self.field = Some(field);
+                GString::new()
+            }
+            Err(e) => GString::from(&e),
+        }
+    }
+
+    /// The heights as half floats, for an Image of FORMAT_RH.
+    #[func]
+    fn half_floats(&self) -> PackedByteArray {
+        self.field.as_ref().map(|f| PackedByteArray::from(f.half_floats().as_slice())).unwrap_or_default()
+    }
+
+    /// The ground's height in metres at a point of the map, never below sea level.
+    #[func]
+    fn surface_at(&self, x: f32, y: f32) -> f32 {
+        self.field.as_ref().map_or(0.0, |f| f.surface_at(x, y))
+    }
+
+    /// Where a ray first meets the ground drawn `scale` world units a metre high, or null.
+    #[func]
+    fn raycast(&self, origin: Vector3, dir: Vector3, scale: f32) -> Variant {
+        let hit =
+            self.field.as_ref().and_then(|f| f.raycast([origin.x, origin.y, origin.z], [dir.x, dir.y, dir.z], scale));
+        hit.map_or_else(Variant::nil, |[x, y, z]| Vector3::new(x, y, z).to_variant())
+    }
+}
+
+/// Where names go on the map (crates/mapmesh's labels), for map/names.gd: placed at once, or on a thread of their own
+/// so a batch of conquests doesn't stall a frame.
+#[derive(GodotClass)]
+#[class(base = RefCounted, init)]
+struct MapLabels {
+    map: Option<Arc<portolan_mapmesh::LabelMap>>,
+    /// Where placements running on their threads report.
+    done: Option<(mpsc::Sender<Placed>, mpsc::Receiver<Placed>)>,
+    running: usize,
+}
+
+#[godot_api]
+impl MapLabels {
+    /// Reads the county image (county_ids.rg8.zst after zstd). Returns what went wrong, or "".
+    #[func]
+    fn load(&mut self, ids: PackedByteArray, width: i32, height: i32, counties: i32) -> GString {
+        match portolan_mapmesh::LabelMap::new(ids.as_slice(), width as usize, height as usize, counties as usize) {
+            Ok(map) => {
+                self.map = Some(Arc::new(map));
+                GString::new()
+            }
+            Err(e) => GString::from(&e),
+        }
+    }
+
+    /// A curve for each group in `wanted` that has land, where `group_of[n - 1]` is county n's group (0 for none):
+    /// [{group, origin, axis, bend, slope, length, thickness}], in map pixels; the curve's point at t (-length / 2 to
+    /// length / 2) is origin + axis t + across (bend t² + slope t), with across = (-axis.y, axis.x).
+    #[func]
+    fn place(&self, group_of: PackedInt32Array, wanted: PackedInt32Array) -> Array<VarDictionary> {
+        let Some(map) = &self.map else { return Array::new() };
+        labels_to_godot(&map.place(&groups_of(&group_of), &numbers(&wanted)))
+    }
+
+    /// As `place`, on a thread of its own; `take` hands the result back with `tag`.
+    #[func]
+    fn request(&mut self, tag: i64, group_of: PackedInt32Array, wanted: PackedInt32Array) {
+        let Some(map) = &self.map else { return };
+        let (send, _) = self.done.get_or_insert_with(mpsc::channel);
+        let (send, map, groups, wanted) = (send.clone(), Arc::clone(map), groups_of(&group_of), numbers(&wanted));
+        self.running += 1;
+        std::thread::spawn(move || {
+            let _ = send.send((tag, map.place(&groups, &wanted)));
+        });
+    }
+
+    /// The placements finished since the last call: [{tag, labels}], labels as `place` gives them.
+    #[func]
+    fn take(&mut self) -> Array<VarDictionary> {
+        let Some((_, receive)) = &self.done else { return Array::new() };
+        let finished: Vec<_> = receive.try_iter().collect();
+        self.running -= finished.len();
+        finished
+            .iter()
+            .map(|(tag, labels)| vdict! { "tag" => &tag.to_variant(), "labels" => &labels_to_godot(labels).to_variant() })
+            .collect()
+    }
+
+    /// Whether placements are still running.
+    #[func]
+    fn busy(&self) -> bool {
+        self.running > 0
+    }
+}
+
+/// A finished placement: the tag it was asked with, and its labels.
+type Placed = (i64, Vec<portolan_mapmesh::Label>);
+
+fn groups_of(group_of: &PackedInt32Array) -> Vec<u32> {
+    std::iter::once(0).chain(group_of.as_slice().iter().map(|&g| g.max(0) as u32)).collect()
+}
+
+fn numbers(list: &PackedInt32Array) -> Vec<u32> {
+    list.as_slice().iter().map(|&g| g.max(0) as u32).collect()
+}
+
+fn labels_to_godot(labels: &[portolan_mapmesh::Label]) -> Array<VarDictionary> {
+    labels
+        .iter()
+        .map(|l| {
+            vdict! {
+                "group" => &(l.group as i64).to_variant(),
+                "origin" => &Vector2::new(l.origin[0], l.origin[1]).to_variant(),
+                "axis" => &Vector2::new(l.axis[0], l.axis[1]).to_variant(),
+                "bend" => &l.bend.to_variant(),
+                "slope" => &l.slope.to_variant(),
+                "length" => &l.length.to_variant(),
+                "thickness" => &l.thickness.to_variant(),
+            }
+        })
+        .collect()
 }

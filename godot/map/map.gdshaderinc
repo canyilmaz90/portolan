@@ -1,15 +1,50 @@
-// Who holds a county and the color of a holder, shared by the map's shaders. A conquest only rewrites
-// county_holders.
+// Who holds a county, its province, a holder's color and ties, and what's selected, shared by the map's shaders. A
+// conquest only rewrites county_data.
 
-// County n at (n % 128, n / 128), two bytes (low, high): its holder's number from 1, or 0 for no one.
-uniform sampler2D county_holders : filter_nearest;
+// County n at (n % 128, n / 128): its holder's number from 1 (0 for no one) in r and g (low byte, high byte), its
+// province's in b and a.
+uniform sampler2D county_data : filter_nearest;
 // Holder h at (h % 256, h / 256).
 uniform sampler2D holder_colors : source_color, filter_nearest;
-uniform vec3 stateless_color : source_color = vec3(0.839, 0.827, 0.8);
+// Holder h at (h % 256, h / 256): its overlord (0 for none) in r and g, the head of its realm (itself if it has no
+// overlord) in b and a.
+uniform sampler2D holder_ties : filter_nearest;
+uniform vec3 stateless_color : source_color = vec3(0.9, 0.86, 0.76);
+
+// What the player has picked and points at (0 for nothing): a nation (lit with its subjects), a province.
+uniform int selected_nation = 0;
+uniform int selected_province = 0;
+uniform int hovered_province = 0;
+
+int pair(vec2 bytes) {
+	return int(bytes.x * 255.0 + 0.5) + 256 * int(bytes.y * 255.0 + 0.5);
+}
 
 int holder_of(int county) {
-	vec2 rg = texelFetch(county_holders, ivec2(county % 128, county / 128), 0).rg;
-	return int(rg.r * 255.0 + 0.5) + 256 * int(rg.g * 255.0 + 0.5);
+	return pair(texelFetch(county_data, ivec2(county % 128, county / 128), 0).rg);
+}
+
+int province_of(int county) {
+	return pair(texelFetch(county_data, ivec2(county % 128, county / 128), 0).ba);
+}
+
+int overlord_of(int holder) {
+	return pair(texelFetch(holder_ties, ivec2(holder % 256, holder / 256), 0).rg);
+}
+
+int realm_of(int holder) {
+	return holder == 0 ? 0 : pair(texelFetch(holder_ties, ivec2(holder % 256, holder / 256), 0).ba);
+}
+
+// Whether a holder is `nation` or a subject of it, at any depth.
+bool under(int holder, int nation) {
+	for (int i = 0; i < 6 && holder != 0; i++) {
+		if (holder == nation) {
+			return true;
+		}
+		holder = overlord_of(holder);
+	}
+	return false;
 }
 
 vec3 color_of(int holder) {

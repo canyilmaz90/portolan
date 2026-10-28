@@ -18,6 +18,7 @@
     "map:export": "node scripts/map/export.ts",
     "terrain:download": "node scripts/map/download.ts scripts/terrain/sources.json data/raw/terrain",
     "terrain:build": "node --max-old-space-size=8192 scripts/terrain/build.ts",
+    "terrain:export": "node --max-old-space-size=8192 scripts/terrain/export.ts",
     "content:build": "cargo run -q --release -p portolan-content -- build",
     "content:check": "cargo run -q --release -p portolan-content -- check && node scripts/content/check.ts",
     "content:schemas": "cargo run -q --release -p portolan-content -- schemas"

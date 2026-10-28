@@ -1,7 +1,8 @@
 class_name MapCamera
 extends Camera3D
-## Looks at a point of the map from a height, straight down when far and tilted when near. Pans by dragging, with
-## the keys or one finger; zooms toward the cursor with the wheel, or with two fingers. Wraps east and west.
+## Looks at a point of the map from a height above the ground there, straight down when far and tilted when near. Pans
+## by dragging, with the keys or one finger; zooms toward the cursor with the wheel, or with two fingers. Wraps east and
+## west. With the terrain's heights set, it finds the ground it sees on the relief rather than at sea level.
 
 const MIN_HEIGHT := 25.0
 const MAX_HEIGHT := 6500.0
@@ -18,6 +19,10 @@ var map_size := Vector2(8192, 4096)
 ## The point looked at, in map pixels.
 var focus := Vector2(4400, 1250)
 var height := 2000.0
+## The terrain's heights and how high they stand (world units a metre); the camera rises with the ground at its focus.
+var heights: Heights
+var height_scale := 0.0
+var _ground := 0.0
 var _target_height := height
 ## Where the wheel zoom heads, on screen.
 var _zoom_anchor := Vector2.ZERO
@@ -41,6 +46,13 @@ func _ready() -> void:
 	_apply()
 
 
+## Sets how high the terrain's ground stands (world units a metre), which the camera rises with.
+func set_height_scale(scale: float) -> void:
+	if scale != height_scale:
+		height_scale = scale
+		_apply()
+
+
 func look_at_map(point: Vector2, new_height: float) -> void:
 	focus = point
 	height = clampf(new_height, MIN_HEIGHT, MAX_HEIGHT)
@@ -50,7 +62,7 @@ func look_at_map(point: Vector2, new_height: float) -> void:
 
 ## Screen pixels per map pixel at the point looked at.
 func pixels_per_map_pixel() -> float:
-	var distance := position.distance_to(Vector3(focus.x, 0.0, focus.y))
+	var distance := position.distance_to(Vector3(focus.x, _ground, focus.y))
 	return get_window().size.y / (2.0 * distance * tan(deg_to_rad(fov) / 2.0))
 
 
@@ -58,6 +70,35 @@ func pixels_per_map_pixel() -> float:
 func ground_at(screen: Vector2):
 	var origin := project_ray_origin(screen)
 	var dir := project_ray_normal(screen)
+	if heights != null and height_scale > 0.0:
+		var hit = heights.raycast(origin, dir, height_scale)
+		return null if hit == null else Vector2(hit.x, hit.z)
+	return _sea_level_at(origin, dir)
+
+
+## The part of the map the camera sees, as a rectangle in map pixels (x may run past the map's edges), with a margin
+## for ground that rises into view from beyond it.
+func view_rect() -> Rect2:
+	var size := get_viewport().get_visible_rect().size
+	var rect := Rect2(focus, Vector2.ZERO)
+	for corner in [Vector2.ZERO, Vector2(size.x, 0.0), Vector2(0.0, size.y), size]:
+		var point = _sea_level_at(project_ray_origin(corner), project_ray_normal(corner))
+		rect = rect.expand(point if point != null else focus + Vector2(0.0, -4.0 * height))
+	return rect.grow(0.15 * height + 10.0)
+
+
+## The ground's mean height in metres around a point, over an area that grows with the camera's height, so the camera
+## glides over the relief rather than bobbing with every peak.
+func _ground_near(point: Vector2) -> float:
+	var reach := clampf(0.4 * height, 4.0, 80.0)
+	var total := 0.0
+	for dz in [-1.0, 0.0, 1.0]:
+		for dx in [-1.0, 0.0, 1.0]:
+			total += heights.surface_at(point.x + dx * reach, point.y + dz * reach)
+	return total / 9.0
+
+
+func _sea_level_at(origin: Vector3, dir: Vector3):
 	if dir.y > -1e-4:
 		return null
 	var hit := origin + dir * (-origin.y / dir.y)
@@ -146,7 +187,8 @@ func _apply() -> void:
 	if _grab != null:
 		_grab.x -= shift
 	focus.y = clampf(focus.y, 0.0, map_size.y)
+	_ground = _ground_near(focus) * height_scale if heights != null and height_scale > 0.0 else 0.0
 	var t := clampf(inverse_lerp(MIN_HEIGHT, TILT_HEIGHT, height), 0.0, 1.0)
 	var pitch := deg_to_rad(lerpf(NEAR_PITCH, FAR_PITCH, sqrt(t)))
-	position = Vector3(focus.x, height, focus.y + height / tan(pitch))
+	position = Vector3(focus.x, _ground + height, focus.y + height / tan(pitch))
 	rotation = Vector3(-pitch, 0.0, 0.0)
