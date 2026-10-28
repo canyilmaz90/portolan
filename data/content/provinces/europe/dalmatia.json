@@ -1,0 +1,508 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "dalmatia",
+  "name": "Venetian Dalmatia",
+  "holder": "venice",
+  "capital": "zadar",
+  "counties": [
+    {
+      "id": "cres-rab",
+      "name": "Kvarner Islands",
+      "terrain": "mountains",
+      "capital": "krk",
+      "towns": [
+        {
+          "id": "krk",
+          "name": "Krk",
+          "lonLat": [
+            14.58,
+            45.03
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Island bishopric"
+        },
+        {
+          "id": "rab",
+          "name": "Rab",
+          "lonLat": [
+            14.765,
+            44.765
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Island bishopric"
+        },
+        {
+          "id": "karlobag",
+          "name": "Karlobag",
+          "lonLat": [
+            15.055,
+            44.51
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Bag, harbor under the Velebit"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dalmatian-islands",
+      "name": "Dalmatian Islands",
+      "terrain": "mountains",
+      "capital": "hvar",
+      "towns": [
+        {
+          "id": "hvar",
+          "name": "Hvar",
+          "lonLat": [
+            16.44,
+            43.175
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Pharos island"
+        },
+        {
+          "id": "korcula",
+          "name": "Korčula",
+          "lonLat": [
+            17.13,
+            42.96
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Island with its harbor"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sibenik",
+      "name": "Šibenik",
+      "terrain": "hills",
+      "capital": "sibenik",
+      "towns": [
+        {
+          "id": "knin",
+          "name": "Knin",
+          "lonLat": [
+            16.145,
+            44.03
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tnin, a Croatian royal seat"
+        },
+        {
+          "id": "sibenik",
+          "name": "Šibenik",
+          "lonLat": [
+            15.89,
+            43.73
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Croatian royal port-town, first mentioned 1066"
+        },
+        {
+          "id": "skradin",
+          "name": "Skradin",
+          "lonLat": [
+            15.92,
+            43.82
+          ],
+          "pop": 6700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Scardona, on the Krka"
+        },
+        {
+          "id": "drnis",
+          "name": "Drniš",
+          "lonLat": [
+            16.16,
+            43.86
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Krka uplands"
+        },
+        {
+          "id": "vodice",
+          "name": "Vodice",
+          "lonLat": [
+            15.78,
+            43.76
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "split",
+      "name": "Split",
+      "terrain": "mountains",
+      "capital": "split",
+      "towns": [
+        {
+          "id": "split",
+          "name": "Split",
+          "lonLat": [
+            16.44,
+            43.515
+          ],
+          "pop": 32200,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Spalato, in Diocletian's palace"
+        },
+        {
+          "id": "solin",
+          "name": "Solin",
+          "lonLat": [
+            16.48,
+            43.54
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Salona, Roman capital of Dalmatia"
+        },
+        {
+          "id": "omis",
+          "name": "Omiš",
+          "lonLat": [
+            16.69,
+            43.44
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Cetina river pirates"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "diocletian-s-palace",
+          "name": "Diocletian's Palace",
+          "kind": "built",
+          "lonLat": [
+            16.44,
+            43.515
+          ],
+          "note": "Fortress-palace on the shore at Spalato"
+        }
+      ]
+    },
+    {
+      "id": "trogir",
+      "name": "Trogir",
+      "terrain": "mountains",
+      "capital": "trogir",
+      "towns": [
+        {
+          "id": "trogir",
+          "name": "Trogir",
+          "lonLat": [
+            16.25,
+            43.53
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Tragurion"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zadar",
+      "name": "Zadar",
+      "terrain": "hills",
+      "capital": "zadar",
+      "towns": [
+        {
+          "id": "zadar",
+          "name": "Zadar",
+          "lonLat": [
+            15.235,
+            44.12
+          ],
+          "pop": 21300,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Iader, Byzantine capital of the Dalmatian theme"
+        },
+        {
+          "id": "nin",
+          "name": "Nin",
+          "lonLat": [
+            15.18,
+            44.24
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Croatian royal seat"
+        },
+        {
+          "id": "biograd-na-moru",
+          "name": "Biograd na Moru",
+          "lonLat": [
+            15.445,
+            43.945
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 1
+            }
+          ],
+          "note": "Zadravec; royal port of Croatian kings"
+        },
+        {
+          "id": "posedarje",
+          "name": "Posedarje",
+          "lonLat": [
+            15.2,
+            44.3
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Novigrad Sea shore, salt and sheep of the Pag channel"
+        },
+        {
+          "id": "benkovac",
+          "name": "Benkovac",
+          "lonLat": [
+            15.61,
+            44.03
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ravni Kotari"
+        },
+        {
+          "id": "obrovac",
+          "name": "Obrovac",
+          "lonLat": [
+            15.69,
+            44.2
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Zrmanja river"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "karamoja",
+  "name": "Karamoja",
+  "holder": null,
+  "capital": "moroto",
+  "counties": [
+    {
+      "id": "karamoja",
+      "name": "Karamoja",
+      "terrain": "steppe",
+      "capital": "moroto",
+      "towns": [
+        {
+          "id": "moroto",
+          "name": "Moroto",
+          "lonLat": [
+            34.67,
+            2.53
+          ],
+          "pop": 10600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "marble",
+              "richness": 1
+            }
+          ],
+          "note": "Karimojong cattle country"
+        },
+        {
+          "id": "kotido",
+          "name": "Kotido",
+          "lonLat": [
+            34.11,
+            3.01
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ]
+        },
+        {
+          "id": "abim",
+          "name": "Abim",
+          "lonLat": [
+            33.68,
+            2.7
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "kaabong",
+          "name": "Kaabong",
+          "lonLat": [
+            34.13,
+            3.51
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

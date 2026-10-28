@@ -1,0 +1,353 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "savoy",
+  "name": "Savoy",
+  "holder": "savoy",
+  "capital": "chambery",
+  "counties": [
+    {
+      "id": "annecy",
+      "name": "Annecy",
+      "terrain": "mountains",
+      "capital": "annecy",
+      "towns": [
+        {
+          "id": "annecy",
+          "name": "Annecy",
+          "lonLat": [
+            6.13,
+            45.9
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lake town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chablais",
+      "name": "Chablais",
+      "terrain": "mountains",
+      "capital": "thonon",
+      "towns": [
+        {
+          "id": "thonon",
+          "name": "Thonon",
+          "lonLat": [
+            6.48,
+            46.37
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Chablais, Lake Geneva shore"
+        },
+        {
+          "id": "annemasse",
+          "name": "Annemasse",
+          "lonLat": [
+            6.24,
+            46.19
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Genevois borderland"
+        },
+        {
+          "id": "cluses",
+          "name": "Cluses",
+          "lonLat": [
+            6.58,
+            46.06
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Arve valley"
+        },
+        {
+          "id": "abondance",
+          "name": "Abondance",
+          "lonLat": [
+            6.72,
+            46.28
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Abbey and cheese valley"
+        },
+        {
+          "id": "chamonix",
+          "name": "Chamonix",
+          "lonLat": [
+            6.87,
+            45.92
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Prieuré de Chamonix"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mont-blanc",
+          "name": "Mont Blanc",
+          "kind": "natural",
+          "lonLat": [
+            6.865,
+            45.833
+          ],
+          "note": "Western Europe's highest summit"
+        }
+      ]
+    },
+    {
+      "id": "chambery",
+      "name": "Chambéry",
+      "terrain": "mountains",
+      "capital": "chambery",
+      "towns": [
+        {
+          "id": "chambery",
+          "name": "Chambéry",
+          "lonLat": [
+            5.92,
+            45.57
+          ],
+          "pop": 26300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Lordship seat of the Humbertian counts"
+        },
+        {
+          "id": "aix",
+          "name": "Aix",
+          "lonLat": [
+            5.91,
+            45.69
+          ],
+          "pop": 15300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lake Bourget"
+        },
+        {
+          "id": "aiguebelle",
+          "name": "Aiguebelle",
+          "lonLat": [
+            6.31,
+            45.54
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Maurienne ironworks"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "maurienne",
+      "name": "Maurienne",
+      "terrain": "mountains",
+      "capital": "saint-jean-de-maurienne",
+      "towns": [
+        {
+          "id": "saint-jean-de-maurienne",
+          "name": "Saint-Jean-de-Maurienne",
+          "lonLat": [
+            6.35,
+            45.28
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Maurienne bishopric"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tarentaise",
+      "name": "Tarentaise",
+      "terrain": "mountains",
+      "capital": "moutiers",
+      "towns": [
+        {
+          "id": "moutiers",
+          "name": "Moûtiers",
+          "lonLat": [
+            6.53,
+            45.49
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tarentaise archbishopric"
+        },
+        {
+          "id": "albertville",
+          "name": "Albertville",
+          "lonLat": [
+            6.39,
+            45.68
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Isère and Arly valley"
+        },
+        {
+          "id": "bourg-saint-maurice",
+          "name": "Bourg-Saint-Maurice",
+          "lonLat": [
+            6.77,
+            45.62
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tarentaise pass road"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mont-cenis-pass",
+          "name": "Mont Cenis Pass",
+          "kind": "natural",
+          "lonLat": [
+            6.9,
+            45.25
+          ],
+          "note": "Alpine road into Italy"
+        }
+      ]
+    }
+  ]
+}

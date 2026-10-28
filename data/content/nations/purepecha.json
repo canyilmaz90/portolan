@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "purepecha",
+  "name": "Purépecha Empire",
+  "color": "#6a3d9a",
+  "capital": "michoacan",
+  "playable": true,
+  "flag": {
+    "field": "#6a3d9a",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f2c94c"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f2c94c"
+    }
+  }
+}

@@ -1,0 +1,496 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "caffa",
+  "name": "Caffa",
+  "holder": "ottomans",
+  "capital": "sevastopol",
+  "counties": [
+    {
+      "id": "anapa",
+      "name": "Anapa",
+      "terrain": "mountains",
+      "capital": "sochi",
+      "towns": [
+        {
+          "id": "anapa",
+          "name": "Anapa",
+          "lonLat": [
+            37.32,
+            44.89
+          ],
+          "pop": 9700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Sindika, Greek and Circassian coast"
+        },
+        {
+          "id": "sochi",
+          "name": "Sochi",
+          "lonLat": [
+            39.72,
+            43.6
+          ],
+          "pop": 7300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sanigia, Abkhaz coast"
+        },
+        {
+          "id": "novorossiysk",
+          "name": "Novorossiysk",
+          "lonLat": [
+            37.77,
+            44.72
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Bay on the Circassian coast"
+        },
+        {
+          "id": "gelendzhik",
+          "name": "Gelendzhik",
+          "lonLat": [
+            38,
+            44.56
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Torikos coast"
+        },
+        {
+          "id": "tuapse",
+          "name": "Tuapse",
+          "lonLat": [
+            39.07,
+            44.1
+          ],
+          "pop": 4900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Zikh coast"
+        },
+        {
+          "id": "adler",
+          "name": "Adler",
+          "lonLat": [
+            39.92,
+            43.43
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal strip"
+        },
+        {
+          "id": "lazarevskoye",
+          "name": "Lazarevskoye",
+          "lonLat": [
+            39.33,
+            43.91
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sheltered shore"
+        },
+        {
+          "id": "krasnaya-polyana",
+          "name": "Krasnaya Polyana",
+          "lonLat": [
+            40.2,
+            43.68
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Highland valley of the Ubykh"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "caffa",
+      "name": "Caffa",
+      "terrain": "plains",
+      "capital": "sudak",
+      "towns": [
+        {
+          "id": "sudak",
+          "name": "Sudak",
+          "lonLat": [
+            34.97,
+            44.85
+          ],
+          "pop": 24300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Sougdaia, the Byzantine port of the east"
+        },
+        {
+          "id": "feodosia",
+          "name": "Feodosia",
+          "lonLat": [
+            35.38,
+            45.03
+          ],
+          "pop": 14600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Theodosia, soon the Genoese Kaffa"
+        },
+        {
+          "id": "staryi-krym",
+          "name": "Staryi Krym",
+          "lonLat": [
+            35.145,
+            45.055
+          ],
+          "pop": 7300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Greek and Armenian farmland of the interior"
+        },
+        {
+          "id": "arabat",
+          "name": "Arabat",
+          "lonLat": [
+            35.25,
+            45.455
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Salt flats and fishing on the Sivash"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kerch",
+      "name": "Kerch",
+      "terrain": "plains",
+      "capital": "kerch",
+      "towns": [
+        {
+          "id": "kerch",
+          "name": "Kerch",
+          "lonLat": [
+            36.48,
+            45.36
+          ],
+          "pop": 18200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bosporus, Pantikapaion, facing Tmutarakan across the strait"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "theodoro",
+      "name": "Theodoro",
+      "terrain": "hills",
+      "capital": "sevastopol",
+      "towns": [
+        {
+          "id": "sevastopol",
+          "name": "Sevastopol",
+          "lonLat": [
+            33.52,
+            44.6
+          ],
+          "pop": 36500,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Cherson, Byzantium's northern stronghold on the Black Sea"
+        },
+        {
+          "id": "mangup",
+          "name": "Mangup",
+          "lonLat": [
+            33.745,
+            44.62
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Doros, mountain capital of the Goths"
+        },
+        {
+          "id": "bakhchysarai",
+          "name": "Bakhchysarai",
+          "lonLat": [
+            33.93,
+            44.75
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Cave-town country of the Crimean Goths"
+        },
+        {
+          "id": "yalta",
+          "name": "Yalta",
+          "lonLat": [
+            34.17,
+            44.5
+          ],
+          "pop": 9700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Jalita, a Byzantine harbor on the southern shore"
+        },
+        {
+          "id": "alushta",
+          "name": "Alushta",
+          "lonLat": [
+            34.41,
+            44.67
+          ],
+          "pop": 9700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Aluston, a Byzantine fortress on the coast road"
+        },
+        {
+          "id": "inkerman",
+          "name": "Inkerman",
+          "lonLat": [
+            33.61,
+            44.6
+          ],
+          "pop": 9700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Kalamita, a cave fortress above the harbor"
+        },
+        {
+          "id": "balaklava",
+          "name": "Balaklava",
+          "lonLat": [
+            33.6,
+            44.5
+          ],
+          "pop": 7300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Symbolon, the sheltered harbor"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chufut-kale",
+          "name": "Chufut-Kale",
+          "kind": "built",
+          "lonLat": [
+            33.93,
+            44.74
+          ],
+          "note": "Cave fortress above Bakhchysarai, a refuge of the Crimean highlands"
+        },
+        {
+          "id": "chersonesos",
+          "name": "Chersonesos",
+          "kind": "built",
+          "lonLat": [
+            33.49,
+            44.61
+          ],
+          "note": "Cherson's ruins; Prince Vladimir was baptized here in 988"
+        }
+      ]
+    }
+  ]
+}

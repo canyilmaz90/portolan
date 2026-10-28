@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mushasha",
+  "name": "Musha'sha Emirate",
+  "color": "#6a3d9a",
+  "capital": "hoveyzeh",
+  "overlord": "aq-qoyunlu",
+  "playable": false,
+  "flag": {
+    "field": "#6a3d9a",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#e8e0f0"
+    },
+    "charge": {
+      "icon": "crescent-blade",
+      "color": "#f2c230"
+    }
+  }
+}

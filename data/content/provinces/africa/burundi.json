@@ -1,0 +1,387 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "burundi",
+  "name": "Burundi",
+  "holder": null,
+  "capital": "gitega",
+  "counties": [
+    {
+      "id": "bujumbura",
+      "name": "Bujumbura",
+      "terrain": "hills",
+      "capital": "bujumbura",
+      "towns": [
+        {
+          "id": "bujumbura",
+          "name": "Bujumbura",
+          "lonLat": [
+            29.36,
+            -3.38
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Tanganyika shore"
+        },
+        {
+          "id": "isale",
+          "name": "Isale",
+          "lonLat": [
+            29.53,
+            -3.595
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kabezi",
+          "name": "Kabezi",
+          "lonLat": [
+            29.35,
+            -3.57
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mukike",
+          "name": "Mukike",
+          "lonLat": [
+            29.65,
+            -3.5
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bururi",
+      "name": "Bururi",
+      "terrain": "hills",
+      "capital": "bururi",
+      "towns": [
+        {
+          "id": "bururi",
+          "name": "Bururi",
+          "lonLat": [
+            29.62,
+            -3.95
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "rumonge",
+          "name": "Rumonge",
+          "lonLat": [
+            29.43,
+            -3.97
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "makamba",
+          "name": "Makamba",
+          "lonLat": [
+            29.8,
+            -4.13
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nyanza-lac",
+          "name": "Nyanza-Lac",
+          "lonLat": [
+            29.6,
+            -4.34
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gitega",
+      "name": "Gitega",
+      "terrain": "hills",
+      "capital": "gitega",
+      "towns": [
+        {
+          "id": "gitega",
+          "name": "Gitega",
+          "lonLat": [
+            29.93,
+            -3.43
+          ],
+          "pop": 53200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Hills of the Barundi"
+        },
+        {
+          "id": "karuzi",
+          "name": "Karuzi",
+          "lonLat": [
+            30.16,
+            -3.1
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "muramvya",
+          "name": "Muramvya",
+          "lonLat": [
+            29.775,
+            -3.545
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "ruyigi",
+          "name": "Ruyigi",
+          "lonLat": [
+            30.25,
+            -3.48
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "rutana",
+          "name": "Rutana",
+          "lonLat": [
+            29.95,
+            -3.83
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ngozi",
+      "name": "Ngozi",
+      "terrain": "hills",
+      "capital": "ngozi",
+      "towns": [
+        {
+          "id": "ngozi",
+          "name": "Ngozi",
+          "lonLat": [
+            29.83,
+            -2.91
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kayanza",
+          "name": "Kayanza",
+          "lonLat": [
+            29.63,
+            -2.92
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "muyinga",
+          "name": "Muyinga",
+          "lonLat": [
+            30.34,
+            -2.85
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kirundo",
+          "name": "Kirundo",
+          "lonLat": [
+            30.1,
+            -2.58
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

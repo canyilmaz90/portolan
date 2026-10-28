@@ -1,0 +1,175 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bundelkhand",
+  "name": "Bundelkhand",
+  "holder": "delhi",
+  "capital": "khajuraho",
+  "counties": [
+    {
+      "id": "chhatarpur",
+      "name": "Chhatarpur",
+      "terrain": "plateau",
+      "capital": "khajuraho",
+      "towns": [
+        {
+          "id": "khajuraho",
+          "name": "Khajuraho",
+          "lonLat": [
+            79.92,
+            24.85
+          ],
+          "pop": 308000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Chandela capital where temples rise at this time"
+        },
+        {
+          "id": "panna",
+          "name": "Panna",
+          "lonLat": [
+            80.19,
+            24.72
+          ],
+          "pop": 158400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 5
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Diamond mines of Bundelkhand"
+        },
+        {
+          "id": "chhatarpur",
+          "name": "Chhatarpur",
+          "lonLat": [
+            79.59,
+            24.92
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Chandela hill towns"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "khajuraho-temples",
+          "name": "Khajuraho Temples",
+          "kind": "built",
+          "lonLat": [
+            79.92,
+            24.85
+          ],
+          "note": "Chandela temple group raised 950-1050 AD"
+        }
+      ]
+    },
+    {
+      "id": "jhansi",
+      "name": "Jhansi",
+      "terrain": "plains",
+      "capital": "jhansi",
+      "towns": [
+        {
+          "id": "jhansi",
+          "name": "Jhansi",
+          "lonLat": [
+            78.57,
+            25.45
+          ],
+          "pop": 158400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress on the Betwa"
+        },
+        {
+          "id": "lalitpur",
+          "name": "Lalitpur",
+          "lonLat": [
+            78.41,
+            24.69
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau fields near the Betwa"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "deogarh-dashavatara",
+          "name": "Dashavatara Temple Deogarh",
+          "kind": "built",
+          "lonLat": [
+            78.24,
+            24.53
+          ],
+          "note": "Gupta temple of the 6th century above the Betwa"
+        }
+      ]
+    },
+    {
+      "id": "tikamgarh",
+      "name": "Tikamgarh",
+      "terrain": "plains",
+      "capital": "tikamgarh-seat",
+      "towns": [
+        {
+          "id": "tikamgarh-seat",
+          "name": "Tikamgarh",
+          "lonLat": [
+            79.01,
+            24.93
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

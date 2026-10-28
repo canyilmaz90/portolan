@@ -1,0 +1,111 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "swiss-north",
+  "name": "Aargau and Solothurn",
+  "holder": "swiss",
+  "capital": "solothurn",
+  "counties": [
+    {
+      "id": "aargau",
+      "name": "Aargau",
+      "terrain": "hills",
+      "capital": "aarau",
+      "towns": [
+        {
+          "id": "aarau",
+          "name": "Aarau",
+          "lonLat": [
+            8.05,
+            47.39
+          ],
+          "pop": 20700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Aare valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "baden-switzerland",
+      "name": "Baden",
+      "terrain": "plains",
+      "capital": "baden-switzerland-seat",
+      "towns": [
+        {
+          "id": "baden-switzerland-seat",
+          "name": "Baden",
+          "lonLat": [
+            8.3,
+            47.38
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "solothurn",
+      "name": "Solothurn",
+      "terrain": "hills",
+      "capital": "solothurn",
+      "towns": [
+        {
+          "id": "solothurn",
+          "name": "Solothurn",
+          "lonLat": [
+            7.54,
+            47.21
+          ],
+          "pop": 33800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Roman Salodurum at the Aare"
+        },
+        {
+          "id": "olten",
+          "name": "Olten",
+          "lonLat": [
+            7.91,
+            47.35
+          ],
+          "pop": 16900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Aare crossing"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

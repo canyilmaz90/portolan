@@ -1,0 +1,183 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "galloway",
+  "name": "Galloway and Nithsdale",
+  "holder": "scotland",
+  "capital": "whithorn",
+  "counties": [
+    {
+      "id": "dumfriesshire",
+      "name": "Dumfriesshire",
+      "terrain": "hills",
+      "capital": "dumfries",
+      "towns": [
+        {
+          "id": "dumfries",
+          "name": "Dumfries",
+          "lonLat": [
+            -3.61,
+            55.07
+          ],
+          "pop": 7400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Nith valley"
+        },
+        {
+          "id": "annan",
+          "name": "Annan",
+          "lonLat": [
+            -3.26,
+            54.99
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Solway coast"
+        },
+        {
+          "id": "lockerbie",
+          "name": "Lockerbie",
+          "lonLat": [
+            -3.35,
+            55.12
+          ],
+          "pop": 3700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Annandale"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ruthwell-cross",
+          "name": "Ruthwell Cross",
+          "kind": "built",
+          "lonLat": [
+            -3.4,
+            55
+          ],
+          "note": "Anglo-Saxon runic cross"
+        }
+      ]
+    },
+    {
+      "id": "galloway",
+      "name": "Galloway",
+      "terrain": "hills",
+      "capital": "whithorn",
+      "towns": [
+        {
+          "id": "whithorn",
+          "name": "Whithorn",
+          "lonLat": [
+            -4.42,
+            54.73
+          ],
+          "pop": 7400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Candida Casa, St Ninian's first Scottish church"
+        },
+        {
+          "id": "stranraer",
+          "name": "Stranraer",
+          "lonLat": [
+            -5.03,
+            54.9
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Loch Ryan"
+        },
+        {
+          "id": "kirkcudbright",
+          "name": "Kirkcudbright",
+          "lonLat": [
+            -4.05,
+            54.84
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dee mouth"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "whithorn-priory",
+          "name": "Whithorn",
+          "kind": "built",
+          "lonLat": [
+            -4.418,
+            54.733
+          ],
+          "note": "Candida Casa and early Christian stones"
+        }
+      ]
+    }
+  ]
+}

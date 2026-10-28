@@ -1,0 +1,526 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "aragon",
+  "name": "Aragon",
+  "holder": "aragon",
+  "capital": "zaragoza",
+  "counties": [
+    {
+      "id": "albarracin",
+      "name": "Albarracín",
+      "terrain": "plateau",
+      "capital": "albarracin",
+      "towns": [
+        {
+          "id": "albarracin",
+          "name": "Albarracín",
+          "lonLat": [
+            -1.44,
+            40.41
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Banu Razin's taifa mountain fortress"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "alcaniz",
+      "name": "Alcañiz",
+      "terrain": "plateau",
+      "capital": "alcaniz",
+      "towns": [
+        {
+          "id": "alcaniz",
+          "name": "Alcañiz",
+          "lonLat": [
+            -0.13,
+            41.05
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Lower Aragon"
+        },
+        {
+          "id": "calanda",
+          "name": "Calanda",
+          "lonLat": [
+            -0.22,
+            40.94
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Matarraña"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "barbastro",
+      "name": "Barbastro",
+      "terrain": "mountains",
+      "capital": "huesca",
+      "towns": [
+        {
+          "id": "huesca",
+          "name": "Huesca",
+          "lonLat": [
+            0.41,
+            42.14
+          ],
+          "pop": 38800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 1
+            }
+          ],
+          "note": "Wasqa, Muslim city on the plain"
+        },
+        {
+          "id": "barbastro",
+          "name": "Barbastro",
+          "lonLat": [
+            0.04,
+            42.04
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Barbitaniya"
+        },
+        {
+          "id": "monzon",
+          "name": "Monzón",
+          "lonLat": [
+            0.19,
+            41.91
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Fortress above the Cinca"
+        },
+        {
+          "id": "ainsa",
+          "name": "Aínsa",
+          "lonLat": [
+            0.14,
+            42.42
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Sobrarbe"
+        },
+        {
+          "id": "benasque",
+          "name": "Benasque",
+          "lonLat": [
+            0.52,
+            42.6
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ribagorza valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "calatayud",
+      "name": "Calatayud",
+      "terrain": "plains",
+      "capital": "calatayud",
+      "towns": [
+        {
+          "id": "calatayud",
+          "name": "Calatayud",
+          "lonLat": [
+            -1.64,
+            41.35
+          ],
+          "pop": 33700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Qalat Ayyub"
+        },
+        {
+          "id": "daroca",
+          "name": "Daroca",
+          "lonLat": [
+            -1.41,
+            41.11
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Daruqa"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "caspe",
+      "name": "Caspe",
+      "terrain": "plains",
+      "capital": "caspe",
+      "towns": [
+        {
+          "id": "caspe",
+          "name": "Caspe",
+          "lonLat": [
+            -0.04,
+            41.23
+          ],
+          "pop": 12100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "On the Ebro"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ejea",
+      "name": "Ejea de los Caballeros",
+      "terrain": "plains",
+      "capital": "ejea",
+      "towns": [
+        {
+          "id": "ejea",
+          "name": "Ejea de los Caballeros",
+          "lonLat": [
+            -1.14,
+            42.13
+          ],
+          "pop": 12100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Cinco Villas"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "huesca",
+      "name": "Huesca",
+      "terrain": "hills",
+      "capital": "huesca-seat",
+      "towns": [
+        {
+          "id": "huesca-seat",
+          "name": "Huesca",
+          "lonLat": [
+            -0.38,
+            42.08
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jaca",
+      "name": "Jaca",
+      "terrain": "mountains",
+      "capital": "jaca",
+      "towns": [
+        {
+          "id": "jaca",
+          "name": "Jaca",
+          "lonLat": [
+            -0.55,
+            42.57
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Capital of the county of Aragon"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "san-juan-pena",
+          "name": "San Juan de la Peña",
+          "kind": "built",
+          "lonLat": [
+            -0.67,
+            42.51
+          ],
+          "note": "Monastery under a rock overhang"
+        }
+      ]
+    },
+    {
+      "id": "tarazona",
+      "name": "Tarazona",
+      "terrain": "plains",
+      "capital": "tarazona",
+      "towns": [
+        {
+          "id": "tarazona",
+          "name": "Tarazona",
+          "lonLat": [
+            -1.72,
+            41.9
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Turiasu"
+        },
+        {
+          "id": "borja",
+          "name": "Borja",
+          "lonLat": [
+            -1.53,
+            41.84
+          ],
+          "pop": 12100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Burya"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "teruel",
+      "name": "Teruel",
+      "terrain": "plateau",
+      "capital": "teruel",
+      "towns": [
+        {
+          "id": "montalban",
+          "name": "Montalbán",
+          "lonLat": [
+            -0.8,
+            40.83
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Sierra of Aragon"
+        },
+        {
+          "id": "mora-de-rubielos",
+          "name": "Mora de Rubielos",
+          "lonLat": [
+            -0.75,
+            40.25
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gúdar uplands"
+        },
+        {
+          "id": "teruel",
+          "name": "Teruel",
+          "lonLat": [
+            -1.11,
+            40.34
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "A highland, resettled and founded in 1171"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zaragoza",
+      "name": "Zaragoza",
+      "terrain": "plains",
+      "capital": "zaragoza",
+      "towns": [
+        {
+          "id": "zaragoza",
+          "name": "Zaragoza",
+          "lonLat": [
+            -0.88,
+            41.65
+          ],
+          "pop": 45100,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Saraqusta, capital of the Upper March, a prosperous Muslim city"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

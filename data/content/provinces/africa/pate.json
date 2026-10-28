@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pate",
+  "name": "Pate",
+  "holder": "pate",
+  "capital": "lamu",
+  "counties": [
+    {
+      "id": "lamu",
+      "name": "Lamu",
+      "terrain": "plains",
+      "capital": "lamu",
+      "towns": [
+        {
+          "id": "lamu",
+          "name": "Lamu",
+          "lonLat": [
+            40.915,
+            -2.26
+          ],
+          "pop": 29800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Swahili town on Lamu island"
+        },
+        {
+          "id": "shanga",
+          "name": "Shanga",
+          "lonLat": [
+            40.98,
+            -2.17
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Pate island town, coral houses and glass beads"
+        },
+        {
+          "id": "manda",
+          "name": "Manda",
+          "lonLat": [
+            40.98,
+            -2.25
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Early trading town, imported pottery"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

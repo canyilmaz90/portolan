@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "vyatka",
+  "name": "Vyatka Land",
+  "color": "#7a5a3a",
+  "capital": "kirov",
+  "playable": false,
+  "flag": {
+    "field": "#7a5a3a",
+    "charge": {
+      "icon": "sun",
+      "color": "#e0c050"
+    }
+  }
+}

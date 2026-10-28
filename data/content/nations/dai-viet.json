@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "dai-viet",
+  "name": "Đại Việt",
+  "color": "#c0262d",
+  "capital": "hanoi",
+  "playable": true,
+  "flag": {
+    "field": "#c0262d",
+    "charge": {
+      "icon": "sun",
+      "color": "#f7d23e"
+    }
+  }
+}

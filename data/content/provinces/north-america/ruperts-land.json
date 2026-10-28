@@ -1,0 +1,729 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ruperts-land",
+  "name": "Rupert's Land",
+  "holder": null,
+  "capital": "regina-saskatchewan",
+  "counties": [
+    {
+      "id": "churchill-river",
+      "name": "Churchill River",
+      "terrain": "forest",
+      "capital": "the-pas-manitoba",
+      "towns": [
+        {
+          "id": "the-pas-manitoba",
+          "name": "The Pas",
+          "lonLat": [
+            -101.25,
+            53.82
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Opaskwayak Cree at the Saskatchewan's mouth"
+        },
+        {
+          "id": "norway-house-manitoba",
+          "name": "Norway House",
+          "lonLat": [
+            -97.84,
+            53.99
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Gateway to the lake Winnipeg to Nelson River routes"
+        },
+        {
+          "id": "cumberland-house-saskatchewan",
+          "name": "Cumberland House",
+          "lonLat": [
+            -102.25,
+            53.96
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Cree fishing and fur centre in the delta"
+        },
+        {
+          "id": "thompson-manitoba",
+          "name": "Thompson",
+          "lonLat": [
+            -97.86,
+            55.74
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Cree of the Burntwood River"
+        },
+        {
+          "id": "la-ronge-saskatchewan",
+          "name": "La Ronge",
+          "lonLat": [
+            -105.28,
+            55.1
+          ],
+          "pop": 2300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Cree lake people"
+        },
+        {
+          "id": "ile-a-la-crosse",
+          "name": "Île-à-la-Crosse",
+          "lonLat": [
+            -107.88,
+            55.46
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Dene and Cree trading lake"
+        },
+        {
+          "id": "flin-flon-manitoba",
+          "name": "Flin Flon",
+          "lonLat": [
+            -101.88,
+            54.77
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "buffalo-narrows",
+          "name": "Buffalo Narrows",
+          "lonLat": [
+            -108.48,
+            55.85
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "gillam-manitoba",
+          "name": "Gillam",
+          "lonLat": [
+            -94.7,
+            56.35
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Cree on the Nelson"
+        },
+        {
+          "id": "stony-rapids-saskatchewan",
+          "name": "Stony Rapids",
+          "lonLat": [
+            -105.84,
+            59.26
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "uranium",
+              "richness": 5
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Dene caribou people"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "red-river",
+      "name": "Red River",
+      "terrain": "plains",
+      "capital": "winnipeg-manitoba",
+      "towns": [
+        {
+          "id": "winnipeg-manitoba",
+          "name": "Winnipeg",
+          "lonLat": [
+            -97.14,
+            49.89
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 1
+            }
+          ],
+          "note": "The Forks, a meeting place of nations for 6,000 years"
+        },
+        {
+          "id": "selkirk-manitoba",
+          "name": "Selkirk",
+          "lonLat": [
+            -96.88,
+            50.14
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Lockport, a fishery of the Red River in use for centuries"
+        },
+        {
+          "id": "brandon-manitoba",
+          "name": "Brandon",
+          "lonLat": [
+            -99.95,
+            49.85
+          ],
+          "pop": 8700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 1
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Assiniboine bison grounds, with a maize garden"
+        },
+        {
+          "id": "steinbach-manitoba",
+          "name": "Steinbach",
+          "lonLat": [
+            -96.68,
+            49.53
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "emerson-manitoba",
+          "name": "Emerson",
+          "lonLat": [
+            -97.2,
+            49
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Dakota and Ojibwe pass through"
+        },
+        {
+          "id": "portage-la-prairie-manitoba",
+          "name": "Portage la Prairie",
+          "lonLat": [
+            -98.29,
+            49.97
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Portage between lakes Manitoba and Winnipeg"
+        },
+        {
+          "id": "gimli-manitoba",
+          "name": "Gimli",
+          "lonLat": [
+            -96.99,
+            50.63
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Whitefish of the lake's shore"
+        },
+        {
+          "id": "stonewall-manitoba",
+          "name": "Stonewall",
+          "lonLat": [
+            -97.33,
+            50.13
+          ],
+          "pop": 2800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Limestone quarry of the Interlake"
+        },
+        {
+          "id": "morden-manitoba",
+          "name": "Morden",
+          "lonLat": [
+            -98.1,
+            49.19
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 1
+            }
+          ],
+          "note": "Pembina escarpment"
+        },
+        {
+          "id": "virden-manitoba",
+          "name": "Virden",
+          "lonLat": [
+            -100.93,
+            49.85
+          ],
+          "pop": 4100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lockport-site",
+          "name": "Lockport Site",
+          "kind": "built",
+          "lonLat": [
+            -96.95,
+            50.1
+          ],
+          "note": "Fishing weirs and camps along the lower Red River"
+        }
+      ]
+    },
+    {
+      "id": "saskatchewan-plains",
+      "name": "Saskatchewan Plains",
+      "terrain": "plains",
+      "capital": "regina-saskatchewan",
+      "towns": [
+        {
+          "id": "regina-saskatchewan",
+          "name": "Regina",
+          "lonLat": [
+            -104.62,
+            50.45
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            },
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Oskana kâ-asastêki, 'pile of bones' of the bison, Cree and Assiniboine"
+        },
+        {
+          "id": "saskatoon-saskatchewan",
+          "name": "Saskatoon",
+          "lonLat": [
+            -106.67,
+            52.13
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Cree, Dakota and Blackfoot on the South Saskatchewan"
+        },
+        {
+          "id": "prince-albert-saskatchewan",
+          "name": "Prince Albert",
+          "lonLat": [
+            -105.75,
+            53.2
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cree and Dakota at the forest edge"
+        },
+        {
+          "id": "moose-jaw-saskatchewan",
+          "name": "Moose Jaw",
+          "lonLat": [
+            -105.53,
+            50.39
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            },
+            {
+              "id": "horses",
+              "richness": 1
+            }
+          ],
+          "note": "Buffalo Pound, where bison were driven"
+        },
+        {
+          "id": "melfort-saskatchewan",
+          "name": "Melfort",
+          "lonLat": [
+            -104.62,
+            52.86
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "yorkton-saskatchewan",
+          "name": "Yorkton",
+          "lonLat": [
+            -102.46,
+            51.21
+          ],
+          "pop": 5200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Assiniboine, Cree and Saulteaux bison grounds"
+        },
+        {
+          "id": "north-battleford-saskatchewan",
+          "name": "North Battleford",
+          "lonLat": [
+            -108.3,
+            52.78
+          ],
+          "pop": 7500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Battle River crossing"
+        },
+        {
+          "id": "swift-current-saskatchewan",
+          "name": "Swift Current",
+          "lonLat": [
+            -107.795,
+            50.285
+          ],
+          "pop": 2800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "nipawin-saskatchewan",
+          "name": "Nipawin",
+          "lonLat": [
+            -104,
+            53.36
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "humboldt-saskatchewan",
+          "name": "Humboldt",
+          "lonLat": [
+            -105.12,
+            52.2
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Quill Lakes salt"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wanuskewin",
+          "name": "Wanuskewin",
+          "kind": "built",
+          "lonLat": [
+            -106.6,
+            52.2
+          ],
+          "note": "A bison-hunting site used for 6,000 years, with a medicine wheel"
+        }
+      ]
+    }
+  ]
+}

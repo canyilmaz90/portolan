@@ -1,0 +1,284 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "aoukar",
+  "name": "Hodh and Assaba",
+  "holder": "mali",
+  "capital": "aioun",
+  "counties": [
+    {
+      "id": "hodh-ech-chargui",
+      "name": "Hodh ech Chargui",
+      "terrain": "steppe",
+      "capital": "kumbi-saleh",
+      "towns": [
+        {
+          "id": "kumbi-saleh",
+          "name": "Koumbi Saleh",
+          "lonLat": [
+            -8,
+            15.77
+          ],
+          "pop": 70100,
+          "slots": 8,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Capital of Ghana, the Gold Land, at the height of its power"
+        },
+        {
+          "id": "nema",
+          "name": "Néma",
+          "lonLat": [
+            -7.26,
+            16.62
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "timbedra",
+          "name": "Timbedra",
+          "lonLat": [
+            -8.17,
+            16.24
+          ],
+          "pop": 10300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bassikounou",
+          "name": "Bassikounou",
+          "lonLat": [
+            -5.97,
+            15.87
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kumbi-saleh-ruins",
+          "name": "Koumbi Saleh",
+          "kind": "built",
+          "lonLat": [
+            -8,
+            15.77
+          ],
+          "note": "Stone houses and a mosque of the Ghana capital"
+        }
+      ]
+    },
+    {
+      "id": "hodh-el-gharbi",
+      "name": "Hodh el Gharbi",
+      "terrain": "steppe",
+      "capital": "aioun",
+      "towns": [
+        {
+          "id": "tegdaoust",
+          "name": "Tegdaoust",
+          "lonLat": [
+            -10.5,
+            17.2
+          ],
+          "pop": 35100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Awdaghust, the Berber merchant city"
+        },
+        {
+          "id": "aioun",
+          "name": "Aïoun el Atrouss",
+          "lonLat": [
+            -9.61,
+            16.66
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kiffa",
+          "name": "Kiffa",
+          "lonLat": [
+            -11.4,
+            16.62
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tintane",
+          "name": "Tintane",
+          "lonLat": [
+            -10.35,
+            16.37
+          ],
+          "pop": 10300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kankossa",
+          "name": "Kankossa",
+          "lonLat": [
+            -11.5,
+            15.93
+          ],
+          "pop": 10300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tamchakett",
+          "name": "Tamchakett",
+          "lonLat": [
+            -10.67,
+            17.25
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kobenni",
+          "name": "Kobenni",
+          "lonLat": [
+            -9.4,
+            15.95
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "guerou",
+          "name": "Guérou",
+          "lonLat": [
+            -11.7,
+            16.8
+          ],
+          "pop": 7200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

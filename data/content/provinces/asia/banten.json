@@ -1,0 +1,179 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "banten",
+  "name": "Banten",
+  "holder": "sunda",
+  "capital": "banten",
+  "counties": [
+    {
+      "id": "banten",
+      "name": "Banten",
+      "terrain": "plains",
+      "capital": "banten",
+      "towns": [
+        {
+          "id": "banten",
+          "name": "Banten Lama",
+          "lonLat": [
+            106.15,
+            -6.03
+          ],
+          "pop": 42400,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Pepper port"
+        },
+        {
+          "id": "serang",
+          "name": "Serang",
+          "lonLat": [
+            106.15,
+            -6.12
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Plain"
+        },
+        {
+          "id": "tangerang",
+          "name": "Tangerang",
+          "lonLat": [
+            106.63,
+            -6.18
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Cisadane"
+        },
+        {
+          "id": "pandeglang",
+          "name": "Pandeglang",
+          "lonLat": [
+            106.1,
+            -6.31
+          ],
+          "pop": 20400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Southwest"
+        },
+        {
+          "id": "rangkasbitung",
+          "name": "Rangkasbitung",
+          "lonLat": [
+            106.25,
+            -6.36
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Baduy"
+        },
+        {
+          "id": "cilegon",
+          "name": "Cilegon",
+          "lonLat": [
+            106.02,
+            -6
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Straits"
+        },
+        {
+          "id": "labuan",
+          "name": "Labuan",
+          "lonLat": [
+            105.83,
+            -6.37
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sunda strait"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ujung-kulon",
+          "name": "Ujung Kulon",
+          "kind": "natural",
+          "lonLat": [
+            105.33,
+            -6.75
+          ],
+          "note": "Rhino reserve"
+        }
+      ]
+    }
+  ]
+}

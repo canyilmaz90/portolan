@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "shimazu",
+  "name": "Shimazu",
+  "color": "#a0a527",
+  "capital": "satsuma",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#a0a527",
+    "ordinary": {
+      "kind": "chevron",
+      "color": "#e8c04a"
+    },
+    "charge": {
+      "icon": "swallow",
+      "color": "#f4efe0"
+    },
+    "parted": {
+      "kind": "bend",
+      "color": "#27246b"
+    }
+  }
+}

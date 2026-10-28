@@ -1,0 +1,624 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tokharistan",
+  "name": "Hisar and Tokharistan",
+  "holder": "timurids",
+  "capital": "termez",
+  "counties": [
+    {
+      "id": "baghlan",
+      "name": "Baghlan",
+      "terrain": "mountains",
+      "capital": "baghlan",
+      "towns": [
+        {
+          "id": "baghlan",
+          "name": "Baghlan",
+          "lonLat": [
+            68.74,
+            36.13
+          ],
+          "pop": 27300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Bactrian valley and Samangan road"
+        },
+        {
+          "id": "pul-i-khumri",
+          "name": "Pul-i-Khumri",
+          "lonLat": [
+            68.7,
+            35.95
+          ],
+          "pop": 22000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "River valley"
+        },
+        {
+          "id": "doshi",
+          "name": "Doshi",
+          "lonLat": [
+            68.67,
+            35.63
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Hindu Kush foothills"
+        },
+        {
+          "id": "andarab",
+          "name": "Andarab",
+          "lonLat": [
+            69.3,
+            35.6
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Panjshir silver region"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hisor",
+      "name": "Hisor",
+      "terrain": "mountains",
+      "capital": "dushanbe",
+      "towns": [
+        {
+          "id": "hisor",
+          "name": "Hisor",
+          "lonLat": [
+            68.55,
+            38.53
+          ],
+          "pop": 32900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Fortress valley"
+        },
+        {
+          "id": "dushanbe",
+          "name": "Dushanbe",
+          "lonLat": [
+            68.78,
+            38.56
+          ],
+          "pop": 22000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Hissar valley, a Sunday market village"
+        },
+        {
+          "id": "tursunzoda",
+          "name": "Tursunzoda",
+          "lonLat": [
+            68.23,
+            38.52
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Valley farming"
+        },
+        {
+          "id": "varzob",
+          "name": "Varzob",
+          "lonLat": [
+            68.77,
+            38.75
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Mountains behind Dushanbe"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kulob",
+      "name": "Kulob",
+      "terrain": "plains",
+      "capital": "kulob",
+      "towns": [
+        {
+          "id": "kulob",
+          "name": "Kulob",
+          "lonLat": [
+            69.78,
+            37.92
+          ],
+          "pop": 32900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Khuttal capital, famed for its horses"
+        },
+        {
+          "id": "hulbuk",
+          "name": "Hulbuk",
+          "lonLat": [
+            69.68,
+            37.83
+          ],
+          "pop": 27300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Khuttalan's Samanid fortress"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kunduz",
+      "name": "Kunduz",
+      "terrain": "plains",
+      "capital": "kunduz",
+      "towns": [
+        {
+          "id": "kunduz",
+          "name": "Kunduz",
+          "lonLat": [
+            68.87,
+            36.73
+          ],
+          "pop": 54900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Kunduz oasis, Tokharistan's centre"
+        },
+        {
+          "id": "khanabad",
+          "name": "Khanabad",
+          "lonLat": [
+            69.15,
+            36.68
+          ],
+          "pop": 27300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Fertile irrigated fields"
+        },
+        {
+          "id": "imam-sahib",
+          "name": "Imam Sahib",
+          "lonLat": [
+            68.93,
+            37.18
+          ],
+          "pop": 22000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Amu Darya riverlands"
+        },
+        {
+          "id": "aliabad",
+          "name": "Aliabad",
+          "lonLat": [
+            68.9,
+            36.92
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "River plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "qurghonteppa",
+      "name": "Qurghonteppa",
+      "terrain": "plains",
+      "capital": "qurghonteppa",
+      "towns": [
+        {
+          "id": "qurghonteppa",
+          "name": "Qurghonteppa",
+          "lonLat": [
+            68.78,
+            37.83
+          ],
+          "pop": 27300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Bactrian plain on the Vakhsh"
+        },
+        {
+          "id": "shahrtuz",
+          "name": "Shahrtuz",
+          "lonLat": [
+            68.18,
+            37.27
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Dry farmland"
+        },
+        {
+          "id": "panj",
+          "name": "Panj",
+          "lonLat": [
+            68.57,
+            37.23
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Amu Darya border plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "takhar",
+      "name": "Takhar",
+      "terrain": "mountains",
+      "capital": "taloqan",
+      "towns": [
+        {
+          "id": "taloqan",
+          "name": "Taloqan",
+          "lonLat": [
+            69.53,
+            36.73
+          ],
+          "pop": 49300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Taliqan, Bactrian slopes"
+        },
+        {
+          "id": "rustaq",
+          "name": "Rustaq",
+          "lonLat": [
+            69.83,
+            37.12
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 3
+            }
+          ],
+          "note": "Lapis and ruby road"
+        },
+        {
+          "id": "farkhar",
+          "name": "Farkhar",
+          "lonLat": [
+            69.75,
+            36.6
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Hindu Kush valley"
+        },
+        {
+          "id": "khwaja-ghar",
+          "name": "Khwaja Ghar",
+          "lonLat": [
+            69.4,
+            37.12
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Oxus floodplain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "termez",
+      "name": "Termez",
+      "terrain": "plains",
+      "capital": "termez",
+      "towns": [
+        {
+          "id": "termez",
+          "name": "Termez",
+          "lonLat": [
+            67.28,
+            37.22
+          ],
+          "pop": 57700,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Tirmidh on the Amu Darya, caravan crossing"
+        },
+        {
+          "id": "denau",
+          "name": "Denau",
+          "lonLat": [
+            67.9,
+            38.27
+          ],
+          "pop": 27300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Walled village in the north"
+        },
+        {
+          "id": "sherobod",
+          "name": "Sherobod",
+          "lonLat": [
+            67,
+            37.67
+          ],
+          "pop": 22000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Sherabad desert-edge farming"
+        },
+        {
+          "id": "boysun",
+          "name": "Boysun",
+          "lonLat": [
+            67.2,
+            38.2
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain pastures"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "fayaz-tepe",
+          "name": "Fayaz Tepe",
+          "kind": "built",
+          "lonLat": [
+            67.17,
+            37.28
+          ],
+          "note": "Buddhist monastery of Kushan times"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "salzburg",
+  "name": "Archbishopric of Salzburg",
+  "color": "#d97706",
+  "capital": "salzburg",
+  "playable": false,
+  "overlord": "hre",
+  "flag": {
+    "field": "#ffffff",
+    "parted": {
+      "kind": "fess",
+      "color": "#c8102e"
+    },
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#d97706"
+    }
+  }
+}

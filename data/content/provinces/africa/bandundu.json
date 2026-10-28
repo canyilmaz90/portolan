@@ -1,0 +1,260 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bandundu",
+  "name": "Bandundu",
+  "holder": null,
+  "capital": "kikwit",
+  "counties": [
+    {
+      "id": "kwilu",
+      "name": "Kwilu",
+      "terrain": "plains",
+      "capital": "kikwit",
+      "towns": [
+        {
+          "id": "kikwit",
+          "name": "Kikwit",
+          "lonLat": [
+            18.82,
+            -5.04
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Pende and Mbun river land"
+        },
+        {
+          "id": "bandundu",
+          "name": "Bandundu",
+          "lonLat": [
+            17.85,
+            -4.78
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bulungu",
+          "name": "Bulungu",
+          "lonLat": [
+            18.58,
+            -4.55
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "idiofa",
+          "name": "Idiofa",
+          "lonLat": [
+            19.6,
+            -4.97
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "gungu",
+          "name": "Gungu",
+          "lonLat": [
+            19.2,
+            -5.74
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "bagata",
+          "name": "Bagata",
+          "lonLat": [
+            17.97,
+            -3.85
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nioki",
+          "name": "Nioki",
+          "lonLat": [
+            17.68,
+            -2.72
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mai-ndombe",
+      "name": "Mai-Ndombe",
+      "terrain": "marsh",
+      "capital": "inongo",
+      "towns": [
+        {
+          "id": "inongo",
+          "name": "Inongo",
+          "lonLat": [
+            18.27,
+            -1.95
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "On the Black Lake"
+        },
+        {
+          "id": "bolobo",
+          "name": "Bolobo",
+          "lonLat": [
+            16.23,
+            -2.17
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kutu",
+          "name": "Kutu",
+          "lonLat": [
+            18.17,
+            -2.72
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "oshwe",
+          "name": "Oshwe",
+          "lonLat": [
+            19.5,
+            -3.4
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mai-ndombe",
+          "name": "Lake Mai-Ndombe",
+          "kind": "natural",
+          "lonLat": [
+            18.3,
+            -2
+          ],
+          "note": "The Black Lake of the Congo forest"
+        }
+      ]
+    }
+  ]
+}

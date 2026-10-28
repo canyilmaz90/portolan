@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tollan",
+  "name": "Tollan and Xilotepec",
+  "holder": "aztecs",
+  "capital": "tula-mexico",
+  "counties": [
+    {
+      "id": "tula-hidalgo",
+      "name": "Tula",
+      "terrain": "plateau",
+      "capital": "tula-mexico",
+      "towns": [
+        {
+          "id": "tula-mexico",
+          "name": "Tula",
+          "lonLat": [
+            -99.34,
+            20.06
+          ],
+          "pop": 82600,
+          "slots": 8,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Tollan, capital of the Toltecs at their height"
+        },
+        {
+          "id": "actopan",
+          "name": "Actopan",
+          "lonLat": [
+            -98.94,
+            20.27
+          ],
+          "pop": 41300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Otomí villages of the Mezquital edge"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tula-atlantes",
+          "name": "Atlantes of Tula",
+          "kind": "built",
+          "lonLat": [
+            -99.34,
+            20.06
+          ],
+          "note": "Towering basalt warriors atop the temple of the Morning Star"
+        }
+      ]
+    },
+    {
+      "id": "tulancingo",
+      "name": "Tulancingo",
+      "terrain": "plateau",
+      "capital": "tulancingo",
+      "towns": [
+        {
+          "id": "tulancingo",
+          "name": "Tulancingo",
+          "lonLat": [
+            -98.36,
+            20.08
+          ],
+          "pop": 51600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Toltec colony in an eastern valley"
+        },
+        {
+          "id": "pachuca",
+          "name": "Pachuca",
+          "lonLat": [
+            -98.74,
+            20.12
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 4
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Obsidian from the Sierra de las Navajas"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

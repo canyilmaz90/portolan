@@ -1,0 +1,290 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lower-bavaria",
+  "name": "Lower Bavaria",
+  "holder": "hre",
+  "capital": "straubing",
+  "counties": [
+    {
+      "id": "cham",
+      "name": "Cham",
+      "terrain": "hills",
+      "capital": "cham",
+      "towns": [
+        {
+          "id": "cham",
+          "name": "Cham",
+          "lonLat": [
+            12.66,
+            49.22
+          ],
+          "pop": 32700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dingolfing",
+      "name": "Dingolfing",
+      "terrain": "plains",
+      "capital": "dingolfing-seat",
+      "towns": [
+        {
+          "id": "dingolfing-seat",
+          "name": "Dingolfing",
+          "lonLat": [
+            12.75,
+            48.5
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kelheim",
+      "name": "Kelheim",
+      "terrain": "plains",
+      "capital": "kelheim-seat",
+      "towns": [
+        {
+          "id": "kelheim-seat",
+          "name": "Kelheim",
+          "lonLat": [
+            11.9,
+            48.84
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "landshut",
+      "name": "Landshut",
+      "terrain": "plains",
+      "capital": "landshut",
+      "towns": [
+        {
+          "id": "landshut",
+          "name": "Landshut",
+          "lonLat": [
+            12.15,
+            48.54
+          ],
+          "pop": 16200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "passau",
+      "name": "Passau",
+      "terrain": "plains",
+      "capital": "passau",
+      "towns": [
+        {
+          "id": "passau",
+          "name": "Passau",
+          "lonLat": [
+            13.46,
+            48.575
+          ],
+          "pop": 113800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "vilshofen",
+          "name": "Vilshofen",
+          "lonLat": [
+            13.19,
+            48.63
+          ],
+          "pop": 25900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "regensburg",
+      "name": "Regensburg",
+      "terrain": "plains",
+      "capital": "regensburg",
+      "towns": [
+        {
+          "id": "regensburg",
+          "name": "Regensburg",
+          "lonLat": [
+            12.11,
+            49.005
+          ],
+          "pop": 48800,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Ratisbona, Danube capital of Bavaria"
+        },
+        {
+          "id": "kallmunz",
+          "name": "Kallmünz",
+          "lonLat": [
+            11.98,
+            49.15
+          ],
+          "pop": 22900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "straubing",
+      "name": "Straubing",
+      "terrain": "plains",
+      "capital": "straubing",
+      "towns": [
+        {
+          "id": "straubing",
+          "name": "Straubing",
+          "lonLat": [
+            12.57,
+            48.88
+          ],
+          "pop": 65000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "niederaltaich",
+          "name": "Niederaltaich",
+          "lonLat": [
+            13.02,
+            48.78
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Abbey"
+        },
+        {
+          "id": "deggendorf",
+          "name": "Deggendorf",
+          "lonLat": [
+            12.96,
+            48.84
+          ],
+          "pop": 32700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "metten",
+          "name": "Metten",
+          "lonLat": [
+            12.91,
+            48.85
+          ],
+          "pop": 32700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "jharkhand",
+  "name": "Jharkhand",
+  "holder": "bengal",
+  "capital": "hazaribagh",
+  "counties": [
+    {
+      "id": "hazaribagh",
+      "name": "Hazaribagh",
+      "terrain": "plateau",
+      "capital": "hazaribagh",
+      "towns": [
+        {
+          "id": "hazaribagh",
+          "name": "Hazaribagh",
+          "lonLat": [
+            85.36,
+            23.99
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Forest plateau with mica and coal"
+        },
+        {
+          "id": "dhanbad",
+          "name": "Dhanbad",
+          "lonLat": [
+            86.345,
+            23.765
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 5
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Jharia coalfield"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "palamu",
+      "name": "Palamu",
+      "terrain": "hills",
+      "capital": "palamu-seat",
+      "towns": [
+        {
+          "id": "palamu-seat",
+          "name": "Palamu",
+          "lonLat": [
+            84.2,
+            24
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ranchi",
+      "name": "Ranchi",
+      "terrain": "plateau",
+      "capital": "ranchi",
+      "towns": [
+        {
+          "id": "ranchi",
+          "name": "Ranchi",
+          "lonLat": [
+            85.33,
+            23.35
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Nagvanshi land on the plateau"
+        },
+        {
+          "id": "lohardaga",
+          "name": "Lohardaga",
+          "lonLat": [
+            84.68,
+            23.43
+          ],
+          "pop": 88000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "bauxite",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Bauxite plateau, Munda villages"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "singhbhum",
+      "name": "Singhbhum",
+      "terrain": "plateau",
+      "capital": "chaibasa",
+      "towns": [
+        {
+          "id": "chaibasa",
+          "name": "Chaibasa",
+          "lonLat": [
+            85.81,
+            22.55
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Singhbhum, ancient copper mining country"
+        },
+        {
+          "id": "jamshedpur",
+          "name": "Jamshedpur",
+          "lonLat": [
+            86.2,
+            22.8
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tribal hamlets above rich iron ore"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

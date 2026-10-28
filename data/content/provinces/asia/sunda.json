@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sunda",
+  "name": "Sunda",
+  "holder": "sunda",
+  "capital": "bogor",
+  "counties": [
+    {
+      "id": "bogor",
+      "name": "Bogor",
+      "terrain": "hills",
+      "capital": "bogor",
+      "towns": [
+        {
+          "id": "bogor",
+          "name": "Bogor",
+          "lonLat": [
+            106.8,
+            -6.6
+          ],
+          "pop": 50900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Pakuan, capital of the Sunda kingdom"
+        },
+        {
+          "id": "sukabumi",
+          "name": "Sukabumi",
+          "lonLat": [
+            106.93,
+            -6.92
+          ],
+          "pop": 42400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "South"
+        },
+        {
+          "id": "cianjur",
+          "name": "Cianjur",
+          "lonLat": [
+            107.14,
+            -6.82
+          ],
+          "pop": 42400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Highland"
+        },
+        {
+          "id": "pelabuhan-ratu",
+          "name": "Pelabuhan Ratu",
+          "lonLat": [
+            106.55,
+            -6.99
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Indian ocean"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ciaruteun",
+          "name": "Ciaruteun Inscription",
+          "kind": "built",
+          "lonLat": [
+            106.69,
+            -6.56
+          ],
+          "note": "Footprint stone of Purnawarman"
+        },
+        {
+          "id": "gunung-padang",
+          "name": "Gunung Padang",
+          "kind": "built",
+          "lonLat": [
+            107.095,
+            -7.01
+          ],
+          "note": "Megalithic terraced site"
+        }
+      ]
+    },
+    {
+      "id": "jakarta",
+      "name": "Jakarta",
+      "terrain": "plains",
+      "capital": "sunda-kelapa",
+      "towns": [
+        {
+          "id": "sunda-kelapa",
+          "name": "Sunda Kelapa",
+          "lonLat": [
+            106.81,
+            -6.13
+          ],
+          "pop": 42400,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Pepper port, future Jakarta"
+        },
+        {
+          "id": "bekasi",
+          "name": "Bekasi",
+          "lonLat": [
+            107,
+            -6.24
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "batujaya",
+          "name": "Batujaya",
+          "kind": "built",
+          "lonLat": [
+            107.15,
+            -6.17
+          ],
+          "note": "Brick temples"
+        },
+        {
+          "id": "tugu-inscription",
+          "name": "Tugu Inscription",
+          "kind": "built",
+          "lonLat": [
+            106.9,
+            -6.12
+          ],
+          "note": "Purnawarman canal"
+        }
+      ]
+    },
+    {
+      "id": "karawang",
+      "name": "Karawang",
+      "terrain": "hills",
+      "capital": "karawang",
+      "towns": [
+        {
+          "id": "karawang",
+          "name": "Karawang",
+          "lonLat": [
+            107.3,
+            -6.31
+          ],
+          "pop": 50900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Tarumanagara rice"
+        },
+        {
+          "id": "subang",
+          "name": "Subang",
+          "lonLat": [
+            107.89,
+            -6.525
+          ],
+          "pop": 33900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Plain"
+        },
+        {
+          "id": "purwakarta",
+          "name": "Purwakarta",
+          "lonLat": [
+            107.35,
+            -6.505
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Citarum"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

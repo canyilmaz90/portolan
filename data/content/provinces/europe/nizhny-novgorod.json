@@ -1,0 +1,366 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "nizhny-novgorod",
+  "name": "Nizhny Novgorod",
+  "holder": "muscovy",
+  "capital": "nizhny-novgorod",
+  "counties": [
+    {
+      "id": "arzamas",
+      "name": "Arzamas",
+      "terrain": "forest",
+      "capital": "arzamas",
+      "towns": [
+        {
+          "id": "temnikov",
+          "name": "Temnikov",
+          "lonLat": [
+            43.22,
+            54.63
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "arzamas",
+          "name": "Arzamas",
+          "lonLat": [
+            43.81,
+            55.39
+          ],
+          "pop": 18000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Mordvin forests"
+        },
+        {
+          "id": "vyksa",
+          "name": "Vyksa",
+          "lonLat": [
+            42.17,
+            55.32
+          ],
+          "pop": 15100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Bog iron of the Oka basin"
+        },
+        {
+          "id": "sarov",
+          "name": "Sarov",
+          "lonLat": [
+            43.32,
+            54.945
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Mordvin and Mari forest"
+        },
+        {
+          "id": "diveyevo",
+          "name": "Diveyevo",
+          "lonLat": [
+            43.25,
+            55.04
+          ],
+          "pop": 7200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nizhny-novgorod",
+      "name": "Nizhny Novgorod",
+      "terrain": "hills",
+      "capital": "nizhny-novgorod",
+      "towns": [
+        {
+          "id": "nizhny-novgorod",
+          "name": "Nizhny Novgorod",
+          "lonLat": [
+            44,
+            56.33
+          ],
+          "pop": 24000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Founded 1221 at the Oka and Volga meeting; Mordvin/Merya land"
+        },
+        {
+          "id": "yadrin",
+          "name": "Yadrin",
+          "lonLat": [
+            46.2,
+            55.94
+          ],
+          "pop": 24000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "balakhna",
+          "name": "Balakhna",
+          "lonLat": [
+            43.6,
+            56.49
+          ],
+          "pop": 21100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Salt works on the Volga"
+        },
+        {
+          "id": "gorodets",
+          "name": "Gorodets",
+          "lonLat": [
+            43.47,
+            56.65
+          ],
+          "pop": 18000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Gorodets, later town on the Volga"
+        },
+        {
+          "id": "semyonov",
+          "name": "Semyonov",
+          "lonLat": [
+            44.645,
+            56.94
+          ],
+          "pop": 15100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Kerzhenets forests"
+        },
+        {
+          "id": "pavlovo",
+          "name": "Pavlovo",
+          "lonLat": [
+            43.07,
+            55.905
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Pavlovo on the Oka"
+        },
+        {
+          "id": "kstovo",
+          "name": "Kstovo",
+          "lonLat": [
+            44.2,
+            56.15
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bor-nizhny-novgorod",
+          "name": "Bor",
+          "lonLat": [
+            44.08,
+            56.36
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vetluga",
+      "name": "Vetluga",
+      "terrain": "forest",
+      "capital": "vetluga",
+      "towns": [
+        {
+          "id": "vetluga",
+          "name": "Vetluga",
+          "lonLat": [
+            45.76,
+            57.85
+          ],
+          "pop": 15100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Mari and Merya forests"
+        },
+        {
+          "id": "kozmodemyansk",
+          "name": "Kozmodemyansk",
+          "lonLat": [
+            46.57,
+            56.33
+          ],
+          "pop": 12900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Volga's Mari Highland shore"
+        },
+        {
+          "id": "varnavin",
+          "name": "Varnavin",
+          "lonLat": [
+            45.07,
+            57.4
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mahra",
+  "name": "Mahra",
+  "holder": "mahra",
+  "capital": "ghaydah",
+  "counties": [
+    {
+      "id": "al-mahrah",
+      "name": "Al Mahrah",
+      "terrain": "desert",
+      "capital": "ghaydah",
+      "towns": [
+        {
+          "id": "ghaydah",
+          "name": "Al Ghaydah",
+          "lonLat": [
+            52.17,
+            16.21
+          ],
+          "pop": 2200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "incense",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mahri coast town facing Dhofar"
+        },
+        {
+          "id": "qishn",
+          "name": "Qishn",
+          "lonLat": [
+            51.7,
+            15.42
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "incense",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mahra sultanate port"
+        },
+        {
+          "id": "sayhut",
+          "name": "Sayhut",
+          "lonLat": [
+            51.2,
+            15.2
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "incense",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Frankincense coast"
+        },
+        {
+          "id": "hawf",
+          "name": "Hawf",
+          "lonLat": [
+            52.8,
+            16.64
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "incense",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "socotra",
+      "name": "Socotra",
+      "terrain": "hills",
+      "capital": "hadibu",
+      "towns": [
+        {
+          "id": "hadibu",
+          "name": "Hadibu",
+          "lonLat": [
+            54.02,
+            12.65
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "incense",
+              "richness": 3
+            },
+            {
+              "id": "dyes",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Suqutra, island of aloes and dragon's blood"
+        },
+        {
+          "id": "qalansiyah",
+          "name": "Qalansiyah",
+          "lonLat": [
+            53.49,
+            12.67
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "dyes",
+              "richness": 2
+            }
+          ],
+          "note": "A port on the western end of the island"
+        },
+        {
+          "id": "dihamri",
+          "name": "Dihamri",
+          "lonLat": [
+            54.15,
+            12.63
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "incense",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "hoq",
+          "name": "Hoq",
+          "lonLat": [
+            54.35,
+            12.58
+          ],
+          "pop": 900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "incense",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "detwah",
+          "name": "Detwah",
+          "lonLat": [
+            53.58,
+            12.63
+          ],
+          "pop": 900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dragon-s-blood-tree-forest",
+          "name": "Dragon's Blood Tree Forest",
+          "kind": "natural",
+          "lonLat": [
+            53.99,
+            12.47
+          ],
+          "note": "Umbrella-shaped trees whose red resin was valued by ancients"
+        },
+        {
+          "id": "hoq-cave",
+          "name": "Hoq Cave",
+          "kind": "natural",
+          "lonLat": [
+            54.35,
+            12.57
+          ],
+          "note": "A huge cave with thousands of ancient inscriptions"
+        },
+        {
+          "id": "detwah-lagoon",
+          "name": "Detwah Lagoon",
+          "kind": "natural",
+          "lonLat": [
+            53.55,
+            12.63
+          ],
+          "note": "A shallow tidal lagoon with pink flamingoes"
+        }
+      ]
+    }
+  ]
+}

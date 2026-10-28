@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "udmurt",
+  "name": "Udmurtia",
+  "holder": "kazan",
+  "capital": "izhevsk",
+  "counties": [
+    {
+      "id": "izhevsk",
+      "name": "Izhevsk",
+      "terrain": "forest",
+      "capital": "izhevsk",
+      "towns": [
+        {
+          "id": "izhevsk",
+          "name": "Izhevsk",
+          "lonLat": [
+            53.2,
+            56.85
+          ],
+          "pop": 20200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Udmurt farmland"
+        },
+        {
+          "id": "sarapul",
+          "name": "Sarapul",
+          "lonLat": [
+            53.8,
+            56.48
+          ],
+          "pop": 18200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kama river farming"
+        },
+        {
+          "id": "glazov",
+          "name": "Glazov",
+          "lonLat": [
+            52.66,
+            58.14
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Idnakar, hillfort of the Udmurts"
+        },
+        {
+          "id": "votkinsk",
+          "name": "Votkinsk",
+          "lonLat": [
+            54,
+            57.05
+          ],
+          "pop": 14100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Ironstone and forest"
+        },
+        {
+          "id": "mozhga",
+          "name": "Mozhga",
+          "lonLat": [
+            52.2,
+            56.44
+          ],
+          "pop": 14100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Udmurt villages by the Vyatka"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "hormuz",
+  "name": "Kingdom of Hormuz",
+  "color": "#12948a",
+  "capital": "hormuz",
+  "playable": false,
+  "flag": {
+    "field": "#12948a",
+    "parted": {
+      "kind": "fess",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "sailboat",
+      "color": "#12948a"
+    }
+  }
+}

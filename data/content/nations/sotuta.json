@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "sotuta",
+  "name": "Sotuta (Cocom)",
+  "color": "#a23b72",
+  "capital": "sotuta",
+  "playable": false,
+  "flag": {
+    "field": "#a23b72",
+    "ordinary": {
+      "kind": "pale",
+      "color": "#f2c94c"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#f6e7c1"
+    }
+  }
+}

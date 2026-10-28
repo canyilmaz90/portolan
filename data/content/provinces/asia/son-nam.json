@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "son-nam",
+  "name": "Sơn Nam",
+  "holder": "dai-viet",
+  "capital": "hoa-lu",
+  "counties": [
+    {
+      "id": "nam-dinh",
+      "name": "Nam Định",
+      "terrain": "plains",
+      "capital": "nam-dinh",
+      "towns": [
+        {
+          "id": "nam-dinh",
+          "name": "Nam Định",
+          "lonLat": [
+            106.17,
+            20.42
+          ],
+          "pop": 95600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ninh-binh",
+      "name": "Ninh Bình",
+      "terrain": "plains",
+      "capital": "hoa-lu",
+      "towns": [
+        {
+          "id": "hoa-lu",
+          "name": "Hoa Lư",
+          "lonLat": [
+            105.9,
+            20.28
+          ],
+          "pop": 69500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Capital of the Đinh and Early Lê"
+        },
+        {
+          "id": "phu-ly",
+          "name": "Phủ Lý",
+          "lonLat": [
+            105.91,
+            20.54
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hoa-lu-citadel",
+          "name": "Hoa Lư citadel",
+          "kind": "built",
+          "lonLat": [
+            105.9,
+            20.28
+          ],
+          "note": "Tenth-century capital among limestone hills"
+        }
+      ]
+    },
+    {
+      "id": "thai-binh",
+      "name": "Thái Bình",
+      "terrain": "plains",
+      "capital": "thai-binh",
+      "towns": [
+        {
+          "id": "thai-binh",
+          "name": "Thái Bình",
+          "lonLat": [
+            106.34,
+            20.45
+          ],
+          "pop": 86900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

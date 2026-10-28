@@ -1,0 +1,174 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mentese",
+  "name": "Menteşe",
+  "holder": "ottomans",
+  "capital": "mugla",
+  "counties": [
+    {
+      "id": "bodrum",
+      "name": "Bodrum",
+      "terrain": "mountains",
+      "capital": "milas",
+      "towns": [
+        {
+          "id": "milas",
+          "name": "Milas",
+          "lonLat": [
+            27.78,
+            37.31
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "marble",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Mylasa, a town of marble"
+        },
+        {
+          "id": "bodrum",
+          "name": "Bodrum",
+          "lonLat": [
+            27.43,
+            37.04
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Halicarnassus"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mausoleum-at-halicarnassus",
+          "name": "Mausoleum at Halicarnassus",
+          "kind": "built",
+          "lonLat": [
+            27.424,
+            37.038
+          ],
+          "note": "A wonder of the ancient world, still partly standing"
+        }
+      ]
+    },
+    {
+      "id": "fethiye",
+      "name": "Fethiye",
+      "terrain": "mountains",
+      "capital": "fethiye",
+      "towns": [
+        {
+          "id": "fethiye",
+          "name": "Fethiye",
+          "lonLat": [
+            29.12,
+            36.62
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Makri, on the Lycian coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mugla",
+      "name": "Muğla",
+      "terrain": "mountains",
+      "capital": "mugla",
+      "towns": [
+        {
+          "id": "mugla",
+          "name": "Muğla",
+          "lonLat": [
+            28.36,
+            37.22
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "marmaris",
+          "name": "Marmaris",
+          "lonLat": [
+            28.265,
+            36.855
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "koycegiz",
+          "name": "Köyceğiz",
+          "lonLat": [
+            28.69,
+            36.97
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "incense",
+              "richness": 1
+            }
+          ],
+          "note": "Storax from its sweetgum forests"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

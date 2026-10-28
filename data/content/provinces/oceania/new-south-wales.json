@@ -1,0 +1,956 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "new-south-wales",
+  "name": "New South Wales",
+  "holder": null,
+  "capital": "sydney-australia",
+  "counties": [
+    {
+      "id": "canberra",
+      "name": "Canberra",
+      "terrain": "plains",
+      "capital": "canberra-australia",
+      "towns": [
+        {
+          "id": "canberra-australia",
+          "name": "Canberra",
+          "lonLat": [
+            149.13,
+            -35.28
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ngunnawal gathering place"
+        },
+        {
+          "id": "tharwa-australia",
+          "name": "Tharwa",
+          "lonLat": [
+            149.07,
+            -35.51
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Murrumbidgee river"
+        },
+        {
+          "id": "gungahlin-australia",
+          "name": "Gungahlin",
+          "lonLat": [
+            149.13,
+            -35.18
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Northern plains"
+        },
+        {
+          "id": "tuggeranong-australia",
+          "name": "Tuggeranong",
+          "lonLat": [
+            149.09,
+            -35.42
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Valley of the Murrumbidgee"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gudgenby-rock-art-australia",
+          "name": "Gudgenby rock art",
+          "kind": "built",
+          "lonLat": [
+            148.98,
+            -35.7
+          ],
+          "note": "Ngunnawal shelter paintings"
+        }
+      ]
+    },
+    {
+      "id": "central-west",
+      "name": "Central West",
+      "terrain": "plains",
+      "capital": "orange-australia",
+      "towns": [
+        {
+          "id": "orange-australia",
+          "name": "Orange",
+          "lonLat": [
+            149.1,
+            -33.28
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Wiradjuri highlands"
+        },
+        {
+          "id": "dubbo-australia",
+          "name": "Dubbo",
+          "lonLat": [
+            148.6,
+            -32.25
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Wambuul river"
+        },
+        {
+          "id": "bathurst-australia",
+          "name": "Bathurst",
+          "lonLat": [
+            149.58,
+            -33.42
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Wiradjuri plains"
+        },
+        {
+          "id": "parkes-australia",
+          "name": "Parkes",
+          "lonLat": [
+            148.17,
+            -33.14
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Western plains"
+        },
+        {
+          "id": "forbes-australia",
+          "name": "Forbes",
+          "lonLat": [
+            148.01,
+            -33.39
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Lachlan river"
+        },
+        {
+          "id": "wellington-new-south-wales-australia",
+          "name": "Wellington",
+          "lonLat": [
+            148.94,
+            -32.56
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Wiradjuri at the junction of two rivers"
+        },
+        {
+          "id": "mudgee-australia",
+          "name": "Mudgee",
+          "lonLat": [
+            149.58,
+            -32.59
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "note": "Wiradjuri valley",
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "far-west-new-south-wales",
+      "name": "Far West New South Wales",
+      "terrain": "desert",
+      "capital": "broken-hill-australia",
+      "towns": [
+        {
+          "id": "menindee-australia",
+          "name": "Menindee",
+          "lonLat": [
+            142.42,
+            -32.39
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Darling lakes"
+        },
+        {
+          "id": "bourke-australia",
+          "name": "Bourke",
+          "lonLat": [
+            145.94,
+            -30.09
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Ngemba fish traps on the Darling"
+        },
+        {
+          "id": "broken-hill-australia",
+          "name": "Broken Hill",
+          "lonLat": [
+            141.47,
+            -31.96
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "silver",
+              "richness": 4
+            }
+          ],
+          "note": "Wilyakali country, unseen silver and zinc"
+        },
+        {
+          "id": "wilcannia-australia",
+          "name": "Wilcannia",
+          "lonLat": [
+            143.37,
+            -31.56
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Barkindji river people"
+        },
+        {
+          "id": "cobar-australia",
+          "name": "Cobar",
+          "lonLat": [
+            145.84,
+            -31.5
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Ochre and copper country"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "brewarrina-fish-traps-australia",
+          "name": "Brewarrina fish traps",
+          "kind": "built",
+          "lonLat": [
+            146.86,
+            -29.96
+          ],
+          "note": "Ngunnhu stone weirs on the Barwon"
+        }
+      ]
+    },
+    {
+      "id": "new-england",
+      "name": "New England",
+      "terrain": "hills",
+      "capital": "armidale-australia",
+      "towns": [
+        {
+          "id": "armidale-australia",
+          "name": "Armidale",
+          "lonLat": [
+            151.65,
+            -30.51
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Anaiwan highlands"
+        },
+        {
+          "id": "tamworth-australia",
+          "name": "Tamworth",
+          "lonLat": [
+            150.93,
+            -31.09
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Kamilaroi plains"
+        },
+        {
+          "id": "coffs-harbour-australia",
+          "name": "Coffs Harbour",
+          "lonLat": [
+            153.11,
+            -30.3
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Gumbaynggirr coast"
+        },
+        {
+          "id": "port-macquarie-australia",
+          "name": "Port Macquarie",
+          "lonLat": [
+            152.91,
+            -31.43
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Birpai coast"
+        },
+        {
+          "id": "grafton-australia",
+          "name": "Grafton",
+          "lonLat": [
+            152.93,
+            -29.69
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Clarence river"
+        },
+        {
+          "id": "moree-australia",
+          "name": "Moree",
+          "lonLat": [
+            149.84,
+            -29.46
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kamilaroi artesian country"
+        },
+        {
+          "id": "glen-innes-australia",
+          "name": "Glen Innes",
+          "lonLat": [
+            151.74,
+            -29.74
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ],
+          "note": "Ngarabal highlands"
+        },
+        {
+          "id": "inverell-australia",
+          "name": "Inverell",
+          "lonLat": [
+            151.11,
+            -29.78
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Gwydir river"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "riverina",
+      "name": "Riverina",
+      "terrain": "plains",
+      "capital": "wagga-wagga-australia",
+      "towns": [
+        {
+          "id": "wagga-wagga-australia",
+          "name": "Wagga Wagga",
+          "lonLat": [
+            147.37,
+            -35.11
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Wiradjuri place of many crows"
+        },
+        {
+          "id": "albury-australia",
+          "name": "Albury",
+          "lonLat": [
+            146.91,
+            -36.08
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Murray crossing"
+        },
+        {
+          "id": "griffith-australia",
+          "name": "Griffith",
+          "lonLat": [
+            146.04,
+            -34.29
+          ],
+          "pop": 3100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Yitha Yitha plains"
+        },
+        {
+          "id": "deniliquin-australia",
+          "name": "Deniliquin",
+          "lonLat": [
+            144.96,
+            -35.53
+          ],
+          "pop": 3100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Edward river"
+        },
+        {
+          "id": "narrandera-australia",
+          "name": "Narrandera",
+          "lonLat": [
+            146.55,
+            -34.75
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Murrumbidgee"
+        },
+        {
+          "id": "hay-australia",
+          "name": "Hay",
+          "lonLat": [
+            144.84,
+            -34.5
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Plains of the Murrumbidgee"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-mungo-australia",
+          "name": "Lake Mungo",
+          "kind": "natural",
+          "lonLat": [
+            143.07,
+            -33.74
+          ],
+          "note": "Dried lake with some of the oldest human remains"
+        }
+      ]
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "terrain": "hills",
+      "capital": "sydney-australia",
+      "towns": [
+        {
+          "id": "sydney-australia",
+          "name": "Sydney",
+          "lonLat": [
+            151.21,
+            -33.87
+          ],
+          "pop": 6800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Eora people around the harbor"
+        },
+        {
+          "id": "newcastle-australia",
+          "name": "Newcastle",
+          "lonLat": [
+            151.78,
+            -32.93
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Awabakal people at the river mouth, coal beneath"
+        },
+        {
+          "id": "parramatta-australia",
+          "name": "Parramatta",
+          "lonLat": [
+            151,
+            -33.82
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Burramattagal at the head of the river"
+        },
+        {
+          "id": "wollongong-australia",
+          "name": "Wollongong",
+          "lonLat": [
+            150.89,
+            -34.43
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Wodi Wodi coast"
+        },
+        {
+          "id": "maitland-australia",
+          "name": "Maitland",
+          "lonLat": [
+            151.55,
+            -32.73
+          ],
+          "pop": 12900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Wonnarua river flats"
+        },
+        {
+          "id": "nowra-australia",
+          "name": "Nowra",
+          "lonLat": [
+            150.6,
+            -34.88
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Shoalhaven"
+        },
+        {
+          "id": "penrith-australia",
+          "name": "Penrith",
+          "lonLat": [
+            150.69,
+            -33.75
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Darug people of the Nepean"
+        },
+        {
+          "id": "nelson-bay-australia",
+          "name": "Nelson Bay",
+          "lonLat": [
+            152.15,
+            -32.72
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Worimi coast"
+        },
+        {
+          "id": "goulburn-australia",
+          "name": "Goulburn",
+          "lonLat": [
+            149.72,
+            -34.75
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Gandangara tablelands"
+        },
+        {
+          "id": "batemans-bay-australia",
+          "name": "Batemans Bay",
+          "lonLat": [
+            150.18,
+            -35.71
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Yuin coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ku-ring-gai-engravings-australia",
+          "name": "Ku-ring-gai engravings",
+          "kind": "built",
+          "lonLat": [
+            151.2,
+            -33.65
+          ],
+          "note": "Rock engravings around Broken Bay"
+        },
+        {
+          "id": "three-sisters-blue-mountains-australia",
+          "name": "Blue Mountains",
+          "kind": "natural",
+          "lonLat": [
+            150.31,
+            -33.73
+          ],
+          "note": "Sandstone cliffs and gorges"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lordship-of-the-isles",
+  "name": "Lordship of the Isles",
+  "holder": "isles",
+  "capital": "dunadd",
+  "counties": [
+    {
+      "id": "kintyre-and-islay",
+      "name": "Kintyre and Islay",
+      "terrain": "mountains",
+      "capital": "dunadd",
+      "towns": [
+        {
+          "id": "dunadd",
+          "name": "Dunadd",
+          "lonLat": [
+            -5.48,
+            56.09
+          ],
+          "pop": 8300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Capital hillfort of the Dál Riata Scots"
+        },
+        {
+          "id": "campbeltown",
+          "name": "Campbeltown",
+          "lonLat": [
+            -5.6,
+            55.42
+          ],
+          "pop": 6700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kintyre, Dalriadic heartland"
+        },
+        {
+          "id": "bowmore",
+          "name": "Bowmore",
+          "lonLat": [
+            -6.29,
+            55.755
+          ],
+          "pop": 6700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Islay, seat of the Lords of the Isles later"
+        },
+        {
+          "id": "tobermory",
+          "name": "Tobermory",
+          "lonLat": [
+            -6.06,
+            56.62
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Mull's bay"
+        },
+        {
+          "id": "iona",
+          "name": "Iona",
+          "lonLat": [
+            -6.36,
+            56.33
+          ],
+          "pop": 4000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Columba's monastery, sacked by Vikings"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dunadd-fort",
+          "name": "Dunadd",
+          "kind": "built",
+          "lonLat": [
+            -5.485,
+            56.09
+          ],
+          "note": "Rock with the footprint of royal inauguration"
+        },
+        {
+          "id": "iona-abbey",
+          "name": "Iona Abbey",
+          "kind": "built",
+          "lonLat": [
+            -6.36,
+            56.33
+          ],
+          "note": "Monastery from which Christianity spread to Scotland"
+        }
+      ]
+    },
+    {
+      "id": "outer-hebrides",
+      "name": "Outer Hebrides",
+      "terrain": "hills",
+      "capital": "stornoway",
+      "towns": [
+        {
+          "id": "stornoway",
+          "name": "Stornoway",
+          "lonLat": [
+            -6.39,
+            58.21
+          ],
+          "pop": 3900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Lewis's Norse harbour"
+        },
+        {
+          "id": "uig",
+          "name": "Uig",
+          "lonLat": [
+            -7,
+            58.2
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Home of the Lewis chessmen"
+        },
+        {
+          "id": "callanish",
+          "name": "Callanish",
+          "lonLat": [
+            -6.74,
+            58.205
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Lewis, by the standing stones"
+        },
+        {
+          "id": "castlebay",
+          "name": "Castlebay",
+          "lonLat": [
+            -7.49,
+            56.95
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Barra at the southern end"
+        },
+        {
+          "id": "balivanich",
+          "name": "Balivanich",
+          "lonLat": [
+            -7.39,
+            57.475
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Benbecula's machair"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "callanish-stones",
+          "name": "Callanish Stones",
+          "kind": "built",
+          "lonLat": [
+            -6.74,
+            58.202
+          ],
+          "note": "Neolithic stone circle"
+        }
+      ]
+    }
+  ]
+}

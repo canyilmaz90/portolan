@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mohnyin",
+  "name": "Shan State of Mohnyin",
+  "color": "#b04fa0",
+  "capital": "mohnyin",
+  "playable": false,
+  "flag": {
+    "field": "#b04fa0",
+    "parted": {
+      "kind": "pale",
+      "color": "#4a1f45"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#ffffff"
+    }
+  }
+}

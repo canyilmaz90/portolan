@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "livonian-order",
+  "name": "Livonian Order",
+  "color": "#4f4fa0",
+  "capital": "cesis",
+  "playable": false,
+  "flag": {
+    "field": "#f2efe6",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#1c1c1c"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#a8201a"
+    }
+  }
+}

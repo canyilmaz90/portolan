@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "jaffna",
+  "name": "Jaffna Kingdom",
+  "color": "#2a6f97",
+  "capital": "jaffna",
+  "playable": false,
+  "flag": {
+    "field": "#2a6f97",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f2d36b"
+    },
+    "charge": {
+      "icon": "bull-horns",
+      "color": "#fff3c0"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "breisgau",
+  "name": "Breisgau and the Black Forest",
+  "holder": "hre",
+  "capital": "freiburg",
+  "counties": [
+    {
+      "id": "baar",
+      "name": "Baar",
+      "terrain": "mountains",
+      "capital": "villingen",
+      "towns": [
+        {
+          "id": "villingen",
+          "name": "Villingen",
+          "lonLat": [
+            8.46,
+            48.06
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Baar plateau by Danube's source"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "breisgau",
+      "name": "Breisgau",
+      "terrain": "mountains",
+      "capital": "freiburg",
+      "towns": [
+        {
+          "id": "freiburg",
+          "name": "Freiburg",
+          "lonLat": [
+            7.85,
+            47.99
+          ],
+          "pop": 48800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Zähringen market town at the Black Forest edge"
+        },
+        {
+          "id": "breisach",
+          "name": "Breisach",
+          "lonLat": [
+            7.595,
+            48.035
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Hill fortress above the Rhine"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "fricktal",
+      "name": "Fricktal",
+      "terrain": "hills",
+      "capital": "rheinfelden",
+      "towns": [
+        {
+          "id": "rheinfelden",
+          "name": "Rheinfelden",
+          "lonLat": [
+            7.8,
+            47.56
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Rhine crossing, salt springs"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "waldshut",
+      "name": "Waldshut",
+      "terrain": "mountains",
+      "capital": "st-blasien",
+      "towns": [
+        {
+          "id": "st-blasien",
+          "name": "St. Blasien",
+          "lonLat": [
+            8.13,
+            47.76
+          ],
+          "pop": 24400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Mountain abbey"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

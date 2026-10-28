@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tihama",
+  "name": "Tihama",
+  "holder": "tahirids",
+  "capital": "hudaydah",
+  "counties": [
+    {
+      "id": "hajjah",
+      "name": "Hajjah",
+      "terrain": "mountains",
+      "capital": "hajjah-seat",
+      "towns": [
+        {
+          "id": "hajjah-seat",
+          "name": "Hajjah",
+          "lonLat": [
+            43.21,
+            16.23
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hudaydah",
+      "name": "Hudaydah",
+      "terrain": "desert",
+      "capital": "luhayyah",
+      "towns": [
+        {
+          "id": "luhayyah",
+          "name": "Al Luhayyah",
+          "lonLat": [
+            42.7,
+            15.7
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient port"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zabid",
+      "name": "Zabid",
+      "terrain": "desert",
+      "capital": "hudaydah",
+      "towns": [
+        {
+          "id": "zabid",
+          "name": "Zabid",
+          "lonLat": [
+            43.31,
+            14.2
+          ],
+          "pop": 33100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "University city and capital of the Ziyadids"
+        },
+        {
+          "id": "bayt-al-faqih",
+          "name": "Bayt al-Faqih",
+          "lonLat": [
+            43.33,
+            14.52
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "hudaydah",
+          "name": "Al Hudaydah",
+          "lonLat": [
+            42.95,
+            14.8
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing village on the Red Sea coast"
+        },
+        {
+          "id": "hays",
+          "name": "Hays",
+          "lonLat": [
+            43.49,
+            13.93
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "zabid-madrasa",
+          "name": "Zabid Great Mosque",
+          "kind": "built",
+          "lonLat": [
+            43.31,
+            14.2
+          ],
+          "note": "Home of the Islamic law school at Zabid"
+        }
+      ]
+    }
+  ]
+}

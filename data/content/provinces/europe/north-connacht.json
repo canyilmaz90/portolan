@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "north-connacht",
+  "name": "North Connacht",
+  "holder": "connacht",
+  "capital": "rathcroghan",
+  "counties": [
+    {
+      "id": "leitrim",
+      "name": "Leitrim",
+      "terrain": "hills",
+      "capital": "carrick",
+      "towns": [
+        {
+          "id": "carrick",
+          "name": "Carrick-on-Shannon",
+          "lonLat": [
+            -8.09,
+            53.95
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Shannon crossing"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "roscommon",
+      "name": "Roscommon",
+      "terrain": "hills",
+      "capital": "rathcroghan",
+      "towns": [
+        {
+          "id": "rathcroghan",
+          "name": "Rathcroghan",
+          "lonLat": [
+            -8.3,
+            53.8
+          ],
+          "pop": 13300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Cruachan, Connacht's ancient royal capital"
+        },
+        {
+          "id": "roscommon",
+          "name": "Roscommon",
+          "lonLat": [
+            -8.19,
+            53.63
+          ],
+          "pop": 8900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ros Comáin, St Coman's monastery"
+        },
+        {
+          "id": "boyle",
+          "name": "Boyle",
+          "lonLat": [
+            -8.3,
+            53.97
+          ],
+          "pop": 7400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Boyle river"
+        },
+        {
+          "id": "elphin",
+          "name": "Elphin",
+          "lonLat": [
+            -8.18,
+            53.85
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Early bishopric"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sligo",
+      "name": "Sligo",
+      "terrain": "hills",
+      "capital": "sligo",
+      "towns": [
+        {
+          "id": "sligo",
+          "name": "Sligo",
+          "lonLat": [
+            -8.47,
+            54.27
+          ],
+          "pop": 8900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sligeach, shelly river"
+        },
+        {
+          "id": "drumcliff",
+          "name": "Drumcliff",
+          "lonLat": [
+            -8.48,
+            54.33
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Columba's monastery under Benbulben"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "carrowmore",
+          "name": "Carrowmore",
+          "kind": "built",
+          "lonLat": [
+            -8.52,
+            54.25
+          ],
+          "note": "Ireland's largest megalithic cemetery"
+        }
+      ]
+    }
+  ]
+}

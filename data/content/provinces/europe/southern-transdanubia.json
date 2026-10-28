@@ -1,0 +1,169 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "southern-transdanubia",
+  "name": "Southern Transdanubia",
+  "holder": "hungary",
+  "capital": "pecs",
+  "counties": [
+    {
+      "id": "baranya",
+      "name": "Baranya",
+      "terrain": "hills",
+      "capital": "pecs",
+      "towns": [
+        {
+          "id": "pecs",
+          "name": "Pécs",
+          "lonLat": [
+            18.23,
+            46.07
+          ],
+          "pop": 51000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Quinque Ecclesiae, bishopric of 1009"
+        },
+        {
+          "id": "szigetvar",
+          "name": "Szigetvár",
+          "lonLat": [
+            17.8,
+            46.05
+          ],
+          "pop": 21300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mohacs",
+          "name": "Mohács",
+          "lonLat": [
+            18.68,
+            45.99
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "somogy",
+      "name": "Somogy",
+      "terrain": "hills",
+      "capital": "kaposvar",
+      "towns": [
+        {
+          "id": "kaposvar",
+          "name": "Kaposvár",
+          "lonLat": [
+            17.78,
+            46.36
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "siofok",
+          "name": "Siófok",
+          "lonLat": [
+            18.06,
+            46.9
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Balaton shore"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "balaton",
+          "name": "Lake Balaton",
+          "kind": "natural",
+          "lonLat": [
+            17.65,
+            46.78
+          ],
+          "note": "Central Europe's largest lake"
+        }
+      ]
+    },
+    {
+      "id": "tolna",
+      "name": "Tolna",
+      "terrain": "hills",
+      "capital": "szekszard",
+      "towns": [
+        {
+          "id": "szekszard",
+          "name": "Szekszárd",
+          "lonLat": [
+            18.71,
+            46.35
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

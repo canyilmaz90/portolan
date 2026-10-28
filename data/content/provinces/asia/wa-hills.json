@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "wa-hills",
+  "name": "Wa Hills",
+  "holder": null,
+  "capital": "wa-hills-seat",
+  "counties": [
+    {
+      "id": "wa-hills",
+      "name": "Wa Hills",
+      "terrain": "plateau",
+      "capital": "wa-hills-seat",
+      "towns": [
+        {
+          "id": "wa-hills-seat",
+          "name": "Wa Hills",
+          "lonLat": [
+            98.92,
+            22.98
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tuyen-quang",
+  "name": "Tuyên Quang",
+  "holder": "dai-viet",
+  "capital": "ha-giang",
+  "counties": [
+    {
+      "id": "ha-giang",
+      "name": "Hà Giang",
+      "terrain": "mountains",
+      "capital": "ha-giang",
+      "towns": [
+        {
+          "id": "ha-giang",
+          "name": "Hà Giang",
+          "lonLat": [
+            104.98,
+            22.82
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 1
+            }
+          ],
+          "note": "Lo river valley, Tay and Dao villages"
+        },
+        {
+          "id": "dong-van",
+          "name": "Đồng Văn",
+          "lonLat": [
+            105.36,
+            23.28
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Karst plateau Hmong settlements"
+        },
+        {
+          "id": "quan-ba",
+          "name": "Quản Bạ",
+          "lonLat": [
+            104.98,
+            23.07
+          ],
+          "pop": 3500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Mountain pass settlement"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dong-van-karst-plateau",
+          "name": "Đồng Văn Karst Plateau",
+          "kind": "natural",
+          "lonLat": [
+            105.36,
+            23.28
+          ],
+          "note": "Limestone geopark of rock peaks"
+        }
+      ]
+    },
+    {
+      "id": "tuyen-quang",
+      "name": "Tuyên Quang",
+      "terrain": "hills",
+      "capital": "tuyen-quang-seat",
+      "towns": [
+        {
+          "id": "tuyen-quang-seat",
+          "name": "Tuyên Quang",
+          "lonLat": [
+            105.21,
+            22.17
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "riviera-di-ponente",
+  "name": "Riviera di Ponente",
+  "holder": "genoa",
+  "capital": "savona",
+  "counties": [
+    {
+      "id": "imperia",
+      "name": "Imperia",
+      "terrain": "mountains",
+      "capital": "ventimiglia",
+      "towns": [
+        {
+          "id": "ventimiglia",
+          "name": "Ventimiglia",
+          "lonLat": [
+            7.6,
+            43.795
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Border port"
+        },
+        {
+          "id": "sanremo",
+          "name": "Sanremo",
+          "lonLat": [
+            7.78,
+            43.82
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Riviera di Ponente"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "savona",
+      "name": "Savona",
+      "terrain": "mountains",
+      "capital": "savona",
+      "towns": [
+        {
+          "id": "savona",
+          "name": "Savona",
+          "lonLat": [
+            8.475,
+            44.31
+          ],
+          "pop": 22400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Port of the Ligurian west"
+        },
+        {
+          "id": "albenga",
+          "name": "Albenga",
+          "lonLat": [
+            8.21,
+            44.05
+          ],
+          "pop": 19300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Roman port of the Riviera di Ponente"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

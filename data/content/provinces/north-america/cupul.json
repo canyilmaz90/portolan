@@ -1,0 +1,232 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "cupul",
+  "name": "Cupul",
+  "holder": "cupul",
+  "capital": "chichen-itza",
+  "counties": [
+    {
+      "id": "cupul",
+      "name": "Cupul",
+      "terrain": "plains",
+      "capital": "chichen-itza",
+      "towns": [
+        {
+          "id": "chichen-itza",
+          "name": "Chichén Itzá",
+          "lonLat": [
+            -88.57,
+            20.68
+          ],
+          "pop": 114700,
+          "slots": 10,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Flourishing Itzá-Maya city of the Castillo, the Great Ball Court and cenote"
+        },
+        {
+          "id": "valladolid-mexico",
+          "name": "Valladolid",
+          "lonLat": [
+            -88.2,
+            20.69
+          ],
+          "pop": 57400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Zací, near sacred cenotes"
+        },
+        {
+          "id": "rio-lagartos",
+          "name": "Río Lagartos",
+          "lonLat": [
+            -88.16,
+            21.6
+          ],
+          "pop": 22900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Great salt pans of the Maya"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chichen-itza-castillo",
+          "name": "El Castillo",
+          "kind": "built",
+          "lonLat": [
+            -88.57,
+            20.683
+          ],
+          "note": "Pyramid of Kukulcán, built by solstice alignments"
+        },
+        {
+          "id": "cenote-sagrado",
+          "name": "Sacred Cenote",
+          "kind": "natural",
+          "lonLat": [
+            -88.568,
+            20.692
+          ],
+          "note": "Sinkhole of offerings to Chaac"
+        }
+      ]
+    },
+    {
+      "id": "ekab",
+      "name": "Ekab",
+      "terrain": "jungle",
+      "capital": "cancun-mexico",
+      "towns": [
+        {
+          "id": "coba",
+          "name": "Cobá",
+          "lonLat": [
+            -87.73,
+            20.49
+          ],
+          "pop": 57400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Great Maya city with causeways, in slow decline"
+        },
+        {
+          "id": "cozumel-mexico",
+          "name": "Cozumel",
+          "lonLat": [
+            -86.95,
+            20.51
+          ],
+          "pop": 27500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Pilgrimage island of Ixchel"
+        },
+        {
+          "id": "cancun-mexico",
+          "name": "Cancún",
+          "lonLat": [
+            -86.85,
+            21.16
+          ],
+          "pop": 22900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal trade of the Maya"
+        },
+        {
+          "id": "tulum-mexico",
+          "name": "Tulum",
+          "lonLat": [
+            -87.46,
+            20.21
+          ],
+          "pop": 18400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ],
+          "note": "Zama, a walled harbor on the sea"
+        },
+        {
+          "id": "playa-del-carmen",
+          "name": "Playa del Carmen",
+          "lonLat": [
+            -87.07,
+            20.63
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Xamanhá, canoe port opposite Cozumel"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "xcaret",
+          "name": "Xcaret",
+          "kind": "built",
+          "lonLat": [
+            -87.125,
+            20.585
+          ],
+          "note": "Maya port of pilgrimage"
+        }
+      ]
+    }
+  ]
+}

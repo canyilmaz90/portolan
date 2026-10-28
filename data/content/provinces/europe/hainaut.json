@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hainaut",
+  "name": "Hainaut and Namur",
+  "holder": "hre",
+  "capital": "namur",
+  "counties": [
+    {
+      "id": "charleroi",
+      "name": "Charleroi",
+      "terrain": "plains",
+      "capital": "lobbes",
+      "towns": [
+        {
+          "id": "lobbes",
+          "name": "Lobbes",
+          "lonLat": [
+            4.27,
+            50.35
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Abbey on the Sambre"
+        },
+        {
+          "id": "charleroi",
+          "name": "Charleroi",
+          "lonLat": [
+            4.44,
+            50.41
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 5
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Future coalfield town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dinant",
+      "name": "Dinant",
+      "terrain": "hills",
+      "capital": "dinant",
+      "towns": [
+        {
+          "id": "dinant",
+          "name": "Dinant",
+          "lonLat": [
+            4.91,
+            50.26
+          ],
+          "pop": 47300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 5
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Meuse metalworkers of dinanderie"
+        },
+        {
+          "id": "ciney",
+          "name": "Ciney",
+          "lonLat": [
+            5.1,
+            50.29
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Condroz farms"
+        },
+        {
+          "id": "philippeville",
+          "name": "Philippeville",
+          "lonLat": [
+            4.54,
+            50.2
+          ],
+          "pop": 9400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Fagne iron forests"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mons",
+      "name": "Mons",
+      "terrain": "plains",
+      "capital": "mons",
+      "towns": [
+        {
+          "id": "valenciennes",
+          "name": "Valenciennes",
+          "lonLat": [
+            3.655,
+            50.36
+          ],
+          "pop": 55200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 4
+            }
+          ],
+          "note": "Scheldt counts' seat"
+        },
+        {
+          "id": "mons",
+          "name": "Mons",
+          "lonLat": [
+            3.95,
+            50.45
+          ],
+          "pop": 47300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Hill fort of the counts of Hainaut"
+        },
+        {
+          "id": "soignies",
+          "name": "Soignies",
+          "lonLat": [
+            4.07,
+            50.58
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Blue stone quarries"
+        },
+        {
+          "id": "binche",
+          "name": "Binche",
+          "lonLat": [
+            4.17,
+            50.41
+          ],
+          "pop": 15800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Hainaut market"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "namur",
+      "name": "Namur",
+      "terrain": "hills",
+      "capital": "namur",
+      "towns": [
+        {
+          "id": "huy",
+          "name": "Huy",
+          "lonLat": [
+            5.2,
+            50.475
+          ],
+          "pop": 55200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Meuse bridge town"
+        },
+        {
+          "id": "namur",
+          "name": "Namur",
+          "lonLat": [
+            4.87,
+            50.47
+          ],
+          "pop": 47300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Count's castle at Sambre and Meuse confluence"
+        },
+        {
+          "id": "gembloux",
+          "name": "Gembloux",
+          "lonLat": [
+            4.69,
+            50.56
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Abbey"
+        },
+        {
+          "id": "andenne",
+          "name": "Andenne",
+          "lonLat": [
+            5.1,
+            50.49
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Saint Begga's abbey"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

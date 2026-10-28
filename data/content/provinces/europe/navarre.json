@@ -1,0 +1,152 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "navarre",
+  "name": "Navarre",
+  "holder": "navarre",
+  "capital": "pamplona",
+  "counties": [
+    {
+      "id": "estella",
+      "name": "Estella",
+      "terrain": "mountains",
+      "capital": "estella",
+      "towns": [
+        {
+          "id": "estella",
+          "name": "Estella",
+          "lonLat": [
+            -2.03,
+            42.67
+          ],
+          "pop": 17800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "On the Way of St James"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pamplona",
+      "name": "Pamplona",
+      "terrain": "mountains",
+      "capital": "pamplona",
+      "towns": [
+        {
+          "id": "pamplona",
+          "name": "Pamplona",
+          "lonLat": [
+            -1.64,
+            42.82
+          ],
+          "pop": 31800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Iruña, capital of Sancho the Great's kingdom"
+        },
+        {
+          "id": "sanguesa",
+          "name": "Sangüesa",
+          "lonLat": [
+            -1.28,
+            42.57
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Border town on the Aragon river"
+        },
+        {
+          "id": "olite",
+          "name": "Olite",
+          "lonLat": [
+            -1.67,
+            42.48
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "In the Ribera plain"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "roncesvalles",
+          "name": "Roncesvalles Pass",
+          "kind": "natural",
+          "lonLat": [
+            -1.32,
+            43.01
+          ],
+          "note": "Pyrenean pass of Roland's last stand"
+        }
+      ]
+    },
+    {
+      "id": "tudela",
+      "name": "Tudela",
+      "terrain": "mountains",
+      "capital": "tudela",
+      "towns": [
+        {
+          "id": "tudela",
+          "name": "Tudela",
+          "lonLat": [
+            -1.61,
+            42.06
+          ],
+          "pop": 31800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Muslim Tutila on the Ebro"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mahur",
+  "name": "Mahur",
+  "holder": "bahmanis",
+  "capital": "nanded",
+  "counties": [
+    {
+      "id": "nanded",
+      "name": "Nanded",
+      "terrain": "plateau",
+      "capital": "nanded",
+      "towns": [
+        {
+          "id": "nanded",
+          "name": "Nanded",
+          "lonLat": [
+            77.31,
+            19.15
+          ],
+          "pop": 220000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "On the Godavari"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

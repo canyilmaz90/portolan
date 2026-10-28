@@ -1,0 +1,822 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bismarck-solomons",
+  "name": "Bismarck and Solomon Islands",
+  "holder": null,
+  "capital": "kokopo",
+  "counties": [
+    {
+      "id": "bougainville",
+      "name": "Bougainville",
+      "terrain": "mountains",
+      "capital": "buka",
+      "towns": [
+        {
+          "id": "buka",
+          "name": "Buka",
+          "lonLat": [
+            154.625,
+            -5.43
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Buka"
+        },
+        {
+          "id": "arawa",
+          "name": "Arawa",
+          "lonLat": [
+            155.715,
+            -6.285
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "buin",
+          "name": "Buin",
+          "lonLat": [
+            155.7,
+            -6.75
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "South"
+        },
+        {
+          "id": "panguna",
+          "name": "Panguna",
+          "lonLat": [
+            155.48,
+            -6.31
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 5
+            },
+            {
+              "id": "gold",
+              "richness": 4
+            }
+          ],
+          "note": "Copper"
+        },
+        {
+          "id": "tinputz",
+          "name": "Tinputz",
+          "lonLat": [
+            155,
+            -5.77
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-balbi",
+          "name": "Mount Balbi",
+          "kind": "natural",
+          "lonLat": [
+            155.2,
+            -5.92
+          ],
+          "note": "Volcano"
+        }
+      ]
+    },
+    {
+      "id": "guadalcanal",
+      "name": "Guadalcanal",
+      "terrain": "jungle",
+      "capital": "honiara",
+      "towns": [
+        {
+          "id": "honiara",
+          "name": "Honiara",
+          "lonLat": [
+            159.95,
+            -9.435
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "North coast"
+        },
+        {
+          "id": "aola",
+          "name": "Aola",
+          "lonLat": [
+            160.48,
+            -9.55
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "East"
+        },
+        {
+          "id": "marau",
+          "name": "Marau",
+          "lonLat": [
+            160.815,
+            -9.825
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Weather coast"
+        },
+        {
+          "id": "tasimboko",
+          "name": "Tasimboko",
+          "lonLat": [
+            160.195,
+            -9.42
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "gold-ridge",
+          "name": "Gold Ridge",
+          "lonLat": [
+            160.05,
+            -9.55
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Gold"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "makira",
+      "name": "Makira",
+      "terrain": "jungle",
+      "capital": "kirakira",
+      "towns": [
+        {
+          "id": "kirakira",
+          "name": "Kirakira",
+          "lonLat": [
+            161.92,
+            -10.45
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Makira"
+        },
+        {
+          "id": "pamua",
+          "name": "Pamua",
+          "lonLat": [
+            162.13,
+            -10.48
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "star-harbour",
+          "name": "Star Harbour",
+          "lonLat": [
+            162.35,
+            -10.82
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Harbour"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "malaita",
+      "name": "Malaita",
+      "terrain": "jungle",
+      "capital": "auki",
+      "towns": [
+        {
+          "id": "auki",
+          "name": "Auki",
+          "lonLat": [
+            160.705,
+            -8.77
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Langalanga"
+        },
+        {
+          "id": "maluu",
+          "name": "Malu'u",
+          "lonLat": [
+            160.62,
+            -8.33
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "North"
+        },
+        {
+          "id": "port-adam",
+          "name": "Port Adam",
+          "lonLat": [
+            160.815,
+            -9.055
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "atoifi",
+          "name": "Atoifi",
+          "lonLat": [
+            161,
+            -9
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Interior"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "langalanga-lagoon",
+          "name": "Langa Langa Lagoon",
+          "kind": "built",
+          "lonLat": [
+            160.71,
+            -8.78
+          ],
+          "note": "Artificial islands"
+        }
+      ]
+    },
+    {
+      "id": "new-britain",
+      "name": "New Britain",
+      "terrain": "mountains",
+      "capital": "kokopo",
+      "towns": [
+        {
+          "id": "kokopo",
+          "name": "Kokopo",
+          "lonLat": [
+            152.26,
+            -4.34
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Tolai shell money"
+        },
+        {
+          "id": "rabaul",
+          "name": "Rabaul",
+          "lonLat": [
+            152.18,
+            -4.2
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Volcano"
+        },
+        {
+          "id": "kimbe",
+          "name": "Kimbe",
+          "lonLat": [
+            150.14,
+            -5.55
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Talasea"
+        },
+        {
+          "id": "pomio",
+          "name": "Pomio",
+          "lonLat": [
+            151.5,
+            -5.53
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "gasmata",
+          "name": "Gasmata",
+          "lonLat": [
+            150.33,
+            -6.2
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "kandrian",
+          "name": "Kandrian",
+          "lonLat": [
+            149.55,
+            -6.2
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tavurvur",
+          "name": "Tavurvur",
+          "kind": "natural",
+          "lonLat": [
+            152.175,
+            -4.27
+          ],
+          "note": "Volcano"
+        }
+      ]
+    },
+    {
+      "id": "new-ireland",
+      "name": "New Ireland",
+      "terrain": "jungle",
+      "capital": "kavieng",
+      "towns": [
+        {
+          "id": "kavieng",
+          "name": "Kavieng",
+          "lonLat": [
+            150.815,
+            -2.57
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "namatanai",
+          "name": "Namatanai",
+          "lonLat": [
+            152.43,
+            -3.67
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "lorengau",
+          "name": "Lorengau",
+          "lonLat": [
+            147.27,
+            -2.03
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Manus"
+        },
+        {
+          "id": "lihir",
+          "name": "Lihir",
+          "lonLat": [
+            152.64,
+            -3.12
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Gold"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "malagan-carvings",
+          "name": "Malagan Carvings",
+          "kind": "built",
+          "lonLat": [
+            152.39,
+            -3.595
+          ],
+          "note": "Funerary"
+        }
+      ]
+    },
+    {
+      "id": "western-solomons",
+      "name": "Western Solomons",
+      "terrain": "jungle",
+      "capital": "gizo",
+      "towns": [
+        {
+          "id": "gizo",
+          "name": "Gizo",
+          "lonLat": [
+            156.965,
+            -8.03
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Western"
+        },
+        {
+          "id": "munda",
+          "name": "Munda",
+          "lonLat": [
+            157.26,
+            -8.32
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "New Georgia"
+        },
+        {
+          "id": "taro",
+          "name": "Taro",
+          "lonLat": [
+            156.455,
+            -6.71
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Choiseul"
+        },
+        {
+          "id": "buala",
+          "name": "Buala",
+          "lonLat": [
+            159.57,
+            -8.135
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Isabel"
+        },
+        {
+          "id": "marovo",
+          "name": "Marovo",
+          "lonLat": [
+            158,
+            -8.7
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lagoon"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "marovo-lagoon",
+          "name": "Marovo Lagoon",
+          "kind": "natural",
+          "lonLat": [
+            158,
+            -8.7
+          ],
+          "note": "Lagoon"
+        }
+      ]
+    }
+  ]
+}

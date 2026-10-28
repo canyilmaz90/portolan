@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "adal",
+  "name": "Adal Sultanate",
+  "color": "#c79a3f",
+  "capital": "harar",
+  "playable": false,
+  "flag": {
+    "field": "#2e7d4f",
+    "parted": {
+      "kind": "pale",
+      "color": "#f2c94c"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#f2c94c"
+    }
+  }
+}

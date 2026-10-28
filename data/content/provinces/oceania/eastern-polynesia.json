@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "eastern-polynesia",
+  "name": "Eastern Polynesia",
+  "holder": null,
+  "capital": "papeete",
+  "counties": [
+    {
+      "id": "leeward-islands-society",
+      "name": "Leeward Islands",
+      "terrain": "jungle",
+      "capital": "uturoa",
+      "towns": [
+        {
+          "id": "uturoa",
+          "name": "Uturoa",
+          "lonLat": [
+            -151.44,
+            -16.745
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Raiatea, sacred island of Taputapuatea"
+        },
+        {
+          "id": "fare",
+          "name": "Fare",
+          "lonLat": [
+            -151.03,
+            -16.7
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Huahine, home of the Maeva fish traps"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "taputapuatea",
+          "name": "Taputapuatea marae",
+          "kind": "built",
+          "lonLat": [
+            -151.365,
+            -16.845
+          ],
+          "note": "Great temple, centre of the eastern Polynesian world"
+        }
+      ]
+    },
+    {
+      "id": "tahiti",
+      "name": "Tahiti",
+      "terrain": "jungle",
+      "capital": "papeete",
+      "towns": [
+        {
+          "id": "papara",
+          "name": "Papara",
+          "lonLat": [
+            -149.525,
+            -17.745
+          ],
+          "pop": 8500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Seat of the Teva chiefs"
+        },
+        {
+          "id": "papeete",
+          "name": "Papeete",
+          "lonLat": [
+            -149.57,
+            -17.53
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Lagoon villages of Pare"
+        },
+        {
+          "id": "taravao",
+          "name": "Taravao",
+          "lonLat": [
+            -149.3,
+            -17.73
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Isthmus joining Tahiti Nui and Iti"
+        },
+        {
+          "id": "punaauia",
+          "name": "Punaauia",
+          "lonLat": [
+            -149.6,
+            -17.63
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Western lagoon"
+        },
+        {
+          "id": "tautira",
+          "name": "Tautira",
+          "lonLat": [
+            -149.17,
+            -17.75
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Tahiti Iti"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "marae-arahurahu",
+          "name": "Marae Arahurahu",
+          "kind": "built",
+          "lonLat": [
+            -149.61,
+            -17.665
+          ],
+          "note": "Temple platform of the island chiefs"
+        }
+      ]
+    }
+  ]
+}

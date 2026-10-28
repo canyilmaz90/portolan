@@ -1,0 +1,445 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "upper-moldavia",
+  "name": "Upper Moldavia",
+  "holder": "moldavia",
+  "capital": "suceava",
+  "counties": [
+    {
+      "id": "botosani",
+      "name": "Botoșani",
+      "terrain": "plains",
+      "capital": "botosani",
+      "towns": [
+        {
+          "id": "botosani",
+          "name": "Botoșani",
+          "lonLat": [
+            26.67,
+            47.75
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dorohoi",
+          "name": "Dorohoi",
+          "lonLat": [
+            26.4,
+            47.96
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "saveni",
+          "name": "Săveni",
+          "lonLat": [
+            26.86,
+            47.96
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chernivtsi",
+      "name": "Chernivtsi",
+      "terrain": "hills",
+      "capital": "chernivtsi",
+      "towns": [
+        {
+          "id": "khotyn",
+          "name": "Khotyn",
+          "lonLat": [
+            26.49,
+            48.51
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Dniester fortress"
+        },
+        {
+          "id": "chernivtsi",
+          "name": "Chernivtsi",
+          "lonLat": [
+            25.94,
+            48.29
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cecina on the Prut"
+        },
+        {
+          "id": "storozhynets",
+          "name": "Storozhynets",
+          "lonLat": [
+            25.71,
+            48.16
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "novoselytsia",
+          "name": "Novoselytsia",
+          "lonLat": [
+            26.26,
+            48.21
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "iasi",
+      "name": "Iași",
+      "terrain": "hills",
+      "capital": "iasi",
+      "towns": [
+        {
+          "id": "iasi",
+          "name": "Iași",
+          "lonLat": [
+            27.59,
+            47.16
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cotnari",
+          "name": "Cotnari",
+          "lonLat": [
+            26.97,
+            47.34
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            }
+          ]
+        },
+        {
+          "id": "pascani",
+          "name": "Pașcani",
+          "lonLat": [
+            26.72,
+            47.25
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "harlau",
+          "name": "Hârlău",
+          "lonLat": [
+            26.91,
+            47.43
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "neamt",
+      "name": "Neamț",
+      "terrain": "mountains",
+      "capital": "piatra-neamt",
+      "towns": [
+        {
+          "id": "roman",
+          "name": "Roman",
+          "lonLat": [
+            26.92,
+            46.92
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "piatra-neamt",
+          "name": "Piatra Neamț",
+          "lonLat": [
+            26.37,
+            46.93
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "targu-neamt",
+          "name": "Târgu Neamț",
+          "lonLat": [
+            26.37,
+            47.2
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bicaz",
+          "name": "Bicaz",
+          "lonLat": [
+            26.08,
+            46.91
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "suceava",
+      "name": "Suceava",
+      "terrain": "mountains",
+      "capital": "suceava",
+      "towns": [
+        {
+          "id": "suceava",
+          "name": "Suceava",
+          "lonLat": [
+            26.25,
+            47.65
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Moldavia's later capital"
+        },
+        {
+          "id": "radauti",
+          "name": "Rădăuți",
+          "lonLat": [
+            25.92,
+            47.85
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "campulung-moldovenesc",
+          "name": "Câmpulung Moldovenesc",
+          "lonLat": [
+            25.55,
+            47.53
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "siret",
+          "name": "Siret",
+          "lonLat": [
+            26.07,
+            47.95
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "vatra-dornei",
+          "name": "Vatra Dornei",
+          "lonLat": [
+            25.36,
+            47.35
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

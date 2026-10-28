@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "bohemia",
+  "name": "Kingdom of Bohemia",
+  "color": "#c8a46a",
+  "capital": "prague",
+  "playable": false,
+  "overlord": "hre",
+  "flag": {
+    "field": "#ffffff",
+    "charge": {
+      "icon": "lion",
+      "color": "#c8102e"
+    }
+  }
+}

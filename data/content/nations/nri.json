@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "nri",
+  "name": "Kingdom of Nri",
+  "color": "#d8b02a",
+  "capital": "anambra",
+  "playable": false,
+  "flag": {
+    "field": "#d8b02a",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f2e6c8"
+    },
+    "charge": {
+      "icon": "snake-totem",
+      "color": "#1a1a1a"
+    }
+  }
+}

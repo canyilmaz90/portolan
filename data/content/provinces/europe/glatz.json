@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "glatz",
+  "name": "Glatz",
+  "holder": "bohemia",
+  "capital": "klodzko-seat",
+  "counties": [
+    {
+      "id": "klodzko",
+      "name": "Kłodzko",
+      "terrain": "hills",
+      "capital": "klodzko-seat",
+      "towns": [
+        {
+          "id": "klodzko-seat",
+          "name": "Kłodzko",
+          "lonLat": [
+            16.66,
+            50.31
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "satsuma",
+  "name": "Satsuma",
+  "holder": "shimazu",
+  "capital": "kagoshima",
+  "counties": [
+    {
+      "id": "osumi",
+      "name": "Ōsumi",
+      "terrain": "hills",
+      "capital": "kanoya",
+      "towns": [
+        {
+          "id": "kanoya",
+          "name": "Kanoya",
+          "lonLat": [
+            130.85,
+            31.38
+          ],
+          "pop": 52200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Osumi peninsula"
+        },
+        {
+          "id": "tanegashima",
+          "name": "Tanegashima",
+          "lonLat": [
+            131,
+            30.6
+          ],
+          "pop": 34800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Island of later guns"
+        },
+        {
+          "id": "yakushima",
+          "name": "Yakushima",
+          "lonLat": [
+            130.55,
+            30.35
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Giant cedar island"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "satsuma",
+      "name": "Satsuma",
+      "terrain": "hills",
+      "capital": "kagoshima",
+      "towns": [
+        {
+          "id": "kagoshima",
+          "name": "Kagoshima",
+          "lonLat": [
+            130.56,
+            31.6
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Satsuma, bay of the volcano Sakurajima"
+        },
+        {
+          "id": "izumi",
+          "name": "Izumi",
+          "lonLat": [
+            130.35,
+            32.09
+          ],
+          "pop": 65300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Satsuma's seat and frontier fort"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

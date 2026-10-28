@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ashina",
+  "name": "Ashina",
+  "color": "#3130cf",
+  "capital": "aizu",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#3130cf",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "wheat",
+      "color": "#1c1c28"
+    }
+  }
+}

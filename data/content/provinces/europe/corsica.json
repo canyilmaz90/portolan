@@ -1,0 +1,303 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "corsica",
+  "name": "Corsica",
+  "holder": "genoa",
+  "capital": "bastia",
+  "counties": [
+    {
+      "id": "ajaccio",
+      "name": "Ajaccio",
+      "terrain": "mountains",
+      "capital": "ajaccio",
+      "towns": [
+        {
+          "id": "ajaccio",
+          "name": "Ajaccio",
+          "lonLat": [
+            8.735,
+            41.93
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Adiacium, small bishop's seat"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "filitosa",
+          "name": "Filitosa",
+          "kind": "built",
+          "lonLat": [
+            8.82,
+            41.73
+          ],
+          "note": "Megalithic statue-menhirs"
+        }
+      ]
+    },
+    {
+      "id": "bastia",
+      "name": "Bastia",
+      "terrain": "mountains",
+      "capital": "bastia",
+      "towns": [
+        {
+          "id": "bastia",
+          "name": "Bastia",
+          "lonLat": [
+            9.45,
+            42.7
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Biguglia and Mariana, before Bastia's 14th-century founding"
+        },
+        {
+          "id": "mariana",
+          "name": "Mariana",
+          "lonLat": [
+            9.45,
+            42.55
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Roman Mariana and its bishopric"
+        },
+        {
+          "id": "saint-florent",
+          "name": "Saint-Florent",
+          "lonLat": [
+            9.3,
+            42.68
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Nebbio"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "corte",
+      "name": "Corte",
+      "terrain": "mountains",
+      "capital": "corte",
+      "towns": [
+        {
+          "id": "corte",
+          "name": "Corte",
+          "lonLat": [
+            9.15,
+            42.31
+          ],
+          "pop": 14200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Heart of the island"
+        },
+        {
+          "id": "calvi",
+          "name": "Calvi",
+          "lonLat": [
+            8.755,
+            42.565
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Balagne coast"
+        },
+        {
+          "id": "aleria",
+          "name": "Aléria",
+          "lonLat": [
+            9.51,
+            42.11
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Alalia, east coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "monte-cinto",
+          "name": "Monte Cinto",
+          "kind": "natural",
+          "lonLat": [
+            8.95,
+            42.38
+          ],
+          "note": "Corsica's highest peak"
+        }
+      ]
+    },
+    {
+      "id": "sartene",
+      "name": "Sartène",
+      "terrain": "mountains",
+      "capital": "bonifacio",
+      "towns": [
+        {
+          "id": "bonifacio",
+          "name": "Bonifacio",
+          "lonLat": [
+            9.16,
+            41.39
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Founded 828 by Tuscan marquis Bonifacio"
+        },
+        {
+          "id": "sartene",
+          "name": "Sartène",
+          "lonLat": [
+            8.97,
+            41.62
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Southern valleys"
+        },
+        {
+          "id": "porto-vecchio",
+          "name": "Porto-Vecchio",
+          "lonLat": [
+            9.27,
+            41.59
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Salt-pans of the east coast"
+        },
+        {
+          "id": "propriano",
+          "name": "Propriano",
+          "lonLat": [
+            8.905,
+            41.68
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Valinco gulf"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

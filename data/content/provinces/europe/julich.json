@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "julich",
+  "name": "Jülich",
+  "holder": "hre",
+  "capital": "julich",
+  "counties": [
+    {
+      "id": "aachen",
+      "name": "Aachen",
+      "terrain": "hills",
+      "capital": "aachen",
+      "towns": [
+        {
+          "id": "aachen",
+          "name": "Aachen",
+          "lonLat": [
+            6.08,
+            50.78
+          ],
+          "pop": 24400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Charlemagne's capital"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "euskirchen",
+      "name": "Euskirchen",
+      "terrain": "hills",
+      "capital": "euskirchen",
+      "towns": [
+        {
+          "id": "euskirchen",
+          "name": "Euskirchen",
+          "lonLat": [
+            6.79,
+            50.66
+          ],
+          "pop": 15800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "julich",
+      "name": "Jülich",
+      "terrain": "hills",
+      "capital": "julich",
+      "towns": [
+        {
+          "id": "julich",
+          "name": "Jülich",
+          "lonLat": [
+            6.36,
+            50.92
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "duren",
+          "name": "Düren",
+          "lonLat": [
+            6.48,
+            50.8
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Royal palace"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "monchengladbach",
+      "name": "Mönchengladbach",
+      "terrain": "plains",
+      "capital": "monchengladbach-seat",
+      "towns": [
+        {
+          "id": "monchengladbach-seat",
+          "name": "Mönchengladbach",
+          "lonLat": [
+            6.34,
+            51.26
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

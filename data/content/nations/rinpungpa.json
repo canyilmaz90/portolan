@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "rinpungpa",
+  "name": "Rinpungpa Princes of Tsang",
+  "color": "#7a4f8f",
+  "capital": "shigatse",
+  "playable": false,
+  "flag": {
+    "field": "#5a3578",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#e0b84a"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#e0b84a"
+    }
+  }
+}

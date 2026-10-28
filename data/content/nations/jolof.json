@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "jolof",
+  "name": "Jolof Empire",
+  "color": "#2e86c1",
+  "capital": "louga",
+  "playable": false,
+  "flag": {
+    "field": "#2e86c1",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f2c200"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#ffffff"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "yatenga",
+  "name": "Mossi Kingdom of Yatenga",
+  "color": "#6b4423",
+  "capital": "yatenga",
+  "playable": false,
+  "flag": {
+    "field": "#6b4423",
+    "ordinary": {
+      "kind": "chevron",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f2c200"
+    }
+  }
+}

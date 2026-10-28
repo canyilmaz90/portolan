@@ -1,0 +1,680 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chesapeake",
+  "name": "Chesapeake",
+  "holder": null,
+  "capital": "richmond-virginia",
+  "counties": [
+    {
+      "id": "delaware",
+      "name": "Delaware",
+      "terrain": "plains",
+      "capital": "dover-delaware",
+      "towns": [
+        {
+          "id": "dover-delaware",
+          "name": "Dover",
+          "lonLat": [
+            -75.52,
+            39.16
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Lenape Delaware shore"
+        },
+        {
+          "id": "wilmington-delaware",
+          "name": "Wilmington",
+          "lonLat": [
+            -75.55,
+            39.74
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Lenape at the Christina"
+        },
+        {
+          "id": "lewes-delaware",
+          "name": "Lewes",
+          "lonLat": [
+            -75.14,
+            38.77
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            }
+          ],
+          "note": "Cape Henlopen shellfish"
+        },
+        {
+          "id": "georgetown-delaware",
+          "name": "Georgetown",
+          "lonLat": [
+            -75.39,
+            38.69
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Nanticoke lands"
+        },
+        {
+          "id": "newark-delaware",
+          "name": "Newark",
+          "lonLat": [
+            -75.75,
+            39.68
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "White Clay Creek"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "maryland",
+      "name": "Maryland",
+      "terrain": "hills",
+      "capital": "annapolis-maryland",
+      "towns": [
+        {
+          "id": "annapolis-maryland",
+          "name": "Annapolis",
+          "lonLat": [
+            -76.49,
+            38.98
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Severn River people"
+        },
+        {
+          "id": "baltimore-maryland",
+          "name": "Baltimore",
+          "lonLat": [
+            -76.61,
+            39.29
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Patapsco shores"
+        },
+        {
+          "id": "washington-dc",
+          "name": "Washington",
+          "lonLat": [
+            -77.04,
+            38.91
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Nacotchtank on the Anacostia"
+        },
+        {
+          "id": "st-marys-city",
+          "name": "St. Mary's City",
+          "lonLat": [
+            -76.43,
+            38.19
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Yaocomaco village on the Potomac"
+        },
+        {
+          "id": "salisbury-maryland",
+          "name": "Salisbury",
+          "lonLat": [
+            -75.6,
+            38.36
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Nanticoke on the Eastern Shore"
+        },
+        {
+          "id": "frederick-maryland",
+          "name": "Frederick",
+          "lonLat": [
+            -77.41,
+            39.41
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Monocacy valley"
+        },
+        {
+          "id": "cumberland-maryland",
+          "name": "Cumberland",
+          "lonLat": [
+            -78.76,
+            39.65
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Potomac highlands"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chesapeake-bay",
+          "name": "Chesapeake Bay",
+          "kind": "natural",
+          "lonLat": [
+            -76.385,
+            38.385
+          ],
+          "note": "The great estuary"
+        }
+      ]
+    },
+    {
+      "id": "tidewater",
+      "name": "Tidewater",
+      "terrain": "plains",
+      "capital": "williamsburg-virginia",
+      "towns": [
+        {
+          "id": "williamsburg-virginia",
+          "name": "Williamsburg",
+          "lonLat": [
+            -76.71,
+            37.27
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Powhatan villages on the peninsula"
+        },
+        {
+          "id": "norfolk-virginia",
+          "name": "Norfolk",
+          "lonLat": [
+            -76.29,
+            36.85
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Chesapeake shell-fishers"
+        },
+        {
+          "id": "jamestown-virginia",
+          "name": "Jamestown",
+          "lonLat": [
+            -76.79,
+            37.2
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Powhatan island at the James"
+        },
+        {
+          "id": "newport-news",
+          "name": "Newport News",
+          "lonLat": [
+            -76.43,
+            37.08
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "James River mouth"
+        },
+        {
+          "id": "suffolk-virginia",
+          "name": "Suffolk",
+          "lonLat": [
+            -76.58,
+            36.73
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Nansemond river people"
+        },
+        {
+          "id": "chincoteague-virginia",
+          "name": "Chincoteague",
+          "lonLat": [
+            -75.36,
+            37.91
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            }
+          ],
+          "note": "Accomac island fishers"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "great-dismal-swamp",
+          "name": "Great Dismal Swamp",
+          "kind": "natural",
+          "lonLat": [
+            -76.5,
+            36.6
+          ],
+          "note": "Vast forested wetland"
+        },
+        {
+          "id": "werowocomoco",
+          "name": "Werowocomoco",
+          "kind": "built",
+          "lonLat": [
+            -76.64,
+            37.5
+          ],
+          "note": "Powhatan's capital on the York River"
+        }
+      ]
+    },
+    {
+      "id": "virginia-piedmont",
+      "name": "Virginia Piedmont",
+      "terrain": "hills",
+      "capital": "richmond-virginia",
+      "towns": [
+        {
+          "id": "richmond-virginia",
+          "name": "Richmond",
+          "lonLat": [
+            -77.44,
+            37.54
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Powhatan towns at the falls of the James"
+        },
+        {
+          "id": "fredericksburg-virginia",
+          "name": "Fredericksburg",
+          "lonLat": [
+            -77.46,
+            38.3
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Rappahannock falls"
+        },
+        {
+          "id": "petersburg-virginia",
+          "name": "Petersburg",
+          "lonLat": [
+            -77.505,
+            37.3
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Appomattox Falls"
+        },
+        {
+          "id": "charlottesville-virginia",
+          "name": "Charlottesville",
+          "lonLat": [
+            -78.48,
+            38.03
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Monacan Siouan villages"
+        },
+        {
+          "id": "lynchburg-virginia",
+          "name": "Lynchburg",
+          "lonLat": [
+            -79.14,
+            37.41
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "James River Monacan"
+        },
+        {
+          "id": "culpeper-virginia",
+          "name": "Culpeper",
+          "lonLat": [
+            -77.99,
+            38.47
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Piedmont Monacan hunters"
+        },
+        {
+          "id": "roanoke-virginia",
+          "name": "Roanoke",
+          "lonLat": [
+            -79.94,
+            37.27
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Roanoke valley hunters"
+        },
+        {
+          "id": "staunton-virginia",
+          "name": "Staunton",
+          "lonLat": [
+            -79.07,
+            38.15
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Shenandoah valley"
+        },
+        {
+          "id": "abingdon-virginia",
+          "name": "Abingdon",
+          "lonLat": [
+            -81.98,
+            36.71
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Holston headwaters"
+        },
+        {
+          "id": "blacksburg-virginia",
+          "name": "Blacksburg",
+          "lonLat": [
+            -80.41,
+            37.23
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "New River"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "natural-bridge-virginia",
+          "name": "Natural Bridge",
+          "kind": "natural",
+          "lonLat": [
+            -79.54,
+            37.63
+          ],
+          "note": "Limestone arch above Cedar Creek"
+        }
+      ]
+    }
+  ]
+}

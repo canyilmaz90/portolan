@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kozuke",
+  "name": "Kōzuke",
+  "holder": "uesugi",
+  "capital": "annaka-seat",
+  "counties": [
+    {
+      "id": "annaka",
+      "name": "Annaka",
+      "terrain": "mountains",
+      "capital": "annaka-seat",
+      "towns": [
+        {
+          "id": "annaka-seat",
+          "name": "Annaka",
+          "lonLat": [
+            138.87,
+            36.32
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "maebashi",
+      "name": "Maebashi",
+      "terrain": "hills",
+      "capital": "maebashi-seat",
+      "towns": [
+        {
+          "id": "maebashi-seat",
+          "name": "Maebashi",
+          "lonLat": [
+            139.19,
+            36.4
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "numata",
+      "name": "Numata",
+      "terrain": "plateau",
+      "capital": "numata-seat",
+      "towns": [
+        {
+          "id": "numata-seat",
+          "name": "Numata",
+          "lonLat": [
+            139.09,
+            36.75
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

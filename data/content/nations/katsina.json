@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "katsina",
+  "name": "Kingdom of Katsina",
+  "color": "#f4a261",
+  "capital": "katsina",
+  "playable": false,
+  "flag": {
+    "field": "#f4a261",
+    "parted": {
+      "kind": "pale",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#1a1a1a"
+    }
+  }
+}

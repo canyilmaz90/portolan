@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "imereti",
+  "name": "Kingdom of Imereti",
+  "color": "#8a4fb0",
+  "capital": "imereti",
+  "playable": false,
+  "flag": {
+    "field": "#7a1f3a",
+    "charge": {
+      "icon": "crown",
+      "color": "#e8c34a"
+    }
+  }
+}

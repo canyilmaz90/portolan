@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "thomond",
+  "name": "Kingdom of Thomond",
+  "color": "#e0d040",
+  "capital": "clare",
+  "flag": {
+    "field": "#e0d040",
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#2a2a2a"
+    }
+  },
+  "playable": false
+}

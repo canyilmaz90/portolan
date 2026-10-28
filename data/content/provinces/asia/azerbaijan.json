@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "azerbaijan",
+  "name": "Azerbaijan",
+  "holder": "aq-qoyunlu",
+  "capital": "tabriz",
+  "counties": [
+    {
+      "id": "ahar",
+      "name": "Ahar",
+      "terrain": "plateau",
+      "capital": "ahar",
+      "towns": [
+        {
+          "id": "ahar",
+          "name": "Ahar",
+          "lonLat": [
+            47.07,
+            38.48
+          ],
+          "pop": 33100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sarab",
+          "name": "Sarab",
+          "lonLat": [
+            47.54,
+            37.94
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sarab, carpet country"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "maragheh",
+      "name": "Maragheh",
+      "terrain": "plateau",
+      "capital": "maragheh",
+      "towns": [
+        {
+          "id": "maragheh",
+          "name": "Maragheh",
+          "lonLat": [
+            46.24,
+            37.39
+          ],
+          "pop": 82800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Capital of Azerbaijan under the Rawwadids"
+        },
+        {
+          "id": "ajabshir",
+          "name": "Ajab Shir",
+          "lonLat": [
+            45.89,
+            37.48
+          ],
+          "pop": 23200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Urmia shore"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "marand",
+      "name": "Marand",
+      "terrain": "plateau",
+      "capital": "marand",
+      "towns": [
+        {
+          "id": "marand",
+          "name": "Marand",
+          "lonLat": [
+            45.77,
+            38.43
+          ],
+          "pop": 39800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "jolfa-iran",
+          "name": "Jolfa",
+          "lonLat": [
+            45.63,
+            38.94
+          ],
+          "pop": 16600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Aras crossing"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "miyaneh",
+      "name": "Miyaneh",
+      "terrain": "plateau",
+      "capital": "miyaneh",
+      "towns": [
+        {
+          "id": "miyaneh",
+          "name": "Miyaneh",
+          "lonLat": [
+            47.69,
+            37.42
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tabriz",
+      "name": "Tabriz",
+      "terrain": "plateau",
+      "capital": "tabriz",
+      "towns": [
+        {
+          "id": "tabriz",
+          "name": "Tabriz",
+          "lonLat": [
+            46.29,
+            38.08
+          ],
+          "pop": 165600,
+          "slots": 8,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Tabriz, capital of the Rawwadid emirs and a great trading city"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kandovan",
+          "name": "Kandovan",
+          "kind": "natural",
+          "lonLat": [
+            46.25,
+            37.79
+          ],
+          "note": "Rock-cone dwellings in volcanic tuff"
+        }
+      ]
+    }
+  ]
+}

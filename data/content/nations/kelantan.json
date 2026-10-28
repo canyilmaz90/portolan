@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kelantan",
+  "name": "Sultanate of Kelantan",
+  "color": "#4527a0",
+  "capital": "kelantan",
+  "playable": false,
+  "flag": {
+    "field": "#4527a0",
+    "parted": {
+      "kind": "pale",
+      "color": "#fbc02d"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#ffffff"
+    }
+  }
+}

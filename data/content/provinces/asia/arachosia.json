@@ -1,0 +1,532 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "arachosia",
+  "name": "Kandahar and Zamindawar",
+  "holder": "timurids",
+  "capital": "kandahar",
+  "counties": [
+    {
+      "id": "garmsir",
+      "name": "Garmsir",
+      "terrain": "desert",
+      "capital": "garmsir",
+      "towns": [
+        {
+          "id": "garmsir",
+          "name": "Garmsir",
+          "lonLat": [
+            64.3,
+            31
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kandahar",
+      "name": "Kandahar",
+      "terrain": "steppe",
+      "capital": "kandahar",
+      "towns": [
+        {
+          "id": "kandahar",
+          "name": "Kandahar",
+          "lonLat": [
+            65.71,
+            31.61
+          ],
+          "pop": 31500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Qandahar, a market on the road between Persia and India"
+        },
+        {
+          "id": "arghandab",
+          "name": "Arghandab",
+          "lonLat": [
+            65.63,
+            31.7
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Pomegranate orchards along the Arghandab"
+        },
+        {
+          "id": "maiwand",
+          "name": "Maiwand",
+          "lonLat": [
+            65.2,
+            31.6
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "shah-wali-kot",
+          "name": "Shah Wali Kot",
+          "lonLat": [
+            65.9,
+            32
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lashkar-gah",
+      "name": "Lashkar Gah",
+      "terrain": "desert",
+      "capital": "lashkar-gah",
+      "towns": [
+        {
+          "id": "lashkar-gah",
+          "name": "Lashkar Gah",
+          "lonLat": [
+            64.37,
+            31.59
+          ],
+          "pop": 21000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Lashkari Bazar, the Ghaznavid winter capital"
+        },
+        {
+          "id": "gereshk",
+          "name": "Gereshk",
+          "lonLat": [
+            64.57,
+            31.82
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Gereshk, a fortress on the Helmand"
+        },
+        {
+          "id": "nad-ali",
+          "name": "Nad Ali",
+          "lonLat": [
+            64.28,
+            31.65
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "qala-e-bost",
+          "name": "Qala-e Bost",
+          "kind": "built",
+          "lonLat": [
+            64.37,
+            31.58
+          ],
+          "note": "Bost, an Islamic-era city with a monumental arch on the Helmand"
+        },
+        {
+          "id": "lashkari-bazar",
+          "name": "Lashkari Bazar",
+          "kind": "built",
+          "lonLat": [
+            64.36,
+            31.61
+          ],
+          "note": "Ghaznavid palaces and barracks beside Bost"
+        }
+      ]
+    },
+    {
+      "id": "musa-qala",
+      "name": "Musa Qala",
+      "terrain": "desert",
+      "capital": "sangin",
+      "towns": [
+        {
+          "id": "sangin",
+          "name": "Sangin",
+          "lonLat": [
+            64.83,
+            32.07
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "musa-qala",
+          "name": "Musa Qala",
+          "lonLat": [
+            64.78,
+            32.53
+          ],
+          "pop": 8400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "registan",
+      "name": "Registan",
+      "terrain": "steppe",
+      "capital": "panjwai",
+      "towns": [
+        {
+          "id": "panjwai",
+          "name": "Panjwai",
+          "lonLat": [
+            65.52,
+            31.55
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "spin-boldak",
+      "name": "Spin Boldak",
+      "terrain": "steppe",
+      "capital": "spin-boldak",
+      "towns": [
+        {
+          "id": "spin-boldak",
+          "name": "Spin Boldak",
+          "lonLat": [
+            66.4,
+            31
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "uruzgan",
+      "name": "Uruzgan",
+      "terrain": "mountains",
+      "capital": "tarinkot",
+      "towns": [
+        {
+          "id": "tarinkot",
+          "name": "Tarinkot",
+          "lonLat": [
+            65.88,
+            32.63
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tarin Kowt, valley of the upper Helmand"
+        },
+        {
+          "id": "deh-rawud",
+          "name": "Deh Rawud",
+          "lonLat": [
+            65.54,
+            32.58
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "chora",
+          "name": "Chora",
+          "lonLat": [
+            66.15,
+            32.83
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gizab",
+          "name": "Gizab",
+          "lonLat": [
+            66,
+            33.4
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zabul",
+      "name": "Zabul",
+      "terrain": "steppe",
+      "capital": "qalat",
+      "towns": [
+        {
+          "id": "qalat",
+          "name": "Qalat",
+          "lonLat": [
+            66.9,
+            32.1
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Qalāt-i Ghilzāy, a fortress above the Tarnak"
+        },
+        {
+          "id": "shahjoy",
+          "name": "Shahjoy",
+          "lonLat": [
+            67.4,
+            32.3
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mizan",
+          "name": "Mizan",
+          "lonLat": [
+            67.72,
+            32.2
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "arghandab-zabul",
+          "name": "Arghandab Zabul",
+          "lonLat": [
+            66.45,
+            32
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "shinkai",
+          "name": "Shinkai",
+          "lonLat": [
+            67.45,
+            31.95
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

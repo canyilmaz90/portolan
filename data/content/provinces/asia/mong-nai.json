@@ -1,0 +1,155 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mong-nai",
+  "name": "Mong Nai",
+  "holder": "mong-nai",
+  "capital": "loilen-seat",
+  "counties": [
+    {
+      "id": "loilen",
+      "name": "Loilen",
+      "terrain": "hills",
+      "capital": "loilen-seat",
+      "towns": [
+        {
+          "id": "loilen-seat",
+          "name": "Loilen",
+          "lonLat": [
+            98.05,
+            21.26
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "taunggyi",
+      "name": "Taunggyi",
+      "terrain": "plateau",
+      "capital": "taunggyi",
+      "towns": [
+        {
+          "id": "nyaungshwe",
+          "name": "Nyaungshwe",
+          "lonLat": [
+            96.93,
+            20.65
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Inle Lake, Intha fishing and floating gardens"
+        },
+        {
+          "id": "taunggyi",
+          "name": "Taunggyi",
+          "lonLat": [
+            97.03,
+            20.78
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Shan plateau market"
+        },
+        {
+          "id": "kalaw",
+          "name": "Kalaw",
+          "lonLat": [
+            96.56,
+            20.63
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Pa-O and Palaung hill farms"
+        },
+        {
+          "id": "pindaya",
+          "name": "Pindaya",
+          "lonLat": [
+            96.66,
+            20.93
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cave of 8,000 Buddha images"
+        },
+        {
+          "id": "heho",
+          "name": "Heho",
+          "lonLat": [
+            96.79,
+            20.74
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau plain"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "inle-lake",
+          "name": "Inle Lake",
+          "kind": "natural",
+          "lonLat": [
+            96.9,
+            20.55
+          ],
+          "note": "Shallow highland lake of floating villages"
+        }
+      ]
+    }
+  ]
+}

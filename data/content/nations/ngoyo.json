@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ngoyo",
+  "name": "Kingdom of Ngoyo",
+  "color": "#c04f8a",
+  "capital": "ngoyo",
+  "playable": false,
+  "flag": {
+    "field": "#c04f8a",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#1a1a1a"
+    },
+    "charge": {
+      "icon": "trident",
+      "color": "#f2e6c8"
+    }
+  },
+  "overlord": "kongo"
+}

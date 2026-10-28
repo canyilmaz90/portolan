@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "venice",
+  "name": "Republic of Venice",
+  "color": "#8e2a4f",
+  "capital": "venice",
+  "playable": true,
+  "flag": {
+    "field": "#8e2a4f",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#e8b923"
+    },
+    "charge": {
+      "icon": "lion",
+      "color": "#e8b923"
+    }
+  }
+}

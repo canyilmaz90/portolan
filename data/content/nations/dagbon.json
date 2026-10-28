@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "dagbon",
+  "name": "Kingdom of Dagbon",
+  "color": "#00a896",
+  "capital": "dagbon",
+  "playable": false,
+  "flag": {
+    "field": "#00a896",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "lion",
+      "color": "#f2c200"
+    }
+  }
+}

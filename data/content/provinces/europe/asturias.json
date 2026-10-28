@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "asturias",
+  "name": "Asturias",
+  "holder": "castile",
+  "capital": "oviedo",
+  "counties": [
+    {
+      "id": "oviedo",
+      "name": "Oviedo",
+      "terrain": "mountains",
+      "capital": "oviedo",
+      "towns": [
+        {
+          "id": "oviedo",
+          "name": "Oviedo",
+          "lonLat": [
+            -5.84,
+            43.36
+          ],
+          "pop": 48900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Asturian royal capital until 910"
+        },
+        {
+          "id": "gijon",
+          "name": "Gijón",
+          "lonLat": [
+            -5.66,
+            43.54
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Gigia, fishing and cloth"
+        },
+        {
+          "id": "aviles",
+          "name": "Avilés",
+          "lonLat": [
+            -5.92,
+            43.55
+          ],
+          "pop": 18400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Ria port"
+        },
+        {
+          "id": "cangas-de-onis",
+          "name": "Cangas de Onís",
+          "lonLat": [
+            -5.13,
+            43.35
+          ],
+          "pop": 18400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "First capital of the kingdom"
+        },
+        {
+          "id": "llanes",
+          "name": "Llanes",
+          "lonLat": [
+            -4.75,
+            43.42
+          ],
+          "pop": 15300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing coast"
+        },
+        {
+          "id": "villaviciosa",
+          "name": "Villaviciosa",
+          "lonLat": [
+            -5.43,
+            43.48
+          ],
+          "pop": 15300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Apple country"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "naranco",
+          "name": "Santa María del Naranco",
+          "kind": "built",
+          "lonLat": [
+            -5.855,
+            43.375
+          ],
+          "note": "Ramiro I's palace-hall on Monte Naranco"
+        },
+        {
+          "id": "covadonga",
+          "name": "Covadonga",
+          "kind": "natural",
+          "lonLat": [
+            -4.99,
+            43.31
+          ],
+          "note": "The cave where Pelayo began the Reconquista"
+        }
+      ]
+    },
+    {
+      "id": "tineo",
+      "name": "Tineo",
+      "terrain": "mountains",
+      "capital": "tineo",
+      "towns": [
+        {
+          "id": "tineo",
+          "name": "Tineo",
+          "lonLat": [
+            -6.42,
+            43.34
+          ],
+          "pop": 15300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "West Asturian uplands"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

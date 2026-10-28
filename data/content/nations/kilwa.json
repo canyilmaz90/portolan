@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kilwa",
+  "name": "Sultanate of Kilwa",
+  "color": "#2a8a7a",
+  "capital": "lindi",
+  "playable": false,
+  "flag": {
+    "field": "#2a8a7a",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#f2e6c8"
+    },
+    "charge": {
+      "icon": "gold-bar",
+      "color": "#f2c94c"
+    }
+  }
+}

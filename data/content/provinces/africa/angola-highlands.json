@@ -1,0 +1,406 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "angola-highlands",
+  "name": "Ovimbundu Highlands",
+  "holder": null,
+  "capital": "huambo",
+  "counties": [
+    {
+      "id": "cunene",
+      "name": "Cunene",
+      "terrain": "steppe",
+      "capital": "ondjiva",
+      "towns": [
+        {
+          "id": "ondjiva",
+          "name": "Ondjiva",
+          "lonLat": [
+            15.74,
+            -17.07
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Kwanyama kingdom heartland"
+        },
+        {
+          "id": "xangongo",
+          "name": "Xangongo",
+          "lonLat": [
+            14.97,
+            -16.75
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Cunene riverside villages"
+        },
+        {
+          "id": "namacunde",
+          "name": "Namacunde",
+          "lonLat": [
+            15.85,
+            -17.3
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ovambo northern plain"
+        },
+        {
+          "id": "cuangar",
+          "name": "Evale",
+          "lonLat": [
+            15.8,
+            -16.45
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Okavango riverside"
+        },
+        {
+          "id": "cahama",
+          "name": "Cahama",
+          "lonLat": [
+            14.33,
+            -16.28
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Dry plateau herding"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "huambo",
+      "name": "Huambo",
+      "terrain": "plateau",
+      "capital": "huambo",
+      "towns": [
+        {
+          "id": "huambo",
+          "name": "Huambo",
+          "lonLat": [
+            15.74,
+            -12.78
+          ],
+          "pop": 51100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ovimbundu highland kingdom of Wambu"
+        },
+        {
+          "id": "kuito",
+          "name": "Kuito",
+          "lonLat": [
+            16.93,
+            -12.38
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bié plateau, source of rivers"
+        },
+        {
+          "id": "bailundo",
+          "name": "Bailundo",
+          "lonLat": [
+            15.85,
+            -12.19
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Ovimbundu royal seat of later times"
+        },
+        {
+          "id": "caala",
+          "name": "Caala",
+          "lonLat": [
+            15.56,
+            -12.85
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Wambu farm villages"
+        },
+        {
+          "id": "chinguar",
+          "name": "Chinguar",
+          "lonLat": [
+            16.12,
+            -12.55
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Highland hamlets"
+        },
+        {
+          "id": "chitembo",
+          "name": "Chitembo",
+          "lonLat": [
+            16.77,
+            -13.52
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cuando headwaters"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "huila-namibe",
+      "name": "Huíla and Namibe",
+      "terrain": "plateau",
+      "capital": "lubango",
+      "towns": [
+        {
+          "id": "lubango",
+          "name": "Lubango",
+          "lonLat": [
+            13.49,
+            -14.92
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Nyaneka highlands and cattle"
+        },
+        {
+          "id": "chibia",
+          "name": "Chibia",
+          "lonLat": [
+            13.69,
+            -15.16
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Nyaneka cattle herders"
+        },
+        {
+          "id": "matala",
+          "name": "Matala",
+          "lonLat": [
+            15.03,
+            -14.73
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cunene tributary farmers"
+        },
+        {
+          "id": "chiange",
+          "name": "Chiange",
+          "lonLat": [
+            13.6,
+            -15.75
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Plateau pastures"
+        },
+        {
+          "id": "mocamedes",
+          "name": "Moçâmedes",
+          "lonLat": [
+            12.15,
+            -15.2
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Namib desert coast, only fishermen"
+        },
+        {
+          "id": "tombwa",
+          "name": "Tômbua",
+          "lonLat": [
+            11.85,
+            -15.8
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Namib shore fishermen"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "serra-da-leba",
+          "name": "Tundavala Escarpment",
+          "kind": "natural",
+          "lonLat": [
+            13.4,
+            -14.82
+          ],
+          "note": "Great cliff above Lubango"
+        }
+      ]
+    }
+  ]
+}

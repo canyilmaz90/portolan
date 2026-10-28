@@ -1,0 +1,425 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "valencia",
+  "name": "Kingdom of Valencia",
+  "holder": "aragon",
+  "capital": "alicante",
+  "counties": [
+    {
+      "id": "alcoi",
+      "name": "Alcoi",
+      "terrain": "hills",
+      "capital": "denia",
+      "towns": [
+        {
+          "id": "denia",
+          "name": "Dénia",
+          "lonLat": [
+            0.11,
+            38.84
+          ],
+          "pop": 29900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Daniyya, Mujahid's naval taifa"
+        },
+        {
+          "id": "alcoy",
+          "name": "Alcoy",
+          "lonLat": [
+            -0.47,
+            38.7
+          ],
+          "pop": 20300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Alcoi"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "alicante",
+      "name": "Alicante",
+      "terrain": "hills",
+      "capital": "alicante",
+      "towns": [
+        {
+          "id": "orihuela",
+          "name": "Orihuela",
+          "lonLat": [
+            -0.94,
+            38.08
+          ],
+          "pop": 54000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Uriyula, capital of Tudmir"
+        },
+        {
+          "id": "elche",
+          "name": "Elche",
+          "lonLat": [
+            -0.7,
+            38.27
+          ],
+          "pop": 40700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Ils, date palms"
+        },
+        {
+          "id": "alicante",
+          "name": "Alicante",
+          "lonLat": [
+            -0.48,
+            38.35
+          ],
+          "pop": 33700,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Laqant"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "castellon",
+      "name": "Castelló",
+      "terrain": "hills",
+      "capital": "castellon",
+      "towns": [
+        {
+          "id": "segorbe",
+          "name": "Segorbe",
+          "lonLat": [
+            -0.49,
+            39.85
+          ],
+          "pop": 20300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Segobriga"
+        },
+        {
+          "id": "onda",
+          "name": "Onda",
+          "lonLat": [
+            -0.26,
+            39.96
+          ],
+          "pop": 17200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Ceramic clay"
+        },
+        {
+          "id": "castellon",
+          "name": "Castelló de la Plana",
+          "lonLat": [
+            -0.04,
+            39.99
+          ],
+          "pop": 13300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Castalia"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "morella",
+      "name": "Morella",
+      "terrain": "hills",
+      "capital": "morella",
+      "towns": [
+        {
+          "id": "morella",
+          "name": "Morella",
+          "lonLat": [
+            -0.1,
+            40.62
+          ],
+          "pop": 17200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Highland fortress"
+        },
+        {
+          "id": "peniscola",
+          "name": "Peñíscola",
+          "lonLat": [
+            0.4,
+            40.36
+          ],
+          "pop": 13300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Rock fort"
+        },
+        {
+          "id": "vinaros",
+          "name": "Vinaròs",
+          "lonLat": [
+            0.48,
+            40.47
+          ],
+          "pop": 13300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Fishing port"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "valencia-spain",
+      "name": "Valencia",
+      "terrain": "plains",
+      "capital": "valencia-spain",
+      "towns": [
+        {
+          "id": "valencia-spain",
+          "name": "Valencia",
+          "lonLat": [
+            -0.38,
+            39.47
+          ],
+          "pop": 29900,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 1
+            }
+          ],
+          "note": "Balansiya, orchards of the huerta"
+        },
+        {
+          "id": "sagunto",
+          "name": "Sagunto",
+          "lonLat": [
+            -0.27,
+            39.68
+          ],
+          "pop": 20300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Murbiter"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "albufera",
+          "name": "Albufera",
+          "kind": "natural",
+          "lonLat": [
+            -0.35,
+            39.33
+          ],
+          "note": "Coastal lagoon of rice and fish"
+        }
+      ]
+    },
+    {
+      "id": "xativa",
+      "name": "Xàtiva",
+      "terrain": "plains",
+      "capital": "xativa",
+      "towns": [
+        {
+          "id": "xativa",
+          "name": "Xàtiva",
+          "lonLat": [
+            -0.52,
+            38.99
+          ],
+          "pop": 47000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Shatiba, famed for paper"
+        },
+        {
+          "id": "alzira",
+          "name": "Alzira",
+          "lonLat": [
+            -0.43,
+            39.15
+          ],
+          "pop": 20300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Jucar"
+        },
+        {
+          "id": "gandia",
+          "name": "Gandia",
+          "lonLat": [
+            -0.18,
+            38.97
+          ],
+          "pop": 20300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "sugar",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Sugar cane coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

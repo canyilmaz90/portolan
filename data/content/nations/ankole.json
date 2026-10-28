@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ankole",
+  "name": "Kingdom of Ankole",
+  "color": "#7a4fb0",
+  "capital": "ankole",
+  "playable": false,
+  "flag": {
+    "field": "#7a4fb0",
+    "ordinary": {
+      "kind": "pale",
+      "color": "#f2e6c8"
+    },
+    "charge": {
+      "icon": "cow",
+      "color": "#f2c94c"
+    }
+  }
+}

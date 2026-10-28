@@ -1,0 +1,356 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "malwa",
+  "name": "Malwa",
+  "holder": "malwa",
+  "capital": "dhar",
+  "counties": [
+    {
+      "id": "dhar",
+      "name": "Dhar",
+      "terrain": "plateau",
+      "capital": "dhar",
+      "towns": [
+        {
+          "id": "dhar",
+          "name": "Dhar",
+          "lonLat": [
+            75.3,
+            22.6
+          ],
+          "pop": 352000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Paramara capital under Bhoja, a city of poets"
+        },
+        {
+          "id": "mandu",
+          "name": "Mandu",
+          "lonLat": [
+            75.4,
+            22.36
+          ],
+          "pop": 158400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mandapa Durga, Paramara fort on the Vindhya edge"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "guna",
+      "name": "Guna",
+      "terrain": "plains",
+      "capital": "guna-seat",
+      "towns": [
+        {
+          "id": "guna-seat",
+          "name": "Guna",
+          "lonLat": [
+            77.71,
+            24.58
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "indore",
+      "name": "Indore",
+      "terrain": "plateau",
+      "capital": "indore",
+      "towns": [
+        {
+          "id": "indore",
+          "name": "Indore",
+          "lonLat": [
+            75.86,
+            22.72
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Indur, trade village on the Khan"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jhabua",
+      "name": "Jhabua",
+      "terrain": "plains",
+      "capital": "jhabua-seat",
+      "towns": [
+        {
+          "id": "jhabua-seat",
+          "name": "Jhabua",
+          "lonLat": [
+            74.74,
+            22.95
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jhalawar",
+      "name": "Jhalawar",
+      "terrain": "plains",
+      "capital": "jhalrapatan",
+      "towns": [
+        {
+          "id": "jhalrapatan",
+          "name": "Jhalrapatan",
+          "lonLat": [
+            76.17,
+            24.54
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "City of temple bells"
+        },
+        {
+          "id": "baran",
+          "name": "Baran",
+          "lonLat": [
+            76.52,
+            25.1
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Parvati river lands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mandsaur",
+      "name": "Mandsaur",
+      "terrain": "plateau",
+      "capital": "mandsaur",
+      "towns": [
+        {
+          "id": "mandsaur",
+          "name": "Mandsaur",
+          "lonLat": [
+            75.07,
+            24.07
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Dashapura, the old Gupta-era city"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nimar",
+      "name": "Nimar",
+      "terrain": "hills",
+      "capital": "nimar-seat",
+      "towns": [
+        {
+          "id": "nimar-seat",
+          "name": "Nimar",
+          "lonLat": [
+            75.49,
+            21.75
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rajgarh",
+      "name": "Rajgarh",
+      "terrain": "plains",
+      "capital": "rajgarh-seat",
+      "towns": [
+        {
+          "id": "rajgarh-seat",
+          "name": "Rajgarh",
+          "lonLat": [
+            76.81,
+            23.8
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ratlam",
+      "name": "Ratlam",
+      "terrain": "plateau",
+      "capital": "ratlam",
+      "towns": [
+        {
+          "id": "ratlam",
+          "name": "Ratlam",
+          "lonLat": [
+            75.04,
+            23.33
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Western Malwa plains"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shivpuri",
+      "name": "Shivpuri",
+      "terrain": "plains",
+      "capital": "shivpuri",
+      "towns": [
+        {
+          "id": "shivpuri",
+          "name": "Shivpuri",
+          "lonLat": [
+            77.66,
+            25.43
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Padmavati forest and hunting grounds"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ujjain",
+      "name": "Ujjain",
+      "terrain": "plateau",
+      "capital": "ujjain",
+      "towns": [
+        {
+          "id": "ujjain",
+          "name": "Ujjain",
+          "lonLat": [
+            75.78,
+            23.18
+          ],
+          "pop": 616000,
+          "slots": 8,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Avanti, ancient city of Mahakal and of astronomers"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mahakaleshwar-temple",
+          "name": "Mahakaleshwar Temple",
+          "kind": "built",
+          "lonLat": [
+            75.77,
+            23.18
+          ],
+          "note": "Jyotirlinga of Shiva in Ujjain"
+        }
+      ]
+    }
+  ]
+}

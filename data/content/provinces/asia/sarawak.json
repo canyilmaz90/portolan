@@ -1,0 +1,420 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sarawak",
+  "name": "Sarawak",
+  "holder": "brunei",
+  "capital": "santubong",
+  "counties": [
+    {
+      "id": "kuching",
+      "name": "Kuching",
+      "terrain": "jungle",
+      "capital": "santubong",
+      "towns": [
+        {
+          "id": "santubong",
+          "name": "Santubong",
+          "lonLat": [
+            110.33,
+            1.74
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Iron-smelting port trading with Tang and Song China"
+        },
+        {
+          "id": "kuching",
+          "name": "Kuching",
+          "lonLat": [
+            110.35,
+            1.56
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Sarawak river"
+        },
+        {
+          "id": "bau",
+          "name": "Bau",
+          "lonLat": [
+            110.15,
+            1.41
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gold of Bau"
+        },
+        {
+          "id": "sri-aman",
+          "name": "Sri Aman",
+          "lonLat": [
+            111.46,
+            1.24
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lupar river, Iban country"
+        },
+        {
+          "id": "sarikei",
+          "name": "Sarikei",
+          "lonLat": [
+            111.52,
+            2.12
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Rejang delta"
+        },
+        {
+          "id": "lundu",
+          "name": "Lundu",
+          "lonLat": [
+            109.87,
+            1.67
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Northwest coast"
+        },
+        {
+          "id": "serian",
+          "name": "Serian",
+          "lonLat": [
+            110.57,
+            1.17
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Bidayuh country"
+        },
+        {
+          "id": "betong",
+          "name": "Betong",
+          "lonLat": [
+            111.425,
+            1.36
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Saribas"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "miri",
+      "name": "Miri",
+      "terrain": "jungle",
+      "capital": "miri",
+      "towns": [
+        {
+          "id": "bintulu",
+          "name": "Bintulu",
+          "lonLat": [
+            113.03,
+            3.17
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kemena"
+        },
+        {
+          "id": "miri",
+          "name": "Miri",
+          "lonLat": [
+            114,
+            4.4
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing villages above a future oil field"
+        },
+        {
+          "id": "limbang",
+          "name": "Limbang",
+          "lonLat": [
+            115,
+            4.75
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Limbang river"
+        },
+        {
+          "id": "marudi",
+          "name": "Marudi",
+          "lonLat": [
+            114.32,
+            4.18
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Baram river"
+        },
+        {
+          "id": "lawas",
+          "name": "Lawas",
+          "lonLat": [
+            115.4,
+            4.85
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Trusan coast"
+        },
+        {
+          "id": "bario",
+          "name": "Bario",
+          "lonLat": [
+            115.48,
+            3.72
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kelabit highlands"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "niah-caves",
+          "name": "Niah Caves",
+          "kind": "natural",
+          "lonLat": [
+            113.78,
+            3.82
+          ],
+          "note": "Cave with human remains 40,000 years old"
+        },
+        {
+          "id": "gunung-mulu",
+          "name": "Gunung Mulu",
+          "kind": "natural",
+          "lonLat": [
+            114.9,
+            4
+          ],
+          "note": "Limestone pinnacles, caves"
+        }
+      ]
+    },
+    {
+      "id": "sibu",
+      "name": "Sibu",
+      "terrain": "jungle",
+      "capital": "sibu",
+      "towns": [
+        {
+          "id": "sibu",
+          "name": "Sibu",
+          "lonLat": [
+            111.83,
+            2.29
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Rejang river"
+        },
+        {
+          "id": "mukah",
+          "name": "Mukah",
+          "lonLat": [
+            112.09,
+            2.9
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Melanau coastal sago"
+        },
+        {
+          "id": "kapit",
+          "name": "Kapit",
+          "lonLat": [
+            112.93,
+            2.01
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Rejang, Iban"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

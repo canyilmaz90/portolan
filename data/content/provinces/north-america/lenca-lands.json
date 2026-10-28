@@ -1,0 +1,975 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lenca-lands",
+  "name": "Lenca Lands",
+  "holder": null,
+  "capital": "gracias-honduras",
+  "counties": [
+    {
+      "id": "copan",
+      "name": "Copán",
+      "terrain": "hills",
+      "capital": "santa-rosa-de-copan",
+      "towns": [
+        {
+          "id": "santa-rosa-de-copan",
+          "name": "Santa Rosa de Copán",
+          "lonLat": [
+            -88.78,
+            14.77
+          ],
+          "pop": 55100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "tobacco",
+              "richness": 3
+            }
+          ],
+          "note": "Chorti and Lenca highlands"
+        },
+        {
+          "id": "ocotepeque",
+          "name": "Ocotepeque",
+          "lonLat": [
+            -89.18,
+            14.43
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Chorti-Lenca border highlands"
+        },
+        {
+          "id": "santa-barbara-honduras",
+          "name": "Santa Bárbara",
+          "lonLat": [
+            -88.24,
+            14.92
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "tobacco",
+              "richness": 2
+            }
+          ],
+          "note": "Ulúa valley uplands"
+        },
+        {
+          "id": "la-entrada",
+          "name": "La Entrada",
+          "lonLat": [
+            -88.75,
+            14.99
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Pass toward the Ulúa"
+        },
+        {
+          "id": "copan-ruinas",
+          "name": "Copán",
+          "lonLat": [
+            -89.14,
+            14.84
+          ],
+          "pop": 27500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Great Classic Maya city, much faded"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "copan-hieroglyphic-stairway",
+          "name": "Hieroglyphic Stairway",
+          "kind": "built",
+          "lonLat": [
+            -89.14,
+            14.84
+          ],
+          "note": "Longest Maya inscription, over a thousand glyphs"
+        }
+      ]
+    },
+    {
+      "id": "la-mosquitia",
+      "name": "La Mosquitia",
+      "terrain": "jungle",
+      "capital": "puerto-lempira",
+      "towns": [
+        {
+          "id": "puerto-lempira",
+          "name": "Puerto Lempira",
+          "lonLat": [
+            -83.78,
+            15.26
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Pech and Tawahka fishing lagoons"
+        },
+        {
+          "id": "brus-laguna",
+          "name": "Brus Laguna",
+          "lonLat": [
+            -84.52,
+            15.77
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "rubber",
+              "richness": 2
+            }
+          ],
+          "note": "Lagoon coast"
+        },
+        {
+          "id": "ahuas",
+          "name": "Ahuas",
+          "lonLat": [
+            -84.35,
+            15.43
+          ],
+          "pop": 9200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Inland river villages"
+        },
+        {
+          "id": "wampusirpi",
+          "name": "Wampusirpi",
+          "lonLat": [
+            -84.55,
+            15
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Patuca river rainforest"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "rio-platano",
+          "name": "Río Plátano",
+          "kind": "natural",
+          "lonLat": [
+            -84.8,
+            15.55
+          ],
+          "note": "Vast rainforest of rivers and lagoons"
+        }
+      ]
+    },
+    {
+      "id": "lempira",
+      "name": "Lempira",
+      "terrain": "mountains",
+      "capital": "gracias-honduras",
+      "towns": [
+        {
+          "id": "comayagua",
+          "name": "Comayagua",
+          "lonLat": [
+            -87.64,
+            14.45
+          ],
+          "pop": 73400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lenca-Maya valley, the central corridor"
+        },
+        {
+          "id": "la-esperanza-honduras",
+          "name": "La Esperanza",
+          "lonLat": [
+            -88.17,
+            14.3
+          ],
+          "pop": 55100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lenca highland"
+        },
+        {
+          "id": "gracias-honduras",
+          "name": "Gracias",
+          "lonLat": [
+            -88.58,
+            14.58
+          ],
+          "pop": 45900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Cerquín's Lenca highlands"
+        },
+        {
+          "id": "siguatepeque",
+          "name": "Siguatepeque",
+          "lonLat": [
+            -87.83,
+            14.6
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Pine uplands"
+        },
+        {
+          "id": "marcala",
+          "name": "Marcala",
+          "lonLat": [
+            -88.04,
+            14.15
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "coffee",
+              "richness": 2
+            }
+          ],
+          "note": "Lenca mountains"
+        },
+        {
+          "id": "la-paz-honduras",
+          "name": "La Paz",
+          "lonLat": [
+            -87.68,
+            14.29
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Comayagua valley south"
+        },
+        {
+          "id": "erandique",
+          "name": "Erandique",
+          "lonLat": [
+            -88.43,
+            14.24
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Lempira's Cerquín strongholds"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cerro-celaque",
+          "name": "Celaque",
+          "kind": "natural",
+          "lonLat": [
+            -88.65,
+            14.55
+          ],
+          "note": "Cloud forest, source of many rivers"
+        }
+      ]
+    },
+    {
+      "id": "north-coast-honduras",
+      "name": "North Coast",
+      "terrain": "plains",
+      "capital": "san-pedro-sula",
+      "towns": [
+        {
+          "id": "san-pedro-sula",
+          "name": "San Pedro Sula",
+          "lonLat": [
+            -88.03,
+            15.5
+          ],
+          "pop": 91800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Ulúa valley, a rich cacao plain"
+        },
+        {
+          "id": "el-progreso-honduras",
+          "name": "El Progreso",
+          "lonLat": [
+            -87.8,
+            15.4
+          ],
+          "pop": 55100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Ulúa valley"
+        },
+        {
+          "id": "yoro",
+          "name": "Yoro",
+          "lonLat": [
+            -87.13,
+            15.14
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Highland trade route"
+        },
+        {
+          "id": "puerto-cortes-honduras",
+          "name": "Puerto Cortés",
+          "lonLat": [
+            -87.94,
+            15.85
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Naco-Ulúa Bay harbor"
+        },
+        {
+          "id": "tela",
+          "name": "Tela",
+          "lonLat": [
+            -87.46,
+            15.78
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cocoa",
+              "richness": 2
+            }
+          ],
+          "note": "Bay of Tela"
+        },
+        {
+          "id": "la-ceiba",
+          "name": "La Ceiba",
+          "lonLat": [
+            -86.8,
+            15.78
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Pico Bonito's coast"
+        },
+        {
+          "id": "roatan",
+          "name": "Roatán",
+          "lonLat": [
+            -86.53,
+            16.32
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Bay Islands, home of the Pech"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "olancho",
+      "name": "Olancho",
+      "terrain": "hills",
+      "capital": "juticalpa",
+      "towns": [
+        {
+          "id": "juticalpa",
+          "name": "Juticalpa",
+          "lonLat": [
+            -86.22,
+            14.66
+          ],
+          "pop": 55100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Olancho's plain"
+        },
+        {
+          "id": "catacamas",
+          "name": "Catacamas",
+          "lonLat": [
+            -85.89,
+            14.84
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Pech-Tawahka lands"
+        },
+        {
+          "id": "campamento-honduras",
+          "name": "Campamento",
+          "lonLat": [
+            -86.65,
+            14.99
+          ],
+          "pop": 18400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Gold-bearing mountains"
+        },
+        {
+          "id": "gualaco",
+          "name": "Gualaco",
+          "lonLat": [
+            -85.93,
+            14.53
+          ],
+          "pop": 18400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Mining valley"
+        },
+        {
+          "id": "dulce-nombre-de-culmi",
+          "name": "Dulce Nombre de Culmí",
+          "lonLat": [
+            -85.58,
+            15.07
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 2
+            }
+          ],
+          "note": "Pech forests"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "san-miguel",
+      "name": "San Miguel",
+      "terrain": "plains",
+      "capital": "san-miguel-el-salvador",
+      "towns": [
+        {
+          "id": "san-miguel-el-salvador",
+          "name": "San Miguel",
+          "lonLat": [
+            -88.18,
+            13.48
+          ],
+          "pop": 64200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Lenca and Pipil lowland"
+        },
+        {
+          "id": "usulutan",
+          "name": "Usulután",
+          "lonLat": [
+            -88.44,
+            13.35
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Lempa estuary, Lenca fishermen"
+        },
+        {
+          "id": "santa-rosa-de-lima",
+          "name": "Santa Rosa de Lima",
+          "lonLat": [
+            -87.89,
+            13.62
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Lenca hills"
+        },
+        {
+          "id": "san-francisco-gotera",
+          "name": "San Francisco Gotera",
+          "lonLat": [
+            -88.1,
+            13.7
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Morazán highlands"
+        },
+        {
+          "id": "la-union-el-salvador",
+          "name": "La Unión",
+          "lonLat": [
+            -87.84,
+            13.34
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Gulf of Fonseca port"
+        },
+        {
+          "id": "jiquilisco",
+          "name": "Jiquilisco",
+          "lonLat": [
+            -88.58,
+            13.32
+          ],
+          "pop": 18400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Mangrove bay"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tegucigalpa",
+      "name": "Tegucigalpa",
+      "terrain": "hills",
+      "capital": "tegucigalpa",
+      "towns": [
+        {
+          "id": "tegucigalpa",
+          "name": "Tegucigalpa",
+          "lonLat": [
+            -87.19,
+            14.07
+          ],
+          "pop": 64200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Lenca highlands, silver hills"
+        },
+        {
+          "id": "choluteca",
+          "name": "Choluteca",
+          "lonLat": [
+            -87.19,
+            13.3
+          ],
+          "pop": 55100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Chorotega-Lenca gulf plains"
+        },
+        {
+          "id": "danli",
+          "name": "Danlí",
+          "lonLat": [
+            -86.58,
+            14.03
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tobacco",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Valley of Jamastrán"
+        },
+        {
+          "id": "nacaome",
+          "name": "Nacaome",
+          "lonLat": [
+            -87.49,
+            13.52
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Pacific lowlands"
+        },
+        {
+          "id": "yuscaran",
+          "name": "Yuscarán",
+          "lonLat": [
+            -86.87,
+            13.94
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Mining mountains"
+        },
+        {
+          "id": "san-lorenzo-honduras",
+          "name": "San Lorenzo",
+          "lonLat": [
+            -87.45,
+            13.42
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Gulf of Fonseca"
+        },
+        {
+          "id": "amapala",
+          "name": "Amapala",
+          "lonLat": [
+            -87.69,
+            13.37
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Tigre Island in the gulf"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

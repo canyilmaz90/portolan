@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mezen",
+  "name": "Northern Forests",
+  "holder": null,
+  "capital": "mezen",
+  "counties": [
+    {
+      "id": "mezen",
+      "name": "Mezen",
+      "terrain": "forest",
+      "capital": "mezen",
+      "towns": [
+        {
+          "id": "mezen",
+          "name": "Mezen",
+          "lonLat": [
+            44.2,
+            65.85
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Pomors at the Mezen's mouth"
+        },
+        {
+          "id": "leshukonskoye",
+          "name": "Leshukonskoye",
+          "lonLat": [
+            45.76,
+            64.9
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kimzha",
+          "name": "Kimzha",
+          "lonLat": [
+            44.1,
+            65.55
+          ],
+          "pop": 3100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

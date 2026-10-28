@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "piombino",
+  "name": "Lordship of Piombino",
+  "holder": "piombino",
+  "capital": "piombino",
+  "counties": [
+    {
+      "id": "piombino",
+      "name": "Piombino",
+      "terrain": "plains",
+      "capital": "piombino",
+      "towns": [
+        {
+          "id": "piombino",
+          "name": "Piombino",
+          "lonLat": [
+            10.53,
+            42.93
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Island iron ore in the sea"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

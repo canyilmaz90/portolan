@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sikkim",
+  "name": "Sikkim",
+  "holder": null,
+  "capital": "gangtok",
+  "counties": [
+    {
+      "id": "sikkim",
+      "name": "Sikkim",
+      "terrain": "mountains",
+      "capital": "gangtok",
+      "towns": [
+        {
+          "id": "darjeeling",
+          "name": "Darjeeling",
+          "lonLat": [
+            88.26,
+            27.04
+          ],
+          "pop": 44000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 3
+            }
+          ],
+          "note": "Hill ridge below Kanchenjunga"
+        },
+        {
+          "id": "gangtok",
+          "name": "Gangtok",
+          "lonLat": [
+            88.61,
+            27.33
+          ],
+          "pop": 44000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Lepcha hill villages, cardamom country"
+        },
+        {
+          "id": "namchi",
+          "name": "Namchi",
+          "lonLat": [
+            88.36,
+            27.17
+          ],
+          "pop": 35200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Southern terraced hills"
+        },
+        {
+          "id": "yuksom",
+          "name": "Yuksom",
+          "lonLat": [
+            88.22,
+            27.37
+          ],
+          "pop": 26400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Remote western valley"
+        },
+        {
+          "id": "mangan",
+          "name": "Mangan",
+          "lonLat": [
+            88.53,
+            27.51
+          ],
+          "pop": 26400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "North Sikkim Lepcha reserve"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kanchenjunga",
+          "name": "Kanchenjunga",
+          "kind": "natural",
+          "lonLat": [
+            88.15,
+            27.7
+          ],
+          "note": "World's third highest mountain, sacred to the Lepcha"
+        }
+      ]
+    }
+  ]
+}

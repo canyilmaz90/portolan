@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kongo",
+  "name": "Kingdom of Kongo",
+  "color": "#a62d2d",
+  "capital": "zaire",
+  "playable": true,
+  "flag": {
+    "field": "#a62d2d",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f2e6c8"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f2c94c"
+    }
+  }
+}

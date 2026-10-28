@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "austrian-littoral",
+  "name": "Austrian Littoral",
+  "holder": "hre",
+  "capital": "rijeka",
+  "counties": [
+    {
+      "id": "pazin",
+      "name": "Pazin",
+      "terrain": "hills",
+      "capital": "pazin",
+      "towns": [
+        {
+          "id": "pazin",
+          "name": "Pazin",
+          "lonLat": [
+            13.93,
+            45.24
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rijeka",
+      "name": "Rijeka",
+      "terrain": "mountains",
+      "capital": "rijeka",
+      "towns": [
+        {
+          "id": "rijeka",
+          "name": "Rijeka",
+          "lonLat": [
+            14.44,
+            45.33
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tarsatica, Kvarner port"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

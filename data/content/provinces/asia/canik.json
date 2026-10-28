@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "canik",
+  "name": "Canik",
+  "holder": "ottomans",
+  "capital": "samsun",
+  "counties": [
+    {
+      "id": "ordu",
+      "name": "Ordu",
+      "terrain": "mountains",
+      "capital": "ordu",
+      "towns": [
+        {
+          "id": "ordu",
+          "name": "Ordu",
+          "lonLat": [
+            37.88,
+            40.98
+          ],
+          "pop": 15800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kotyora, among hazel groves"
+        },
+        {
+          "id": "unye",
+          "name": "Ünye",
+          "lonLat": [
+            37.29,
+            41.13
+          ],
+          "pop": 15800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Oinaion, a small harbor"
+        },
+        {
+          "id": "fatsa",
+          "name": "Fatsa",
+          "lonLat": [
+            37.5,
+            41.03
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "aybasti",
+          "name": "Aybastı",
+          "lonLat": [
+            37.8,
+            40.68
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "samsun",
+      "name": "Samsun",
+      "terrain": "hills",
+      "capital": "samsun",
+      "towns": [
+        {
+          "id": "samsun",
+          "name": "Samsun",
+          "lonLat": [
+            36.33,
+            41.29
+          ],
+          "pop": 23000,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Amisos, a harbor for the Pontic trade"
+        },
+        {
+          "id": "bafra",
+          "name": "Bafra",
+          "lonLat": [
+            35.91,
+            41.57
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kızılırmak delta fields"
+        },
+        {
+          "id": "carsamba",
+          "name": "Çarşamba",
+          "lonLat": [
+            36.73,
+            41.2
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "vezirkopru",
+          "name": "Vezirköprü",
+          "lonLat": [
+            35.46,
+            41.14
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "havza",
+          "name": "Havza",
+          "lonLat": [
+            35.66,
+            40.97
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hot springs"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bafra-delta",
+          "name": "Kızılırmak delta lakes",
+          "kind": "natural",
+          "lonLat": [
+            35.95,
+            41.64
+          ],
+          "note": "Marshes and lagoons that millions of birds winter in"
+        }
+      ]
+    }
+  ]
+}

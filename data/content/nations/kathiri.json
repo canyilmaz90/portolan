@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kathiri",
+  "name": "Kathiri Sultanate",
+  "color": "#b04a4a",
+  "capital": "seiyun",
+  "overlord": "tahirids",
+  "playable": false,
+  "flag": {
+    "field": "#b04a4a",
+    "parted": {
+      "kind": "fess",
+      "color": "#f4f1de"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f2c230"
+    }
+  }
+}

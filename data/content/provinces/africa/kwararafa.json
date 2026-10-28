@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kwararafa",
+  "name": "Kwararafa",
+  "holder": "kwararafa",
+  "capital": "wukari",
+  "counties": [
+    {
+      "id": "benue",
+      "name": "Benue",
+      "terrain": "plains",
+      "capital": "makurdi",
+      "towns": [
+        {
+          "id": "gboko",
+          "name": "Gboko",
+          "lonLat": [
+            9,
+            7.32
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "otukpo",
+          "name": "Otukpo",
+          "lonLat": [
+            8.13,
+            7.19
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "makurdi",
+          "name": "Makurdi",
+          "lonLat": [
+            8.54,
+            7.74
+          ],
+          "pop": 30900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Tiv and Idoma riverlands"
+        },
+        {
+          "id": "katsina-ala",
+          "name": "Katsina-Ala",
+          "lonLat": [
+            9.28,
+            7.17
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "taraba",
+      "name": "Taraba",
+      "terrain": "plateau",
+      "capital": "wukari",
+      "towns": [
+        {
+          "id": "wukari",
+          "name": "Wukari",
+          "lonLat": [
+            9.78,
+            7.85
+          ],
+          "pop": 41300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Jukun capital, heart of Kwararafa"
+        },
+        {
+          "id": "takum",
+          "name": "Takum",
+          "lonLat": [
+            9.99,
+            7.27
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jalingo",
+          "name": "Jalingo",
+          "lonLat": [
+            11.37,
+            8.89
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "bali",
+          "name": "Bali",
+          "lonLat": [
+            10.96,
+            7.84
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gembu",
+          "name": "Gembu",
+          "lonLat": [
+            11.25,
+            6.72
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mambilla Plateau"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chappal-waddi",
+          "name": "Chappal Waddi",
+          "kind": "natural",
+          "lonLat": [
+            11.7,
+            7
+          ],
+          "note": "Highest peak in Nigeria"
+        }
+      ]
+    }
+  ]
+}

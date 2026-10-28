@@ -1,0 +1,623 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "novgorod",
+  "name": "Novgorod Land",
+  "holder": "muscovy",
+  "capital": "veliky-novgorod",
+  "counties": [
+    {
+      "id": "bezhetsk",
+      "name": "Bezhetsk",
+      "terrain": "plains",
+      "capital": "bezhetsk",
+      "towns": [
+        {
+          "id": "bezhetsk",
+          "name": "Bezhetsk",
+          "lonLat": [
+            36.7,
+            57.78
+          ],
+          "pop": 21600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bezhetsky Verkh flax land"
+        },
+        {
+          "id": "kalyazin",
+          "name": "Kalyazin",
+          "lonLat": [
+            37.85,
+            57.24
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "vesyegonsk",
+          "name": "Vesyegonsk",
+          "lonLat": [
+            37.28,
+            58.66
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "borovichi",
+      "name": "Borovichi",
+      "terrain": "hills",
+      "capital": "borovichi",
+      "towns": [
+        {
+          "id": "borovichi",
+          "name": "Borovichi",
+          "lonLat": [
+            34.07,
+            58.39
+          ],
+          "pop": 21600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Msta rapids; clay and stone"
+        },
+        {
+          "id": "okulovka",
+          "name": "Okulovka",
+          "lonLat": [
+            33.3,
+            58.39
+          ],
+          "pop": 9600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "staraya-russa",
+      "name": "Staraya Russa",
+      "terrain": "plains",
+      "capital": "staraya-russa",
+      "towns": [
+        {
+          "id": "staraya-russa",
+          "name": "Staraya Russa",
+          "lonLat": [
+            31.36,
+            57.99
+          ],
+          "pop": 57500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Rusa, Novgorod's salt town"
+        },
+        {
+          "id": "velikiye-luki",
+          "name": "Velikiye Luki",
+          "lonLat": [
+            30.52,
+            56.34
+          ],
+          "pop": 26400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lovat river bends; Smolensk-Novgorod trade"
+        },
+        {
+          "id": "kholm",
+          "name": "Kholm",
+          "lonLat": [
+            31.19,
+            57.15
+          ],
+          "pop": 16800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Lovat river, flax land"
+        },
+        {
+          "id": "soltsy",
+          "name": "Soltsy",
+          "lonLat": [
+            30.31,
+            58.135
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dno",
+          "name": "Dno",
+          "lonLat": [
+            29.97,
+            57.83
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "torzhok",
+      "name": "Torzhok",
+      "terrain": "plains",
+      "capital": "rzhev",
+      "towns": [
+        {
+          "id": "torzhok",
+          "name": "Torzhok",
+          "lonLat": [
+            34.96,
+            57.04
+          ],
+          "pop": 24000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Novgorod's grain gateway"
+        },
+        {
+          "id": "rzhev",
+          "name": "Rzhev",
+          "lonLat": [
+            34.33,
+            56.26
+          ],
+          "pop": 19200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Volga's upper reaches"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "valdai",
+      "name": "Valdai",
+      "terrain": "hills",
+      "capital": "valdai",
+      "towns": [
+        {
+          "id": "valdai",
+          "name": "Valdai",
+          "lonLat": [
+            33.25,
+            57.98
+          ],
+          "pop": 24000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Valdai Hills, Lake Valdai"
+        },
+        {
+          "id": "demyansk",
+          "name": "Demyansk",
+          "lonLat": [
+            32.42,
+            57.65
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Demyansk on the Lovat's upper reach"
+        },
+        {
+          "id": "kresttsy",
+          "name": "Kresttsy",
+          "lonLat": [
+            32.5,
+            58.25
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Msta basin farms"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "veliky-novgorod",
+      "name": "Veliky Novgorod",
+      "terrain": "plains",
+      "capital": "veliky-novgorod",
+      "towns": [
+        {
+          "id": "veliky-novgorod",
+          "name": "Veliky Novgorod",
+          "lonLat": [
+            31.27,
+            58.52
+          ],
+          "pop": 143700,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Holmgard, the city on the Volkhov; furs and amber from the north"
+        },
+        {
+          "id": "shimsk",
+          "name": "Shimsk",
+          "lonLat": [
+            30.75,
+            58.22
+          ],
+          "pop": 16800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Shelon river farms"
+        },
+        {
+          "id": "gorodishche",
+          "name": "Rurikovo Gorodishche",
+          "lonLat": [
+            31.26,
+            58.49
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Rurik's old fort south of Novgorod"
+        },
+        {
+          "id": "chudovo",
+          "name": "Chudovo",
+          "lonLat": [
+            31.68,
+            59.12
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "staraya-russa-lake",
+          "name": "Lake Ilmen shore",
+          "lonLat": [
+            31,
+            58.19
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Ilmen lake fishers"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-ilmen",
+          "name": "Lake Ilmen",
+          "kind": "natural",
+          "lonLat": [
+            31.3,
+            58.3
+          ],
+          "note": "The great lake that Novgorod commands"
+        }
+      ]
+    },
+    {
+      "id": "vyshny-volochyok",
+      "name": "Vyshny Volochyok",
+      "terrain": "plains",
+      "capital": "vyshny-volochyok",
+      "towns": [
+        {
+          "id": "vyshny-volochyok",
+          "name": "Vyshny Volochyok",
+          "lonLat": [
+            34.57,
+            57.58
+          ],
+          "pop": 19200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Portage between the Tvertsa and Msta"
+        },
+        {
+          "id": "ostashkov",
+          "name": "Ostashkov",
+          "lonLat": [
+            33.1,
+            57.15
+          ],
+          "pop": 16800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Seliger"
+        },
+        {
+          "id": "bologoye",
+          "name": "Bologoye",
+          "lonLat": [
+            34.05,
+            57.88
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "udomlya",
+          "name": "Udomlya",
+          "lonLat": [
+            35,
+            57.88
+          ],
+          "pop": 8600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "volga-source",
+          "name": "Volgoverkhovye",
+          "lonLat": [
+            32.47,
+            57.25
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Where the Volga rises"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-seliger",
+          "name": "Lake Seliger",
+          "kind": "natural",
+          "lonLat": [
+            33.1,
+            57.2
+          ],
+          "note": "Large lake of the Valdai Hills"
+        }
+      ]
+    }
+  ]
+}

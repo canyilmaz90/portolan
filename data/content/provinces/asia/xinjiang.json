@@ -1,0 +1,859 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "xinjiang",
+  "name": "Xinjiang",
+  "holder": "moghulistan",
+  "capital": "hotan",
+  "counties": [
+    {
+      "id": "aksu",
+      "name": "Aksu",
+      "terrain": "desert",
+      "capital": "aksu",
+      "towns": [
+        {
+          "id": "aksu",
+          "name": "Aksu",
+          "lonLat": [
+            80.26,
+            41.17
+          ],
+          "pop": 80700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis on the Silk Road, Kara-Khanid realm"
+        },
+        {
+          "id": "baicheng",
+          "name": "Baicheng",
+          "lonLat": [
+            81.87,
+            41.8
+          ],
+          "pop": 70600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bay oasis near the Kizil caves"
+        },
+        {
+          "id": "wensu",
+          "name": "Wensu",
+          "lonLat": [
+            80.24,
+            41.27
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Oasis under the Tianshan"
+        },
+        {
+          "id": "shaya",
+          "name": "Shaya",
+          "lonLat": [
+            82.78,
+            41.22
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Tarim river plain"
+        },
+        {
+          "id": "awat",
+          "name": "Awat",
+          "lonLat": [
+            80.38,
+            40.64
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Tarim river oases"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kizil-caves",
+          "name": "Kizil Caves",
+          "kind": "built",
+          "lonLat": [
+            82.5,
+            41.78
+          ],
+          "note": "Buddhist grottoes with Kuchean murals"
+        },
+        {
+          "id": "tomur-peak",
+          "name": "Tomur Peak",
+          "kind": "natural",
+          "lonLat": [
+            80.12,
+            42.02
+          ],
+          "note": "Highest peak of the Tianshan"
+        }
+      ]
+    },
+    {
+      "id": "hotan",
+      "name": "Hotan",
+      "terrain": "desert",
+      "capital": "hotan",
+      "towns": [
+        {
+          "id": "hotan",
+          "name": "Hotan",
+          "lonLat": [
+            79.92,
+            37.11
+          ],
+          "pop": 141200,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 5
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Khotan, Buddhist kingdom and the world's jade source"
+        },
+        {
+          "id": "keriya",
+          "name": "Keriya",
+          "lonLat": [
+            81.67,
+            36.86
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis on the southern Silk Road"
+        },
+        {
+          "id": "moyu",
+          "name": "Moyu",
+          "lonLat": [
+            79.73,
+            37.27
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Yurungkash fields"
+        },
+        {
+          "id": "yecheng",
+          "name": "Yecheng",
+          "lonLat": [
+            77.42,
+            37.88
+          ],
+          "pop": 60500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Karghalik, gateway to Kashmir and Ladakh"
+        },
+        {
+          "id": "qira",
+          "name": "Qira",
+          "lonLat": [
+            80.8,
+            37
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Southern Silk Road oasis"
+        },
+        {
+          "id": "niya",
+          "name": "Niya",
+          "lonLat": [
+            82.7,
+            37.07
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Desert oasis"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "rawak-stupa",
+          "name": "Rawak Stupa",
+          "kind": "built",
+          "lonLat": [
+            80.17,
+            37.7
+          ],
+          "note": "Buddhist stupa in the Taklamakan"
+        }
+      ]
+    },
+    {
+      "id": "ili",
+      "name": "Ili",
+      "terrain": "plains",
+      "capital": "yining",
+      "towns": [
+        {
+          "id": "yining",
+          "name": "Yining",
+          "lonLat": [
+            81.32,
+            43.91
+          ],
+          "pop": 36300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ghulja, Karluk meadows of the Ili"
+        },
+        {
+          "id": "huocheng",
+          "name": "Huocheng",
+          "lonLat": [
+            80.87,
+            44.06
+          ],
+          "pop": 30300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Almalik, Karluk Khaganate city"
+        },
+        {
+          "id": "tekes",
+          "name": "Tekes",
+          "lonLat": [
+            81.84,
+            43.22
+          ],
+          "pop": 20200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tekes river pastures"
+        },
+        {
+          "id": "nilka",
+          "name": "Nilka",
+          "lonLat": [
+            82.5,
+            43.8
+          ],
+          "pop": 20200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ili valley farmland"
+        },
+        {
+          "id": "bole",
+          "name": "Bole",
+          "lonLat": [
+            82.07,
+            44.9
+          ],
+          "pop": 20200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Bortala valley, Sayram Lake basin"
+        },
+        {
+          "id": "zhaosu",
+          "name": "Zhaosu",
+          "lonLat": [
+            81.13,
+            43.15
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Heavenly horse pastures"
+        },
+        {
+          "id": "gongliu",
+          "name": "Gongliu",
+          "lonLat": [
+            82.24,
+            43.48
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Ili tributary"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kashgar",
+      "name": "Kashgar",
+      "terrain": "desert",
+      "capital": "kashgar",
+      "towns": [
+        {
+          "id": "kashgar",
+          "name": "Kashgar",
+          "lonLat": [
+            75.99,
+            39.47
+          ],
+          "pop": 181500,
+          "slots": 9,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Kara-Khanid capital and Silk Road hub"
+        },
+        {
+          "id": "yarkand",
+          "name": "Yarkand",
+          "lonLat": [
+            77.24,
+            38.41
+          ],
+          "pop": 121000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Great oasis city of the Tarim"
+        },
+        {
+          "id": "yengisar",
+          "name": "Yengisar",
+          "lonLat": [
+            76.17,
+            38.93
+          ],
+          "pop": 40300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis on the southern route"
+        },
+        {
+          "id": "artux",
+          "name": "Artux",
+          "lonLat": [
+            76.17,
+            39.72
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Kizilsu foothill steppe"
+        },
+        {
+          "id": "tashkurgan",
+          "name": "Tashkurgan",
+          "lonLat": [
+            75.23,
+            37.77
+          ],
+          "pop": 8100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Sarikol, Pamir stone fortress"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "k2",
+          "name": "K2",
+          "kind": "natural",
+          "lonLat": [
+            76.51,
+            35.88
+          ],
+          "note": "World's second highest mountain, never climbed in 1000 AD"
+        },
+        {
+          "id": "muztagh-ata",
+          "name": "Muztagh Ata",
+          "kind": "natural",
+          "lonLat": [
+            75.11,
+            38.28
+          ],
+          "note": "Father of the ice mountains, Pamir giant"
+        },
+        {
+          "id": "tashkurgan-fort",
+          "name": "Tashkurgan Fort",
+          "kind": "built",
+          "lonLat": [
+            75.23,
+            37.77
+          ],
+          "note": "Stone fortress of the old Sarikol kingdom"
+        }
+      ]
+    },
+    {
+      "id": "korla",
+      "name": "Korla",
+      "terrain": "desert",
+      "capital": "korla",
+      "towns": [
+        {
+          "id": "kucha",
+          "name": "Kucha",
+          "lonLat": [
+            82.96,
+            41.72
+          ],
+          "pop": 100900,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Buddhist Tocharian oasis, Kuci"
+        },
+        {
+          "id": "yanqi",
+          "name": "Yanqi",
+          "lonLat": [
+            86.57,
+            42.06
+          ],
+          "pop": 50400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 1
+            }
+          ],
+          "note": "Karasahr, Agni kingdom around Bosten Lake"
+        },
+        {
+          "id": "korla",
+          "name": "Korla",
+          "lonLat": [
+            86.15,
+            41.76
+          ],
+          "pop": 30300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Kroran-Yanqi oasis"
+        },
+        {
+          "id": "luntai",
+          "name": "Luntai",
+          "lonLat": [
+            84.26,
+            41.78
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Bugur oasis"
+        },
+        {
+          "id": "qiemo",
+          "name": "Qiemo",
+          "lonLat": [
+            85.53,
+            38.14
+          ],
+          "pop": 20200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cherchen, southern Silk Road"
+        },
+        {
+          "id": "ruoqiang",
+          "name": "Ruoqiang",
+          "lonLat": [
+            88.17,
+            39.02
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Miran, Charkhlik, gateway to Lop Nur"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "loulan-ruins",
+          "name": "Loulan Ruins",
+          "kind": "built",
+          "lonLat": [
+            89.385,
+            40.47
+          ],
+          "note": "Silk Road kingdom on the Lop Nur, long since dried"
+        }
+      ]
+    },
+    {
+      "id": "turpan",
+      "name": "Turpan",
+      "terrain": "desert",
+      "capital": "turpan",
+      "towns": [
+        {
+          "id": "turpan",
+          "name": "Turpan",
+          "lonLat": [
+            89.19,
+            42.95
+          ],
+          "pop": 121000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 5
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Qocho, Uyghur Kingdom's winter capital"
+        },
+        {
+          "id": "shanshan",
+          "name": "Shanshan",
+          "lonLat": [
+            90.2,
+            42.87
+          ],
+          "pop": 50400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Pichan, oasis on the northern road"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gaochang-ruins",
+          "name": "Gaochang Ruins",
+          "kind": "built",
+          "lonLat": [
+            89.53,
+            42.85
+          ],
+          "note": "Capital of the Uyghur Kingdom of Qocho"
+        },
+        {
+          "id": "jiaohe-ruins",
+          "name": "Jiaohe Ruins",
+          "kind": "built",
+          "lonLat": [
+            89.1,
+            42.935
+          ],
+          "note": "Ancient city on an island between two river gorges"
+        },
+        {
+          "id": "flaming-mountains",
+          "name": "Flaming Mountains",
+          "kind": "natural",
+          "lonLat": [
+            89.53,
+            42.88
+          ],
+          "note": "Red sandstone ridge in the Turpan basin"
+        }
+      ]
+    }
+  ]
+}

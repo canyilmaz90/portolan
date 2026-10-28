@@ -1,0 +1,27 @@
+[
+  {
+    "name": "NE2_HR_LC_SR",
+    "url": "https://naciscdn.org/naturalearth/10m/raster/NE2_HR_LC_SR.zip",
+    "sha256": "f2d35ced308b09b55677471a78a48c431be9c06d77eedfa80e81c2942348bf88",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "SR_HR",
+    "url": "https://naciscdn.org/naturalearth/10m/raster/SR_HR.zip",
+    "sha256": "b2619fff2fc73c17152983c066adfaa25c4b626916b822bad2fae8bcd9be41a5",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ETOPO_2022_v1_60s_N90W180_surface",
+    "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif",
+    "sha256": "9d27d4b8ea8e76977e2988bca667d7c8fa68b927355feffcddd6b4875a7fd08e",
+    "license": "Public domain (NOAA NCEI, ETOPO 2022)"
+  },
+  {
+    "name": "LC100_discrete_2019",
+    "url": "https://zenodo.org/api/records/3939050/files/PROBAV_LC100_global_v3.0.1_2019-nrt_Discrete-Classification-map_EPSG-4326.tif/content",
+    "file": "LC100_discrete_2019.tif",
+    "sha256": "b2203d6dd8b6918e27cd1413e7dfec4a9e4ce03dbf50f209d7f04c550c23cf53",
+    "license": "CC BY 4.0 (Copernicus Global Land Service, Buchhorn et al. 2020, doi:10.5281/zenodo.3939050)"
+  }
+]

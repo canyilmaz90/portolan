@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ural",
+  "name": "Ural",
+  "holder": null,
+  "capital": "yekaterinburg",
+  "counties": [
+    {
+      "id": "serov",
+      "name": "Serov",
+      "terrain": "mountains",
+      "capital": "serov",
+      "towns": [
+        {
+          "id": "serov",
+          "name": "Serov",
+          "lonLat": [
+            60.53,
+            59.6
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Sosva river hunters"
+        },
+        {
+          "id": "verkhoturye",
+          "name": "Verkhoturye",
+          "lonLat": [
+            60.53,
+            58.86
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Mansi gateway pass across the Urals"
+        },
+        {
+          "id": "kushva",
+          "name": "Kushva",
+          "lonLat": [
+            59.77,
+            58.28
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Blagodat iron mountain"
+        },
+        {
+          "id": "ivdel",
+          "name": "Ivdel",
+          "lonLat": [
+            60.45,
+            60.7
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Northern Mansi forests"
+        },
+        {
+          "id": "severouralsk",
+          "name": "Severouralsk",
+          "lonLat": [
+            59.97,
+            60.15
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "bauxite",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Bauxite hills, unknown yet"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yekaterinburg",
+      "name": "Yekaterinburg",
+      "terrain": "hills",
+      "capital": "yekaterinburg",
+      "towns": [
+        {
+          "id": "yekaterinburg",
+          "name": "Yekaterinburg",
+          "lonLat": [
+            60.6,
+            56.84
+          ],
+          "pop": 8100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Iset valley, Urals' eastern slope"
+        },
+        {
+          "id": "nizhny-tagil",
+          "name": "Nizhny Tagil",
+          "lonLat": [
+            59.97,
+            57.92
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Ural iron and copper ores"
+        },
+        {
+          "id": "kamensk-uralsky",
+          "name": "Kamensk-Uralsky",
+          "lonLat": [
+            61.92,
+            56.42
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Iset rapids"
+        },
+        {
+          "id": "pervouralsk",
+          "name": "Pervouralsk",
+          "lonLat": [
+            59.97,
+            56.9
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Chusovaya slopes"
+        },
+        {
+          "id": "polevskoy",
+          "name": "Polevskoy",
+          "lonLat": [
+            60.2,
+            56.43
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Copper mines of the southern Urals"
+        },
+        {
+          "id": "beryozovsky",
+          "name": "Beryozovsky",
+          "lonLat": [
+            60.8,
+            56.9
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Gold-bearing quartz veins"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

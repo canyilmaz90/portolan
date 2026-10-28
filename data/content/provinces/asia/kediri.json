@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kediri",
+  "name": "Kediri",
+  "holder": "majapahit",
+  "capital": "kediri",
+  "counties": [
+    {
+      "id": "kediri",
+      "name": "Kediri",
+      "terrain": "plains",
+      "capital": "kediri",
+      "towns": [
+        {
+          "id": "kediri",
+          "name": "Kediri",
+          "lonLat": [
+            112.02,
+            -7.82
+          ],
+          "pop": 169700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Heart of the Kediri kingdom"
+        },
+        {
+          "id": "blitar",
+          "name": "Blitar",
+          "lonLat": [
+            112.17,
+            -8.1
+          ],
+          "pop": 101800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Brantas valley below Kelud"
+        },
+        {
+          "id": "tulungagung",
+          "name": "Tulungagung",
+          "lonLat": [
+            111.9,
+            -8.07
+          ],
+          "pop": 84900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Marble and rice"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "madiun",
+      "name": "Madiun",
+      "terrain": "plains",
+      "capital": "madiun",
+      "towns": [
+        {
+          "id": "madiun",
+          "name": "Madiun",
+          "lonLat": [
+            111.52,
+            -7.63
+          ],
+          "pop": 101800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Plain of the upper Solo and Brantas rivers"
+        },
+        {
+          "id": "ponorogo",
+          "name": "Ponorogo",
+          "lonLat": [
+            111.46,
+            -7.87
+          ],
+          "pop": 84900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hills west of Madiun"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

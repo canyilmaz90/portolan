@@ -1,0 +1,250 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "magdeburg",
+  "name": "Magdeburg and Anhalt",
+  "holder": "hre",
+  "capital": "quedlinburg",
+  "counties": [
+    {
+      "id": "burg",
+      "name": "Burg",
+      "terrain": "plains",
+      "capital": "burg-seat",
+      "towns": [
+        {
+          "id": "burg-seat",
+          "name": "Burg",
+          "lonLat": [
+            11.98,
+            52.2
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dessau",
+      "name": "Dessau",
+      "terrain": "plains",
+      "capital": "dessau",
+      "towns": [
+        {
+          "id": "dessau",
+          "name": "Dessau",
+          "lonLat": [
+            12.24,
+            51.84
+          ],
+          "pop": 20700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "halberstadt",
+      "name": "Halberstadt",
+      "terrain": "plains",
+      "capital": "quedlinburg",
+      "towns": [
+        {
+          "id": "quedlinburg",
+          "name": "Quedlinburg",
+          "lonLat": [
+            11.15,
+            51.79
+          ],
+          "pop": 90500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Royal abbey and palace"
+        },
+        {
+          "id": "halberstadt",
+          "name": "Halberstadt",
+          "lonLat": [
+            11.05,
+            51.9
+          ],
+          "pop": 77800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Bishopric"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "halle",
+      "name": "Halle",
+      "terrain": "plains",
+      "capital": "halle",
+      "towns": [
+        {
+          "id": "merseburg",
+          "name": "Merseburg",
+          "lonLat": [
+            11.99,
+            51.36
+          ],
+          "pop": 90500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Imperial palace and bishopric"
+        },
+        {
+          "id": "halle",
+          "name": "Halle",
+          "lonLat": [
+            11.97,
+            51.48
+          ],
+          "pop": 77800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Salt springs"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "magdeburg",
+      "name": "Magdeburg",
+      "terrain": "plains",
+      "capital": "magdeburg",
+      "towns": [
+        {
+          "id": "magdeburg",
+          "name": "Magdeburg",
+          "lonLat": [
+            11.63,
+            52.12
+          ],
+          "pop": 29300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Otto's archbishopric on the Elbe"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mansfeld",
+      "name": "Mansfeld",
+      "terrain": "plains",
+      "capital": "eisleben",
+      "towns": [
+        {
+          "id": "eisleben",
+          "name": "Eisleben",
+          "lonLat": [
+            11.55,
+            51.53
+          ],
+          "pop": 25900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "silver",
+              "richness": 3
+            }
+          ],
+          "note": "Mansfeld copper"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "salzland",
+      "name": "Salzland",
+      "terrain": "plains",
+      "capital": "bernburg",
+      "towns": [
+        {
+          "id": "bernburg",
+          "name": "Bernburg",
+          "lonLat": [
+            11.74,
+            51.8
+          ],
+          "pop": 25900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bhagalpur-prov",
+  "name": "Bhagalpur",
+  "holder": "bengal",
+  "capital": "dumka",
+  "counties": [
+    {
+      "id": "bhagalpur",
+      "name": "Bhagalpur",
+      "terrain": "plains",
+      "capital": "bhagalpur",
+      "towns": [
+        {
+          "id": "bhagalpur",
+          "name": "Bhagalpur",
+          "lonLat": [
+            87,
+            25.24
+          ],
+          "pop": 352000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Champa, ancient Anga capital and silk center"
+        },
+        {
+          "id": "vikramashila",
+          "name": "Vikramashila",
+          "lonLat": [
+            87.29,
+            25.33
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Pala monastic university on the Ganges"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "vikramashila-ruins",
+          "name": "Vikramashila Ruins",
+          "kind": "built",
+          "lonLat": [
+            87.29,
+            25.33
+          ],
+          "note": "Monastic university founded by Dharmapala"
+        }
+      ]
+    },
+    {
+      "id": "kosi",
+      "name": "Kosi",
+      "terrain": "plains",
+      "capital": "saharsa",
+      "towns": [
+        {
+          "id": "saharsa",
+          "name": "Saharsa",
+          "lonLat": [
+            86.6,
+            25.88
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kosi river country"
+        },
+        {
+          "id": "khagaria",
+          "name": "Khagaria",
+          "lonLat": [
+            86.47,
+            25.5
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ganges and Kosi lowlands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "munger",
+      "name": "Munger",
+      "terrain": "plains",
+      "capital": "munger",
+      "towns": [
+        {
+          "id": "munger",
+          "name": "Munger",
+          "lonLat": [
+            86.47,
+            25.38
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Mudgagiri, Pala river fortress"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "purnia",
+      "name": "Purnia",
+      "terrain": "plains",
+      "capital": "purnia",
+      "towns": [
+        {
+          "id": "purnia",
+          "name": "Purnia",
+          "lonLat": [
+            87.47,
+            25.78
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Kosi floodplain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "santhal-pargana",
+      "name": "Santhal Pargana",
+      "terrain": "hills",
+      "capital": "dumka",
+      "towns": [
+        {
+          "id": "deoghar",
+          "name": "Deoghar",
+          "lonLat": [
+            86.7,
+            24.49
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Baidyanath, one of Shiva's twelve shrines"
+        },
+        {
+          "id": "rajmahal",
+          "name": "Rajmahal",
+          "lonLat": [
+            87.835,
+            25.045
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Rajmahal hills above the Ganges bend"
+        },
+        {
+          "id": "dumka",
+          "name": "Dumka",
+          "lonLat": [
+            87.25,
+            24.27
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Santhal highlands"
+        },
+        {
+          "id": "sahibganj",
+          "name": "Sahibganj",
+          "lonLat": [
+            87.64,
+            25.24
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ganges riverbank"
+        },
+        {
+          "id": "godda",
+          "name": "Godda",
+          "lonLat": [
+            87.21,
+            24.83
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Upland plain with coal below"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "baidyanath-temple",
+          "name": "Baidyanath Temple",
+          "kind": "built",
+          "lonLat": [
+            86.7,
+            24.49
+          ],
+          "note": "Jyotirlinga, a pilgrimage since ancient times"
+        }
+      ]
+    }
+  ]
+}

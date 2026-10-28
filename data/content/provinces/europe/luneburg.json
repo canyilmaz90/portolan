@@ -1,0 +1,204 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "luneburg",
+  "name": "Principality of Lüneburg",
+  "holder": "hre",
+  "capital": "luneburg",
+  "counties": [
+    {
+      "id": "celle",
+      "name": "Celle",
+      "terrain": "plains",
+      "capital": "celle",
+      "towns": [
+        {
+          "id": "celle",
+          "name": "Celle",
+          "lonLat": [
+            10.08,
+            52.62
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Aller"
+        },
+        {
+          "id": "celle-heath",
+          "name": "Celle Heath",
+          "lonLat": [
+            10,
+            52.85
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Lüneburg Heath"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gifhorn",
+      "name": "Gifhorn",
+      "terrain": "plains",
+      "capital": "gifhorn-seat",
+      "towns": [
+        {
+          "id": "gifhorn-seat",
+          "name": "Gifhorn",
+          "lonLat": [
+            10.63,
+            52.57
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "heidekreis",
+      "name": "Heidekreis",
+      "terrain": "plains",
+      "capital": "heidekreis-seat",
+      "towns": [
+        {
+          "id": "heidekreis-seat",
+          "name": "Heidekreis",
+          "lonLat": [
+            9.88,
+            53.04
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "luneburg",
+      "name": "Lüneburg",
+      "terrain": "plains",
+      "capital": "luneburg",
+      "towns": [
+        {
+          "id": "bardowick",
+          "name": "Bardowick",
+          "lonLat": [
+            10.3,
+            53.29
+          ],
+          "pop": 75100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Lüneburg trading town"
+        },
+        {
+          "id": "luneburg",
+          "name": "Lüneburg",
+          "lonLat": [
+            10.41,
+            53.25
+          ],
+          "pop": 47000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Salt works of the Billung dukes"
+        },
+        {
+          "id": "winsen",
+          "name": "Winsen",
+          "lonLat": [
+            10.21,
+            53.36
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Luhe marshes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "uelzen",
+      "name": "Uelzen",
+      "terrain": "plains",
+      "capital": "uelzen",
+      "towns": [
+        {
+          "id": "uelzen",
+          "name": "Uelzen",
+          "lonLat": [
+            10.56,
+            52.96
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ilmenau"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

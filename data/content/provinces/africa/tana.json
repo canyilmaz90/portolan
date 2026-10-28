@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tana",
+  "name": "Tana River",
+  "holder": null,
+  "capital": "tana-delta",
+  "counties": [
+    {
+      "id": "tana-river",
+      "name": "Tana River",
+      "terrain": "plains",
+      "capital": "tana-delta",
+      "towns": [
+        {
+          "id": "tana-delta",
+          "name": "Tana Delta",
+          "lonLat": [
+            40.2,
+            -2.4
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Pokomo farms and Orma herds on the Tana"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

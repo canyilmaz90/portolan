@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ise",
+  "name": "Ise",
+  "holder": "kitabatake",
+  "capital": "tsu",
+  "counties": [
+    {
+      "id": "iga",
+      "name": "Iga",
+      "terrain": "plains",
+      "capital": "iga-seat",
+      "towns": [
+        {
+          "id": "iga-seat",
+          "name": "Iga",
+          "lonLat": [
+            136.17,
+            34.75
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ise",
+      "name": "Ise",
+      "terrain": "mountains",
+      "capital": "tsu",
+      "towns": [
+        {
+          "id": "tsu",
+          "name": "Tsu",
+          "lonLat": [
+            136.51,
+            34.72
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shima",
+      "name": "Shima",
+      "terrain": "mountains",
+      "capital": "ise",
+      "towns": [
+        {
+          "id": "ise",
+          "name": "Ise",
+          "lonLat": [
+            136.72,
+            34.46
+          ],
+          "pop": 130600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Ise Grand Shrine, shrine of the Sun Goddess"
+        },
+        {
+          "id": "shingu",
+          "name": "Shingu",
+          "lonLat": [
+            135.99,
+            33.73
+          ],
+          "pop": 52200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kumano Hayatama"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ise-jingu",
+          "name": "Ise Grand Shrine",
+          "kind": "built",
+          "lonLat": [
+            136.72,
+            34.46
+          ],
+          "note": "Japan's most sacred Shinto shrine, rebuilt every 20 years"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sorath",
+  "name": "Sorath",
+  "holder": "gujarat",
+  "capital": "somnath",
+  "counties": [
+    {
+      "id": "bhavnagar",
+      "name": "Bhavnagar",
+      "terrain": "plains",
+      "capital": "bhavnagar-seat",
+      "towns": [
+        {
+          "id": "bhavnagar-seat",
+          "name": "Bhavnagar",
+          "lonLat": [
+            71.56,
+            21.49
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jamnagar",
+      "name": "Jamnagar",
+      "terrain": "desert",
+      "capital": "dwarka",
+      "towns": [
+        {
+          "id": "dwarka",
+          "name": "Dwarka",
+          "lonLat": [
+            69.02,
+            22.24
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Krishna's sacred island city"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "junagadh",
+      "name": "Junagadh",
+      "terrain": "plains",
+      "capital": "somnath",
+      "towns": [
+        {
+          "id": "somnath",
+          "name": "Somnath",
+          "lonLat": [
+            70.405,
+            20.9
+          ],
+          "pop": 352000,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Prabhas Patan, Shiva's richest temple and a busy harbor"
+        },
+        {
+          "id": "junagadh",
+          "name": "Junagadh",
+          "lonLat": [
+            70.46,
+            21.52
+          ],
+          "pop": 246400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Girinagar at the foot of Girnar, Chudasama seat"
+        },
+        {
+          "id": "porbandar",
+          "name": "Porbandar",
+          "lonLat": [
+            69.6,
+            21.64
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Sudamapuri harbor"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "somnath-temple",
+          "name": "Somnath Temple",
+          "kind": "built",
+          "lonLat": [
+            70.405,
+            20.9
+          ],
+          "note": "Shiva temple of immense wealth, sacked by Mahmud in 1025"
+        },
+        {
+          "id": "gir-forest",
+          "name": "Gir Forest",
+          "kind": "natural",
+          "lonLat": [
+            70.8,
+            21.13
+          ],
+          "note": "Last home of the Asiatic lion"
+        }
+      ]
+    },
+    {
+      "id": "rajkot",
+      "name": "Rajkot",
+      "terrain": "plains",
+      "capital": "rajkot",
+      "towns": [
+        {
+          "id": "rajkot",
+          "name": "Rajkot",
+          "lonLat": [
+            70.8,
+            22.3
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Interior plateau of Kathiawar"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "surendranagar",
+      "name": "Surendranagar",
+      "terrain": "plains",
+      "capital": "surendranagar-seat",
+      "towns": [
+        {
+          "id": "surendranagar-seat",
+          "name": "Surendranagar",
+          "lonLat": [
+            71.6,
+            22.7
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

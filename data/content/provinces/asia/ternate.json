@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ternate",
+  "name": "Ternate",
+  "holder": "ternate",
+  "capital": "ternate",
+  "counties": [
+    {
+      "id": "sula",
+      "name": "Sula",
+      "terrain": "jungle",
+      "capital": "sanana",
+      "towns": [
+        {
+          "id": "sanana",
+          "name": "Sanana",
+          "lonLat": [
+            125.97,
+            -2.06
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Sula Islands"
+        },
+        {
+          "id": "mangole",
+          "name": "Falabisahaya",
+          "lonLat": [
+            125.88,
+            -1.88
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Mangole"
+        },
+        {
+          "id": "bobong",
+          "name": "Bobong",
+          "lonLat": [
+            124.47,
+            -1.85
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Taliabu"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ternate",
+      "name": "Ternate",
+      "terrain": "jungle",
+      "capital": "ternate",
+      "towns": [
+        {
+          "id": "ternate",
+          "name": "Ternate",
+          "lonLat": [
+            127.37,
+            0.79
+          ],
+          "pop": 20400,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Gapi, the clove island of Maluku Kie Raha"
+        },
+        {
+          "id": "jailolo",
+          "name": "Jailolo",
+          "lonLat": [
+            127.48,
+            1.07
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Djailolo, claimant to the Moluccas"
+        },
+        {
+          "id": "tobelo",
+          "name": "Tobelo",
+          "lonLat": [
+            128,
+            1.73
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Halmahera's north"
+        },
+        {
+          "id": "galela",
+          "name": "Galela",
+          "lonLat": [
+            127.84,
+            1.83
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Galela"
+        },
+        {
+          "id": "daruba",
+          "name": "Daruba",
+          "lonLat": [
+            128.45,
+            2.1
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Morotai"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

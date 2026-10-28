@@ -1,0 +1,185 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "jaunpur-prov",
+  "name": "Jaunpur",
+  "holder": "delhi",
+  "capital": "varanasi",
+  "counties": [
+    {
+      "id": "ghazipur",
+      "name": "Ghazipur",
+      "terrain": "plains",
+      "capital": "ghazipur-seat",
+      "towns": [
+        {
+          "id": "ghazipur-seat",
+          "name": "Ghazipur",
+          "lonLat": [
+            83.58,
+            25.83
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jaunpur",
+      "name": "Jaunpur",
+      "terrain": "plains",
+      "capital": "varanasi",
+      "towns": [
+        {
+          "id": "varanasi",
+          "name": "Varanasi",
+          "lonLat": [
+            83.01,
+            25.32
+          ],
+          "pop": 704000,
+          "slots": 9,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Kashi, holy city and weaving center"
+        },
+        {
+          "id": "prayagraj",
+          "name": "Prayagraj",
+          "lonLat": [
+            81.85,
+            25.43
+          ],
+          "pop": 352000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Prayaga at the confluence of the Ganges and Yamuna"
+        },
+        {
+          "id": "jaunpur",
+          "name": "Jaunpur",
+          "lonLat": [
+            82.68,
+            25.75
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Yavanapura on the Gomti"
+        },
+        {
+          "id": "sarnath",
+          "name": "Sarnath",
+          "lonLat": [
+            83.02,
+            25.38
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Deer Park of the Buddha's first sermon"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dhamek-stupa",
+          "name": "Dhamek Stupa",
+          "kind": "built",
+          "lonLat": [
+            83.03,
+            25.38
+          ],
+          "note": "Great Gupta-era stupa at Sarnath"
+        }
+      ]
+    },
+    {
+      "id": "mirzapur",
+      "name": "Mirzapur",
+      "terrain": "plains",
+      "capital": "mirzapur",
+      "towns": [
+        {
+          "id": "mirzapur",
+          "name": "Mirzapur",
+          "lonLat": [
+            82.57,
+            25.15
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Vindhya forest and sandstone"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sultanpur",
+      "name": "Sultanpur",
+      "terrain": "plains",
+      "capital": "sultanpur-seat",
+      "towns": [
+        {
+          "id": "sultanpur-seat",
+          "name": "Sultanpur",
+          "lonLat": [
+            82.01,
+            26.12
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

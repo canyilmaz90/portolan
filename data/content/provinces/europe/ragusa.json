@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ragusa",
+  "name": "Republic of Ragusa",
+  "holder": "ragusa",
+  "capital": "dubrovnik",
+  "counties": [
+    {
+      "id": "dubrovnik",
+      "name": "Dubrovnik",
+      "terrain": "hills",
+      "capital": "dubrovnik",
+      "towns": [
+        {
+          "id": "dubrovnik",
+          "name": "Dubrovnik",
+          "lonLat": [
+            18.09,
+            42.65
+          ],
+          "pop": 21300,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Ragusa, a Byzantine-protected maritime republic"
+        },
+        {
+          "id": "ston",
+          "name": "Ston",
+          "lonLat": [
+            17.7,
+            42.84
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Salt pans of the Pelješac isthmus"
+        },
+        {
+          "id": "cavtat",
+          "name": "Cavtat",
+          "lonLat": [
+            18.225,
+            42.58
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 1
+            }
+          ],
+          "note": "Epidaurum, remnant of a Roman town"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,739 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "grao-para",
+  "name": "Grão-Pará",
+  "holder": null,
+  "capital": "belem-brazil",
+  "counties": [
+    {
+      "id": "amapa",
+      "name": "Amapá",
+      "terrain": "jungle",
+      "capital": "macapa-brazil",
+      "towns": [
+        {
+          "id": "macapa-brazil",
+          "name": "Macapá",
+          "lonLat": [
+            -51.07,
+            0.03
+          ],
+          "pop": 12700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Aruã mound builders on the Amazon mouth"
+        },
+        {
+          "id": "oiapoque",
+          "name": "Oiapoque",
+          "lonLat": [
+            -51.83,
+            3.84
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Palikur and Galibi border river"
+        },
+        {
+          "id": "calcoene",
+          "name": "Calçoene",
+          "lonLat": [
+            -51.03,
+            2.51
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Megalithic observatory builders"
+        },
+        {
+          "id": "amapa-town",
+          "name": "Amapá",
+          "lonLat": [
+            -50.8,
+            2.05
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Coast of lakes and savanna"
+        },
+        {
+          "id": "laranjal-do-jari",
+          "name": "Laranjal do Jari",
+          "lonLat": [
+            -52.5,
+            -0.8
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Jari river forest"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "calcoene-megaliths",
+          "name": "Calçoene Megaliths",
+          "kind": "built",
+          "lonLat": [
+            -51.03,
+            2.5
+          ],
+          "note": "A ring of standing granite blocks, an \"Amazonian Stonehenge\""
+        }
+      ]
+    },
+    {
+      "id": "belem",
+      "name": "Belém",
+      "terrain": "jungle",
+      "capital": "belem-brazil",
+      "towns": [
+        {
+          "id": "soure-brazil",
+          "name": "Soure",
+          "lonLat": [
+            -48.52,
+            -0.72
+          ],
+          "pop": 63300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Marajoara mound builders on Marajó island"
+        },
+        {
+          "id": "camutins",
+          "name": "Camutins",
+          "lonLat": [
+            -49.4,
+            -0.8
+          ],
+          "pop": 63300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Marajoara mound complex, with its great painted ceramics"
+        },
+        {
+          "id": "breves",
+          "name": "Breves",
+          "lonLat": [
+            -50.48,
+            -1.68
+          ],
+          "pop": 47500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Marajó's western channels"
+        },
+        {
+          "id": "belem-brazil",
+          "name": "Belém",
+          "lonLat": [
+            -48.49,
+            -1.45
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Amazon mouth bay and Tupinambá villages"
+        },
+        {
+          "id": "braganca-brazil",
+          "name": "Bragança",
+          "lonLat": [
+            -46.77,
+            -1.05
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Coast of Tupinambá fishers"
+        },
+        {
+          "id": "salinopolis",
+          "name": "Salinópolis",
+          "lonLat": [
+            -47.34,
+            -0.61
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Coast of salt and mangroves"
+        },
+        {
+          "id": "abaetetuba",
+          "name": "Abaetetuba",
+          "lonLat": [
+            -48.88,
+            -1.72
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Tocantins delta villages"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "maraba",
+      "name": "Marabá",
+      "terrain": "jungle",
+      "capital": "maraba-brazil",
+      "towns": [
+        {
+          "id": "maraba-brazil",
+          "name": "Marabá",
+          "lonLat": [
+            -49.12,
+            -5.37
+          ],
+          "pop": 12700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Confluence of Tocantins and Itacaiúnas"
+        },
+        {
+          "id": "tucurui",
+          "name": "Tucuruí",
+          "lonLat": [
+            -49.67,
+            -3.77
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tocantins river rapids"
+        },
+        {
+          "id": "conceicao-do-araguaia",
+          "name": "Conceição do Araguaia",
+          "lonLat": [
+            -49.275,
+            -8.26
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Araguaia river lands"
+        },
+        {
+          "id": "sao-geraldo-do-araguaia",
+          "name": "São Geraldo do Araguaia",
+          "lonLat": [
+            -48.555,
+            -6.395
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Araguaia river"
+        },
+        {
+          "id": "itupiranga",
+          "name": "Itupiranga",
+          "lonLat": [
+            -49.33,
+            -5.13
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tocantins river forest"
+        },
+        {
+          "id": "redencao",
+          "name": "Redenção",
+          "lonLat": [
+            -50.03,
+            -8.03
+          ],
+          "pop": 7900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Kayapó cerrado on the forest edge"
+        },
+        {
+          "id": "sao-felix-do-xingu",
+          "name": "São Félix do Xingu",
+          "lonLat": [
+            -51.99,
+            -6.64
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Xingu river forest"
+        },
+        {
+          "id": "parauapebas",
+          "name": "Parauapebas",
+          "lonLat": [
+            -49.9,
+            -6.07
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Carajás mountains, rich in iron and copper"
+        },
+        {
+          "id": "xinguara",
+          "name": "Xinguara",
+          "lonLat": [
+            -49.95,
+            -7.1
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Kayapó forest hills"
+        },
+        {
+          "id": "santana-do-araguaia",
+          "name": "Santana do Araguaia",
+          "lonLat": [
+            -50.35,
+            -9.33
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Araguaia plains"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "santarem-para",
+      "name": "Santarém",
+      "terrain": "jungle",
+      "capital": "santarem-brazil",
+      "towns": [
+        {
+          "id": "santarem-brazil",
+          "name": "Santarém",
+          "lonLat": [
+            -54.71,
+            -2.44
+          ],
+          "pop": 79100,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Tapajó chiefdom and its dark-earth villages"
+        },
+        {
+          "id": "alter-do-chao",
+          "name": "Alter do Chão",
+          "lonLat": [
+            -55,
+            -2.5
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Tapajó ceramics at the lake shore"
+        },
+        {
+          "id": "monte-alegre-brazil",
+          "name": "Monte Alegre",
+          "lonLat": [
+            -54.07,
+            -2
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Cave painters and farmers at the Amazon bluffs"
+        },
+        {
+          "id": "obidos-brazil",
+          "name": "Óbidos",
+          "lonLat": [
+            -55.52,
+            -1.91
+          ],
+          "pop": 19000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Narrows of the Amazon"
+        },
+        {
+          "id": "altamira-brazil",
+          "name": "Altamira",
+          "lonLat": [
+            -52.21,
+            -3.2
+          ],
+          "pop": 33200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "cocoa",
+              "richness": 2
+            }
+          ],
+          "note": "Xingu river peoples"
+        },
+        {
+          "id": "itaituba-brazil",
+          "name": "Itaituba",
+          "lonLat": [
+            -55.98,
+            -4.28
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Munduruku country on the Tapajós"
+        },
+        {
+          "id": "oriximina",
+          "name": "Oriximiná",
+          "lonLat": [
+            -55.87,
+            -1.77
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "bauxite",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Trombetas river bauxite plateau"
+        },
+        {
+          "id": "juruti",
+          "name": "Juruti",
+          "lonLat": [
+            -56.09,
+            -2.15
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "bauxite",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Amazon forest bluffs"
+        },
+        {
+          "id": "porto-de-moz",
+          "name": "Porto de Moz",
+          "lonLat": [
+            -52.24,
+            -1.75
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Xingu mouth"
+        },
+        {
+          "id": "aveiro-brazil",
+          "name": "Aveiro",
+          "lonLat": [
+            -55.32,
+            -3.6
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Tapajós floodplain"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

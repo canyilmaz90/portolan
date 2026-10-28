@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ryazan",
+  "name": "Grand Principality of Ryazan",
+  "color": "#c97b2e",
+  "capital": "ryazan",
+  "overlord": "muscovy",
+  "playable": false,
+  "flag": {
+    "field": "#c97b2e",
+    "charge": {
+      "icon": "castle",
+      "color": "#f2efe6"
+    }
+  }
+}

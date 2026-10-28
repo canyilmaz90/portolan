@@ -1,0 +1,502 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "moluccas",
+  "name": "Moluccas",
+  "holder": null,
+  "capital": "masohi",
+  "counties": [
+    {
+      "id": "ambon",
+      "name": "Ambon",
+      "terrain": "hills",
+      "capital": "ambon",
+      "towns": [
+        {
+          "id": "ambon",
+          "name": "Ambon",
+          "lonLat": [
+            128.18,
+            -3.7
+          ],
+          "pop": 11900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Ambon Bay"
+        },
+        {
+          "id": "piru",
+          "name": "Piru",
+          "lonLat": [
+            128.18,
+            -3.07
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "West Seram"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bacan",
+      "name": "Bacan",
+      "terrain": "jungle",
+      "capital": "bacan",
+      "towns": [
+        {
+          "id": "bacan",
+          "name": "Labuha",
+          "lonLat": [
+            127.5,
+            -0.63
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Bacan, clove growing island"
+        },
+        {
+          "id": "makian",
+          "name": "Makian",
+          "lonLat": [
+            127.415,
+            0.32
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Makian"
+        },
+        {
+          "id": "weda",
+          "name": "Weda",
+          "lonLat": [
+            127.925,
+            0.455
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Weda Bay"
+        },
+        {
+          "id": "laiwui",
+          "name": "Laiwui",
+          "lonLat": [
+            127.67,
+            -1.45
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Obi"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "buru",
+      "name": "Buru",
+      "terrain": "jungle",
+      "capital": "namlea",
+      "towns": [
+        {
+          "id": "namlea",
+          "name": "Namlea",
+          "lonLat": [
+            127.09,
+            -3.26
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Buru"
+        },
+        {
+          "id": "waeapo",
+          "name": "Waeapo",
+          "lonLat": [
+            126.55,
+            -3.4
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Plain"
+        },
+        {
+          "id": "namrole",
+          "name": "Namrole",
+          "lonLat": [
+            126.7,
+            -3.85
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "South Buru"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "seram",
+      "name": "Seram",
+      "terrain": "jungle",
+      "capital": "masohi",
+      "towns": [
+        {
+          "id": "hitu",
+          "name": "Hitu",
+          "lonLat": [
+            128.12,
+            -3.59
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Hitu peninsula, cloves"
+        },
+        {
+          "id": "banda-neira",
+          "name": "Banda Neira",
+          "lonLat": [
+            129.9,
+            -4.52
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Banda, the only source of nutmeg and mace in the world"
+        },
+        {
+          "id": "saparua",
+          "name": "Saparua",
+          "lonLat": [
+            128.65,
+            -3.57
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lease islands"
+        },
+        {
+          "id": "hila",
+          "name": "Hila",
+          "lonLat": [
+            128.2,
+            -3.6
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ambon's north"
+        },
+        {
+          "id": "masohi",
+          "name": "Masohi",
+          "lonLat": [
+            128.94,
+            -3.32
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Seram's central"
+        },
+        {
+          "id": "wahai",
+          "name": "Wahai",
+          "lonLat": [
+            129.48,
+            -2.83
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "North coast"
+        },
+        {
+          "id": "bula-moluccas",
+          "name": "Bula",
+          "lonLat": [
+            130.48,
+            -3.1
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "East Seram oil"
+        },
+        {
+          "id": "tehoru",
+          "name": "Tehoru",
+          "lonLat": [
+            129.5,
+            -3.4
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "South coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "banda-nutmeg-groves",
+          "name": "Banda Islands",
+          "kind": "natural",
+          "lonLat": [
+            129.9,
+            -4.52
+          ],
+          "note": "Volcanic islands, the world's only nutmeg source"
+        }
+      ]
+    },
+    {
+      "id": "southeast-maluku",
+      "name": "Southeast Maluku",
+      "terrain": "plains",
+      "capital": "tual",
+      "towns": [
+        {
+          "id": "tual",
+          "name": "Tual",
+          "lonLat": [
+            132.75,
+            -5.63
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kei"
+        },
+        {
+          "id": "dobo",
+          "name": "Dobo",
+          "lonLat": [
+            134.235,
+            -5.75
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Aru"
+        },
+        {
+          "id": "saumlaki",
+          "name": "Saumlaki",
+          "lonLat": [
+            131.305,
+            -7.98
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tanimbar"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

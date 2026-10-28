@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "venetian-istria",
+  "name": "Venetian Istria and the Isonzo",
+  "holder": "venice",
+  "capital": "koper",
+  "counties": [
+    {
+      "id": "koper",
+      "name": "Koper",
+      "terrain": "hills",
+      "capital": "koper",
+      "towns": [
+        {
+          "id": "koper",
+          "name": "Koper",
+          "lonLat": [
+            13.73,
+            45.55
+          ],
+          "pop": 28200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Capodistria, Istrian port"
+        },
+        {
+          "id": "piran",
+          "name": "Piran",
+          "lonLat": [
+            13.575,
+            45.53
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Pirano, salt pans"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tolmin",
+      "name": "Tolmin",
+      "terrain": "hills",
+      "capital": "tolmin",
+      "towns": [
+        {
+          "id": "tolmin",
+          "name": "Tolmin",
+          "lonLat": [
+            13.73,
+            46.18
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Soča valley"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

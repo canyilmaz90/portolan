@@ -1,0 +1,850 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "western-australia",
+  "name": "Western Australia",
+  "holder": null,
+  "capital": "perth-australia",
+  "counties": [
+    {
+      "id": "goldfields",
+      "name": "Goldfields",
+      "terrain": "desert",
+      "capital": "kalgoorlie-australia",
+      "towns": [
+        {
+          "id": "esperance-australia",
+          "name": "Esperance",
+          "lonLat": [
+            121.89,
+            -33.86
+          ],
+          "pop": 2500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Noongar and Ngadju coast"
+        },
+        {
+          "id": "kalgoorlie-australia",
+          "name": "Kalgoorlie",
+          "lonLat": [
+            121.47,
+            -30.75
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Wangkatha country, gold untouched for centuries"
+        },
+        {
+          "id": "norseman-australia",
+          "name": "Norseman",
+          "lonLat": [
+            121.78,
+            -32.2
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Woodland and salt lakes"
+        },
+        {
+          "id": "leonora-australia",
+          "name": "Leonora",
+          "lonLat": [
+            121.33,
+            -28.88
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Greenstone belt"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wave-rock-australia",
+          "name": "Wave Rock",
+          "kind": "natural",
+          "lonLat": [
+            118.9,
+            -32.44
+          ],
+          "note": "Granite wave 15 metres high"
+        }
+      ]
+    },
+    {
+      "id": "kimberley",
+      "name": "Kimberley",
+      "terrain": "plateau",
+      "capital": "broome-australia",
+      "towns": [
+        {
+          "id": "broome-australia",
+          "name": "Broome",
+          "lonLat": [
+            122.24,
+            -17.96
+          ],
+          "pop": 3100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Yawuru coast"
+        },
+        {
+          "id": "derby-australia",
+          "name": "Derby",
+          "lonLat": [
+            123.63,
+            -17.31
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Tidal flats of King Sound"
+        },
+        {
+          "id": "kununurra-australia",
+          "name": "Kununurra",
+          "lonLat": [
+            128.74,
+            -15.77
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Miriwoong people of the Ord"
+        },
+        {
+          "id": "fitzroy-crossing-australia",
+          "name": "Fitzroy Crossing",
+          "lonLat": [
+            125.57,
+            -18.2
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fitzroy river"
+        },
+        {
+          "id": "balgo-australia",
+          "name": "Balgo",
+          "lonLat": [
+            127.97,
+            -20.15
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Desert people"
+        },
+        {
+          "id": "halls-creek-australia",
+          "name": "Halls Creek",
+          "lonLat": [
+            127.67,
+            -18.23
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Jaru country"
+        },
+        {
+          "id": "wyndham-australia",
+          "name": "Wyndham",
+          "lonLat": [
+            128.1,
+            -15.49
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Cambridge Gulf"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wandjina-rock-art-australia",
+          "name": "Wandjina rock art",
+          "kind": "built",
+          "lonLat": [
+            126,
+            -16.6
+          ],
+          "note": "Cloud spirits painted on Kimberley shelters"
+        }
+      ]
+    },
+    {
+      "id": "mid-west",
+      "name": "Mid West",
+      "terrain": "plains",
+      "capital": "geraldton-australia",
+      "towns": [
+        {
+          "id": "geraldton-australia",
+          "name": "Geraldton",
+          "lonLat": [
+            114.61,
+            -28.77
+          ],
+          "pop": 3100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Yamatji coast"
+        },
+        {
+          "id": "carnarvon-australia",
+          "name": "Carnarvon",
+          "lonLat": [
+            113.66,
+            -24.88
+          ],
+          "pop": 2500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Gascoyne river mouth"
+        },
+        {
+          "id": "kalbarri-australia",
+          "name": "Kalbarri",
+          "lonLat": [
+            114.16,
+            -27.71
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Murchison river gorges"
+        },
+        {
+          "id": "denham-australia",
+          "name": "Denham",
+          "lonLat": [
+            113.54,
+            -25.93
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Shark Bay"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hamelin-pool-australia",
+          "name": "Hamelin Pool stromatolites",
+          "kind": "natural",
+          "lonLat": [
+            114.17,
+            -26.4
+          ],
+          "note": "Living reefs of ancient microbial mats"
+        }
+      ]
+    },
+    {
+      "id": "pilbara",
+      "name": "Pilbara",
+      "terrain": "desert",
+      "capital": "port-hedland-australia",
+      "towns": [
+        {
+          "id": "karratha-australia",
+          "name": "Karratha",
+          "lonLat": [
+            116.85,
+            -20.74
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Ngarluma country, with the Murujuga rock art"
+        },
+        {
+          "id": "port-hedland-australia",
+          "name": "Port Hedland",
+          "lonLat": [
+            118.605,
+            -20.31
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Kariyarra coast"
+        },
+        {
+          "id": "warburton-australia",
+          "name": "Warburton",
+          "lonLat": [
+            126.58,
+            -26.13
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Ngaanyatjarra country"
+        },
+        {
+          "id": "laverton-australia",
+          "name": "Laverton",
+          "lonLat": [
+            122.4,
+            -28.62
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Desert fringe"
+        },
+        {
+          "id": "kiwirrkurra-australia",
+          "name": "Kiwirrkurra",
+          "lonLat": [
+            127.8,
+            -22.8
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Spinifex sand plains"
+        },
+        {
+          "id": "warakurna-australia",
+          "name": "Warakurna",
+          "lonLat": [
+            128.3,
+            -25
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Ranges of the Western Desert"
+        },
+        {
+          "id": "punmu-australia",
+          "name": "Punmu",
+          "lonLat": [
+            122.105,
+            -22.025
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Sand ridges and salt lakes"
+        },
+        {
+          "id": "meekatharra-australia",
+          "name": "Meekatharra",
+          "lonLat": [
+            118.5,
+            -26.6
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Murchison"
+        },
+        {
+          "id": "newman-australia",
+          "name": "Newman",
+          "lonLat": [
+            119.73,
+            -23.36
+          ],
+          "pop": 2800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "iron",
+              "richness": 5
+            }
+          ],
+          "note": "Martu country over vast iron"
+        },
+        {
+          "id": "tom-price-australia",
+          "name": "Tom Price",
+          "lonLat": [
+            117.79,
+            -22.69
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "iron",
+              "richness": 5
+            }
+          ],
+          "note": "Hamersley Range"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "murujuga-australia",
+          "name": "Murujuga rock art",
+          "kind": "built",
+          "lonLat": [
+            116.8,
+            -20.62
+          ],
+          "note": "Hundreds of thousands of petroglyphs"
+        },
+        {
+          "id": "karijini-gorges-australia",
+          "name": "Karijini gorges",
+          "kind": "natural",
+          "lonLat": [
+            118.3,
+            -22.5
+          ],
+          "note": "Red gorges of the Hamersley Range"
+        }
+      ]
+    },
+    {
+      "id": "south-west",
+      "name": "South West",
+      "terrain": "plains",
+      "capital": "perth-australia",
+      "towns": [
+        {
+          "id": "perth-australia",
+          "name": "Perth",
+          "lonLat": [
+            115.86,
+            -31.95
+          ],
+          "pop": 5900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Whadjuk Noongar people of the Swan river"
+        },
+        {
+          "id": "mandurah-australia",
+          "name": "Mandurah",
+          "lonLat": [
+            115.72,
+            -32.53
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Estuary and wetlands"
+        },
+        {
+          "id": "bunbury-australia",
+          "name": "Bunbury",
+          "lonLat": [
+            115.64,
+            -33.33
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Wardandi Noongar coast"
+        },
+        {
+          "id": "albany-australia",
+          "name": "Albany",
+          "lonLat": [
+            117.88,
+            -35.02
+          ],
+          "pop": 6700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Minang Noongar and fish traps of the sound"
+        },
+        {
+          "id": "fremantle-australia",
+          "name": "Fremantle",
+          "lonLat": [
+            115.75,
+            -32.06
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Mouth of the Swan"
+        },
+        {
+          "id": "northam-australia",
+          "name": "Northam",
+          "lonLat": [
+            116.67,
+            -31.65
+          ],
+          "pop": 5400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Avon valley"
+        },
+        {
+          "id": "busselton-australia",
+          "name": "Busselton",
+          "lonLat": [
+            115.35,
+            -33.65
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Geographe Bay"
+        },
+        {
+          "id": "moora-australia",
+          "name": "Moora",
+          "lonLat": [
+            116,
+            -30.64
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Yued country"
+        },
+        {
+          "id": "margaret-river-australia",
+          "name": "Margaret River",
+          "lonLat": [
+            115.04,
+            -33.95
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Karri forest and caves"
+        },
+        {
+          "id": "manjimup-australia",
+          "name": "Manjimup",
+          "lonLat": [
+            116.14,
+            -34.24
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Giant karri forests"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

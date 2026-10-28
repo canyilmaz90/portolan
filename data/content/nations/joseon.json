@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "joseon",
+  "name": "Kingdom of Joseon",
+  "color": "#2f5fc0",
+  "capital": "hanseong",
+  "playable": true,
+  "flag": {
+    "field": "#f4f0e0",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#1b3a8c"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#1b3a8c"
+    }
+  }
+}

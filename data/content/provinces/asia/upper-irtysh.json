@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "upper-irtysh",
+  "name": "Upper Irtysh",
+  "holder": null,
+  "capital": "zaysan",
+  "counties": [
+    {
+      "id": "oskemen",
+      "name": "Oskemen",
+      "terrain": "mountains",
+      "capital": "zyryanovsk",
+      "towns": [
+        {
+          "id": "zyryanovsk",
+          "name": "Zyryanovsk",
+          "lonLat": [
+            84.27,
+            49.74
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Altai foothill ore country"
+        },
+        {
+          "id": "ridder",
+          "name": "Ridder",
+          "lonLat": [
+            83.51,
+            50.35
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain ore and forest"
+        },
+        {
+          "id": "glubokoye",
+          "name": "Glubokoye",
+          "lonLat": [
+            83,
+            50.15
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Altai forest and ore"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "uspenka",
+      "name": "Uspenka",
+      "terrain": "plains",
+      "capital": "uspenka-seat",
+      "towns": [
+        {
+          "id": "uspenka-seat",
+          "name": "Uspenka",
+          "lonLat": [
+            77.47,
+            53.07
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zaysan",
+      "name": "Zaysan",
+      "terrain": "steppe",
+      "capital": "zaysan",
+      "towns": [
+        {
+          "id": "zaysan",
+          "name": "Zaysan",
+          "lonLat": [
+            84.88,
+            47.47
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lake Zaysan on the Irtysh route to China"
+        },
+        {
+          "id": "kalbatau",
+          "name": "Kalbatau",
+          "lonLat": [
+            83.3,
+            47.27
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Tarbagatay slope herders"
+        },
+        {
+          "id": "markakol",
+          "name": "Markakol",
+          "lonLat": [
+            85.8,
+            48.75
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Lake in Altai forests"
+        },
+        {
+          "id": "katon-karagay",
+          "name": "Katon-Karagay",
+          "lonLat": [
+            85,
+            48.9
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Bukhtarma valley, at Altai's foot"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

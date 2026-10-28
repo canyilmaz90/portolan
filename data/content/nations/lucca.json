@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "lucca",
+  "name": "Republic of Lucca",
+  "color": "#8fbf2a",
+  "capital": "lucca",
+  "overlord": "hre",
+  "flag": {
+    "field": "#c4161c",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f5f0e6"
+    }
+  },
+  "playable": false
+}

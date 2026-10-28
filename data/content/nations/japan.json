@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "japan",
+  "name": "Ashikaga Shogunate",
+  "color": "#c23a4b",
+  "capital": "yamashiro",
+  "playable": true,
+  "flag": {
+    "field": "#f4f0e0",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#b3202a"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#b3202a"
+    }
+  }
+}

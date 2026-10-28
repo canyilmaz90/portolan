@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "benin",
+  "name": "Kingdom of Benin",
+  "color": "#c0392b",
+  "capital": "benin-city",
+  "playable": false,
+  "flag": {
+    "field": "#c0392b",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#d9a520"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#f2e6c8"
+    }
+  }
+}

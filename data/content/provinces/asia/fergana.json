@@ -1,0 +1,388 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "fergana",
+  "name": "Fergana",
+  "holder": "timurids",
+  "capital": "fergana",
+  "counties": [
+    {
+      "id": "andijan",
+      "name": "Andijan",
+      "terrain": "hills",
+      "capital": "andijan-seat",
+      "towns": [
+        {
+          "id": "andijan-seat",
+          "name": "Andijan",
+          "lonLat": [
+            72.4,
+            40.79
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "khujand",
+      "name": "Khujand",
+      "terrain": "plains",
+      "capital": "khujand",
+      "towns": [
+        {
+          "id": "khujand",
+          "name": "Khujand",
+          "lonLat": [
+            69.62,
+            40.28
+          ],
+          "pop": 44100,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Kojend, on the Syr Darya"
+        },
+        {
+          "id": "istaravshan",
+          "name": "Istaravshan",
+          "lonLat": [
+            69,
+            39.92
+          ],
+          "pop": 31500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Ura-Tyube, mountain-foot fortress town"
+        },
+        {
+          "id": "konibodom",
+          "name": "Konibodom",
+          "lonLat": [
+            70.835,
+            40.23
+          ],
+          "pop": 25200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Kanibadam, Fergana's western end"
+        },
+        {
+          "id": "gafurov",
+          "name": "Gafurov",
+          "lonLat": [
+            69.65,
+            40.2
+          ],
+          "pop": 16800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Kojend's cotton fields"
+        },
+        {
+          "id": "panjakent",
+          "name": "Panjakent",
+          "lonLat": [
+            67.62,
+            39.5
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Sogdian town in Zerafshan valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "margilan",
+      "name": "Margilan",
+      "terrain": "plains",
+      "capital": "fergana",
+      "towns": [
+        {
+          "id": "margilan",
+          "name": "Margilan",
+          "lonLat": [
+            71.72,
+            40.47
+          ],
+          "pop": 44100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 5
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Silk city, 10th-century centre"
+        },
+        {
+          "id": "fergana",
+          "name": "Fergana",
+          "lonLat": [
+            71.78,
+            40.38
+          ],
+          "pop": 42000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 3
+            }
+          ],
+          "note": "Valley heart, Axsikath and Margilan"
+        },
+        {
+          "id": "kokand",
+          "name": "Kokand",
+          "lonLat": [
+            70.95,
+            40.52
+          ],
+          "pop": 42000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Khavakand, caravan route town"
+        },
+        {
+          "id": "rishton",
+          "name": "Rishton",
+          "lonLat": [
+            71.28,
+            40.35
+          ],
+          "pop": 31500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Pottery and farmland"
+        },
+        {
+          "id": "quva",
+          "name": "Quva",
+          "lonLat": [
+            72.07,
+            40.52
+          ],
+          "pop": 25200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Ancient town with Buddhist ruins"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "namangan",
+      "name": "Namangan",
+      "terrain": "plains",
+      "capital": "namangan",
+      "towns": [
+        {
+          "id": "namangan",
+          "name": "Namangan",
+          "lonLat": [
+            71.67,
+            40.99
+          ],
+          "pop": 42000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Naryn-fed gardens, Chust and Pap nearby"
+        },
+        {
+          "id": "chust",
+          "name": "Chust",
+          "lonLat": [
+            71.23,
+            41
+          ],
+          "pop": 31500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Bronze Age town with Chust culture"
+        },
+        {
+          "id": "pop",
+          "name": "Pop",
+          "lonLat": [
+            71.1,
+            40.87
+          ],
+          "pop": 21000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Pap, a medieval fortress town"
+        },
+        {
+          "id": "kosonsoy",
+          "name": "Kosonsoy",
+          "lonLat": [
+            71.55,
+            41.25
+          ],
+          "pop": 16800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Foothill grazing"
+        },
+        {
+          "id": "uychi",
+          "name": "Uychi",
+          "lonLat": [
+            71.93,
+            41.08
+          ],
+          "pop": 16800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Fertile valley land"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

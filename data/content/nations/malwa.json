@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "malwa",
+  "name": "Malwa Sultanate",
+  "color": "#2f80c0",
+  "capital": "dhar",
+  "playable": true,
+  "flag": {
+    "field": "#2f80c0",
+    "parted": {
+      "kind": "bend",
+      "color": "#174f80"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#f2d36b"
+    }
+  }
+}

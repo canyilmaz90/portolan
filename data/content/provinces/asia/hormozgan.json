@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hormozgan",
+  "name": "Hormuz and Moghistan",
+  "holder": "hormuz",
+  "capital": "bandar-abbas",
+  "counties": [
+    {
+      "id": "bandar-lengeh",
+      "name": "Bandar Lengeh",
+      "terrain": "hills",
+      "capital": "bandar-lengeh",
+      "towns": [
+        {
+          "id": "bandar-lengeh",
+          "name": "Bandar Lengeh",
+          "lonLat": [
+            54.88,
+            26.56
+          ],
+          "pop": 7000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 3
+            }
+          ],
+          "note": "Pearl fishers and Gulf traders"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hormuz",
+      "name": "Hormuz",
+      "terrain": "hills",
+      "capital": "bandar-abbas",
+      "towns": [
+        {
+          "id": "qeshm",
+          "name": "Qeshm",
+          "lonLat": [
+            55.885,
+            26.91
+          ],
+          "pop": 7000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Qeshm island, long a Gulf stop"
+        },
+        {
+          "id": "bandar-abbas",
+          "name": "Bandar Abbas",
+          "lonLat": [
+            56.27,
+            27.195
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Gombroon, then a village near the great port of Hormuz"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hormuz-island",
+          "name": "Hormuz Island",
+          "kind": "natural",
+          "lonLat": [
+            56.46,
+            27.175
+          ],
+          "note": "Rainbow salt dome in the strait"
+        }
+      ]
+    },
+    {
+      "id": "jask",
+      "name": "Jask",
+      "terrain": "hills",
+      "capital": "jask",
+      "towns": [
+        {
+          "id": "jask",
+          "name": "Jask",
+          "lonLat": [
+            57.775,
+            25.64
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Tiz-Makran coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "minab",
+      "name": "Minab",
+      "terrain": "hills",
+      "capital": "minab",
+      "towns": [
+        {
+          "id": "minab",
+          "name": "Minab",
+          "lonLat": [
+            57.08,
+            27.13
+          ],
+          "pop": 17500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Hormuz, the busy mainland emporium on the Minab river"
+        },
+        {
+          "id": "sirik",
+          "name": "Sirik",
+          "lonLat": [
+            57.1,
+            26.52
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Mangrove coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

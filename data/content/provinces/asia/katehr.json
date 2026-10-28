@@ -1,0 +1,153 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "katehr",
+  "name": "Katehr",
+  "holder": "delhi",
+  "capital": "bareilly",
+  "counties": [
+    {
+      "id": "bareilly",
+      "name": "Bareilly",
+      "terrain": "plains",
+      "capital": "bareilly",
+      "towns": [
+        {
+          "id": "badaun",
+          "name": "Badaun",
+          "lonLat": [
+            79.12,
+            28.03
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Budaun, Rashtrakuta stronghold"
+        },
+        {
+          "id": "bareilly",
+          "name": "Bareilly",
+          "lonLat": [
+            79.43,
+            28.37
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Panchala heartland"
+        },
+        {
+          "id": "ahichchhatra",
+          "name": "Ahichchhatra",
+          "lonLat": [
+            79.13,
+            28.37
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Ruined Panchala capital"
+        },
+        {
+          "id": "pilibhit",
+          "name": "Pilibhit",
+          "lonLat": [
+            79.8,
+            28.63
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Terai edge"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "moradabad",
+      "name": "Moradabad",
+      "terrain": "plains",
+      "capital": "moradabad",
+      "towns": [
+        {
+          "id": "moradabad",
+          "name": "Moradabad",
+          "lonLat": [
+            78.78,
+            28.84
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Ram Ganga plain"
+        },
+        {
+          "id": "sambhal",
+          "name": "Sambhal",
+          "lonLat": [
+            78.57,
+            28.59
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient pilgrim town"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

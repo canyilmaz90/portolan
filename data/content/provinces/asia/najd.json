@@ -1,0 +1,509 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "najd",
+  "name": "Najd",
+  "holder": null,
+  "capital": "buraydah",
+  "counties": [
+    {
+      "id": "aflaj",
+      "name": "Aflaj",
+      "terrain": "desert",
+      "capital": "layla",
+      "towns": [
+        {
+          "id": "hawtat-bani-tamim",
+          "name": "Hotat Bani Tamim",
+          "lonLat": [
+            46.84,
+            23.52
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tamim's oasis in Wadi Mismah"
+        },
+        {
+          "id": "layla",
+          "name": "Layla",
+          "lonLat": [
+            46.74,
+            22.28
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Layla's wells, fabled in Arab verse"
+        },
+        {
+          "id": "aflaj",
+          "name": "Al-Aflaj",
+          "lonLat": [
+            46.55,
+            22.3
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Springs and falaj canals of ancient Yamama"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dawadmi",
+      "name": "Dawadmi",
+      "terrain": "desert",
+      "capital": "dawadmi",
+      "towns": [
+        {
+          "id": "dawadmi",
+          "name": "Dawadmi",
+          "lonLat": [
+            44.39,
+            24.51
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Wells on the Mecca road"
+        },
+        {
+          "id": "afif",
+          "name": "Afif",
+          "lonLat": [
+            42.92,
+            23.91
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Pilgrim road station"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "qassim",
+      "name": "Qassim",
+      "terrain": "desert",
+      "capital": "buraydah",
+      "towns": [
+        {
+          "id": "buraydah",
+          "name": "Buraydah",
+          "lonLat": [
+            43.97,
+            26.33
+          ],
+          "pop": 4400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Date oasis town"
+        },
+        {
+          "id": "unayzah",
+          "name": "Unayzah",
+          "lonLat": [
+            43.99,
+            26.09
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ar-rass",
+          "name": "Ar Rass",
+          "lonLat": [
+            43.5,
+            25.87
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mithnab",
+          "name": "Mithnab",
+          "lonLat": [
+            44.22,
+            26.09
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bukayriyah",
+          "name": "Bukayriyah",
+          "lonLat": [
+            43.66,
+            26.14
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "riyadh",
+      "name": "Riyadh",
+      "terrain": "desert",
+      "capital": "riyadh",
+      "towns": [
+        {
+          "id": "riyadh",
+          "name": "Riyadh",
+          "lonLat": [
+            46.72,
+            24.69
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hajr, capital of Yamama, only a minor oasis"
+        },
+        {
+          "id": "kharj",
+          "name": "Al-Kharj",
+          "lonLat": [
+            47.31,
+            24.15
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Springs of Yamama, fed by deep sinkholes"
+        },
+        {
+          "id": "diriyah",
+          "name": "Diriyah",
+          "lonLat": [
+            46.57,
+            24.73
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Date groves in Wadi Hanifa"
+        },
+        {
+          "id": "uyaynah",
+          "name": "Uyaynah",
+          "lonLat": [
+            46.37,
+            24.89
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Wadi Hanifa village"
+        },
+        {
+          "id": "hariq",
+          "name": "Al-Hariq",
+          "lonLat": [
+            46.5,
+            23.62
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "manfuhah",
+          "name": "Manfuhah",
+          "lonLat": [
+            46.71,
+            24.6
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shaqra",
+      "name": "Shaqra",
+      "terrain": "desert",
+      "capital": "shaqra",
+      "towns": [
+        {
+          "id": "shaqra",
+          "name": "Shaqra",
+          "lonLat": [
+            45.25,
+            25.25
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Small farming oasis"
+        },
+        {
+          "id": "zulfi",
+          "name": "Zulfi",
+          "lonLat": [
+            44.8,
+            26.3
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "wadi-ad-dawasir",
+      "name": "Wadi ad-Dawasir",
+      "terrain": "desert",
+      "capital": "wadi-ad-dawasir",
+      "towns": [
+        {
+          "id": "wadi-ad-dawasir",
+          "name": "Wadi ad-Dawasir",
+          "lonLat": [
+            44.78,
+            20.47
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Date-palm oasis town"
+        },
+        {
+          "id": "laila-aflaj",
+          "name": "Khamasin",
+          "lonLat": [
+            44.53,
+            20.53
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis of the Dawasir tribe"
+        },
+        {
+          "id": "sulayyil-east",
+          "name": "Al-Sulayyil",
+          "lonLat": [
+            45.6,
+            20.51
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Springs at a desert crossroads"
+        },
+        {
+          "id": "kharkhir",
+          "name": "Kharkhir",
+          "lonLat": [
+            45.18,
+            20.2
+          ],
+          "pop": 600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

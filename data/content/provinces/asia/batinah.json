@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "batinah",
+  "name": "Batinah",
+  "holder": "hormuz",
+  "capital": "sohar",
+  "counties": [
+    {
+      "id": "al-batinah",
+      "name": "Al Batinah",
+      "terrain": "plains",
+      "capital": "sohar",
+      "towns": [
+        {
+          "id": "sohar",
+          "name": "Sohar",
+          "lonLat": [
+            56.71,
+            24.35
+          ],
+          "pop": 35000,
+          "slots": 8,
+          "port": true,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Suhar, the port of Sindbad and the greatest city of Oman"
+        },
+        {
+          "id": "rustaq-oman",
+          "name": "Rustaq",
+          "lonLat": [
+            57.28,
+            23.54
+          ],
+          "pop": 14000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Rustaq, seat of the imams"
+        },
+        {
+          "id": "saham",
+          "name": "Saham",
+          "lonLat": [
+            56.885,
+            24.17
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Saham, harbor of the Batinah"
+        },
+        {
+          "id": "suwaiq",
+          "name": "Suwaiq",
+          "lonLat": [
+            57.43,
+            23.85
+          ],
+          "pop": 7000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Date palms along the coast"
+        },
+        {
+          "id": "shinas",
+          "name": "Shinas",
+          "lonLat": [
+            56.47,
+            24.74
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Northern harbor"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "muscat",
+      "name": "Muscat",
+      "terrain": "hills",
+      "capital": "muscat",
+      "towns": [
+        {
+          "id": "barka",
+          "name": "Barka",
+          "lonLat": [
+            57.89,
+            23.68
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Date groves and fishing"
+        },
+        {
+          "id": "nakhal",
+          "name": "Nakhal",
+          "lonLat": [
+            57.83,
+            23.39
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "muscat",
+          "name": "Muscat",
+          "lonLat": [
+            58.59,
+            23.61
+          ],
+          "pop": 3500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Masqat, a small harbor at Qalhat's side"
+        },
+        {
+          "id": "seeb",
+          "name": "Seeb",
+          "lonLat": [
+            58.19,
+            23.67
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Date groves and fishing coast"
+        },
+        {
+          "id": "quriyat",
+          "name": "Quriyat",
+          "lonLat": [
+            58.9,
+            23.26
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "A fishing harbor"
+        },
+        {
+          "id": "muttrah",
+          "name": "Muttrah",
+          "lonLat": [
+            58.57,
+            23.62
+          ],
+          "pop": 2100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 1
+            }
+          ],
+          "note": "Trading harbor under the rocks"
+        },
+        {
+          "id": "bawshar",
+          "name": "Bawshar",
+          "lonLat": [
+            58.4,
+            23.58
+          ],
+          "pop": 2100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nakhal-fort",
+          "name": "Nakhal Fort",
+          "kind": "built",
+          "lonLat": [
+            57.83,
+            23.39
+          ],
+          "note": "A hill fort above a green oasis"
+        }
+      ]
+    }
+  ]
+}

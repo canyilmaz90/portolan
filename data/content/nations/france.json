@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "france",
+  "name": "Kingdom of France",
+  "color": "#2b4f9e",
+  "capital": "paris",
+  "playable": true,
+  "flag": {
+    "field": "#2b4f9e",
+    "charge": {
+      "icon": "fleur-de-lys",
+      "color": "#f2d24b"
+    }
+  }
+}

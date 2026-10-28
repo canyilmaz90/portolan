@@ -170,23 +170,27 @@ The user's model: every nation starts with the knowledge and infrastructure it r
 ## Architecture
 
 - **The sim** (`crates/sim`) is a Rust library with no Godot in it, ported from learn-cc's design:
-  - **Content and state are separate.** Content (the world of 1483 and the rules) is compiled at build time into a compact form the sim loads, never validated at start-up. State is what changes, and it is the save.
-  - **State holds integers only:** money in hundredths, shares in basis points. Runtime ids are dense indices; content and saves keep stable string ids. Collections are iterated in id order, never in hash order.
-  - **Orders are commands.** Each has a `validate` and an `apply` and is queued as (day, issuer, sequence). The UI calls the same `validate` to grey out a button and show the reason.
+  - **Content and state are separate.** Content (the world of 1483 and the rules) is compiled at build time into a compact file the sim loads, never validated at start-up. State is what changes, and with the day's pending orders it is the save.
+  - **State holds integers only:** money in hundredths, shares in basis points; content holds no floats either (coordinates in millionths of a degree). Ids are dense indices into vectors, each kind sorted by its string id in content, so the same content always numbers things the same way; collections are walked in id order, never in hash order.
+  - **Orders are commands.** Each has a `validate` and an `apply` and is queued as (day, issuer, sequence). The UI calls the same `validate` to grey out a button and show the reason, checked against the day's state with the issuer's earlier orders applied.
   - **A day's step** applies that day's commands, then the systems in a fixed order, each on its own cadence (daily, monthly, yearly).
   - **Randomness** comes from streams seeded by (seed, tag, keys), so the systems don't disturb each other's draws.
-  - **Saves and replays:** a save is the format, the content's hash, the seed and the state. A replay is the seed plus the command log. Both reload to the same state hash.
+  - **Saves and replays:** a save is a header (kind, format, the content's hash) and the state with the day's pending orders; a replay is the seed plus the command log. A save loads only with the content it was made with; both reload to the same state hash. Migrating saves across content changes comes with the first release.
   - **The AI** runs on the sim thread outside `step`. It reads the same view a player has, terra incognita included, and gives orders through the same queue.
-- **The bridge** (`crates/bridge`) runs the sim on its own thread (`runner.rs`). It takes commands in and sends changes out, as `SimHost.poll()` does already, plus snapshots for the panels on request. Speed and pause are settings of the session, not commands.
+- **The bridge** (`crates/bridge`) runs a session on its own thread (`runner.rs`). GDScript starts or loads a game from the content file's bytes, submits and validates orders, and polls what each day changed; speed and pause are settings of the session, not commands. Counties, nations and provinces are numbered from 1 there, as the map numbers them.
 - **Godot** draws, takes input and shows the UI; no game rule lives there.
   - The map is learn-cc's vector shapes triangulated at load (`crates/mapmesh`), with borders as lines a fixed number of pixels wide, styled on the GPU from small tables (who holds each county; later, what each nation knows).
   - Picking uses the county-id image.
   - On 3D terrain, land colors will be baked from the vector shapes into a texture, and borders will follow the heights.
-- **The content pipeline** is learn-cc's `scripts/map/` and `scripts/terrain/`, ported by copying, with its checks. It writes the map data for Godot and the content for the sim. No build depends on learn-cc.
+- **The content pipeline:**
+  - learn-cc's `scripts/map/` and `scripts/terrain/` (TypeScript, with their tests) build the map and the terrain into `build/`, and `scripts/map/export.ts` writes what Godot draws into `godot/data/map/`. Ported in step 3, they rebuild learn-cc's map byte for byte.
+  - `crates/content` compiles `data/content/` into `godot/data/content.bin`. Its serde types are the content's format, and its checks are learn-cc's; `scripts/content/` checks the content against the map.
+  - No build depends on learn-cc.
 - **Performance targets:**
   - 60 fps on the laptop (Iris Xe) and on the S23 Ultra;
   - the top speed holds with every nation's AI running;
   - a batch of changes never stutters the map.
-- **Checks before every commit:**
-  - `cargo test` (including the golden hash), clippy with warnings as errors, and rustfmt;
-  - the Godot bench (`-- --bench`) runs and an export succeeds.
+- **Checks before every commit** (`scripts/check.sh`):
+  - rustfmt, clippy with warnings as errors, and `cargo test`, including the golden hash, saves and replays, the content file being up to date, and the map numbering counties as the sim does;
+  - the pipeline's types and tests, including the content against the map;
+  - the Godot bench (`-- --bench`) on the GPU, and the Linux and Android exports.

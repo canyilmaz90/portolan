@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "upper-austria",
+  "name": "Upper Austria",
+  "holder": "austria",
+  "capital": "linz",
+  "counties": [
+    {
+      "id": "freistadt",
+      "name": "Freistadt",
+      "terrain": "hills",
+      "capital": "freistadt-seat",
+      "towns": [
+        {
+          "id": "freistadt-seat",
+          "name": "Freistadt",
+          "lonLat": [
+            14.7,
+            48.38
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "linz",
+      "name": "Linz",
+      "terrain": "hills",
+      "capital": "linz",
+      "towns": [
+        {
+          "id": "linz",
+          "name": "Linz",
+          "lonLat": [
+            14.29,
+            48.31
+          ],
+          "pop": 48800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Danube trade town"
+        },
+        {
+          "id": "enns",
+          "name": "Enns",
+          "lonLat": [
+            14.48,
+            48.21
+          ],
+          "pop": 48800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Border town on the Enns, Roman Lauriacum"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rohrbach",
+      "name": "Rohrbach",
+      "terrain": "hills",
+      "capital": "rohrbach-seat",
+      "towns": [
+        {
+          "id": "rohrbach-seat",
+          "name": "Rohrbach",
+          "lonLat": [
+            14.15,
+            48.48
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "steyr",
+      "name": "Steyr",
+      "terrain": "hills",
+      "capital": "steyr",
+      "towns": [
+        {
+          "id": "steyr",
+          "name": "Steyr",
+          "lonLat": [
+            14.42,
+            48.04
+          ],
+          "pop": 35700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Iron-working town on the Enns"
+        },
+        {
+          "id": "kremsmunster",
+          "name": "Kremsmünster",
+          "lonLat": [
+            14.13,
+            48.05
+          ],
+          "pop": 30100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Benedictine abbey founded 777"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vocklabruck",
+      "name": "Vöcklabruck",
+      "terrain": "hills",
+      "capital": "hallstatt",
+      "towns": [
+        {
+          "id": "hallstatt",
+          "name": "Hallstatt",
+          "lonLat": [
+            13.65,
+            47.56
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Salt mines since the Bronze Age"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "wels",
+      "name": "Wels",
+      "terrain": "hills",
+      "capital": "wels",
+      "towns": [
+        {
+          "id": "wels",
+          "name": "Wels",
+          "lonLat": [
+            14.03,
+            48.16
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Danube-plain market"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

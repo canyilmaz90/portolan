@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "khandesh",
+  "name": "Khandesh Sultanate",
+  "color": "#9acd32",
+  "capital": "burhanpur",
+  "playable": false,
+  "flag": {
+    "field": "#9acd32",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#3d5a0f"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#fffbe0"
+    }
+  }
+}

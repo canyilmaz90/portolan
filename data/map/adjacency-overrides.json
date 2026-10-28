@@ -1,0 +1,17 @@
+[
+  { "name": "Bosporus", "a": [28.85, 41.1], "b": [29.15, 41.05] },
+  { "name": "Dardanelles", "a": [26.5, 40.3], "b": [26.8, 39.9] },
+  { "name": "Strait of Gibraltar", "a": [-5.5, 36.3], "b": [-5.6, 35.6] },
+  { "name": "Strait of Messina", "a": [15.4, 38.1], "b": [15.9, 38.4] },
+  { "name": "Strait of Bonifacio", "a": [9.15, 41.5], "b": [9.2, 41.1] },
+  { "name": "Strait of Dover", "a": [1.9, 50.9], "b": [1.1, 51.15] },
+  { "name": "Øresund", "a": [12.45, 55.7], "b": [13.1, 55.6] },
+  { "name": "Kerch Strait", "a": [36.3, 45.3], "b": [36.8, 45.2] },
+  { "name": "Bab-el-Mandeb", "a": [43.6, 13.0], "b": [42.9, 12.7] },
+  { "name": "Strait of Hormuz", "a": [56.3, 27.2], "b": [56.2, 26.1] },
+  { "name": "Palk Strait", "a": [78.9, 9.4], "b": [80.0, 9.7] },
+  { "name": "Sunda Strait", "a": [106.0, -6.2], "b": [105.4, -5.5] },
+  { "name": "Tsugaru Strait", "a": [140.6, 42.0], "b": [140.6, 40.8] },
+  { "name": "Cook Strait", "a": [174.8, -41.2], "b": [173.9, -41.4] },
+  { "name": "Bering Strait", "a": [-166, 65.5], "b": [-172, 66] }
+]

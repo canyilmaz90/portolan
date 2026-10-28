@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kandy",
+  "name": "Hill Country of Kandy",
+  "color": "#6a994e",
+  "capital": "kandy",
+  "overlord": "kotte",
+  "playable": false,
+  "flag": {
+    "field": "#6a994e",
+    "parted": {
+      "kind": "pale",
+      "color": "#2f5a1f"
+    },
+    "charge": {
+      "icon": "lotus-flower",
+      "color": "#fff0d0"
+    }
+  }
+}

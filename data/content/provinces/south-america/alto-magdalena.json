@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "alto-magdalena",
+  "name": "Alto Magdalena",
+  "holder": null,
+  "capital": "neiva-colombia",
+  "counties": [
+    {
+      "id": "huila",
+      "name": "Huila",
+      "terrain": "plateau",
+      "capital": "neiva-colombia",
+      "towns": [
+        {
+          "id": "san-agustin-colombia",
+          "name": "San Agustín",
+          "lonLat": [
+            -76.28,
+            1.89
+          ],
+          "pop": 47500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 4
+            }
+          ],
+          "note": "Home of the stone statue-carvers"
+        },
+        {
+          "id": "pitalito-colombia",
+          "name": "Pitalito",
+          "lonLat": [
+            -76.05,
+            1.85
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Valley beside the sacred San Agustín plateau"
+        },
+        {
+          "id": "la-plata-huila-colombia",
+          "name": "La Plata",
+          "lonLat": [
+            -75.89,
+            2.39
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Páez lands on the central cordillera"
+        },
+        {
+          "id": "garzon-colombia",
+          "name": "Garzón",
+          "lonLat": [
+            -75.63,
+            2.2
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Magdalena farms"
+        },
+        {
+          "id": "neiva-colombia",
+          "name": "Neiva",
+          "lonLat": [
+            -75.29,
+            2.93
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Magdalena plain"
+        },
+        {
+          "id": "gigante-colombia",
+          "name": "Gigante",
+          "lonLat": [
+            -75.54,
+            2.39
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Valley between two ranges"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "san-agustin-statues",
+          "name": "San Agustín Archaeological Park",
+          "kind": "built",
+          "lonLat": [
+            -76.3,
+            1.9
+          ],
+          "note": "Mounds and carved stone guardians, built by a culture then in decline"
+        }
+      ]
+    },
+    {
+      "id": "tequendama",
+      "name": "Tequendama",
+      "terrain": "plateau",
+      "capital": "fusagasuga",
+      "towns": [
+        {
+          "id": "fusagasuga",
+          "name": "Fusagasugá",
+          "lonLat": [
+            -74.36,
+            4.34
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Sumapaz foothills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tolima",
+      "name": "Tolima",
+      "terrain": "hills",
+      "capital": "ibague-colombia",
+      "towns": [
+        {
+          "id": "ibague-colombia",
+          "name": "Ibagué",
+          "lonLat": [
+            -75.23,
+            4.44
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Pijao lands below the Quindío pass"
+        },
+        {
+          "id": "chaparral-colombia",
+          "name": "Chaparral",
+          "lonLat": [
+            -75.48,
+            3.72
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Pijao highland valleys"
+        },
+        {
+          "id": "espinal-colombia",
+          "name": "Espinal",
+          "lonLat": [
+            -74.89,
+            4.15
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hot plain along the Magdalena"
+        },
+        {
+          "id": "mariquita-colombia",
+          "name": "Mariquita",
+          "lonLat": [
+            -74.9,
+            5.2
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Mine-rich hills, later silver country"
+        },
+        {
+          "id": "honda-colombia",
+          "name": "Honda",
+          "lonLat": [
+            -74.74,
+            5.2
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Magdalena river rapids"
+        },
+        {
+          "id": "libano-colombia",
+          "name": "Líbano",
+          "lonLat": [
+            -75.06,
+            4.92
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "coffee",
+              "richness": 2
+            }
+          ],
+          "note": "Slopes of the central cordillera"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

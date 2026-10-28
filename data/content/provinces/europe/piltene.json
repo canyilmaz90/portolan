@@ -1,0 +1,143 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "piltene",
+  "name": "Bishopric of Courland",
+  "holder": "courland-bishopric",
+  "capital": "aizpute",
+  "counties": [
+    {
+      "id": "aizpute",
+      "name": "Aizpute",
+      "terrain": "hills",
+      "capital": "skrunda",
+      "towns": [
+        {
+          "id": "skrunda",
+          "name": "Skrunda",
+          "lonLat": [
+            22.02,
+            56.68
+          ],
+          "pop": 12900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Skrunda hill-fort"
+        },
+        {
+          "id": "pavilosta",
+          "name": "Pāvilosta",
+          "lonLat": [
+            21.19,
+            56.89
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "amber",
+              "richness": 2
+            }
+          ],
+          "note": "Coast of Curonia"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "piltene",
+      "name": "Piltene",
+      "terrain": "hills",
+      "capital": "aizpute",
+      "towns": [
+        {
+          "id": "aizpute",
+          "name": "Aizpute",
+          "lonLat": [
+            21.655,
+            56.79
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kolka",
+          "name": "Kolka",
+          "lonLat": [
+            22.59,
+            57.75
+          ],
+          "pop": 6500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "amber",
+              "richness": 2
+            }
+          ],
+          "note": "Cape Kolka, Livonian coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ventspils",
+      "name": "Ventspils",
+      "terrain": "plains",
+      "capital": "ventspils",
+      "towns": [
+        {
+          "id": "ventspils",
+          "name": "Ventspils",
+          "lonLat": [
+            21.57,
+            57.39
+          ],
+          "pop": 17200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "amber",
+              "richness": 3
+            }
+          ],
+          "note": "Windau, Curonian harbour at the Venta's mouth"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

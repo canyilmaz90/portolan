@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mysore",
+  "name": "Mysore",
+  "holder": "vijayanagara",
+  "capital": "mysuru",
+  "counties": [
+    {
+      "id": "chikmagalur",
+      "name": "Chikmagalur",
+      "terrain": "plateau",
+      "capital": "shravanabelagola",
+      "towns": [
+        {
+          "id": "shravanabelagola",
+          "name": "Shravanabelagola",
+          "lonLat": [
+            76.49,
+            12.85
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Jain centre with the Gommateshwara statue"
+        },
+        {
+          "id": "hassan",
+          "name": "Hassan",
+          "lonLat": [
+            76.1,
+            13
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gommateshwara",
+          "name": "Gommateshwara Statue",
+          "kind": "built",
+          "lonLat": [
+            76.49,
+            12.85
+          ],
+          "note": "Seventeen-metre statue cut in 981"
+        }
+      ]
+    },
+    {
+      "id": "mysore-karnataka",
+      "name": "Mysore",
+      "terrain": "plateau",
+      "capital": "mysuru",
+      "towns": [
+        {
+          "id": "mysuru",
+          "name": "Mysuru",
+          "lonLat": [
+            76.64,
+            12.3
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Ganga and Chola borderland"
+        },
+        {
+          "id": "talakad",
+          "name": "Talakad",
+          "lonLat": [
+            77.03,
+            12.18
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ganga capital on the Kaveri"
+        },
+        {
+          "id": "madikeri",
+          "name": "Madikeri",
+          "lonLat": [
+            75.74,
+            12.42
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kodagu hills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "taita",
+  "name": "Taita",
+  "holder": null,
+  "capital": "taita-seat",
+  "counties": [
+    {
+      "id": "taita",
+      "name": "Taita-Taveta",
+      "terrain": "hills",
+      "capital": "taita-seat",
+      "towns": [
+        {
+          "id": "taita-seat",
+          "name": "Taita-Taveta",
+          "lonLat": [
+            38.37,
+            -3.45
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

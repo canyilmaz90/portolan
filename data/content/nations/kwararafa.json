@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kwararafa",
+  "name": "Kwararafa Confederacy",
+  "color": "#d62828",
+  "capital": "taraba",
+  "playable": false,
+  "flag": {
+    "field": "#d62828",
+    "parted": {
+      "kind": "fess",
+      "color": "#1a1a1a"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#f2c200"
+    }
+  }
+}

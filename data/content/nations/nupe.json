@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "nupe",
+  "name": "Kingdom of Nupe",
+  "color": "#6f4e37",
+  "capital": "nupe-bida",
+  "playable": false,
+  "flag": {
+    "field": "#6f4e37",
+    "ordinary": {
+      "kind": "pale",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#f2c200"
+    }
+  }
+}

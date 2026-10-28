@@ -1,0 +1,70 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kondavidu",
+  "name": "Kondavidu",
+  "holder": "gajapatis",
+  "capital": "amaravati",
+  "counties": [
+    {
+      "id": "guntur",
+      "name": "Guntur",
+      "terrain": "plains",
+      "capital": "amaravati",
+      "towns": [
+        {
+          "id": "amaravati",
+          "name": "Amaravati",
+          "lonLat": [
+            80.36,
+            16.57
+          ],
+          "pop": 308000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Dharanikota, centre of Buddhist Andhra"
+        },
+        {
+          "id": "guntur",
+          "name": "Guntur",
+          "lonLat": [
+            80.45,
+            16.31
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nagarjunakonda",
+          "name": "Nagarjunakonda",
+          "kind": "built",
+          "lonLat": [
+            79.24,
+            16.52
+          ],
+          "note": "Ruined Buddhist city on the Krishna"
+        }
+      ]
+    }
+  ]
+}

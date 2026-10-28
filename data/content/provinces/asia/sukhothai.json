@@ -1,0 +1,252 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sukhothai",
+  "name": "Sukhothai",
+  "holder": "ayutthaya",
+  "capital": "sukhothai-city",
+  "counties": [
+    {
+      "id": "kamphaeng-phet",
+      "name": "Kamphaeng Phet",
+      "terrain": "plains",
+      "capital": "kamphaeng-phet",
+      "towns": [
+        {
+          "id": "kamphaeng-phet",
+          "name": "Kamphaeng Phet",
+          "lonLat": [
+            99.52,
+            16.48
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Chakangrao"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "phrae",
+      "name": "Phrae",
+      "terrain": "hills",
+      "capital": "phrae",
+      "towns": [
+        {
+          "id": "phrae",
+          "name": "Phrae",
+          "lonLat": [
+            100.14,
+            18.15
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sukhothai",
+      "name": "Sukhothai",
+      "terrain": "plains",
+      "capital": "sukhothai-city",
+      "towns": [
+        {
+          "id": "sukhothai-city",
+          "name": "Sukhothai",
+          "lonLat": [
+            99.7,
+            17.02
+          ],
+          "pop": 43500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Khmer outpost before it became capital"
+        },
+        {
+          "id": "si-satchanalai",
+          "name": "Si Satchanalai",
+          "lonLat": [
+            99.8,
+            17.55
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Chaliang, Khmer-era city"
+        },
+        {
+          "id": "sawankhalok",
+          "name": "Sawankhalok",
+          "lonLat": [
+            99.83,
+            17.31
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Kiln country of fine ceramics"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tak",
+      "name": "Tak",
+      "terrain": "mountains",
+      "capital": "tak",
+      "towns": [
+        {
+          "id": "tak",
+          "name": "Tak",
+          "lonLat": [
+            99.13,
+            16.88
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Rahaeng on the Ping"
+        },
+        {
+          "id": "mae-sot",
+          "name": "Mae Sot",
+          "lonLat": [
+            98.57,
+            16.72
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Gateway to Mon lands"
+        },
+        {
+          "id": "sam-ngao",
+          "name": "Sam Ngao",
+          "lonLat": [
+            99.01,
+            17.3
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "umphang",
+          "name": "Umphang",
+          "lonLat": [
+            98.87,
+            16.02
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "uttaradit",
+      "name": "Uttaradit",
+      "terrain": "hills",
+      "capital": "uttaradit-seat",
+      "towns": [
+        {
+          "id": "uttaradit-seat",
+          "name": "Uttaradit",
+          "lonLat": [
+            100.31,
+            17.65
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

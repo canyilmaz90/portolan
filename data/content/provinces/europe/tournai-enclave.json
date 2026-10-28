@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tournai-enclave",
+  "name": "Tournaisis",
+  "holder": "france",
+  "capital": "tournai",
+  "counties": [
+    {
+      "id": "tournai",
+      "name": "Tournai",
+      "terrain": "plains",
+      "capital": "tournai",
+      "towns": [
+        {
+          "id": "tournai",
+          "name": "Tournai",
+          "lonLat": [
+            3.39,
+            50.61
+          ],
+          "pop": 24400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Frankish royal city and bishopric"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

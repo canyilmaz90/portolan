@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kurpfalz",
+  "name": "Electoral Palatinate",
+  "holder": "hre",
+  "capital": "speyer",
+  "counties": [
+    {
+      "id": "heidelberg",
+      "name": "Heidelberg",
+      "terrain": "plains",
+      "capital": "speyer-plain",
+      "towns": [
+        {
+          "id": "speyer-plain",
+          "name": "Speyer plain",
+          "lonLat": [
+            8.46,
+            49.315
+          ],
+          "pop": 33800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Rhine meadows near the great cathedral"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mosbach",
+      "name": "Mosbach",
+      "terrain": "plains",
+      "capital": "mosbach-seat",
+      "towns": [
+        {
+          "id": "mosbach-seat",
+          "name": "Mosbach",
+          "lonLat": [
+            9.34,
+            49.49
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "neustadt",
+      "name": "Neustadt",
+      "terrain": "hills",
+      "capital": "neustadt",
+      "towns": [
+        {
+          "id": "neustadt",
+          "name": "Neustadt",
+          "lonLat": [
+            8.14,
+            49.35
+          ],
+          "pop": 35700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 5
+            }
+          ]
+        },
+        {
+          "id": "landau",
+          "name": "Landau",
+          "lonLat": [
+            8.12,
+            49.2
+          ],
+          "pop": 21400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 5
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "speyer",
+      "name": "Speyer",
+      "terrain": "hills",
+      "capital": "speyer",
+      "towns": [
+        {
+          "id": "frankenthal",
+          "name": "Frankenthal",
+          "lonLat": [
+            8.35,
+            49.54
+          ],
+          "pop": 35700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ludwigshafen",
+          "name": "Ludwigshafen",
+          "lonLat": [
+            8.43,
+            49.48
+          ],
+          "pop": 24800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "speyer",
+          "name": "Speyer",
+          "lonLat": [
+            8.44,
+            49.32
+          ],
+          "pop": 24400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Imperial cathedral and burials"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "worms",
+      "name": "Worms",
+      "terrain": "plains",
+      "capital": "worms-seat",
+      "towns": [
+        {
+          "id": "worms-seat",
+          "name": "Worms",
+          "lonLat": [
+            8.05,
+            49.78
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

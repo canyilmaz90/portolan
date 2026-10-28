@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "pskov",
+  "name": "Pskov Republic",
+  "color": "#e0c040",
+  "capital": "pskov",
+  "playable": false,
+  "flag": {
+    "field": "#e0c040",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#1c1c1c"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#f2efe6"
+    }
+  }
+}

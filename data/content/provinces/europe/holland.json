@@ -1,0 +1,357 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "holland",
+  "name": "Holland",
+  "holder": "hre",
+  "capital": "middelburg",
+  "counties": [
+    {
+      "id": "alkmaar",
+      "name": "Alkmaar",
+      "terrain": "marsh",
+      "capital": "egmond",
+      "towns": [
+        {
+          "id": "egmond",
+          "name": "Egmond",
+          "lonLat": [
+            4.63,
+            52.62
+          ],
+          "pop": 15000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Count's abbey on the dunes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "amsterdam",
+      "name": "Amsterdam",
+      "terrain": "marsh",
+      "capital": "amsterdam",
+      "towns": [
+        {
+          "id": "amsterdam",
+          "name": "Amsterdam",
+          "lonLat": [
+            4.9,
+            52.37
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "A fishing hamlet at the mouth of the Amstel"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dordrecht",
+      "name": "Dordrecht",
+      "terrain": "marsh",
+      "capital": "dordrecht",
+      "towns": [
+        {
+          "id": "dordrecht",
+          "name": "Dordrecht",
+          "lonLat": [
+            4.67,
+            51.81
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Rhine and Maas delta trade"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gouda",
+      "name": "Gouda",
+      "terrain": "plains",
+      "capital": "gouda-seat",
+      "towns": [
+        {
+          "id": "gouda-seat",
+          "name": "Gouda",
+          "lonLat": [
+            4.69,
+            52.05
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "haarlem",
+      "name": "Haarlem",
+      "terrain": "marsh",
+      "capital": "haarlem",
+      "towns": [
+        {
+          "id": "haarlem",
+          "name": "Haarlem",
+          "lonLat": [
+            4.64,
+            52.38
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dune-edge market"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "the-hague",
+      "name": "The Hague",
+      "terrain": "marsh",
+      "capital": "leiden",
+      "towns": [
+        {
+          "id": "leiden",
+          "name": "Leiden",
+          "lonLat": [
+            4.49,
+            52.16
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Fort at the Rhine mouth"
+        },
+        {
+          "id": "rijnsburg",
+          "name": "Rijnsburg",
+          "lonLat": [
+            4.45,
+            52.19
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Dune villages"
+        },
+        {
+          "id": "katwijk",
+          "name": "Katwijk",
+          "lonLat": [
+            4.4,
+            52.2
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Rhine mouth"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zeeland",
+      "name": "Zeeland",
+      "terrain": "marsh",
+      "capital": "middelburg",
+      "towns": [
+        {
+          "id": "middelburg",
+          "name": "Middelburg",
+          "lonLat": [
+            3.61,
+            51.5
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Walcheren island ring fort"
+        },
+        {
+          "id": "zierikzee",
+          "name": "Zierikzee",
+          "lonLat": [
+            3.92,
+            51.65
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Schouwen salt works"
+        },
+        {
+          "id": "domburg",
+          "name": "Domburg",
+          "lonLat": [
+            3.49,
+            51.565
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Sacred coast"
+        },
+        {
+          "id": "goes",
+          "name": "Goes",
+          "lonLat": [
+            3.89,
+            51.5
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Zuid-Beveland polders"
+        },
+        {
+          "id": "vlissingen",
+          "name": "Vlissingen",
+          "lonLat": [
+            3.58,
+            51.45
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Scheldt mouth harbor"
+        },
+        {
+          "id": "tholen",
+          "name": "Tholen",
+          "lonLat": [
+            4.22,
+            51.53
+          ],
+          "pop": 7500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Delta island"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

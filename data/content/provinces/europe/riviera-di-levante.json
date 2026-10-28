@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "riviera-di-levante",
+  "name": "Riviera di Levante",
+  "holder": "genoa",
+  "capital": "la-spezia",
+  "counties": [
+    {
+      "id": "la-spezia",
+      "name": "La Spezia",
+      "terrain": "mountains",
+      "capital": "la-spezia",
+      "towns": [
+        {
+          "id": "la-spezia",
+          "name": "La Spezia",
+          "lonLat": [
+            9.83,
+            44.1
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Gulf of the poets"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bearn",
+  "name": "Béarn and Bigorre",
+  "holder": "navarre",
+  "capital": "pau",
+  "counties": [
+    {
+      "id": "bagneres",
+      "name": "Bagnères",
+      "terrain": "mountains",
+      "capital": "bagneres-seat",
+      "towns": [
+        {
+          "id": "bagneres-seat",
+          "name": "Bagnères",
+          "lonLat": [
+            0.16,
+            42.95
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "basse-navarre",
+      "name": "Basse-Navarre",
+      "terrain": "mountains",
+      "capital": "saint-jean-pied-de-port",
+      "towns": [
+        {
+          "id": "saint-jean-pied-de-port",
+          "name": "Saint-Jean-Pied-de-Port",
+          "lonLat": [
+            -1.24,
+            43.16
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Basque Pyrenees route"
+        },
+        {
+          "id": "sauveterre",
+          "name": "Sauveterre",
+          "lonLat": [
+            -0.93,
+            43.39
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Gave de Oloron"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "oloron",
+      "name": "Oloron",
+      "terrain": "mountains",
+      "capital": "oloron-sainte-marie",
+      "towns": [
+        {
+          "id": "oloron-sainte-marie",
+          "name": "Oloron-Sainte-Marie",
+          "lonLat": [
+            -0.61,
+            43.19
+          ],
+          "pop": 37200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Pyrenean gate"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pau",
+      "name": "Pau",
+      "terrain": "mountains",
+      "capital": "pau",
+      "towns": [
+        {
+          "id": "lescar",
+          "name": "Lescar",
+          "lonLat": [
+            -0.42,
+            43.33
+          ],
+          "pop": 49300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Béarn viscounts' cathedral"
+        },
+        {
+          "id": "orthez",
+          "name": "Orthez",
+          "lonLat": [
+            -0.77,
+            43.49
+          ],
+          "pop": 37200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Gave de Pau crossing"
+        },
+        {
+          "id": "pau",
+          "name": "Pau",
+          "lonLat": [
+            -0.37,
+            43.3
+          ],
+          "pop": 30700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Béarn's Gave town, not yet capital"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tarbes",
+      "name": "Tarbes",
+      "terrain": "plains",
+      "capital": "tarbes-seat",
+      "towns": [
+        {
+          "id": "tarbes-seat",
+          "name": "Tarbes",
+          "lonLat": [
+            0.14,
+            43.29
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

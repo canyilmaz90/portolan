@@ -1,0 +1,971 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "great-lakes",
+  "name": "Great Lakes",
+  "holder": null,
+  "capital": "detroit-michigan",
+  "counties": [
+    {
+      "id": "arrowhead",
+      "name": "Arrowhead",
+      "terrain": "forest",
+      "capital": "duluth-minnesota",
+      "towns": [
+        {
+          "id": "duluth-minnesota",
+          "name": "Duluth",
+          "lonLat": [
+            -92.1,
+            46.79
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Fond du Lac, an Ojibwe and Dakota meeting place"
+        },
+        {
+          "id": "grand-portage-minnesota",
+          "name": "Grand Portage",
+          "lonLat": [
+            -89.68,
+            47.96
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Gichi-Onigamiing, the great carrying place"
+        },
+        {
+          "id": "international-falls-minnesota",
+          "name": "International Falls",
+          "lonLat": [
+            -93.41,
+            48.6
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Rainy Lake mound builders"
+        },
+        {
+          "id": "hibbing-minnesota",
+          "name": "Hibbing",
+          "lonLat": [
+            -92.94,
+            47.43
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Iron in the Mesabi range"
+        },
+        {
+          "id": "grand-marais-minnesota",
+          "name": "Grand Marais",
+          "lonLat": [
+            -90.33,
+            47.75
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ely-minnesota",
+          "name": "Ely",
+          "lonLat": [
+            -91.87,
+            47.9
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Boundary Waters Ojibwe and Dakota"
+        },
+        {
+          "id": "virginia-minnesota",
+          "name": "Virginia",
+          "lonLat": [
+            -92.54,
+            47.52
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "boundary-waters",
+          "name": "Boundary Waters",
+          "kind": "natural",
+          "lonLat": [
+            -91.5,
+            48
+          ],
+          "note": "A web of lakes and portages linking the continent"
+        }
+      ]
+    },
+    {
+      "id": "lower-michigan",
+      "name": "Lower Michigan",
+      "terrain": "forest",
+      "capital": "detroit-michigan",
+      "towns": [
+        {
+          "id": "detroit-michigan",
+          "name": "Detroit",
+          "lonLat": [
+            -83.05,
+            42.33
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Wayne Tradition villages on the strait"
+        },
+        {
+          "id": "grand-rapids-michigan",
+          "name": "Grand Rapids",
+          "lonLat": [
+            -85.67,
+            42.96
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Hopewell and later Late Woodland burial mounds on the Grand"
+        },
+        {
+          "id": "kalamazoo-michigan",
+          "name": "Kalamazoo",
+          "lonLat": [
+            -85.59,
+            42.29
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Potawatomi gardens"
+        },
+        {
+          "id": "saginaw-michigan",
+          "name": "Saginaw",
+          "lonLat": [
+            -83.95,
+            43.42
+          ],
+          "pop": 13700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Saginaw Valley, rich in game and corn"
+        },
+        {
+          "id": "traverse-city-michigan",
+          "name": "Traverse City",
+          "lonLat": [
+            -85.62,
+            44.76
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Grand Traverse Bay, Odawa corn and fishing"
+        },
+        {
+          "id": "petoskey-michigan",
+          "name": "Petoskey",
+          "lonLat": [
+            -84.96,
+            45.37
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Little Traverse Bay"
+        },
+        {
+          "id": "mackinaw-city-michigan",
+          "name": "Mackinaw City",
+          "lonLat": [
+            -84.73,
+            45.78
+          ],
+          "pop": 18300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Straits of Mackinac"
+        },
+        {
+          "id": "sault-ste-marie-michigan",
+          "name": "Sault Ste. Marie",
+          "lonLat": [
+            -84.35,
+            46.5
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Bawating, the whitefish rapids of St. Marys"
+        },
+        {
+          "id": "lansing-michigan",
+          "name": "Lansing",
+          "lonLat": [
+            -84.56,
+            42.73
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ann-arbor-michigan",
+          "name": "Ann Arbor",
+          "lonLat": [
+            -83.74,
+            42.28
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sleeping-bear-dunes",
+          "name": "Sleeping Bear Dunes",
+          "kind": "natural",
+          "lonLat": [
+            -86.04,
+            44.88
+          ],
+          "note": "A great dune where the bear mother slept"
+        },
+        {
+          "id": "norton-mounds",
+          "name": "Norton Mounds",
+          "kind": "built",
+          "lonLat": [
+            -85.7,
+            42.94
+          ],
+          "note": "Hopewell mounds on the Grand River, c. 100"
+        }
+      ]
+    },
+    {
+      "id": "twin-cities",
+      "name": "Twin Cities",
+      "terrain": "plains",
+      "capital": "saint-paul-minnesota",
+      "towns": [
+        {
+          "id": "saint-paul-minnesota",
+          "name": "Saint Paul",
+          "lonLat": [
+            -93.09,
+            44.95
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Dakota Imnizaska, the white cliffs, on the Mississippi bend"
+        },
+        {
+          "id": "minneapolis-minnesota",
+          "name": "Minneapolis",
+          "lonLat": [
+            -93.27,
+            44.98
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Owámniyomni, St. Anthony Falls"
+        },
+        {
+          "id": "onamia-minnesota",
+          "name": "Onamia",
+          "lonLat": [
+            -93.67,
+            46.07
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Mille Lacs, Dakota rice and fishing at Izatys"
+        },
+        {
+          "id": "red-wing-minnesota",
+          "name": "Red Wing",
+          "lonLat": [
+            -92.53,
+            44.56
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Oneota farms on the river"
+        },
+        {
+          "id": "st-cloud-minnesota",
+          "name": "St. Cloud",
+          "lonLat": [
+            -94.16,
+            45.56
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dakota and Ojibwe on the upper Mississippi"
+        },
+        {
+          "id": "mankato-minnesota",
+          "name": "Mankato",
+          "lonLat": [
+            -93.99,
+            44.16
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Minnesota River valley"
+        },
+        {
+          "id": "alexandria-minnesota",
+          "name": "Alexandria",
+          "lonLat": [
+            -95.38,
+            45.89
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "pipestone-minnesota",
+          "name": "Pipestone",
+          "lonLat": [
+            -96.32,
+            44.01
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "The Dakota's sacred red pipestone quarry"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "upper-peninsula",
+      "name": "Upper Peninsula",
+      "terrain": "forest",
+      "capital": "houghton-michigan",
+      "towns": [
+        {
+          "id": "houghton-michigan",
+          "name": "Houghton",
+          "lonLat": [
+            -88.57,
+            47.12
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "The Keweenaw, where native copper was mined for thousands of years"
+        },
+        {
+          "id": "marquette-michigan",
+          "name": "Marquette",
+          "lonLat": [
+            -87.4,
+            46.54
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Ojibwe shores of Superior"
+        },
+        {
+          "id": "escanaba-michigan",
+          "name": "Escanaba",
+          "lonLat": [
+            -87.06,
+            45.75
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Menominee and Ojibwe of Green Bay's north shore"
+        },
+        {
+          "id": "iron-mountain-michigan",
+          "name": "Iron Mountain",
+          "lonLat": [
+            -88.07,
+            45.82
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "ironwood-michigan",
+          "name": "Ironwood",
+          "lonLat": [
+            -90.17,
+            46.45
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ontonagon-boulder",
+          "name": "Ontonagon Boulder",
+          "kind": "natural",
+          "lonLat": [
+            -89.31,
+            46.87
+          ],
+          "note": "A great mass of native copper held sacred"
+        }
+      ]
+    },
+    {
+      "id": "wisconsin",
+      "name": "Wisconsin",
+      "terrain": "plains",
+      "capital": "madison-wisconsin",
+      "towns": [
+        {
+          "id": "madison-wisconsin",
+          "name": "Madison",
+          "lonLat": [
+            -89.4,
+            43.07
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Four Lakes, Effigy Mound builders of the isthmus"
+        },
+        {
+          "id": "milwaukee-wisconsin",
+          "name": "Milwaukee",
+          "lonLat": [
+            -87.91,
+            43.04
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Menominee and Potawatomi shore where three rivers meet the lake"
+        },
+        {
+          "id": "green-bay-wisconsin",
+          "name": "Green Bay",
+          "lonLat": [
+            -88.02,
+            44.52
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Menominee wild-rice and sturgeon waters"
+        },
+        {
+          "id": "la-crosse-wisconsin",
+          "name": "La Crosse",
+          "lonLat": [
+            -91.24,
+            43.8
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Oneota farmers on the Mississippi"
+        },
+        {
+          "id": "beloit-wisconsin",
+          "name": "Beloit",
+          "lonLat": [
+            -89.03,
+            42.51
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Rock River Effigy Mound builders"
+        },
+        {
+          "id": "oshkosh-wisconsin",
+          "name": "Oshkosh",
+          "lonLat": [
+            -88.54,
+            44.02
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Winnebago sturgeon"
+        },
+        {
+          "id": "eau-claire-wisconsin",
+          "name": "Eau Claire",
+          "lonLat": [
+            -91.5,
+            44.81
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Chippewa Valley farmers and trappers"
+        },
+        {
+          "id": "aztalan-wisconsin",
+          "name": "Aztalan",
+          "lonLat": [
+            -88.86,
+            43.07
+          ],
+          "pop": 5700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "A Mississippian town on the Crawfish, with palisaded mounds, c. 1000"
+        },
+        {
+          "id": "ashland-wisconsin",
+          "name": "Ashland",
+          "lonLat": [
+            -90.88,
+            46.59
+          ],
+          "pop": 12500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Chequamegon Bay, with Madeline Island across"
+        },
+        {
+          "id": "wausau-wisconsin",
+          "name": "Wausau",
+          "lonLat": [
+            -89.63,
+            44.96
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Wisconsin River valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "madison-effigy-mounds",
+          "name": "Effigy Mounds of Madison",
+          "kind": "built",
+          "lonLat": [
+            -89.41,
+            43.08
+          ],
+          "note": "Bird, bear and panther mounds shaped in the earth"
+        },
+        {
+          "id": "madeline-island",
+          "name": "Madeline Island",
+          "kind": "natural",
+          "lonLat": [
+            -90.7,
+            46.8
+          ],
+          "note": "La Pointe, the Anishinaabe sacred island in Lake Superior"
+        }
+      ]
+    }
+  ]
+}

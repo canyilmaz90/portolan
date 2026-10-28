@@ -1,0 +1,418 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "auvergne",
+  "name": "Auvergne",
+  "holder": "france",
+  "capital": "clermont-ferrand",
+  "counties": [
+    {
+      "id": "ambert",
+      "name": "Ambert",
+      "terrain": "hills",
+      "capital": "thiers",
+      "towns": [
+        {
+          "id": "thiers",
+          "name": "Thiers",
+          "lonLat": [
+            3.55,
+            45.86
+          ],
+          "pop": 25200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Dore valley cutlers"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "aurillac",
+      "name": "Aurillac",
+      "terrain": "mountains",
+      "capital": "aurillac",
+      "towns": [
+        {
+          "id": "aurillac",
+          "name": "Aurillac",
+          "lonLat": [
+            2.44,
+            44.93
+          ],
+          "pop": 33900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Abbey founded by Saint Géraud, home of Pope Sylvester II"
+        },
+        {
+          "id": "mauriac",
+          "name": "Mauriac",
+          "lonLat": [
+            2.33,
+            45.22
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Monastery plateau"
+        },
+        {
+          "id": "salers",
+          "name": "Salers",
+          "lonLat": [
+            2.5,
+            45.14
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Cattle pastures"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "clermont",
+      "name": "Clermont",
+      "terrain": "hills",
+      "capital": "clermont-ferrand",
+      "towns": [
+        {
+          "id": "clermont-ferrand",
+          "name": "Clermont-Ferrand",
+          "lonLat": [
+            3.08,
+            45.78
+          ],
+          "pop": 83200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Clermont, bishop's city under the volcanoes"
+        },
+        {
+          "id": "riom",
+          "name": "Riom",
+          "lonLat": [
+            3.11,
+            45.89
+          ],
+          "pop": 41600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Limagne plain"
+        },
+        {
+          "id": "orcival",
+          "name": "Orcival",
+          "lonLat": [
+            2.83,
+            45.68
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Puy de Dôme highlands"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "puy-de-dome",
+          "name": "Puy de Dôme",
+          "kind": "natural",
+          "lonLat": [
+            2.96,
+            45.77
+          ],
+          "note": "Volcanic dome with Roman temple of Mercury"
+        }
+      ]
+    },
+    {
+      "id": "issoire",
+      "name": "Issoire",
+      "terrain": "hills",
+      "capital": "issoire",
+      "towns": [
+        {
+          "id": "issoire",
+          "name": "Issoire",
+          "lonLat": [
+            3.25,
+            45.54
+          ],
+          "pop": 33900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Allier crossing"
+        },
+        {
+          "id": "saint-nectaire",
+          "name": "Saint-Nectaire",
+          "lonLat": [
+            3,
+            45.58
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Volcanic valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "saint-flour",
+      "name": "Saint-Flour",
+      "terrain": "mountains",
+      "capital": "saint-flour",
+      "towns": [
+        {
+          "id": "saint-flour",
+          "name": "Saint-Flour",
+          "lonLat": [
+            3.09,
+            45.03
+          ],
+          "pop": 25200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Basalt-top bishopric town"
+        },
+        {
+          "id": "murat",
+          "name": "Murat",
+          "lonLat": [
+            2.87,
+            45.11
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cantal volcanic massif"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "velay",
+      "name": "Velay",
+      "terrain": "mountains",
+      "capital": "le-puy-en-velay",
+      "towns": [
+        {
+          "id": "le-puy-en-velay",
+          "name": "Le Puy-en-Velay",
+          "lonLat": [
+            3.88,
+            45.04
+          ],
+          "pop": 50400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Pilgrim city on volcanic needles"
+        },
+        {
+          "id": "brioude",
+          "name": "Brioude",
+          "lonLat": [
+            3.39,
+            45.29
+          ],
+          "pop": 29600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Pilgrimage basilica of Saint Julian"
+        },
+        {
+          "id": "yssingeaux",
+          "name": "Yssingeaux",
+          "lonLat": [
+            4.12,
+            45.14
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Velay plateau"
+        },
+        {
+          "id": "brives-charensac",
+          "name": "Brives-Charensac",
+          "lonLat": [
+            3.93,
+            45.04
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Loire in the gorges"
+        },
+        {
+          "id": "craponne",
+          "name": "Craponne",
+          "lonLat": [
+            3.85,
+            45.34
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Dore highlands"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "koga-kubo",
+  "name": "Koga Kubō",
+  "color": "#4ba527",
+  "capital": "koga",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#4ba527",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#e8c04a"
+    },
+    "charge": {
+      "icon": "trident",
+      "color": "#f4efe0"
+    },
+    "parted": {
+      "kind": "fess",
+      "color": "#57246b"
+    }
+  }
+}

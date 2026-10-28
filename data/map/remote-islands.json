@@ -1,0 +1,434 @@
+[
+  {
+    "name": "Franz Josef Land",
+    "at": [
+      49.88,
+      80.69
+    ],
+    "to": "unplayable",
+    "note": "ice-covered"
+  },
+  {
+    "name": "Jan Mayen",
+    "at": [
+      -8.3,
+      71.06
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Madeira",
+    "at": [
+      -16.93,
+      32.74
+    ],
+    "to": "keep",
+    "note": "stays in Macaronesia: 450 km from the Canaries"
+  },
+  {
+    "name": "Ascension Island",
+    "at": [
+      -14.37,
+      -7.93
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Tristan da Cunha",
+    "at": [
+      -12.27,
+      -37.1
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Gough Island",
+    "at": [
+      -9.97,
+      -40.34
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Bouvet Island",
+    "at": [
+      3.42,
+      -54.41
+    ],
+    "to": "unplayable",
+    "continent": "antarctica"
+  },
+  {
+    "name": "Prince Edward Islands",
+    "at": [
+      37.7,
+      -46.89
+    ],
+    "to": "unplayable",
+    "continent": "antarctica"
+  },
+  {
+    "name": "Crozet Islands",
+    "at": [
+      51.73,
+      -46.39
+    ],
+    "to": "unplayable",
+    "continent": "antarctica"
+  },
+  {
+    "name": "Heard Island",
+    "at": [
+      73.51,
+      -53.1
+    ],
+    "to": "unplayable",
+    "continent": "antarctica"
+  },
+  {
+    "name": "Amsterdam and Saint-Paul Islands",
+    "at": [
+      77.53,
+      -37.86
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Aldabra",
+    "at": [
+      46.45,
+      -9.41
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Seychelles",
+    "at": [
+      55.43,
+      -4.64
+    ],
+    "to": "unplayable",
+    "note": "1,100 km from Madagascar, 226 km² of land"
+  },
+  {
+    "name": "Rodrigues",
+    "at": [
+      63.43,
+      -19.7
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Socotra",
+    "at": [
+      53.66,
+      12.49
+    ],
+    "to": "mahra",
+    "note": "Mahra's in 1483"
+  },
+  {
+    "name": "Cocos (Keeling) Islands",
+    "at": [
+      96.86,
+      -12.17
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Bonin Islands",
+    "at": [
+      142.21,
+      27.09
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Mariana Islands",
+    "at": [
+      145.79,
+      18.14
+    ],
+    "to": "keep",
+    "note": "the northern Marianas, in the same chain as Guam"
+  },
+  {
+    "name": "Palau",
+    "at": [
+      134.6,
+      7.57
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Caroline Islands",
+    "at": [
+      138.18,
+      9.52
+    ],
+    "to": "unplayable",
+    "note": "Yap"
+  },
+  {
+    "name": "Caroline Islands",
+    "at": [
+      151.88,
+      7.44
+    ],
+    "to": "unplayable",
+    "note": "Chuuk"
+  },
+  {
+    "name": "Caroline Islands",
+    "at": [
+      158.23,
+      6.89
+    ],
+    "to": "unplayable",
+    "note": "Pohnpei"
+  },
+  {
+    "name": "Caroline Islands",
+    "at": [
+      162.99,
+      5.32
+    ],
+    "to": "unplayable",
+    "note": "Kosrae"
+  },
+  {
+    "name": "Marshall Islands",
+    "at": [
+      171.21,
+      7.11
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Gilbert Islands",
+    "at": [
+      172.99,
+      1.75
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Phoenix Islands",
+    "at": [
+      -171.69,
+      -2.8
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Line Islands",
+    "at": [
+      -157.38,
+      1.82
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Santa Cruz Islands",
+    "at": [
+      165.89,
+      -10.73
+    ],
+    "to": "keep",
+    "note": "part of the Solomons, 170 km from Vanuatu"
+  },
+  {
+    "name": "Norfolk Island",
+    "at": [
+      167.95,
+      -29.04
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Macquarie Island",
+    "at": [
+      158.92,
+      -54.55
+    ],
+    "to": "unplayable",
+    "continent": "antarctica"
+  },
+  {
+    "name": "Auckland Islands",
+    "at": [
+      166.13,
+      -50.76
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Antipodes Islands",
+    "at": [
+      178.79,
+      -49.67
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Chatham Islands",
+    "at": [
+      -176.5,
+      -44.01
+    ],
+    "to": "unplayable",
+    "note": "Moriori lands, 650 km from New Zealand, 816 km² of land"
+  },
+  {
+    "name": "Wallis and Futuna",
+    "at": [
+      -176.16,
+      -13.26
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Niue",
+    "at": [
+      -169.86,
+      -19.05
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Cook Islands",
+    "at": [
+      -159.77,
+      -21.22
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Marquesas Islands",
+    "at": [
+      -139.02,
+      -9.75
+    ],
+    "to": "own",
+    "note": "1,080 km² of land, 1,400 km from Tahiti"
+  },
+  {
+    "name": "Tuamotus",
+    "at": [
+      -140.73,
+      -17.76
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Tuamotus",
+    "at": [
+      -136.42,
+      -18.49
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Gambier Islands",
+    "at": [
+      -136.56,
+      -21.34
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Easter Island",
+    "at": [
+      -109.37,
+      -27.11
+    ],
+    "to": "unplayable",
+    "note": "Rapa Nui, 3,500 km off Chile"
+  },
+  {
+    "name": "Juan Fernández Islands",
+    "at": [
+      -78.87,
+      -33.6
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Revillagigedo Islands",
+    "at": [
+      -111,
+      18.8
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Pribilof Islands",
+    "at": [
+      -170.24,
+      57.18
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Bermuda",
+    "at": [
+      -64.68,
+      32.37
+    ],
+    "to": "unplayable"
+  },
+  {
+    "name": "Falkland Islands",
+    "at": [
+      -58.74,
+      -51.62
+    ],
+    "to": "own",
+    "note": "500 km off Patagonia; uninhabited in 1000 AD, settlable later"
+  },
+  {
+    "name": "South Georgia",
+    "at": [
+      -36.25,
+      -54.56
+    ],
+    "to": "unplayable",
+    "continent": "antarctica"
+  },
+  {
+    "name": "South Sandwich Islands",
+    "at": [
+      -26.31,
+      -58.43
+    ],
+    "to": "unplayable",
+    "continent": "antarctica"
+  },
+  {
+    "name": "Mahé",
+    "at": [
+      75.54,
+      11.7
+    ],
+    "to": "kolathunadu-prov",
+    "note": "Puducherry's enclave on the Malabar coast; Kolathunadu's land in 1481"
+  },
+  {
+    "name": "Novaya Zemlya",
+    "at": [
+      58.99,
+      75.31
+    ],
+    "to": "unplayable",
+    "note": "ice and tundra no one held in 1481; Pomor and Nenets hunters only"
+  },
+  {
+    "name": "Tambelan Islands",
+    "at": [
+      107.58,
+      1.0
+    ],
+    "to": "unplayable",
+    "note": "15 km² of islets far off Johor's coast"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "osel-wiek",
+  "name": "Bishopric of Ösel-Wiek",
+  "color": "#c07a8a",
+  "capital": "laane",
+  "playable": false,
+  "flag": {
+    "field": "#c07a8a",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#f2efe6"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#e0c050"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "england",
+  "name": "Kingdom of England",
+  "color": "#b8312f",
+  "capital": "middlesex",
+  "playable": true,
+  "flag": {
+    "field": "#b8312f",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "lion",
+      "color": "#e0b43a"
+    }
+  }
+}

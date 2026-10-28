@@ -1,0 +1,165 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "priangan",
+  "name": "Priangan",
+  "holder": "sunda",
+  "capital": "bandung",
+  "counties": [
+    {
+      "id": "bandung",
+      "name": "Bandung",
+      "terrain": "plateau",
+      "capital": "bandung",
+      "towns": [
+        {
+          "id": "bandung",
+          "name": "Bandung",
+          "lonLat": [
+            107.61,
+            -6.91
+          ],
+          "pop": 50900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Priangan highlands"
+        },
+        {
+          "id": "garut",
+          "name": "Garut",
+          "lonLat": [
+            107.9,
+            -7.21
+          ],
+          "pop": 42400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Highland"
+        },
+        {
+          "id": "sumedang",
+          "name": "Sumedang",
+          "lonLat": [
+            107.92,
+            -6.86
+          ],
+          "pop": 33900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sumedang"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tangkuban-perahu",
+          "name": "Tangkuban Parahu",
+          "kind": "natural",
+          "lonLat": [
+            107.61,
+            -6.76
+          ],
+          "note": "Volcano"
+        }
+      ]
+    },
+    {
+      "id": "galuh",
+      "name": "Galuh",
+      "terrain": "plateau",
+      "capital": "tasikmalaya",
+      "towns": [
+        {
+          "id": "tasikmalaya",
+          "name": "Tasikmalaya",
+          "lonLat": [
+            108.22,
+            -7.33
+          ],
+          "pop": 42400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Galuh"
+        },
+        {
+          "id": "kawali",
+          "name": "Kawali",
+          "lonLat": [
+            108.365,
+            -7.095
+          ],
+          "pop": 42400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Galuh capital"
+        },
+        {
+          "id": "pangandaran",
+          "name": "Pangandaran",
+          "lonLat": [
+            108.65,
+            -7.69
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

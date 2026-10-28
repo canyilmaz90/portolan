@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "itza",
+  "name": "Itzá of Petén",
+  "color": "#5e8c31",
+  "capital": "itza",
+  "playable": false,
+  "flag": {
+    "field": "#5e8c31",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#f2c94c"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f6e7c1"
+    }
+  }
+}

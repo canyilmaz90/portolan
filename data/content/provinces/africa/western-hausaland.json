@@ -1,0 +1,458 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "western-hausaland",
+  "name": "Western Hausaland",
+  "holder": null,
+  "capital": "gusau",
+  "counties": [
+    {
+      "id": "kebbi",
+      "name": "Kebbi",
+      "terrain": "plains",
+      "capital": "birnin-kebbi",
+      "towns": [
+        {
+          "id": "birnin-kebbi",
+          "name": "Birnin Kebbi",
+          "lonLat": [
+            4.2,
+            12.45
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Kebbi, the Sokoto-Rima flood plain"
+        },
+        {
+          "id": "argungu",
+          "name": "Argungu",
+          "lonLat": [
+            4.52,
+            12.75
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "jega",
+          "name": "Jega",
+          "lonLat": [
+            4.38,
+            12.22
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "yauri",
+          "name": "Yauri",
+          "lonLat": [
+            4.77,
+            10.78
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "On the Niger"
+        },
+        {
+          "id": "zuru",
+          "name": "Zuru",
+          "lonLat": [
+            5.23,
+            11.43
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sokoto",
+      "name": "Sokoto",
+      "terrain": "plains",
+      "capital": "sokoto",
+      "towns": [
+        {
+          "id": "sokoto",
+          "name": "Sokoto",
+          "lonLat": [
+            5.24,
+            13.06
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Rima valley, later the caliphate capital"
+        },
+        {
+          "id": "wurno",
+          "name": "Wurno",
+          "lonLat": [
+            5.42,
+            13.29
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gwadabawa",
+          "name": "Gwadabawa",
+          "lonLat": [
+            5.23,
+            13.35
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tambuwal",
+          "name": "Tambuwal",
+          "lonLat": [
+            4.65,
+            12.38
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "illela",
+          "name": "Illela",
+          "lonLat": [
+            5.3,
+            13.73
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tahoua",
+      "name": "Tahoua",
+      "terrain": "steppe",
+      "capital": "tahoua",
+      "towns": [
+        {
+          "id": "konni",
+          "name": "Birni-N'Konni",
+          "lonLat": [
+            5.25,
+            13.79
+          ],
+          "pop": 36100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "madaoua",
+          "name": "Madaoua",
+          "lonLat": [
+            5.97,
+            14.09
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tahoua",
+          "name": "Tahoua",
+          "lonLat": [
+            5.27,
+            14.89
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "keita",
+          "name": "Keïta",
+          "lonLat": [
+            5.77,
+            14.76
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "abalak",
+          "name": "Abalak",
+          "lonLat": [
+            6.28,
+            15.46
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Tuareg and Fulani pastures"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zamfara",
+      "name": "Zamfara",
+      "terrain": "plains",
+      "capital": "gusau",
+      "towns": [
+        {
+          "id": "gusau",
+          "name": "Gusau",
+          "lonLat": [
+            6.66,
+            12.17
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Zamfara's savanna"
+        },
+        {
+          "id": "kaura-namoda",
+          "name": "Kaura Namoda",
+          "lonLat": [
+            6.59,
+            12.59
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "talata-mafara",
+          "name": "Talata Mafara",
+          "lonLat": [
+            6.07,
+            12.57
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tsafe",
+          "name": "Tsafe",
+          "lonLat": [
+            6.92,
+            11.96
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "anka",
+          "name": "Anka",
+          "lonLat": [
+            5.93,
+            12.11
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

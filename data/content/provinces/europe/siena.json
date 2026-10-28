@@ -1,0 +1,157 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "siena",
+  "name": "Siena",
+  "holder": "siena",
+  "capital": "siena",
+  "counties": [
+    {
+      "id": "siena",
+      "name": "Siena",
+      "terrain": "hills",
+      "capital": "siena",
+      "towns": [
+        {
+          "id": "siena",
+          "name": "Siena",
+          "lonLat": [
+            11.33,
+            43.32
+          ],
+          "pop": 48700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Etruscan-Roman hill city, bishopric"
+        },
+        {
+          "id": "colle-di-val-delsa",
+          "name": "Colle di Val d'Elsa",
+          "lonLat": [
+            11.12,
+            43.42
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Valley of the Elsa"
+        },
+        {
+          "id": "san-gimignano",
+          "name": "San Gimignano",
+          "lonLat": [
+            11.04,
+            43.47
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Hill town of towers"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "valdichiana",
+      "name": "Val di Chiana",
+      "terrain": "hills",
+      "capital": "chiusi",
+      "towns": [
+        {
+          "id": "chiusi",
+          "name": "Chiusi",
+          "lonLat": [
+            11.95,
+            43.02
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Etruscan city"
+        },
+        {
+          "id": "montepulciano",
+          "name": "Montepulciano",
+          "lonLat": [
+            11.78,
+            43.1
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Val di Chiana"
+        },
+        {
+          "id": "montalcino",
+          "name": "Montalcino",
+          "lonLat": [
+            11.49,
+            43.06
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Orcia hills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "aq-qoyunlu",
+  "name": "Aq Qoyunlu",
+  "color": "#c9c27a",
+  "capital": "tabriz",
+  "playable": true,
+  "flag": {
+    "field": "#f4eed0",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#8a7f3a"
+    },
+    "charge": {
+      "icon": "sheep",
+      "color": "#5b5320"
+    }
+  }
+}

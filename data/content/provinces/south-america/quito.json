@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "quito",
+  "name": "Quito",
+  "holder": "inca",
+  "capital": "riobamba-ecuador",
+  "counties": [
+    {
+      "id": "chimborazo",
+      "name": "Chimborazo",
+      "terrain": "mountains",
+      "capital": "riobamba-ecuador",
+      "towns": [
+        {
+          "id": "riobamba-ecuador",
+          "name": "Riobamba",
+          "lonLat": [
+            -78.65,
+            -1.67
+          ],
+          "pop": 63300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Puruhá heartland under Chimborazo"
+        },
+        {
+          "id": "guaranda-ecuador",
+          "name": "Guaranda",
+          "lonLat": [
+            -79,
+            -1.59
+          ],
+          "pop": 47500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Chimbo highlands with salt springs"
+        },
+        {
+          "id": "alausi",
+          "name": "Alausí",
+          "lonLat": [
+            -78.84,
+            -2.2
+          ],
+          "pop": 39500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Puruhá southern highlands"
+        },
+        {
+          "id": "banos-ecuador",
+          "name": "Baños",
+          "lonLat": [
+            -78.455,
+            -1.455
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 1
+            }
+          ],
+          "note": "Pastaza gorge farms"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chimborazo-volcano",
+          "name": "Chimborazo",
+          "kind": "natural",
+          "lonLat": [
+            -78.82,
+            -1.47
+          ],
+          "note": "The mountain farthest from the Earth's center, sacred to the Puruhá"
+        }
+      ]
+    },
+    {
+      "id": "cotopaxi",
+      "name": "Cotopaxi",
+      "terrain": "mountains",
+      "capital": "ambato-ecuador",
+      "towns": [
+        {
+          "id": "ambato-ecuador",
+          "name": "Ambato",
+          "lonLat": [
+            -78.655,
+            -1.135
+          ],
+          "pop": 55400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Panzaleo and Puruhá fruit valleys"
+        },
+        {
+          "id": "latacunga",
+          "name": "Latacunga",
+          "lonLat": [
+            -78.62,
+            -0.93
+          ],
+          "pop": 47500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Panzaleo lands in the Andean valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "napo",
+      "name": "Napo",
+      "terrain": "mountains",
+      "capital": "tena-ecuador",
+      "towns": [
+        {
+          "id": "tena-ecuador",
+          "name": "Tena",
+          "lonLat": [
+            -77.81,
+            -0.99
+          ],
+          "pop": 9500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Quichua (Kichwa) forest on the Napo"
+        },
+        {
+          "id": "archidona-ecuador",
+          "name": "Archidona",
+          "lonLat": [
+            -77.8,
+            -0.91
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Napo valley farms and old trails"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "quito",
+      "name": "Quito",
+      "terrain": "mountains",
+      "capital": "quito",
+      "towns": [
+        {
+          "id": "quito",
+          "name": "Quito",
+          "lonLat": [
+            -78.51,
+            -0.22
+          ],
+          "pop": 63300,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Quitu-Cara lands in a high Andean valley"
+        },
+        {
+          "id": "cayambe-ecuador",
+          "name": "Cayambe",
+          "lonLat": [
+            -78.14,
+            0.05
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Cara highlands under Cayambe volcano"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cochasqui",
+          "name": "Cochasquí",
+          "kind": "built",
+          "lonLat": [
+            -78.3,
+            0.05
+          ],
+          "note": "Cara pyramids and earthen mounds north of Quito"
+        }
+      ]
+    },
+    {
+      "id": "tungurahua",
+      "name": "Tungurahua",
+      "terrain": "mountains",
+      "capital": "tungurahua-seat",
+      "towns": [
+        {
+          "id": "tungurahua-seat",
+          "name": "Tungurahua",
+          "lonLat": [
+            -78.5,
+            -1.28
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

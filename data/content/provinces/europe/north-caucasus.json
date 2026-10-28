@@ -1,0 +1,776 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "north-caucasus",
+  "name": "North Caucasus",
+  "holder": null,
+  "capital": "stavropol",
+  "counties": [
+    {
+      "id": "chechnya",
+      "name": "Chechnya",
+      "terrain": "mountains",
+      "capital": "grozny",
+      "towns": [
+        {
+          "id": "grozny",
+          "name": "Grozny",
+          "lonLat": [
+            45.69,
+            43.32
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sunzha plain, Vainakh land"
+        },
+        {
+          "id": "shali",
+          "name": "Shali",
+          "lonLat": [
+            45.9,
+            43.15
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Foothills of Chechnya"
+        },
+        {
+          "id": "achkhoy-martan",
+          "name": "Achkhoy-Martan",
+          "lonLat": [
+            45.29,
+            43.18
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sunzha valley"
+        },
+        {
+          "id": "vedeno",
+          "name": "Vedeno",
+          "lonLat": [
+            46.1,
+            42.97
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Highland forest"
+        },
+        {
+          "id": "itum-kale",
+          "name": "Itum-Kale",
+          "lonLat": [
+            45.55,
+            42.58
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Argun gorge stone towers"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ingushetia",
+      "name": "Ingushetia",
+      "terrain": "mountains",
+      "capital": "nazran",
+      "towns": [
+        {
+          "id": "nazran",
+          "name": "Nazran",
+          "lonLat": [
+            44.78,
+            43.23
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ingush plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kabardino-balkaria",
+      "name": "Kabardino-Balkaria",
+      "terrain": "mountains",
+      "capital": "nalchik",
+      "towns": [
+        {
+          "id": "nalchik",
+          "name": "Nalchik",
+          "lonLat": [
+            43.62,
+            43.5
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kabardian (Circassian) and Alan pasture"
+        },
+        {
+          "id": "baksan",
+          "name": "Baksan",
+          "lonLat": [
+            43.53,
+            43.68
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "River of the Kabardian princes"
+        },
+        {
+          "id": "prokhladny",
+          "name": "Prokhladny",
+          "lonLat": [
+            44.03,
+            43.76
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Terek plain"
+        },
+        {
+          "id": "chegem",
+          "name": "Chegem",
+          "lonLat": [
+            43.58,
+            43.57
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Chegem gorge"
+        },
+        {
+          "id": "tyrnyauz",
+          "name": "Tyrnyauz",
+          "lonLat": [
+            42.92,
+            43.4
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Baksan, Balkar valleys"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "karachay-cherkessia",
+      "name": "Karachay-Cherkessia",
+      "terrain": "mountains",
+      "capital": "cherkessk",
+      "towns": [
+        {
+          "id": "nizhny-arkhyz",
+          "name": "Nizhny Arkhyz",
+          "lonLat": [
+            41.17,
+            43.56
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Alan capital Maghas with its stone churches"
+        },
+        {
+          "id": "cherkessk",
+          "name": "Cherkessk",
+          "lonLat": [
+            42.06,
+            44.22
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Kuban upper valley of the Alans"
+        },
+        {
+          "id": "karachayevsk",
+          "name": "Karachayevsk",
+          "lonLat": [
+            41.9,
+            43.77
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Highland valleys"
+        },
+        {
+          "id": "ust-dzheguta",
+          "name": "Ust-Dzheguta",
+          "lonLat": [
+            41.97,
+            44.09
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Foothill river town"
+        },
+        {
+          "id": "zelenchukskaya",
+          "name": "Zelenchukskaya",
+          "lonLat": [
+            41.58,
+            43.86
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Zelenchuk river"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "zelenchuk-churches",
+          "name": "Zelenchuk Churches",
+          "kind": "built",
+          "lonLat": [
+            41.31,
+            43.59
+          ],
+          "note": "Tenth-century Alanian stone churches, among the oldest Christian monuments in Russia"
+        },
+        {
+          "id": "mount-elbrus",
+          "name": "Mount Elbrus",
+          "kind": "natural",
+          "lonLat": [
+            42.41,
+            43.34
+          ],
+          "note": "Europe's highest summit"
+        }
+      ]
+    },
+    {
+      "id": "mineralnye-vody",
+      "name": "Mineralnye Vody",
+      "terrain": "hills",
+      "capital": "pyatigorsk",
+      "towns": [
+        {
+          "id": "pyatigorsk",
+          "name": "Pyatigorsk",
+          "lonLat": [
+            43.06,
+            44.04
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Hot springs under Mount Beshtau, Alan and Kasog lands"
+        },
+        {
+          "id": "georgievsk",
+          "name": "Georgievsk",
+          "lonLat": [
+            43.47,
+            44.15
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Podkumok steppe"
+        },
+        {
+          "id": "zelenokumsk",
+          "name": "Zelenokumsk",
+          "lonLat": [
+            43.93,
+            44.425
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kuma river"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "north-ossetia",
+      "name": "North Ossetia",
+      "terrain": "mountains",
+      "capital": "vladikavkaz",
+      "towns": [
+        {
+          "id": "vladikavkaz",
+          "name": "Vladikavkaz",
+          "lonLat": [
+            44.67,
+            43.03
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Alanian lands, gate of the Dariali pass"
+        },
+        {
+          "id": "mozdok",
+          "name": "Mozdok",
+          "lonLat": [
+            44.65,
+            43.75
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Terek steppe"
+        },
+        {
+          "id": "alagir",
+          "name": "Alagir",
+          "lonLat": [
+            44.22,
+            43.04
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Ardon valley mines"
+        },
+        {
+          "id": "beslan",
+          "name": "Beslan",
+          "lonLat": [
+            44.54,
+            43.2
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Terek lowlands"
+        },
+        {
+          "id": "digora",
+          "name": "Digora",
+          "lonLat": [
+            44.15,
+            43.17
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Highland Digor valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dargavs-necropolis",
+          "name": "Dargavs Necropolis",
+          "kind": "built",
+          "lonLat": [
+            44.58,
+            42.82
+          ],
+          "note": "City of the dead, stone crypts of the Ossetian highlands"
+        }
+      ]
+    },
+    {
+      "id": "stavropol",
+      "name": "Stavropol",
+      "terrain": "steppe",
+      "capital": "stavropol",
+      "towns": [
+        {
+          "id": "stavropol",
+          "name": "Stavropol",
+          "lonLat": [
+            41.97,
+            45.04
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Alan and Khazar-era upland steppe"
+        },
+        {
+          "id": "mineralnye-vody",
+          "name": "Mineralnye Vody",
+          "lonLat": [
+            43.14,
+            44.21
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Foothill plain"
+        },
+        {
+          "id": "nevinnomyssk",
+          "name": "Nevinnomyssk",
+          "lonLat": [
+            41.94,
+            44.63
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Kuban crossing"
+        },
+        {
+          "id": "izobilny",
+          "name": "Izobilny",
+          "lonLat": [
+            41.7,
+            45.37
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Open steppe"
+        },
+        {
+          "id": "mikhaylovsk",
+          "name": "Mikhaylovsk",
+          "lonLat": [
+            41.9,
+            45.12
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ridge steppe"
+        },
+        {
+          "id": "kislovodsk",
+          "name": "Kislovodsk",
+          "lonLat": [
+            42.72,
+            43.91
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Narzan mineral springs"
+        },
+        {
+          "id": "essentuki",
+          "name": "Essentuki",
+          "lonLat": [
+            42.86,
+            44.04
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Kuma valley"
+        },
+        {
+          "id": "novoaleksandrovsk",
+          "name": "Novoaleksandrovsk",
+          "lonLat": [
+            41.23,
+            45.49
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Western Stavropol steppe"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

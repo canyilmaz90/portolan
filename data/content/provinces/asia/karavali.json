@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "karavali",
+  "name": "Karavali",
+  "holder": "vijayanagara",
+  "capital": "banavasi",
+  "counties": [
+    {
+      "id": "dakshina-kannada",
+      "name": "Dakshina Kannada",
+      "terrain": "hills",
+      "capital": "mangaluru",
+      "towns": [
+        {
+          "id": "mangaluru",
+          "name": "Mangaluru",
+          "lonLat": [
+            74.86,
+            12.91
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Alupa port on the Netravati"
+        },
+        {
+          "id": "udupi",
+          "name": "Udupi",
+          "lonLat": [
+            74.75,
+            13.34
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "uttara-kannada",
+      "name": "Uttara Kannada",
+      "terrain": "hills",
+      "capital": "banavasi",
+      "towns": [
+        {
+          "id": "banavasi",
+          "name": "Banavasi",
+          "lonLat": [
+            75,
+            14.54
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Ancient Kadamba capital"
+        },
+        {
+          "id": "honnavar",
+          "name": "Honnavar",
+          "lonLat": [
+            74.44,
+            14.28
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Pepper and horses landed"
+        },
+        {
+          "id": "karwar",
+          "name": "Karwar",
+          "lonLat": [
+            74.12,
+            14.81
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lower-sindh",
+  "name": "Lower Sindh",
+  "holder": "sindh",
+  "capital": "karachi",
+  "counties": [
+    {
+      "id": "hyderabad-sindh",
+      "name": "Hyderabad",
+      "terrain": "plains",
+      "capital": "hyderabad-sindh",
+      "towns": [
+        {
+          "id": "hyderabad-sindh",
+          "name": "Hyderabad",
+          "lonLat": [
+            68.37,
+            25.39
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Neroon Kot, fort on the Indus"
+        },
+        {
+          "id": "umerkot",
+          "name": "Umerkot",
+          "lonLat": [
+            69.74,
+            25.36
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Edge of the Thar"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nawabshah",
+      "name": "Nawabshah",
+      "terrain": "plains",
+      "capital": "mansura",
+      "towns": [
+        {
+          "id": "mansura",
+          "name": "Mansura",
+          "lonLat": [
+            68.78,
+            25.8
+          ],
+          "pop": 352000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Habbari emirate capital of Arab Sindh"
+        },
+        {
+          "id": "nawabshah",
+          "name": "Nawabshah",
+          "lonLat": [
+            68.41,
+            26.25
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Central Indus plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tharparkar",
+      "name": "Tharparkar",
+      "terrain": "desert",
+      "capital": "mithi",
+      "towns": [
+        {
+          "id": "nagarparkar",
+          "name": "Nagarparkar",
+          "lonLat": [
+            70.76,
+            24.36
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Karunjhar granite hills and Jain temples"
+        },
+        {
+          "id": "mithi",
+          "name": "Mithi",
+          "lonLat": [
+            69.8,
+            24.74
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Desert herding town"
+        },
+        {
+          "id": "diplo",
+          "name": "Diplo",
+          "lonLat": [
+            69.59,
+            24.47
+          ],
+          "pop": 52800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Rann and sand country"
+        },
+        {
+          "id": "chachro",
+          "name": "Chachro",
+          "lonLat": [
+            70.26,
+            25.12
+          ],
+          "pop": 52800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Pastoral dunes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "thatta",
+      "name": "Thatta",
+      "terrain": "plains",
+      "capital": "karachi",
+      "towns": [
+        {
+          "id": "banbhore",
+          "name": "Banbhore",
+          "lonLat": [
+            67.46,
+            24.76
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Debal, Arab-era port at the Indus delta mouth"
+        },
+        {
+          "id": "thatta",
+          "name": "Thatta",
+          "lonLat": [
+            67.92,
+            24.75
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Delta farm town"
+        },
+        {
+          "id": "badin",
+          "name": "Badin",
+          "lonLat": [
+            68.84,
+            24.66
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lower delta marshes"
+        },
+        {
+          "id": "keti-bunder",
+          "name": "Keti Bunder",
+          "lonLat": [
+            67.45,
+            24.14
+          ],
+          "pop": 52800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Indus delta harbor"
+        },
+        {
+          "id": "karachi",
+          "name": "Karachi",
+          "lonLat": [
+            67.01,
+            24.86
+          ],
+          "pop": 44000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Kolachi, fishermen's village on the coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

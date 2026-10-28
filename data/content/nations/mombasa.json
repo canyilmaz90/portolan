@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mombasa",
+  "name": "Sultanate of Mombasa",
+  "color": "#1f5f8f",
+  "capital": "mombasa",
+  "playable": false,
+  "flag": {
+    "field": "#1f5f8f",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#a83232"
+    },
+    "charge": {
+      "icon": "stone-tower",
+      "color": "#f2c94c"
+    }
+  }
+}

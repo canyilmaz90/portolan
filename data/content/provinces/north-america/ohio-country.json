@@ -1,0 +1,669 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ohio-country",
+  "name": "Ohio Country",
+  "holder": null,
+  "capital": "chillicothe-ohio",
+  "counties": [
+    {
+      "id": "indiana",
+      "name": "Indiana",
+      "terrain": "plains",
+      "capital": "indianapolis-indiana",
+      "towns": [
+        {
+          "id": "evansville-indiana",
+          "name": "Evansville",
+          "lonLat": [
+            -87.57,
+            37.97
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Angel Mounds Mississippians"
+        },
+        {
+          "id": "indianapolis-indiana",
+          "name": "Indianapolis",
+          "lonLat": [
+            -86.16,
+            39.77
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "White River villages"
+        },
+        {
+          "id": "fort-wayne",
+          "name": "Fort Wayne",
+          "lonLat": [
+            -85.14,
+            41.08
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Miami portage"
+        },
+        {
+          "id": "lafayette-indiana",
+          "name": "Lafayette",
+          "lonLat": [
+            -86.89,
+            40.42
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Wabash Fort Ancient"
+        },
+        {
+          "id": "south-bend",
+          "name": "South Bend",
+          "lonLat": [
+            -86.25,
+            41.68
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "St. Joseph portage"
+        },
+        {
+          "id": "bloomington-indiana",
+          "name": "Bloomington",
+          "lonLat": [
+            -86.53,
+            39.17
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Limestone hills"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "angel-mounds",
+          "name": "Angel Mounds",
+          "kind": "built",
+          "lonLat": [
+            -87.45,
+            37.945
+          ],
+          "note": "Mississippian town on the Ohio"
+        }
+      ]
+    },
+    {
+      "id": "lake-erie-shore",
+      "name": "Lake Erie Shore",
+      "terrain": "plains",
+      "capital": "toledo-ohio",
+      "towns": [
+        {
+          "id": "toledo-ohio",
+          "name": "Toledo",
+          "lonLat": [
+            -83.54,
+            41.65
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Maumee marshes and lakeshore"
+        },
+        {
+          "id": "cleveland-ohio",
+          "name": "Cleveland",
+          "lonLat": [
+            -81.69,
+            41.5
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Whittlesey villages on the Cuyahoga"
+        },
+        {
+          "id": "fremont-ohio",
+          "name": "Fremont",
+          "lonLat": [
+            -83.12,
+            41.35
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Sandusky River Sandusky Tradition"
+        },
+        {
+          "id": "sandusky-ohio",
+          "name": "Sandusky",
+          "lonLat": [
+            -82.71,
+            41.45
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Sandusky Bay"
+        },
+        {
+          "id": "marion-ohio",
+          "name": "Marion",
+          "lonLat": [
+            -83.13,
+            40.59
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Scioto headwaters"
+        },
+        {
+          "id": "akron-ohio",
+          "name": "Akron",
+          "lonLat": [
+            -81.52,
+            41.08
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Cuyahoga portage"
+        },
+        {
+          "id": "findlay-ohio",
+          "name": "Findlay",
+          "lonLat": [
+            -83.65,
+            41.04
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Blanchard River villages"
+        },
+        {
+          "id": "defiance-ohio",
+          "name": "Defiance",
+          "lonLat": [
+            -84.36,
+            41.28
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Maumee-Auglaize confluence"
+        },
+        {
+          "id": "youngstown-ohio",
+          "name": "Youngstown",
+          "lonLat": [
+            -80.65,
+            41.1
+          ],
+          "pop": 16000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Mahoning valley"
+        },
+        {
+          "id": "canton-ohio",
+          "name": "Canton",
+          "lonLat": [
+            -81.38,
+            40.8
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Tuscarawas headwaters"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sandusky-bay",
+          "name": "Sandusky Bay",
+          "kind": "natural",
+          "lonLat": [
+            -82.78,
+            41.45
+          ],
+          "note": "Rich bay with fishing and maize fields"
+        }
+      ]
+    },
+    {
+      "id": "ohio-valley",
+      "name": "Ohio Valley",
+      "terrain": "plains",
+      "capital": "chillicothe-ohio",
+      "towns": [
+        {
+          "id": "chillicothe-ohio",
+          "name": "Chillicothe",
+          "lonLat": [
+            -83.01,
+            39.33
+          ],
+          "pop": 11500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Fort Ancient and Hopewell heartland"
+        },
+        {
+          "id": "columbus-ohio",
+          "name": "Columbus",
+          "lonLat": [
+            -83,
+            39.96
+          ],
+          "pop": 10300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Scioto valley Fort Ancient villages"
+        },
+        {
+          "id": "cincinnati-ohio",
+          "name": "Cincinnati",
+          "lonLat": [
+            -84.51,
+            39.105
+          ],
+          "pop": 10300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fort Ancient villages on the Ohio"
+        },
+        {
+          "id": "newark-ohio",
+          "name": "Newark",
+          "lonLat": [
+            -82.4,
+            40.06
+          ],
+          "pop": 14900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Great Hopewell earthworks district"
+        },
+        {
+          "id": "dayton-ohio",
+          "name": "Dayton",
+          "lonLat": [
+            -84.19,
+            39.76
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Great Miami valley"
+        },
+        {
+          "id": "hamilton-ohio",
+          "name": "Hamilton",
+          "lonLat": [
+            -84.56,
+            39.4
+          ],
+          "pop": 13700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Fort Ancient Great Miami"
+        },
+        {
+          "id": "portsmouth-ohio",
+          "name": "Portsmouth",
+          "lonLat": [
+            -83,
+            38.73
+          ],
+          "pop": 13700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Scioto mouth, Fort Ancient"
+        },
+        {
+          "id": "marietta-ohio",
+          "name": "Marietta",
+          "lonLat": [
+            -81.46,
+            39.42
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Muskingum mouth, Fort Ancient"
+        },
+        {
+          "id": "delaware-ohio",
+          "name": "Delaware",
+          "lonLat": [
+            -83.07,
+            40.3
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Olentangy valley villages"
+        },
+        {
+          "id": "lancaster-ohio",
+          "name": "Lancaster",
+          "lonLat": [
+            -82.6,
+            39.71
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Hocking valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "newark-earthworks",
+          "name": "Newark Earthworks",
+          "kind": "built",
+          "lonLat": [
+            -82.43,
+            40.05
+          ],
+          "note": "Giant geometric earthworks of the Hopewell"
+        },
+        {
+          "id": "fort-ancient",
+          "name": "Fort Ancient",
+          "kind": "built",
+          "lonLat": [
+            -84.07,
+            39.42
+          ],
+          "note": "Hilltop earthwork enclosure"
+        },
+        {
+          "id": "serpent-mound",
+          "name": "Serpent Mound",
+          "kind": "built",
+          "lonLat": [
+            -83.43,
+            39.03
+          ],
+          "note": "Effigy mound on a ridge by Brush Creek"
+        },
+        {
+          "id": "miamisburg-mound",
+          "name": "Moundbuilders Hills",
+          "kind": "built",
+          "lonLat": [
+            -81.57,
+            39.44
+          ],
+          "note": "Marietta earthworks and mounds"
+        }
+      ]
+    }
+  ]
+}

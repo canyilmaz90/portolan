@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "irtysh",
+  "name": "Irtysh",
+  "holder": "kazakh",
+  "capital": "oskemen",
+  "counties": [
+    {
+      "id": "ayagoz",
+      "name": "Ayagoz",
+      "terrain": "steppe",
+      "capital": "semey",
+      "towns": [
+        {
+          "id": "semey",
+          "name": "Semey",
+          "lonLat": [
+            80.23,
+            50.41
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Semipalatinsk site on the Irtysh, a crossing for caravans"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ekibastuz",
+      "name": "Ekibastuz",
+      "terrain": "steppe",
+      "capital": "ekibastuz",
+      "towns": [
+        {
+          "id": "ekibastuz",
+          "name": "Ekibastuz",
+          "lonLat": [
+            75.32,
+            51.72
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 5
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "One of the world's great coalfields, hidden"
+        },
+        {
+          "id": "zhelezinka",
+          "name": "Zhelezinka",
+          "lonLat": [
+            75.6,
+            52
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Open grass steppe"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pavlodar",
+      "name": "Pavlodar",
+      "terrain": "steppe",
+      "capital": "pavlodar",
+      "towns": [
+        {
+          "id": "pavlodar",
+          "name": "Pavlodar",
+          "lonLat": [
+            76.97,
+            52.29
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Irtysh grazing on the northern steppe"
+        },
+        {
+          "id": "aksu-irtysh",
+          "name": "Aksu",
+          "lonLat": [
+            76.92,
+            52.04
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Irtysh river bank camps"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "semey",
+      "name": "Semey",
+      "terrain": "steppe",
+      "capital": "oskemen",
+      "towns": [
+        {
+          "id": "oskemen",
+          "name": "Oskemen",
+          "lonLat": [
+            82.62,
+            49.95
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Irtysh and Ulba confluence, rich in lead and silver ore"
+        },
+        {
+          "id": "kurchatov",
+          "name": "Kurchatov",
+          "lonLat": [
+            78.525,
+            50.77
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "uranium",
+              "richness": 3
+            }
+          ],
+          "note": "Steppe above uranium country"
+        },
+        {
+          "id": "georgiyevka",
+          "name": "Georgiyevka",
+          "lonLat": [
+            80.5,
+            49.2
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Pasture on the Chingiz range slopes"
+        },
+        {
+          "id": "abay",
+          "name": "Abay",
+          "lonLat": [
+            80,
+            49.63
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Chingiztau foothills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

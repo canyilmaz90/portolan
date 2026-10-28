@@ -1,0 +1,672 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "delaware-valley",
+  "name": "Delaware Valley",
+  "holder": null,
+  "capital": "harrisburg-pennsylvania",
+  "counties": [
+    {
+      "id": "central-pennsylvania",
+      "name": "Central Pennsylvania",
+      "terrain": "hills",
+      "capital": "harrisburg-pennsylvania",
+      "towns": [
+        {
+          "id": "wilkes-barre",
+          "name": "Wilkes-Barre",
+          "lonLat": [
+            -75.88,
+            41.25
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 4
+            }
+          ],
+          "note": "Wyoming Valley's fertile bottomland"
+        },
+        {
+          "id": "harrisburg-pennsylvania",
+          "name": "Harrisburg",
+          "lonLat": [
+            -76.88,
+            40.27
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Susquehannock river town"
+        },
+        {
+          "id": "sunbury-pennsylvania",
+          "name": "Sunbury",
+          "lonLat": [
+            -76.79,
+            40.86
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Shamokin, Susquehanna forks"
+        },
+        {
+          "id": "easton-pennsylvania",
+          "name": "Easton",
+          "lonLat": [
+            -75.22,
+            40.69
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Forks of the Delaware"
+        },
+        {
+          "id": "williamsport-pennsylvania",
+          "name": "Williamsport",
+          "lonLat": [
+            -77,
+            41.24
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "West Branch Susquehanna Susquehannock"
+        },
+        {
+          "id": "scranton-pennsylvania",
+          "name": "Scranton",
+          "lonLat": [
+            -75.66,
+            41.41
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Susquehanna forests above the anthracite"
+        },
+        {
+          "id": "stroudsburg-pennsylvania",
+          "name": "Stroudsburg",
+          "lonLat": [
+            -75.19,
+            40.99
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Minisink Lenape"
+        },
+        {
+          "id": "milford-pennsylvania",
+          "name": "Milford",
+          "lonLat": [
+            -74.8,
+            41.32
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Minisink hunters"
+        },
+        {
+          "id": "state-college",
+          "name": "State College",
+          "lonLat": [
+            -77.86,
+            40.79
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Nittany valley hunters"
+        },
+        {
+          "id": "altoona-pennsylvania",
+          "name": "Altoona",
+          "lonLat": [
+            -78.4,
+            40.52
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Allegheny Front forests"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "minisink-site",
+          "name": "Minisink Island",
+          "kind": "built",
+          "lonLat": [
+            -74.76,
+            41.335
+          ],
+          "note": "Lenape village on the Delaware"
+        },
+        {
+          "id": "shamokin-forks",
+          "name": "Shamokin",
+          "kind": "built",
+          "lonLat": [
+            -76.82,
+            40.85
+          ],
+          "note": "Meeting place at the Susquehanna forks"
+        }
+      ]
+    },
+    {
+      "id": "new-jersey",
+      "name": "New Jersey",
+      "terrain": "plains",
+      "capital": "trenton-new-jersey",
+      "towns": [
+        {
+          "id": "newark-new-jersey",
+          "name": "Newark",
+          "lonLat": [
+            -74.17,
+            40.74
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Hackensack and Navesink shell middens"
+        },
+        {
+          "id": "trenton-new-jersey",
+          "name": "Trenton",
+          "lonLat": [
+            -74.76,
+            40.22
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Lenape at the falls of the Delaware"
+        },
+        {
+          "id": "camden-new-jersey",
+          "name": "Camden",
+          "lonLat": [
+            -75.115,
+            39.95
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Delaware river Lenape"
+        },
+        {
+          "id": "princeton-new-jersey",
+          "name": "Princeton",
+          "lonLat": [
+            -74.66,
+            40.36
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Assunpink Lenape hunters"
+        },
+        {
+          "id": "atlantic-city",
+          "name": "Atlantic City",
+          "lonLat": [
+            -74.42,
+            39.36
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Barrier island shellfishing camps"
+        },
+        {
+          "id": "cape-may",
+          "name": "Cape May",
+          "lonLat": [
+            -74.91,
+            38.935
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            }
+          ],
+          "note": "Kechemeche, southern tip"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pine-barrens",
+          "name": "Pine Barrens",
+          "kind": "natural",
+          "lonLat": [
+            -74.5,
+            39.8
+          ],
+          "note": "Vast coastal pine forest"
+        }
+      ]
+    },
+    {
+      "id": "philadelphia",
+      "name": "Philadelphia",
+      "terrain": "plains",
+      "capital": "philadelphia-pennsylvania",
+      "towns": [
+        {
+          "id": "philadelphia-pennsylvania",
+          "name": "Philadelphia",
+          "lonLat": [
+            -75.16,
+            39.95
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Lenape villages at the Delaware and Schuylkill"
+        },
+        {
+          "id": "lancaster-pennsylvania",
+          "name": "Lancaster",
+          "lonLat": [
+            -76.31,
+            40.04
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Susquehannock farmland"
+        },
+        {
+          "id": "chester-pennsylvania",
+          "name": "Chester",
+          "lonLat": [
+            -75.36,
+            39.85
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Lenape settlements at Delaware shore"
+        },
+        {
+          "id": "reading-pennsylvania",
+          "name": "Reading",
+          "lonLat": [
+            -75.93,
+            40.34
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Schuylkill valley, ore beneath the hills"
+        },
+        {
+          "id": "york-pennsylvania",
+          "name": "York",
+          "lonLat": [
+            -76.73,
+            39.96
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Susquehannock hunting country"
+        },
+        {
+          "id": "west-chester",
+          "name": "West Chester",
+          "lonLat": [
+            -75.6,
+            39.96
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Brandywine farmland"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lenape-rock-shelters",
+          "name": "Indian Steps Museum Rocks",
+          "kind": "natural",
+          "lonLat": [
+            -76.39,
+            39.84
+          ],
+          "note": "Susquehanna shoreline petroglyphs"
+        }
+      ]
+    },
+    {
+      "id": "pittsburgh",
+      "name": "Pittsburgh",
+      "terrain": "hills",
+      "capital": "pittsburgh-pennsylvania",
+      "towns": [
+        {
+          "id": "erie-pennsylvania",
+          "name": "Erie",
+          "lonLat": [
+            -80.09,
+            42.13
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Erie people of the lake"
+        },
+        {
+          "id": "pittsburgh-pennsylvania",
+          "name": "Pittsburgh",
+          "lonLat": [
+            -80,
+            40.44
+          ],
+          "pop": 5700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Monongahela people at the Three Rivers"
+        },
+        {
+          "id": "washington-pennsylvania",
+          "name": "Washington",
+          "lonLat": [
+            -80.25,
+            40.17
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Monongahela villages"
+        },
+        {
+          "id": "beaver-pennsylvania",
+          "name": "Beaver",
+          "lonLat": [
+            -80.3,
+            40.7
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ohio headwaters"
+        },
+        {
+          "id": "new-castle-pennsylvania",
+          "name": "New Castle",
+          "lonLat": [
+            -80.35,
+            41
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Shenango valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "meadowcroft",
+          "name": "Meadowcroft Rockshelter",
+          "kind": "natural",
+          "lonLat": [
+            -80.52,
+            40.28
+          ],
+          "note": "Oldest known North American site"
+        }
+      ]
+    }
+  ]
+}

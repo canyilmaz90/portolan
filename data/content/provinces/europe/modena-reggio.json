@@ -1,0 +1,185 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "modena-reggio",
+  "name": "Modena and Reggio",
+  "holder": "modena",
+  "capital": "modena",
+  "counties": [
+    {
+      "id": "frignano",
+      "name": "Frignano",
+      "terrain": "hills",
+      "capital": "frignano-seat",
+      "towns": [
+        {
+          "id": "frignano-seat",
+          "name": "Frignano",
+          "lonLat": [
+            10.81,
+            44.37
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "modena",
+      "name": "Modena",
+      "terrain": "plains",
+      "capital": "modena",
+      "towns": [
+        {
+          "id": "modena",
+          "name": "Modena",
+          "lonLat": [
+            10.93,
+            44.65
+          ],
+          "pop": 62700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Roman Mutina, bishopric"
+        },
+        {
+          "id": "nonantola",
+          "name": "Nonantola",
+          "lonLat": [
+            11.04,
+            44.68
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Great Lombard abbey"
+        },
+        {
+          "id": "carpi",
+          "name": "Carpi",
+          "lonLat": [
+            10.88,
+            44.78
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Pio lordship"
+        },
+        {
+          "id": "sassuolo",
+          "name": "Sassuolo",
+          "lonLat": [
+            10.79,
+            44.54
+          ],
+          "pop": 12400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Secchia foothills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "reggio-emilia",
+      "name": "Reggio Emilia",
+      "terrain": "plains",
+      "capital": "reggio-emilia",
+      "towns": [
+        {
+          "id": "reggio-emilia",
+          "name": "Reggio Emilia",
+          "lonLat": [
+            10.63,
+            44.7
+          ],
+          "pop": 50300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Via Emilia city"
+        },
+        {
+          "id": "canossa",
+          "name": "Canossa",
+          "lonLat": [
+            10.45,
+            44.58
+          ],
+          "pop": 9300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Matilda's hill castle"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "canossa-castle",
+          "name": "Canossa Castle",
+          "kind": "built",
+          "lonLat": [
+            10.45,
+            44.57
+          ],
+          "note": "The Tuscan margraves' fortress"
+        }
+      ]
+    }
+  ]
+}

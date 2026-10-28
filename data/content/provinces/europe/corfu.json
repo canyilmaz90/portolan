@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "corfu",
+  "name": "Corfu",
+  "holder": "venice",
+  "capital": "corfu",
+  "counties": [
+    {
+      "id": "corfu",
+      "name": "Corfu",
+      "terrain": "hills",
+      "capital": "corfu",
+      "towns": [
+        {
+          "id": "corfu",
+          "name": "Corfu",
+          "lonLat": [
+            19.92,
+            39.62
+          ],
+          "pop": 15800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Kerkyra, an island under Byzantium"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kotte-prov",
+  "name": "Kotte",
+  "holder": "kotte",
+  "capital": "colombo",
+  "counties": [
+    {
+      "id": "colombo",
+      "name": "Colombo",
+      "terrain": "plains",
+      "capital": "colombo",
+      "towns": [
+        {
+          "id": "colombo",
+          "name": "Colombo",
+          "lonLat": [
+            79.86,
+            6.93
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Kolamba harbour, a growing Arab trade port"
+        },
+        {
+          "id": "negombo",
+          "name": "Negombo",
+          "lonLat": [
+            79.84,
+            7.21
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Cinnamon coast"
+        },
+        {
+          "id": "kotte",
+          "name": "Kotte",
+          "lonLat": [
+            79.9,
+            6.89
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kurunegala",
+      "name": "Kurunegala",
+      "terrain": "plains",
+      "capital": "kurunegala",
+      "towns": [
+        {
+          "id": "kurunegala",
+          "name": "Kurunegala",
+          "lonLat": [
+            80.36,
+            7.49
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "chilaw",
+          "name": "Chilaw",
+          "lonLat": [
+            79.9,
+            7.565
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

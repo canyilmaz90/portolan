@@ -1,0 +1,144 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "rikuchu",
+  "name": "Rikuchū",
+  "holder": "nanbu",
+  "capital": "morioka",
+  "counties": [
+    {
+      "id": "isawa",
+      "name": "Isawa",
+      "terrain": "mountains",
+      "capital": "hiraizumi",
+      "towns": [
+        {
+          "id": "hiraizumi",
+          "name": "Hiraizumi",
+          "lonLat": [
+            141.11,
+            38.99
+          ],
+          "pop": 130600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "The Oshu Fujiwara's rising seat of gold and Buddhism"
+        },
+        {
+          "id": "kamaishi",
+          "name": "Kamaishi",
+          "lonLat": [
+            141.89,
+            39.28
+          ],
+          "pop": 43500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Iron ore, centuries before use"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chusonji",
+          "name": "Chūson-ji",
+          "kind": "built",
+          "lonLat": [
+            141.1,
+            39
+          ],
+          "note": "Temple complex founded 850 and expanded by Fujiwara"
+        }
+      ]
+    },
+    {
+      "id": "morioka",
+      "name": "Morioka",
+      "terrain": "mountains",
+      "capital": "morioka",
+      "towns": [
+        {
+          "id": "morioka",
+          "name": "Morioka",
+          "lonLat": [
+            141.15,
+            39.7
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Frontier plain"
+        },
+        {
+          "id": "miyako",
+          "name": "Miyako",
+          "lonLat": [
+            141.97,
+            39.64
+          ],
+          "pop": 43500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ninohe",
+      "name": "Ninohe",
+      "terrain": "hills",
+      "capital": "ninohe-seat",
+      "towns": [
+        {
+          "id": "ninohe-seat",
+          "name": "Ninohe",
+          "lonLat": [
+            141.39,
+            40.17
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

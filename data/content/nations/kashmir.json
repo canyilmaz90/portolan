@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kashmir",
+  "name": "Shah Mir Sultanate of Kashmir",
+  "color": "#5dade2",
+  "capital": "srinagar",
+  "playable": false,
+  "flag": {
+    "field": "#5dade2",
+    "parted": {
+      "kind": "pale",
+      "color": "#1b5e8a"
+    },
+    "charge": {
+      "icon": "sunrise",
+      "color": "#ffe08a"
+    }
+  }
+}

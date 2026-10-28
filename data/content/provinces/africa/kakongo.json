@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kakongo",
+  "name": "Kakongo",
+  "holder": "kakongo",
+  "capital": "kakongo-seat",
+  "counties": [
+    {
+      "id": "kakongo",
+      "name": "Kakongo",
+      "terrain": "plains",
+      "capital": "kakongo-seat",
+      "towns": [
+        {
+          "id": "kakongo-seat",
+          "name": "Kakongo",
+          "lonLat": [
+            12.27,
+            -5.1
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

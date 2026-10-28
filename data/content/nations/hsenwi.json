@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "hsenwi",
+  "name": "Shan State of Hsenwi",
+  "color": "#5a8fd0",
+  "capital": "hsenwi",
+  "playable": false,
+  "flag": {
+    "field": "#5a8fd0",
+    "ordinary": {
+      "kind": "pale",
+      "color": "#f7d23e"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#ffffff"
+    }
+  }
+}

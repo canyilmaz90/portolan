@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tondo",
+  "name": "Kingdom of Tondo",
+  "color": "#ffa000",
+  "capital": "manila",
+  "playable": false,
+  "flag": {
+    "field": "#ffa000",
+    "parted": {
+      "kind": "fess",
+      "color": "#0d47a1"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#ffffff"
+    }
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bemba",
+  "name": "Bemba",
+  "holder": null,
+  "capital": "kasama",
+  "counties": [
+    {
+      "id": "luapula",
+      "name": "Luapula",
+      "terrain": "marsh",
+      "capital": "mansa",
+      "towns": [
+        {
+          "id": "mansa",
+          "name": "Mansa",
+          "lonLat": [
+            28.89,
+            -11.2
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Shila chiefdoms of the lower Luapula"
+        },
+        {
+          "id": "nchelenge",
+          "name": "Nchelenge",
+          "lonLat": [
+            28.73,
+            -9.34
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Mweru fishermen"
+        },
+        {
+          "id": "samfya",
+          "name": "Samfya",
+          "lonLat": [
+            29.55,
+            -11.35
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Bangweulu lakeshore"
+        },
+        {
+          "id": "mwense",
+          "name": "Mwense",
+          "lonLat": [
+            28.7,
+            -10.38
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Luapula plateau villages"
+        },
+        {
+          "id": "kawambwa",
+          "name": "Kawambwa",
+          "lonLat": [
+            29.08,
+            -9.8
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Forest edge farms"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ntumbachushi-falls",
+          "name": "Ntumbachushi Falls",
+          "kind": "natural",
+          "lonLat": [
+            29.23,
+            -9.75
+          ],
+          "note": "Waterfalls of the Luapula plateau"
+        }
+      ]
+    },
+    {
+      "id": "muchinga",
+      "name": "Muchinga",
+      "terrain": "hills",
+      "capital": "mpika",
+      "towns": [
+        {
+          "id": "mpika",
+          "name": "Mpika",
+          "lonLat": [
+            31.45,
+            -11.83
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 3
+            }
+          ],
+          "note": "Bisa traders in ivory and copper"
+        },
+        {
+          "id": "chinsali",
+          "name": "Chinsali",
+          "lonLat": [
+            32.07,
+            -10.55
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Bemba north-eastern fringe"
+        },
+        {
+          "id": "isoka",
+          "name": "Isoka",
+          "lonLat": [
+            32.63,
+            -10.16
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau villages"
+        },
+        {
+          "id": "nakonde",
+          "name": "Nakonde",
+          "lonLat": [
+            32.76,
+            -9.34
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Malawi-Tanzania border plateau"
+        },
+        {
+          "id": "mafinga-hills",
+          "name": "Mafinga Hills",
+          "lonLat": [
+            33.08,
+            -11.17
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Highest hills of Zambia"
+        },
+        {
+          "id": "chama",
+          "name": "Chama",
+          "lonLat": [
+            33.15,
+            -11.22
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Luangwa valley edge"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "northern-zambia",
+      "name": "Northern Zambia",
+      "terrain": "plateau",
+      "capital": "kasama",
+      "towns": [
+        {
+          "id": "kasama",
+          "name": "Kasama",
+          "lonLat": [
+            31.18,
+            -10.21
+          ],
+          "pop": 34000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Chitimukulu's Bemba royal heartland"
+        },
+        {
+          "id": "mbala",
+          "name": "Mbala",
+          "lonLat": [
+            31.37,
+            -8.84
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Mambwe farmers near Tanganyika"
+        },
+        {
+          "id": "mporokoso",
+          "name": "Mporokoso",
+          "lonLat": [
+            30.12,
+            -9.37
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Lungu country woodland"
+        },
+        {
+          "id": "mungwi",
+          "name": "Mungwi",
+          "lonLat": [
+            31.36,
+            -10.38
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bemba villages of the millet fields"
+        },
+        {
+          "id": "kaputa",
+          "name": "Kaputa",
+          "lonLat": [
+            29.46,
+            -8.505
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Mweru-Wantipa wetland fishing"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kalambo-falls-zambia",
+          "name": "Kalambo Falls Camps",
+          "kind": "natural",
+          "lonLat": [
+            31.225,
+            -8.6
+          ],
+          "note": "Second highest fall in Africa"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "trondelag",
+  "name": "Trøndelag",
+  "holder": "denmark",
+  "capital": "stiklestad",
+  "counties": [
+    {
+      "id": "innherad",
+      "name": "Innherad",
+      "terrain": "hills",
+      "capital": "stiklestad",
+      "towns": [
+        {
+          "id": "stiklestad",
+          "name": "Stiklestad",
+          "lonLat": [
+            11.56,
+            63.8
+          ],
+          "pop": 7000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Farm where Olaf Haraldsson fell in 1030"
+        },
+        {
+          "id": "levanger",
+          "name": "Levanger",
+          "lonLat": [
+            11.3,
+            63.75
+          ],
+          "pop": 6400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Skogn's great farms"
+        },
+        {
+          "id": "steinkjer",
+          "name": "Steinkjer",
+          "lonLat": [
+            11.5,
+            64.01
+          ],
+          "pop": 5600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Trøndelag's richest plains"
+        },
+        {
+          "id": "inderoy",
+          "name": "Inderøy",
+          "lonLat": [
+            11.2,
+            63.87
+          ],
+          "pop": 4900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Innherred's fjord island farms"
+        },
+        {
+          "id": "namsos",
+          "name": "Namsos",
+          "lonLat": [
+            11.495,
+            64.47
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Namsen river salmon"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "namdalen",
+      "name": "Namdalen",
+      "terrain": "tundra",
+      "capital": "namdalen-seat",
+      "towns": [
+        {
+          "id": "namdalen-seat",
+          "name": "Namdalen",
+          "lonLat": [
+            13.23,
+            64.74
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "trondheim",
+      "name": "Trondheim",
+      "terrain": "hills",
+      "capital": "trondheim",
+      "towns": [
+        {
+          "id": "trondheim",
+          "name": "Trondheim",
+          "lonLat": [
+            10.39,
+            63.43
+          ],
+          "pop": 8300,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Nidaros, founded 997 by Olaf Tryggvason, seat of the kings"
+        },
+        {
+          "id": "orkanger",
+          "name": "Orkanger",
+          "lonLat": [
+            9.85,
+            63.3
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Orkdalen farms"
+        },
+        {
+          "id": "roros",
+          "name": "Røros",
+          "lonLat": [
+            11.38,
+            62.57
+          ],
+          "pop": 800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain forest with copper that mattered later"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nidaros-dom",
+          "name": "Nidaros",
+          "kind": "built",
+          "lonLat": [
+            10.397,
+            63.427
+          ],
+          "note": "Olaf's shrine, Norway's holiest place"
+        }
+      ]
+    }
+  ]
+}

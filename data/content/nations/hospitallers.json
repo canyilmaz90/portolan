@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "hospitallers",
+  "name": "Knights Hospitaller",
+  "color": "#b8312f",
+  "capital": "rhodes",
+  "playable": false,
+  "flag": {
+    "field": "#b8312f",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f1ece0"
+    }
+  }
+}

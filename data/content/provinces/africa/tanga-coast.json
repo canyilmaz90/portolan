@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tanga-coast",
+  "name": "Tanga Coast",
+  "holder": null,
+  "capital": "tanga",
+  "counties": [
+    {
+      "id": "tanga",
+      "name": "Tanga",
+      "terrain": "plains",
+      "capital": "tanga",
+      "towns": [
+        {
+          "id": "lushoto",
+          "name": "Lushoto",
+          "lonLat": [
+            38.29,
+            -4.8
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Shambaa kingdom in the Usambara mountains"
+        },
+        {
+          "id": "tanga",
+          "name": "Tanga",
+          "lonLat": [
+            39.1,
+            -5.07
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Digo coast with a sheltered bay"
+        },
+        {
+          "id": "pangani",
+          "name": "Pangani",
+          "lonLat": [
+            38.97,
+            -5.43
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "River-mouth port on the Pangani"
+        },
+        {
+          "id": "muheza",
+          "name": "Muheza",
+          "lonLat": [
+            38.78,
+            -5.17
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Usambara foothill farms"
+        },
+        {
+          "id": "handeni",
+          "name": "Handeni",
+          "lonLat": [
+            38.02,
+            -5.43
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Dry plain along the caravan track"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tongoni-ruins",
+          "name": "Tongoni Ruins",
+          "kind": "built",
+          "lonLat": [
+            39.07,
+            -5.15
+          ],
+          "note": "A Swahili town and its pillar tombs"
+        }
+      ]
+    }
+  ]
+}

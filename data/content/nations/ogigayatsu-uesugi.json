@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ogigayatsu-uesugi",
+  "name": "Ōgigayatsu Uesugi",
+  "color": "#cf308c",
+  "capital": "edo",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#cf308c",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "wave-crest",
+      "color": "#1c1c28"
+    }
+  }
+}

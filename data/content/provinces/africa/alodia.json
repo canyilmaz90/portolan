@@ -1,0 +1,574 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "alodia",
+  "name": "Alodia",
+  "holder": "alwa",
+  "capital": "soba",
+  "counties": [
+    {
+      "id": "blue-nile",
+      "name": "Blue Nile",
+      "terrain": "hills",
+      "capital": "ad-damazin",
+      "towns": [
+        {
+          "id": "ad-damazin",
+          "name": "Ad-Damazin",
+          "lonLat": [
+            34.36,
+            11.79
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Foothills of the Ethiopian escarpment"
+        },
+        {
+          "id": "kurmuk",
+          "name": "Kurmuk",
+          "lonLat": [
+            34.275,
+            10.55
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "geissan",
+          "name": "Geissan",
+          "lonLat": [
+            34.28,
+            10.95
+          ],
+          "pop": 10300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gezira",
+      "name": "Gezira",
+      "terrain": "plains",
+      "capital": "wad-madani",
+      "towns": [
+        {
+          "id": "rufaa",
+          "name": "Rufaa",
+          "lonLat": [
+            33.38,
+            14.77
+          ],
+          "pop": 30900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "managil",
+          "name": "Managil",
+          "lonLat": [
+            33.67,
+            14.25
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "wad-madani",
+          "name": "Wad Madani",
+          "lonLat": [
+            33.52,
+            14.4
+          ],
+          "pop": 25800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "On the Blue Nile"
+        },
+        {
+          "id": "hasahisa",
+          "name": "Hasaheisa",
+          "lonLat": [
+            33.28,
+            14.78
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "khartoum",
+      "name": "Khartoum",
+      "terrain": "desert",
+      "capital": "soba",
+      "towns": [
+        {
+          "id": "soba",
+          "name": "Soba",
+          "lonLat": [
+            32.65,
+            15.47
+          ],
+          "pop": 41300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Alodia's Christian capital at the Niles' meeting"
+        },
+        {
+          "id": "jebel-aulia",
+          "name": "Jebel Aulia",
+          "lonLat": [
+            32.5,
+            15.2
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "khartoum",
+          "name": "Khartoum",
+          "lonLat": [
+            32.53,
+            15.6
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "A fishing spit at the confluence"
+        },
+        {
+          "id": "omdurman",
+          "name": "Omdurman",
+          "lonLat": [
+            32.48,
+            15.65
+          ],
+          "pop": 8300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sabaloka-gorge",
+          "name": "Sabaloka Gorge",
+          "kind": "natural",
+          "lonLat": [
+            32.65,
+            16.27
+          ],
+          "note": "The Nile's sixth cataract"
+        }
+      ]
+    },
+    {
+      "id": "meroe",
+      "name": "Meroe",
+      "terrain": "desert",
+      "capital": "berber",
+      "towns": [
+        {
+          "id": "meroe",
+          "name": "Meroë",
+          "lonLat": [
+            33.72,
+            16.94
+          ],
+          "pop": 22700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ruined capital of Kush, its iron-slag hills silent"
+        },
+        {
+          "id": "shendi",
+          "name": "Shendi",
+          "lonLat": [
+            33.43,
+            16.69
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Trade stop of the Nile"
+        },
+        {
+          "id": "berber",
+          "name": "Berber",
+          "lonLat": [
+            34,
+            18
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Nile traffic and desert-road stop"
+        },
+        {
+          "id": "atbara",
+          "name": "Atbara",
+          "lonLat": [
+            33.97,
+            17.7
+          ],
+          "pop": 11300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Confluence with the Atbarah river"
+        },
+        {
+          "id": "naqa",
+          "name": "Naqa",
+          "lonLat": [
+            33.3,
+            16.27
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "meroe-pyramids",
+          "name": "Pyramids of Meroë",
+          "kind": "built",
+          "lonLat": [
+            33.75,
+            16.94
+          ],
+          "note": "Steep-sided royal tombs of Kush"
+        }
+      ]
+    },
+    {
+      "id": "sennar",
+      "name": "Sennar",
+      "terrain": "plains",
+      "capital": "sennar",
+      "towns": [
+        {
+          "id": "sennar",
+          "name": "Sennar",
+          "lonLat": [
+            33.62,
+            13.55
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Blue Nile crossing, later the Funj capital"
+        },
+        {
+          "id": "singa",
+          "name": "Singa",
+          "lonLat": [
+            33.9,
+            13.15
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "abu-naama",
+          "name": "Abu Naama",
+          "lonLat": [
+            34.12,
+            12.72
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dinder-plains",
+          "name": "Dinder floodplains",
+          "kind": "natural",
+          "lonLat": [
+            35,
+            12.5
+          ],
+          "note": "Seasonal marshes below the highlands"
+        }
+      ]
+    },
+    {
+      "id": "white-nile",
+      "name": "White Nile",
+      "terrain": "plains",
+      "capital": "kosti",
+      "towns": [
+        {
+          "id": "kosti",
+          "name": "Kosti",
+          "lonLat": [
+            32.66,
+            13.16
+          ],
+          "pop": 30900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "River crossing on the White Nile"
+        },
+        {
+          "id": "ed-dueim",
+          "name": "Ed Dueim",
+          "lonLat": [
+            32.3,
+            14
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "rabak",
+          "name": "Rabak",
+          "lonLat": [
+            32.74,
+            13.17
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "al-jabalain",
+          "name": "Al Jabalain",
+          "lonLat": [
+            32.58,
+            12.43
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

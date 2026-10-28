@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "shiba",
+  "name": "Shiba",
+  "color": "#5230cf",
+  "capital": "owari",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#5230cf",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#e8c04a"
+    },
+    "charge": {
+      "icon": "samurai-helmet",
+      "color": "#f4efe0"
+    }
+  }
+}

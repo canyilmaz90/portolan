@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "luwu",
+  "name": "Kingdom of Luwu",
+  "color": "#283593",
+  "capital": "luwu",
+  "playable": false,
+  "flag": {
+    "field": "#283593",
+    "ordinary": {
+      "kind": "pale",
+      "color": "#fbc02d"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#ffffff"
+    }
+  }
+}

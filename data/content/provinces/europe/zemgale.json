@@ -1,0 +1,169 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "zemgale",
+  "name": "Semigallia",
+  "holder": "livonian-order",
+  "capital": "tervete",
+  "counties": [
+    {
+      "id": "bauska",
+      "name": "Bauska",
+      "terrain": "plains",
+      "capital": "bauska",
+      "towns": [
+        {
+          "id": "bauska",
+          "name": "Bauska",
+          "lonLat": [
+            24.2,
+            56.41
+          ],
+          "pop": 12900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dobele",
+      "name": "Dobele",
+      "terrain": "plains",
+      "capital": "tervete",
+      "towns": [
+        {
+          "id": "tervete",
+          "name": "Tērvete",
+          "lonLat": [
+            23.34,
+            56.46
+          ],
+          "pop": 30200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Zemgallian hill-fort, the people's capital"
+        },
+        {
+          "id": "dobele",
+          "name": "Dobele",
+          "lonLat": [
+            23.28,
+            56.62
+          ],
+          "pop": 15100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dobele hill-fort"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jelgava",
+      "name": "Jelgava",
+      "terrain": "plains",
+      "capital": "jelgava",
+      "towns": [
+        {
+          "id": "jelgava",
+          "name": "Jelgava",
+          "lonLat": [
+            23.72,
+            56.65
+          ],
+          "pop": 17200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Mitau, Zemgallian grain on the Lielupe"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "selonia",
+      "name": "Selonia",
+      "terrain": "plains",
+      "capital": "jekabpils",
+      "towns": [
+        {
+          "id": "jekabpils",
+          "name": "Jēkabpils",
+          "lonLat": [
+            25.86,
+            56.5
+          ],
+          "pop": 12900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Selonian land on the Daugava"
+        },
+        {
+          "id": "viesite",
+          "name": "Viesīte",
+          "lonLat": [
+            25.56,
+            56.35
+          ],
+          "pop": 9600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kazakh",
+  "name": "Kazakh Khanate",
+  "color": "#1ea4d8",
+  "capital": "zhambyl",
+  "playable": false,
+  "flag": {
+    "field": "#1ea4d8",
+    "charge": {
+      "icon": "horse-head",
+      "color": "#f2d44a"
+    }
+  }
+}

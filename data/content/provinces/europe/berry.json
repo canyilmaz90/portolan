@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "berry",
+  "name": "Berry",
+  "holder": "france",
+  "capital": "bourges",
+  "counties": [
+    {
+      "id": "bourges",
+      "name": "Bourges",
+      "terrain": "plains",
+      "capital": "bourges",
+      "towns": [
+        {
+          "id": "bourges",
+          "name": "Bourges",
+          "lonLat": [
+            2.4,
+            47.08
+          ],
+          "pop": 83200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Archbishopric and Berry's old capital"
+        },
+        {
+          "id": "vierzon",
+          "name": "Vierzon",
+          "lonLat": [
+            2.07,
+            47.22
+          ],
+          "pop": 25200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Cher ironworks"
+        },
+        {
+          "id": "saint-amand-montrond",
+          "name": "Saint-Amand-Montrond",
+          "lonLat": [
+            2.5,
+            46.72
+          ],
+          "pop": 25200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Cher plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chateauroux",
+      "name": "Châteauroux",
+      "terrain": "plains",
+      "capital": "issoudun",
+      "towns": [
+        {
+          "id": "issoudun",
+          "name": "Issoudun",
+          "lonLat": [
+            1.99,
+            46.95
+          ],
+          "pop": 29600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Theols valley"
+        },
+        {
+          "id": "chateauroux",
+          "name": "Châteauroux",
+          "lonLat": [
+            1.69,
+            46.81
+          ],
+          "pop": 29600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Indre castle of Raoul"
+        },
+        {
+          "id": "la-chatre",
+          "name": "La Châtre",
+          "lonLat": [
+            1.99,
+            46.58
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Boischaut"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "le-blanc",
+      "name": "Le Blanc",
+      "terrain": "plains",
+      "capital": "le-blanc-seat",
+      "towns": [
+        {
+          "id": "le-blanc-seat",
+          "name": "Le Blanc",
+          "lonLat": [
+            1.16,
+            46.68
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sancerre",
+      "name": "Sancerre",
+      "terrain": "plains",
+      "capital": "sancerre",
+      "towns": [
+        {
+          "id": "sancerre",
+          "name": "Sancerre",
+          "lonLat": [
+            2.84,
+            47.33
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Hilltop vineyards"
+        },
+        {
+          "id": "aubigny-sur-nere",
+          "name": "Aubigny-sur-Nère",
+          "lonLat": [
+            2.43,
+            47.49
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sologne forests"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

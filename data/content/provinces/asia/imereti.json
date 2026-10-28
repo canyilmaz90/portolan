@@ -1,0 +1,438 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "imereti",
+  "name": "Imereti",
+  "holder": "imereti",
+  "capital": "kutaisi",
+  "counties": [
+    {
+      "id": "imereti",
+      "name": "Imereti",
+      "terrain": "hills",
+      "capital": "kutaisi",
+      "towns": [
+        {
+          "id": "kutaisi",
+          "name": "Kutaisi",
+          "lonLat": [
+            42.7,
+            42.27
+          ],
+          "pop": 34100,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Kutaisi, capital of the Georgian kings under Bagrat III"
+        },
+        {
+          "id": "zestaponi",
+          "name": "Zestaponi",
+          "lonLat": [
+            43.04,
+            42.11
+          ],
+          "pop": 11400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "samtredia",
+          "name": "Samtredia",
+          "lonLat": [
+            42.34,
+            42.16
+          ],
+          "pop": 11400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Rioni lowlands"
+        },
+        {
+          "id": "tskaltubo",
+          "name": "Tskaltubo",
+          "lonLat": [
+            42.6,
+            42.34
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bagdati",
+          "name": "Bagdati",
+          "lonLat": [
+            42.82,
+            42.07
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sachkhere",
+          "name": "Sachkhere",
+          "lonLat": [
+            43.41,
+            42.34
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "chiatura",
+          "name": "Chiatura",
+          "lonLat": [
+            43.29,
+            42.3
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Ore in the gorge of the Kvirila"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bagrati-cathedral",
+          "name": "Bagrati Cathedral",
+          "kind": "built",
+          "lonLat": [
+            42.71,
+            42.27
+          ],
+          "note": "Built by Bagrat III c. 1003 to crown the united kingdom"
+        },
+        {
+          "id": "prometheus-cave",
+          "name": "Prometheus Cave",
+          "kind": "natural",
+          "lonLat": [
+            42.6,
+            42.37
+          ],
+          "note": "A vast karst cave near Kumistavi"
+        }
+      ]
+    },
+    {
+      "id": "racha",
+      "name": "Racha-Lechkhumi",
+      "terrain": "hills",
+      "capital": "oni",
+      "towns": [
+        {
+          "id": "oni",
+          "name": "Oni",
+          "lonLat": [
+            43.44,
+            42.58
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Racha, mountain valleys"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "samegrelo",
+      "name": "Samegrelo",
+      "terrain": "plains",
+      "capital": "zugdidi",
+      "towns": [
+        {
+          "id": "zugdidi",
+          "name": "Zugdidi",
+          "lonLat": [
+            41.87,
+            42.51
+          ],
+          "pop": 15800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Heart of Odishi, seat of the Mingrelian lords"
+        },
+        {
+          "id": "gali",
+          "name": "Gali",
+          "lonLat": [
+            41.73,
+            42.63
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Fields and orchards by the Enguri"
+        },
+        {
+          "id": "senaki",
+          "name": "Senaki",
+          "lonLat": [
+            42.06,
+            42.27
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "khobi",
+          "name": "Khobi",
+          "lonLat": [
+            41.9,
+            42.32
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "martvili",
+          "name": "Martvili",
+          "lonLat": [
+            42.38,
+            42.41
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ochamchire",
+          "name": "Ochamchire",
+          "lonLat": [
+            41.47,
+            42.71
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "poti",
+          "name": "Poti",
+          "lonLat": [
+            41.67,
+            42.15
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Phasis, mouth of the Rioni on the Black Sea"
+        },
+        {
+          "id": "anaklia",
+          "name": "Anaklia",
+          "lonLat": [
+            41.57,
+            42.4
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "svaneti",
+      "name": "Svaneti",
+      "terrain": "plains",
+      "capital": "mestia",
+      "towns": [
+        {
+          "id": "mestia",
+          "name": "Mestia",
+          "lonLat": [
+            42.73,
+            43.05
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Svaneti, a land of tower houses"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nokalakevi",
+          "name": "Nokalakevi",
+          "kind": "built",
+          "lonLat": [
+            42.1,
+            42.52
+          ],
+          "note": "Archaeopolis, the Byzantine and Lazic fortress town"
+        },
+        {
+          "id": "svan-towers",
+          "name": "Svan Towers of Mestia",
+          "kind": "built",
+          "lonLat": [
+            42.73,
+            43.05
+          ],
+          "note": "Tower houses against feuds and avalanches"
+        }
+      ]
+    }
+  ]
+}

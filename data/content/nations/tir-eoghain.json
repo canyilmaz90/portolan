@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tir-eoghain",
+  "name": "Tír Eoghain",
+  "color": "#f08a24",
+  "capital": "tyrone",
+  "flag": {
+    "field": "#f08a24",
+    "charge": {
+      "icon": "hand",
+      "color": "#b8312f"
+    }
+  },
+  "playable": false
+}

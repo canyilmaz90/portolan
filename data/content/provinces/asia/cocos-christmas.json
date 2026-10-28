@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "cocos-christmas",
+  "name": "Cocos and Christmas Islands",
+  "holder": null,
+  "capital": "cocos-christmas-seat",
+  "counties": [
+    {
+      "id": "cocos-christmas",
+      "name": "Cocos and Christmas Islands",
+      "terrain": "plains",
+      "capital": "cocos-christmas-seat",
+      "towns": [
+        {
+          "id": "cocos-christmas-seat",
+          "name": "Cocos and Christmas Islands",
+          "lonLat": [
+            105.66,
+            -10.49
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

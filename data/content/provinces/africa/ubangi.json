@@ -1,0 +1,470 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ubangi",
+  "name": "Ubangi",
+  "holder": null,
+  "capital": "bossangoa",
+  "counties": [
+    {
+      "id": "bangui",
+      "name": "Bangui",
+      "terrain": "forest",
+      "capital": "bangui",
+      "towns": [
+        {
+          "id": "bangui",
+          "name": "Bangui",
+          "lonLat": [
+            18.56,
+            4.37
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ubangi rapids"
+        },
+        {
+          "id": "mbaiki",
+          "name": "Mbaïki",
+          "lonLat": [
+            17.99,
+            3.87
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "boali",
+          "name": "Boali",
+          "lonLat": [
+            18.12,
+            4.8
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "boda",
+          "name": "Boda",
+          "lonLat": [
+            17.43,
+            4.31
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "damara",
+          "name": "Damara",
+          "lonLat": [
+            18.7,
+            4.97
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "boali-falls",
+          "name": "Boali Falls",
+          "kind": "natural",
+          "lonLat": [
+            18.12,
+            4.79
+          ],
+          "note": "Cascades of the Mbali river"
+        }
+      ]
+    },
+    {
+      "id": "mambere",
+      "name": "Mambéré",
+      "terrain": "plateau",
+      "capital": "berberati",
+      "towns": [
+        {
+          "id": "berberati",
+          "name": "Berbérati",
+          "lonLat": [
+            15.79,
+            4.26
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "bouar",
+          "name": "Bouar",
+          "lonLat": [
+            15.59,
+            5.94
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "carnot",
+          "name": "Carnot",
+          "lonLat": [
+            15.88,
+            4.94
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nola",
+          "name": "Nola",
+          "lonLat": [
+            16.05,
+            3.53
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "baboua",
+          "name": "Baboua",
+          "lonLat": [
+            14.65,
+            5.77
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bouar-megaliths",
+          "name": "Bouar Megaliths",
+          "kind": "built",
+          "lonLat": [
+            15.59,
+            5.94
+          ],
+          "note": "Standing stones raised by ironworking peoples"
+        }
+      ]
+    },
+    {
+      "id": "ouaka",
+      "name": "Ouaka",
+      "terrain": "plateau",
+      "capital": "bambari",
+      "towns": [
+        {
+          "id": "bambari",
+          "name": "Bambari",
+          "lonLat": [
+            20.67,
+            5.76
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ouaka river"
+        },
+        {
+          "id": "kaga-bandoro",
+          "name": "Kaga-Bandoro",
+          "lonLat": [
+            19.18,
+            6.99
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ippy",
+          "name": "Ippy",
+          "lonLat": [
+            21.19,
+            6.31
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "alindao",
+          "name": "Alindao",
+          "lonLat": [
+            21.21,
+            4.97
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "grimari",
+          "name": "Grimari",
+          "lonLat": [
+            20,
+            5.72
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ouham",
+      "name": "Ouham",
+      "terrain": "plains",
+      "capital": "bossangoa",
+      "towns": [
+        {
+          "id": "bossangoa",
+          "name": "Bossangoa",
+          "lonLat": [
+            17.45,
+            6.49
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Ouham valley farmers"
+        },
+        {
+          "id": "bozoum",
+          "name": "Bozoum",
+          "lonLat": [
+            16.39,
+            6.32
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "paoua",
+          "name": "Paoua",
+          "lonLat": [
+            16.43,
+            7.24
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "batangafo",
+          "name": "Batangafo",
+          "lonLat": [
+            18.31,
+            7.3
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bocaranga",
+          "name": "Bocaranga",
+          "lonLat": [
+            15.63,
+            6.99
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pattani",
+  "name": "Pattani",
+  "holder": "pattani",
+  "capital": "pattani",
+  "counties": [
+    {
+      "id": "narathiwat",
+      "name": "Narathiwat",
+      "terrain": "plains",
+      "capital": "narathiwat",
+      "towns": [
+        {
+          "id": "narathiwat",
+          "name": "Narathiwat",
+          "lonLat": [
+            101.82,
+            6.43
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pattani",
+      "name": "Pattani",
+      "terrain": "plains",
+      "capital": "pattani",
+      "towns": [
+        {
+          "id": "pattani",
+          "name": "Pattani",
+          "lonLat": [
+            101.25,
+            6.87
+          ],
+          "pop": 60900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 1
+            }
+          ],
+          "note": "Langkasuka heartland"
+        },
+        {
+          "id": "yarang",
+          "name": "Yarang",
+          "lonLat": [
+            101.3,
+            6.88
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ],
+          "note": "Old inland Langkasuka"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yala",
+      "name": "Yala",
+      "terrain": "plains",
+      "capital": "yala",
+      "towns": [
+        {
+          "id": "yala",
+          "name": "Yala",
+          "lonLat": [
+            101.28,
+            6.54
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

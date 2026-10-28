@@ -1,0 +1,518 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sapmi",
+  "name": "Sápmi",
+  "holder": null,
+  "capital": "rovaniemi",
+  "counties": [
+    {
+      "id": "finnmarksvidda",
+      "name": "Finnmarksvidda",
+      "terrain": "tundra",
+      "capital": "karasjok",
+      "towns": [
+        {
+          "id": "karasjok",
+          "name": "Karasjok",
+          "lonLat": [
+            25.51,
+            69.47
+          ],
+          "pop": 1200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Reindeer Sámi inland"
+        },
+        {
+          "id": "kautokeino",
+          "name": "Kautokeino",
+          "lonLat": [
+            23.04,
+            69.01
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Reindeer herders on the high plateau"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "inari",
+      "name": "Inari",
+      "terrain": "tundra",
+      "capital": "inari",
+      "towns": [
+        {
+          "id": "sodankyla",
+          "name": "Sodankylä",
+          "lonLat": [
+            26.59,
+            67.42
+          ],
+          "pop": 900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sámi winter village"
+        },
+        {
+          "id": "inari",
+          "name": "Inari",
+          "lonLat": [
+            27.03,
+            68.91
+          ],
+          "pop": 800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sámi islands at Lake Inari"
+        },
+        {
+          "id": "utsjoki",
+          "name": "Utsjoki",
+          "lonLat": [
+            27.03,
+            69.91
+          ],
+          "pop": 700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Teno river salmon"
+        },
+        {
+          "id": "ivalo",
+          "name": "Ivalo",
+          "lonLat": [
+            27.55,
+            68.66
+          ],
+          "pop": 700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Ivalojoki, with placer gold later"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kemi-lappmark",
+      "name": "Kemi Lappmark",
+      "terrain": "forest",
+      "capital": "rovaniemi",
+      "towns": [
+        {
+          "id": "rovaniemi",
+          "name": "Rovaniemi",
+          "lonLat": [
+            25.73,
+            66.5
+          ],
+          "pop": 2000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Where the Ounasjoki joins the Kemijoki"
+        },
+        {
+          "id": "kittila",
+          "name": "Kittilä",
+          "lonLat": [
+            25,
+            67.65
+          ],
+          "pop": 800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fell country"
+        },
+        {
+          "id": "ranua",
+          "name": "Ranua",
+          "lonLat": [
+            26.52,
+            65.93
+          ],
+          "pop": 800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Forest wilderness"
+        },
+        {
+          "id": "enontekio",
+          "name": "Enontekiö",
+          "lonLat": [
+            23.74,
+            68.38
+          ],
+          "pop": 700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Reindeer herding fells"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lule-lappmark",
+      "name": "Lule Lappmark",
+      "terrain": "forest",
+      "capital": "gallivare",
+      "towns": [
+        {
+          "id": "jokkmokk",
+          "name": "Jokkmokk",
+          "lonLat": [
+            19.83,
+            66.61
+          ],
+          "pop": 1100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sámi winter market place"
+        },
+        {
+          "id": "arvidsjaur",
+          "name": "Arvidsjaur",
+          "lonLat": [
+            19.18,
+            65.59
+          ],
+          "pop": 800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sámi winter village"
+        },
+        {
+          "id": "arjeplog",
+          "name": "Arjeplog",
+          "lonLat": [
+            17.89,
+            66.05
+          ],
+          "pop": 700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Sámi lake country with silver found later"
+        },
+        {
+          "id": "gallivare",
+          "name": "Gällivare",
+          "lonLat": [
+            20.65,
+            67.13
+          ],
+          "pop": 700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Sámi land above the Malmberget iron"
+        },
+        {
+          "id": "kiruna",
+          "name": "Kiruna",
+          "lonLat": [
+            20.23,
+            67.86
+          ],
+          "pop": 500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain of iron ore"
+        },
+        {
+          "id": "abisko",
+          "name": "Abisko",
+          "lonLat": [
+            18.83,
+            68.35
+          ],
+          "pop": 400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Torneträsk's shore"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kebnekaise",
+          "name": "Kebnekaise",
+          "kind": "natural",
+          "lonLat": [
+            18.52,
+            67.9
+          ],
+          "note": "Sweden's highest peak"
+        }
+      ]
+    },
+    {
+      "id": "salla",
+      "name": "Salla",
+      "terrain": "forest",
+      "capital": "kemijarvi",
+      "towns": [
+        {
+          "id": "kemijarvi",
+          "name": "Kemijärvi",
+          "lonLat": [
+            27.43,
+            66.71
+          ],
+          "pop": 1300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Eastern lakeland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ume-lappmark",
+      "name": "Ume Lappmark",
+      "terrain": "forest",
+      "capital": "lycksele",
+      "towns": [
+        {
+          "id": "lycksele",
+          "name": "Lycksele",
+          "lonLat": [
+            18.67,
+            64.6
+          ],
+          "pop": 1600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Ume river Sámi market"
+        },
+        {
+          "id": "vilhelmina",
+          "name": "Vilhelmina",
+          "lonLat": [
+            16.65,
+            64.62
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain Sámi lands"
+        },
+        {
+          "id": "storuman",
+          "name": "Storuman",
+          "lonLat": [
+            17.11,
+            65.09
+          ],
+          "pop": 900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lake and forest"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

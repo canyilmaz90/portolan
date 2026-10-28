@@ -1,0 +1,231 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kotoko",
+  "name": "Kotoko",
+  "holder": "bornu",
+  "capital": "maroua",
+  "counties": [
+    {
+      "id": "far-north-cameroon",
+      "name": "Far North",
+      "terrain": "hills",
+      "capital": "maroua",
+      "towns": [
+        {
+          "id": "maroua",
+          "name": "Maroua",
+          "lonLat": [
+            14.32,
+            10.59
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Below the Mandara inselbergs"
+        },
+        {
+          "id": "yagoua",
+          "name": "Yagoua",
+          "lonLat": [
+            15.24,
+            10.34
+          ],
+          "pop": 36100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "mora",
+          "name": "Mora",
+          "lonLat": [
+            14.15,
+            11.04
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kousseri",
+          "name": "Kousséri",
+          "lonLat": [
+            15.03,
+            12.08
+          ],
+          "pop": 30900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Logone-Chari confluence, an old So and Kotoko city-state"
+        },
+        {
+          "id": "mokolo",
+          "name": "Mokolo",
+          "lonLat": [
+            13.8,
+            10.74
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Mandara mountain smiths"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hadjer-lamis",
+      "name": "Hadjer-Lamis",
+      "terrain": "plains",
+      "capital": "massakory",
+      "towns": [
+        {
+          "id": "massakory",
+          "name": "Massakory",
+          "lonLat": [
+            15.72,
+            12.99
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bokoro",
+          "name": "Bokoro",
+          "lonLat": [
+            17.05,
+            12.38
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lac",
+      "name": "Lac",
+      "terrain": "marsh",
+      "capital": "bol",
+      "towns": [
+        {
+          "id": "bol",
+          "name": "Bol",
+          "lonLat": [
+            14.72,
+            13.46
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Buduma island fishers of Lake Chad"
+        },
+        {
+          "id": "baga-sola",
+          "name": "Baga Sola",
+          "lonLat": [
+            14.31,
+            13.52
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-chad",
+          "name": "Lake Chad",
+          "kind": "natural",
+          "lonLat": [
+            14.4,
+            13.4
+          ],
+          "note": "Vast shallow lake at the Sahel's heart"
+        }
+      ]
+    }
+  ]
+}

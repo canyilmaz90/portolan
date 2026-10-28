@@ -1,0 +1,218 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "calenberg",
+  "name": "Calenberg-Göttingen",
+  "holder": "hre",
+  "capital": "minden",
+  "counties": [
+    {
+      "id": "gottingen",
+      "name": "Göttingen",
+      "terrain": "hills",
+      "capital": "gottingen",
+      "towns": [
+        {
+          "id": "gottingen",
+          "name": "Göttingen",
+          "lonLat": [
+            9.93,
+            51.53
+          ],
+          "pop": 28200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Leine"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hameln",
+      "name": "Hameln",
+      "terrain": "plains",
+      "capital": "minden",
+      "towns": [
+        {
+          "id": "minden",
+          "name": "Minden",
+          "lonLat": [
+            8.99,
+            52.29
+          ],
+          "pop": 56300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Bishopric on the Weser"
+        },
+        {
+          "id": "hameln",
+          "name": "Hameln",
+          "lonLat": [
+            9.36,
+            52.1
+          ],
+          "pop": 37600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Abbey on the Weser"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hannover",
+      "name": "Hanover",
+      "terrain": "plains",
+      "capital": "hanover",
+      "towns": [
+        {
+          "id": "hanover",
+          "name": "Hanover",
+          "lonLat": [
+            9.74,
+            52.37
+          ],
+          "pop": 28200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Leine fishing village"
+        },
+        {
+          "id": "wunstorf",
+          "name": "Wunstorf",
+          "lonLat": [
+            9.43,
+            52.42
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Loess"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hildesheim",
+      "name": "Hildesheim",
+      "terrain": "plains",
+      "capital": "hildesheim",
+      "towns": [
+        {
+          "id": "hildesheim",
+          "name": "Hildesheim",
+          "lonLat": [
+            9.95,
+            52.15
+          ],
+          "pop": 75100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Bishopric of Ottonian art"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "northeim",
+      "name": "Northeim",
+      "terrain": "hills",
+      "capital": "gandersheim",
+      "towns": [
+        {
+          "id": "gandersheim",
+          "name": "Gandersheim",
+          "lonLat": [
+            9.97,
+            51.87
+          ],
+          "pop": 37600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Imperial abbey"
+        },
+        {
+          "id": "einbeck",
+          "name": "Einbeck",
+          "lonLat": [
+            9.87,
+            51.82
+          ],
+          "pop": 28200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Leine"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sa-id",
+  "name": "Upper Egypt",
+  "holder": "mamluks",
+  "capital": "qus",
+  "counties": [
+    {
+      "id": "aswan",
+      "name": "Aswan",
+      "terrain": "plains",
+      "capital": "aswan",
+      "towns": [
+        {
+          "id": "aswan",
+          "name": "Aswan",
+          "lonLat": [
+            32.9,
+            24.09
+          ],
+          "pop": 54200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 4
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Frontier city, granite quarries and Nubian market"
+        },
+        {
+          "id": "edfu",
+          "name": "Edfu",
+          "lonLat": [
+            32.87,
+            24.98
+          ],
+          "pop": 27300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kom-ombo",
+          "name": "Kom Ombo",
+          "lonLat": [
+            32.95,
+            24.47
+          ],
+          "pop": 18100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "sugar",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "philae",
+          "name": "Temple of Isis at Philae",
+          "kind": "built",
+          "lonLat": [
+            32.885,
+            24.025
+          ],
+          "note": "Late shrine of Isis"
+        },
+        {
+          "id": "abu-simbel-note",
+          "name": "Aswan High Hills",
+          "kind": "natural",
+          "lonLat": [
+            32.9,
+            24.05
+          ],
+          "note": "Granite cataract at the Nubian border"
+        }
+      ]
+    },
+    {
+      "id": "asyut",
+      "name": "Asyut",
+      "terrain": "plains",
+      "capital": "asyut",
+      "towns": [
+        {
+          "id": "asyut",
+          "name": "Asyut",
+          "lonLat": [
+            31.18,
+            27.18
+          ],
+          "pop": 81500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Coptic bishopric and caravan hub for Darfur"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "minya",
+      "name": "Minya",
+      "terrain": "plains",
+      "capital": "minya",
+      "towns": [
+        {
+          "id": "minya",
+          "name": "Minya",
+          "lonLat": [
+            30.75,
+            28.11
+          ],
+          "pop": 63400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Ibn Khasib's Nile town"
+        },
+        {
+          "id": "oxyrhynchus",
+          "name": "Oxyrhynchus",
+          "lonLat": [
+            30.66,
+            28.55
+          ],
+          "pop": 36100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Al-Bahnasa, famous for its fine fabrics"
+        },
+        {
+          "id": "ashmunein",
+          "name": "Ashmunein",
+          "lonLat": [
+            30.8,
+            27.78
+          ],
+          "pop": 27300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Ruins of Hermopolis"
+        },
+        {
+          "id": "mallawi",
+          "name": "Mallawi",
+          "lonLat": [
+            30.84,
+            27.73
+          ],
+          "pop": 27300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "qina",
+      "name": "Qina",
+      "terrain": "plains",
+      "capital": "qus",
+      "towns": [
+        {
+          "id": "qus",
+          "name": "Qus",
+          "lonLat": [
+            32.76,
+            25.91
+          ],
+          "pop": 90300,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Fatimid trade centre linking the Nile and Red Sea"
+        },
+        {
+          "id": "qena",
+          "name": "Qena",
+          "lonLat": [
+            32.73,
+            26.16
+          ],
+          "pop": 45400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "luxor",
+          "name": "Luxor",
+          "lonLat": [
+            32.64,
+            25.7
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 3
+            }
+          ],
+          "note": "Uqsur, a village among the temples of Thebes"
+        },
+        {
+          "id": "esna",
+          "name": "Esna",
+          "lonLat": [
+            32.55,
+            25.29
+          ],
+          "pop": 27300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "karnak",
+          "name": "Karnak Temple",
+          "kind": "built",
+          "lonLat": [
+            32.659,
+            25.719
+          ],
+          "note": "Colossal temple complex of Amun"
+        },
+        {
+          "id": "valley-of-kings",
+          "name": "Valley of the Kings",
+          "kind": "built",
+          "lonLat": [
+            32.6,
+            25.74
+          ],
+          "note": "Rock tombs of the pharaohs"
+        }
+      ]
+    },
+    {
+      "id": "suhaj",
+      "name": "Suhaj",
+      "terrain": "plains",
+      "capital": "sohag",
+      "towns": [
+        {
+          "id": "sohag",
+          "name": "Sohag",
+          "lonLat": [
+            31.69,
+            26.56
+          ],
+          "pop": 54200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "The White Monastery's region"
+        },
+        {
+          "id": "akhmim",
+          "name": "Akhmim",
+          "lonLat": [
+            31.75,
+            26.56
+          ],
+          "pop": 45400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Panopolis, a town of weavers and Copts"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "white-monastery",
+          "name": "White Monastery",
+          "kind": "built",
+          "lonLat": [
+            31.7,
+            26.53
+          ],
+          "note": "Coptic monastery near Sohag"
+        }
+      ]
+    }
+  ]
+}

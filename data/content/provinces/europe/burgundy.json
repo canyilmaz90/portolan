@@ -1,0 +1,693 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "burgundy",
+  "name": "Burgundy",
+  "holder": "france",
+  "capital": "auxerre",
+  "counties": [
+    {
+      "id": "autun",
+      "name": "Autun",
+      "terrain": "hills",
+      "capital": "autun",
+      "towns": [
+        {
+          "id": "autun",
+          "name": "Autun",
+          "lonLat": [
+            4.3,
+            46.95
+          ],
+          "pop": 71200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Roman Augustodunum, bishop's city"
+        },
+        {
+          "id": "le-creusot",
+          "name": "Le Creusot",
+          "lonLat": [
+            4.42,
+            46.8
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Coal and iron basin"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "auxerre",
+      "name": "Auxerre",
+      "terrain": "plains",
+      "capital": "auxerre",
+      "towns": [
+        {
+          "id": "auxerre",
+          "name": "Auxerre",
+          "lonLat": [
+            3.57,
+            47.8
+          ],
+          "pop": 52600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Saint Germain's abbey and bishop's town"
+        },
+        {
+          "id": "vezelay",
+          "name": "Vézelay",
+          "lonLat": [
+            3.75,
+            47.47
+          ],
+          "pop": 30700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Hill abbey with Mary Magdalene's relics"
+        },
+        {
+          "id": "avallon",
+          "name": "Avallon",
+          "lonLat": [
+            3.91,
+            47.49
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Gateway to the Morvan"
+        },
+        {
+          "id": "tonnerre",
+          "name": "Tonnerre",
+          "lonLat": [
+            3.97,
+            47.86
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Chablis hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "beaune",
+      "name": "Beaune",
+      "terrain": "hills",
+      "capital": "beaune",
+      "towns": [
+        {
+          "id": "beaune",
+          "name": "Beaune",
+          "lonLat": [
+            4.84,
+            47.02
+          ],
+          "pop": 43800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Côte de Beaune vineyards"
+        },
+        {
+          "id": "vezelay-nuits",
+          "name": "Vézelay Nuits",
+          "lonLat": [
+            4.95,
+            47.14
+          ],
+          "pop": 30700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Nuits wine slopes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chalon",
+      "name": "Chalon-sur-Saône",
+      "terrain": "hills",
+      "capital": "chalon-sur-saone",
+      "towns": [
+        {
+          "id": "chalon-sur-saone",
+          "name": "Chalon-sur-Saône",
+          "lonLat": [
+            4.85,
+            46.78
+          ],
+          "pop": 61300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "River port on the Saône"
+        },
+        {
+          "id": "tournus",
+          "name": "Tournus",
+          "lonLat": [
+            4.91,
+            46.57
+          ],
+          "pop": 30700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Saint-Philibert abbey"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "clamecy",
+      "name": "Clamecy",
+      "terrain": "hills",
+      "capital": "clamecy",
+      "towns": [
+        {
+          "id": "clamecy",
+          "name": "Clamecy",
+          "lonLat": [
+            3.52,
+            47.46
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Floating of Morvan timber"
+        },
+        {
+          "id": "chateau-chinon",
+          "name": "Château-Chinon",
+          "lonLat": [
+            3.93,
+            47.06
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Morvan forests"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dijon",
+      "name": "Dijon",
+      "terrain": "hills",
+      "capital": "dijon",
+      "towns": [
+        {
+          "id": "dijon",
+          "name": "Dijon",
+          "lonLat": [
+            5.04,
+            47.32
+          ],
+          "pop": 61300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ducal and bishop's seat, castrum"
+        },
+        {
+          "id": "citeaux",
+          "name": "Cîteaux",
+          "lonLat": [
+            5.1,
+            47.13
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Abbey founded in 1098, soon to renew Europe's monasticism"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "macon",
+      "name": "Mâcon",
+      "terrain": "hills",
+      "capital": "macon",
+      "towns": [
+        {
+          "id": "macon",
+          "name": "Mâcon",
+          "lonLat": [
+            4.83,
+            46.31
+          ],
+          "pop": 43800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Saône port with a count"
+        },
+        {
+          "id": "cluny",
+          "name": "Cluny",
+          "lonLat": [
+            4.66,
+            46.43
+          ],
+          "pop": 35000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "The great abbey of Odilo"
+        },
+        {
+          "id": "charolles",
+          "name": "Charolles",
+          "lonLat": [
+            4.28,
+            46.44
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Charolais cattle"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cluny-abbey",
+          "name": "Cluny Abbey",
+          "kind": "built",
+          "lonLat": [
+            4.66,
+            46.435
+          ],
+          "note": "Largest church in Christendom, rising under Abbot Odilo"
+        }
+      ]
+    },
+    {
+      "id": "nevers",
+      "name": "Nevers",
+      "terrain": "hills",
+      "capital": "nevers",
+      "towns": [
+        {
+          "id": "nevers",
+          "name": "Nevers",
+          "lonLat": [
+            3.16,
+            46.99
+          ],
+          "pop": 52600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Loire city of the counts"
+        },
+        {
+          "id": "la-charite-sur-loire",
+          "name": "La Charité-sur-Loire",
+          "lonLat": [
+            3.01,
+            47.18
+          ],
+          "pop": 30700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Priory on the Loire, daughter-house of Cluny"
+        },
+        {
+          "id": "cosne-sur-loire",
+          "name": "Cosne-sur-Loire",
+          "lonLat": [
+            2.93,
+            47.41
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Loire vineyards"
+        },
+        {
+          "id": "decize",
+          "name": "Decize",
+          "lonLat": [
+            3.45,
+            46.83
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Loire island town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "semur",
+      "name": "Semur",
+      "terrain": "hills",
+      "capital": "chatillon-sur-seine",
+      "towns": [
+        {
+          "id": "chatillon-sur-seine",
+          "name": "Châtillon-sur-Seine",
+          "lonLat": [
+            4.57,
+            47.86
+          ],
+          "pop": 30700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Seine headwaters and ironworks"
+        },
+        {
+          "id": "semur-en-auxois",
+          "name": "Semur-en-Auxois",
+          "lonLat": [
+            4.33,
+            47.49
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Brionnais citadel"
+        },
+        {
+          "id": "fontenay",
+          "name": "Fontenay",
+          "lonLat": [
+            4.38,
+            47.62
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Forest valley, later a Cistercian abbey"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sens",
+      "name": "Sens",
+      "terrain": "plains",
+      "capital": "sens",
+      "towns": [
+        {
+          "id": "sens",
+          "name": "Sens",
+          "lonLat": [
+            3.28,
+            48.2
+          ],
+          "pop": 79900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Archbishopric and metropolis of the Gallic province"
+        },
+        {
+          "id": "joigny",
+          "name": "Joigny",
+          "lonLat": [
+            3.4,
+            47.98
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Yonne vineyards"
+        },
+        {
+          "id": "pontigny",
+          "name": "Pontigny",
+          "lonLat": [
+            3.7,
+            47.89
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cistercian abbey, founded 1114"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

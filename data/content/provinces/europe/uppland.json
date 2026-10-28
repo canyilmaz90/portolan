@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "uppland",
+  "name": "Uppland",
+  "holder": "sweden",
+  "capital": "sigtuna",
+  "counties": [
+    {
+      "id": "stockholm",
+      "name": "Stockholm",
+      "terrain": "plains",
+      "capital": "sigtuna",
+      "towns": [
+        {
+          "id": "sigtuna",
+          "name": "Sigtuna",
+          "lonLat": [
+            17.72,
+            59.62
+          ],
+          "pop": 7400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Newly founded mint-town on Mälaren (about 980)"
+        },
+        {
+          "id": "norrtalje",
+          "name": "Norrtälje",
+          "lonLat": [
+            18.7,
+            59.76
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Roslagen shore, the Rus' sea route"
+        },
+        {
+          "id": "birka",
+          "name": "Birka",
+          "lonLat": [
+            17.54,
+            59.34
+          ],
+          "pop": 3200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Viking Age trading town, then fading"
+        },
+        {
+          "id": "stockholm",
+          "name": "Stockholm",
+          "lonLat": [
+            18.07,
+            59.33
+          ],
+          "pop": 3200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Strait between the Baltic and Mälaren, ahead of the city"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "birka-grave-field",
+          "name": "Birka graves",
+          "kind": "built",
+          "lonLat": [
+            17.54,
+            59.335
+          ],
+          "note": "Viking Age burials of a trading town"
+        }
+      ]
+    },
+    {
+      "id": "uppsala",
+      "name": "Uppsala",
+      "terrain": "plains",
+      "capital": "uppsala",
+      "towns": [
+        {
+          "id": "uppsala",
+          "name": "Uppsala",
+          "lonLat": [
+            17.64,
+            59.86
+          ],
+          "pop": 14700,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Gamla Uppsala's great temple and the Svear kings' seat"
+        },
+        {
+          "id": "enkoping",
+          "name": "Enköping",
+          "lonLat": [
+            17.08,
+            59.64
+          ],
+          "pop": 7400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fertile Mälaren plain"
+        },
+        {
+          "id": "osthammar",
+          "name": "Östhammar",
+          "lonLat": [
+            18.365,
+            60.26
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Roslagen coast and Dannemora iron"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gamla-uppsala",
+          "name": "Gamla Uppsala",
+          "kind": "built",
+          "lonLat": [
+            17.63,
+            59.898
+          ],
+          "note": "Royal mounds and pagan temple of the Svear"
+        }
+      ]
+    }
+  ]
+}

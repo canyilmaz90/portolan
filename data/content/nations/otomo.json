@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "otomo",
+  "name": "Ōtomo",
+  "color": "#a730cf",
+  "capital": "bungo",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#a730cf",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "eagle-head",
+      "color": "#1c1c28"
+    }
+  }
+}

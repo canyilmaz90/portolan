@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "bulala",
+  "name": "Bulala Sultanate of Kanem",
+  "color": "#5e60ce",
+  "capital": "kanem",
+  "playable": false,
+  "flag": {
+    "field": "#5e60ce",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f2c200"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#ffffff"
+    }
+  }
+}

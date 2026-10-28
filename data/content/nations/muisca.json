@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "muisca",
+  "name": "Muisca Confederation",
+  "color": "#2e8b7a",
+  "capital": "bogota",
+  "playable": false,
+  "flag": {
+    "field": "#2e8b7a",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#e8c547"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f4e08a"
+    }
+  }
+}

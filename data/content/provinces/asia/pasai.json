@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pasai",
+  "name": "Samudera Pasai",
+  "holder": "pasai",
+  "capital": "peureulak",
+  "counties": [
+    {
+      "id": "pasai",
+      "name": "Pasai",
+      "terrain": "mountains",
+      "capital": "peureulak",
+      "towns": [
+        {
+          "id": "peureulak",
+          "name": "Peureulak",
+          "lonLat": [
+            97.75,
+            4.8
+          ],
+          "pop": 20400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Perlak, an early Muslim port sultanate of the 9th century"
+        },
+        {
+          "id": "lhokseumawe",
+          "name": "Lhokseumawe",
+          "lonLat": [
+            97.14,
+            5.18
+          ],
+          "pop": 20400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Samudra-Pasai area"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

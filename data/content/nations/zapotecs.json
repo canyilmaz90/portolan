@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "zapotecs",
+  "name": "Zapotec Kingdom of Zaachila",
+  "color": "#7b4b2a",
+  "capital": "oaxaca-valley",
+  "playable": false,
+  "flag": {
+    "field": "#7b4b2a",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#e8d3a8"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#e8d3a8"
+    }
+  }
+}

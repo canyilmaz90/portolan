@@ -1,0 +1,577 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "greenland",
+  "name": "Greenland",
+  "holder": null,
+  "capital": "qassiarsuk",
+  "counties": [
+    {
+      "id": "ammassalik",
+      "name": "Ammassalik",
+      "terrain": "tundra",
+      "capital": "tasiilaq",
+      "towns": [
+        {
+          "id": "tasiilaq",
+          "name": "Tasiilaq",
+          "lonLat": [
+            -37.64,
+            65.61
+          ],
+          "pop": 500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Late Dorset hunters of the east coast"
+        },
+        {
+          "id": "ittoqqortoormiit",
+          "name": "Ittoqqortoormiit",
+          "lonLat": [
+            -21.95,
+            70.48
+          ],
+          "pop": 200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Muskox land of the Scoresby Sund"
+        },
+        {
+          "id": "kulusuk",
+          "name": "Kulusuk",
+          "lonLat": [
+            -37.095,
+            65.61
+          ],
+          "pop": 200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sermiligaaq",
+          "name": "Sermiligaaq",
+          "lonLat": [
+            -36.355,
+            65.915
+          ],
+          "pop": 200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "disko-bay",
+      "name": "Disko Bay",
+      "terrain": "tundra",
+      "capital": "ilulissat",
+      "towns": [
+        {
+          "id": "ilulissat",
+          "name": "Ilulissat",
+          "lonLat": [
+            -51.095,
+            69.22
+          ],
+          "pop": 800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Icefjord settlements of the Dorset"
+        },
+        {
+          "id": "sisimiut",
+          "name": "Sisimiut",
+          "lonLat": [
+            -53.665,
+            66.935
+          ],
+          "pop": 700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Dorset and Saqqaq seal and caribou hunters"
+        },
+        {
+          "id": "maniitsoq",
+          "name": "Maniitsoq",
+          "lonLat": [
+            -52.765,
+            65.525
+          ],
+          "pop": 600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "qasigiannguit",
+          "name": "Qasigiannguit",
+          "lonLat": [
+            -51.18,
+            68.82
+          ],
+          "pop": 600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Late Dorset camps"
+        },
+        {
+          "id": "aasiaat",
+          "name": "Aasiaat",
+          "lonLat": [
+            -52.84,
+            68.675
+          ],
+          "pop": 500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kangerlussuaq",
+          "name": "Kangerlussuaq",
+          "lonLat": [
+            -50.69,
+            67.005
+          ],
+          "pop": 300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Caribou grounds of the Sondre Stromfjord"
+        },
+        {
+          "id": "qeqertarsuaq",
+          "name": "Qeqertarsuaq",
+          "lonLat": [
+            -53.54,
+            69.25
+          ],
+          "pop": 300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Disko Island"
+        },
+        {
+          "id": "qaanaaq",
+          "name": "Qaanaaq",
+          "lonLat": [
+            -69.23,
+            77.47
+          ],
+          "pop": 300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Hunters of walrus and narwhal at the top of the world"
+        },
+        {
+          "id": "savissivik",
+          "name": "Savissivik",
+          "lonLat": [
+            -65,
+            76.11
+          ],
+          "pop": 200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Cape York, where iron meteorites were the Arctic's only metal"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ilulissat-icefjord",
+          "name": "Ilulissat Icefjord",
+          "kind": "natural",
+          "lonLat": [
+            -51.015,
+            69.185
+          ],
+          "note": "The glacier that sheds the iceberg fleet of the Davis Strait"
+        }
+      ]
+    },
+    {
+      "id": "kujalleq",
+      "name": "Kujalleq",
+      "terrain": "tundra",
+      "capital": "qassiarsuk",
+      "towns": [
+        {
+          "id": "qassiarsuk",
+          "name": "Qassiarsuk",
+          "lonLat": [
+            -45.515,
+            61.155
+          ],
+          "pop": 1600,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Brattahlíð, Erik the Red's farm, seat of the Eastern Settlement"
+        },
+        {
+          "id": "igaliku",
+          "name": "Igaliku",
+          "lonLat": [
+            -45.43,
+            60.99
+          ],
+          "pop": 1100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Garðar, the Norse bishop's seat"
+        },
+        {
+          "id": "qaqortoq",
+          "name": "Qaqortoq",
+          "lonLat": [
+            -46.03,
+            60.73
+          ],
+          "pop": 1000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Norse farms of Vatnahverfi"
+        },
+        {
+          "id": "narsaq",
+          "name": "Narsaq",
+          "lonLat": [
+            -46.03,
+            60.915
+          ],
+          "pop": 800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "uranium",
+              "richness": 3
+            }
+          ],
+          "note": "Norse farms; uranium sleeps in the Ilímaussaq hills"
+        },
+        {
+          "id": "nanortalik",
+          "name": "Nanortalik",
+          "lonLat": [
+            -45.205,
+            60.145
+          ],
+          "pop": 600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Seal hunters at the southern tip"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hvalsey-church",
+          "name": "Hvalsey Church",
+          "kind": "built",
+          "lonLat": [
+            -45.985,
+            61.22
+          ],
+          "note": "Norse stone church, the best preserved in Greenland"
+        }
+      ]
+    },
+    {
+      "id": "northeast-greenland",
+      "name": "Northeast Greenland",
+      "terrain": "tundra",
+      "capital": "danmarkshavn",
+      "towns": [
+        {
+          "id": "danmarkshavn",
+          "name": "Danmarkshavn",
+          "lonLat": [
+            -18.67,
+            76.77
+          ],
+          "pop": 100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bronlundhus",
+          "name": "Brønlundhus",
+          "lonLat": [
+            -31.2,
+            82.17
+          ],
+          "pop": 100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Muskox plains of the far north"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nuuk",
+      "name": "Nuuk",
+      "terrain": "tundra",
+      "capital": "nuuk",
+      "towns": [
+        {
+          "id": "nuuk",
+          "name": "Nuuk",
+          "lonLat": [
+            -51.72,
+            64.19
+          ],
+          "pop": 1100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "The Norse Western Settlement lay in the fjords here"
+        },
+        {
+          "id": "paamiut",
+          "name": "Paamiut",
+          "lonLat": [
+            -49.655,
+            61.995
+          ],
+          "pop": 500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "qeqertarsuatsiaat",
+          "name": "Qeqertarsuatsiaat",
+          "lonLat": [
+            -50.69,
+            63.115
+          ],
+          "pop": 300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Fiskenæsset"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

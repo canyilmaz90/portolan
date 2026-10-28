@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kakongo",
+  "name": "Kingdom of Kakongo",
+  "color": "#6a5fc0",
+  "capital": "kakongo",
+  "playable": false,
+  "flag": {
+    "field": "#6a5fc0",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#a62d2d"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f2e6c8"
+    }
+  },
+  "overlord": "kongo"
+}

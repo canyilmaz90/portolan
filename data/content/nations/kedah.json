@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kedah",
+  "name": "Sultanate of Kedah",
+  "color": "#ec407a",
+  "capital": "kedah",
+  "playable": false,
+  "flag": {
+    "field": "#ec407a",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#ffffff"
+    }
+  }
+}

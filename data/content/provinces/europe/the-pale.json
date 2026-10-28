@@ -1,0 +1,404 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "the-pale",
+  "name": "The Pale",
+  "holder": "england",
+  "capital": "trim",
+  "counties": [
+    {
+      "id": "dublin",
+      "name": "Dublin",
+      "terrain": "plains",
+      "capital": "dublin",
+      "towns": [
+        {
+          "id": "dublin",
+          "name": "Dublin",
+          "lonLat": [
+            -6.26,
+            53.35
+          ],
+          "pop": 13600,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Dyflin, the Norse-Irish longphort and slave market"
+        },
+        {
+          "id": "swords",
+          "name": "Swords",
+          "lonLat": [
+            -6.22,
+            53.46
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Monastic town north of the Liffey"
+        },
+        {
+          "id": "tallaght",
+          "name": "Tallaght",
+          "lonLat": [
+            -6.37,
+            53.29
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Monastery of Máel Ruain below the hills"
+        },
+        {
+          "id": "howth",
+          "name": "Howth",
+          "lonLat": [
+            -6.07,
+            53.39
+          ],
+          "pop": 3000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Headland harbor on Dublin Bay"
+        },
+        {
+          "id": "dalkey",
+          "name": "Dalkey",
+          "lonLat": [
+            -6.1,
+            53.28
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Island and harbor on the south bay"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "louth",
+      "name": "Louth",
+      "terrain": "plains",
+      "capital": "drogheda",
+      "towns": [
+        {
+          "id": "drogheda",
+          "name": "Drogheda",
+          "lonLat": [
+            -6.35,
+            53.72
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Boyne mouth harbor of the Norse"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "meath",
+      "name": "Meath",
+      "terrain": "plains",
+      "capital": "trim",
+      "towns": [
+        {
+          "id": "kells",
+          "name": "Kells",
+          "lonLat": [
+            -6.88,
+            53.73
+          ],
+          "pop": 10500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ceanannas, whose monks made the great gospel book"
+        },
+        {
+          "id": "trim",
+          "name": "Trim",
+          "lonLat": [
+            -6.79,
+            53.55
+          ],
+          "pop": 7600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Áth Truim, a ford and church on the Boyne"
+        },
+        {
+          "id": "navan",
+          "name": "Navan",
+          "lonLat": [
+            -6.68,
+            53.65
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Where the Blackwater meets the Boyne"
+        },
+        {
+          "id": "slane",
+          "name": "Slane",
+          "lonLat": [
+            -6.54,
+            53.71
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Church on the hill above the Boyne"
+        },
+        {
+          "id": "duleek",
+          "name": "Duleek",
+          "lonLat": [
+            -6.42,
+            53.66
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Daimliag, the stone church"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hill-of-tara",
+          "name": "Hill of Tara",
+          "kind": "built",
+          "lonLat": [
+            -6.61,
+            53.58
+          ],
+          "note": "Seat of the High Kings of Ireland"
+        },
+        {
+          "id": "newgrange",
+          "name": "Newgrange",
+          "kind": "built",
+          "lonLat": [
+            -6.48,
+            53.69
+          ],
+          "note": "Passage tomb older than the pyramids"
+        }
+      ]
+    },
+    {
+      "id": "wicklow",
+      "name": "Wicklow",
+      "terrain": "mountains",
+      "capital": "wicklow",
+      "towns": [
+        {
+          "id": "glendalough",
+          "name": "Glendalough",
+          "lonLat": [
+            -6.33,
+            53.01
+          ],
+          "pop": 9000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Saint Kevin's monastery of the two lakes"
+        },
+        {
+          "id": "wicklow",
+          "name": "Wicklow",
+          "lonLat": [
+            -6.04,
+            52.98
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Víkingaló, Norse harbor on the coast"
+        },
+        {
+          "id": "baltinglass",
+          "name": "Baltinglass",
+          "lonLat": [
+            -6.71,
+            52.94
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Foothill pastures of the Slaney"
+        },
+        {
+          "id": "arklow",
+          "name": "Arklow",
+          "lonLat": [
+            -6.16,
+            52.8
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Mouth of the Avoca"
+        },
+        {
+          "id": "bray",
+          "name": "Bray",
+          "lonLat": [
+            -6.1,
+            53.2
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Coastal fishing village"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "glendalough-round-tower-and-church",
+          "name": "Glendalough round tower and church",
+          "kind": "built",
+          "lonLat": [
+            -6.33,
+            53.01
+          ],
+          "note": "Seven churches and the round tower"
+        }
+      ]
+    }
+  ]
+}

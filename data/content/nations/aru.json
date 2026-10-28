@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "aru",
+  "name": "Kingdom of Aru",
+  "color": "#6d4c41",
+  "capital": "medan",
+  "playable": false,
+  "flag": {
+    "field": "#6d4c41",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#ffcc80"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#ffffff"
+    }
+  }
+}

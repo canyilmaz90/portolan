@@ -1,0 +1,707 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "upper-congo",
+  "name": "Upper Congo",
+  "holder": null,
+  "capital": "goma",
+  "counties": [
+    {
+      "id": "ituri",
+      "name": "Ituri",
+      "terrain": "jungle",
+      "capital": "bunia",
+      "towns": [
+        {
+          "id": "bunia",
+          "name": "Bunia",
+          "lonLat": [
+            30.25,
+            1.57
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lendu and Hema highlands by the forest"
+        },
+        {
+          "id": "mongbwalu",
+          "name": "Mongbwalu",
+          "lonLat": [
+            30.03,
+            1.99
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Gold of the Kilo-Moto belt"
+        },
+        {
+          "id": "mahagi",
+          "name": "Mahagi",
+          "lonLat": [
+            30.97,
+            2.3
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "aru",
+          "name": "Aru",
+          "lonLat": [
+            30.84,
+            2.87
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mambasa",
+          "name": "Mambasa",
+          "lonLat": [
+            29.04,
+            1.36
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kivu-nord",
+      "name": "North Kivu",
+      "terrain": "mountains",
+      "capital": "goma",
+      "towns": [
+        {
+          "id": "butembo",
+          "name": "Butembo",
+          "lonLat": [
+            29.29,
+            0.12
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "rutshuru",
+          "name": "Rutshuru",
+          "lonLat": [
+            29.45,
+            -1.18
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "goma",
+          "name": "Goma",
+          "lonLat": [
+            29.22,
+            -1.68
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Beneath the Virunga volcanoes"
+        },
+        {
+          "id": "beni",
+          "name": "Beni",
+          "lonLat": [
+            29.47,
+            0.5
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "walikale",
+          "name": "Walikale",
+          "lonLat": [
+            28.04,
+            -1.42
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nyiragongo",
+          "name": "Nyiragongo",
+          "kind": "natural",
+          "lonLat": [
+            29.25,
+            -1.52
+          ],
+          "note": "Volcano with a lake of lava"
+        }
+      ]
+    },
+    {
+      "id": "kivu-sud",
+      "name": "South Kivu",
+      "terrain": "mountains",
+      "capital": "bukavu",
+      "towns": [
+        {
+          "id": "bukavu",
+          "name": "Bukavu",
+          "lonLat": [
+            28.86,
+            -2.5
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Kivu shore"
+        },
+        {
+          "id": "kalehe",
+          "name": "Kalehe",
+          "lonLat": [
+            28.9,
+            -2.1
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "uvira",
+          "name": "Uvira",
+          "lonLat": [
+            29.14,
+            -3.39
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kamituga",
+          "name": "Kamituga",
+          "lonLat": [
+            28.17,
+            -3.07
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "tin",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "shabunda",
+          "name": "Shabunda",
+          "lonLat": [
+            27.34,
+            -2.7
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "maniema",
+      "name": "Maniema",
+      "terrain": "jungle",
+      "capital": "kindu",
+      "towns": [
+        {
+          "id": "kindu",
+          "name": "Kindu",
+          "lonLat": [
+            25.92,
+            -2.95
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lualaba river"
+        },
+        {
+          "id": "kasongo",
+          "name": "Kasongo",
+          "lonLat": [
+            26.65,
+            -4.45
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "kibombo",
+          "name": "Kibombo",
+          "lonLat": [
+            25.9,
+            -3.9
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "punia",
+          "name": "Punia",
+          "lonLat": [
+            26.33,
+            -1.38
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tshopo",
+      "name": "Tshopo",
+      "terrain": "jungle",
+      "capital": "kisangani",
+      "towns": [
+        {
+          "id": "kisangani",
+          "name": "Kisangani",
+          "lonLat": [
+            25.2,
+            0.52
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Below the Boyoma Falls"
+        },
+        {
+          "id": "isangi",
+          "name": "Isangi",
+          "lonLat": [
+            24.25,
+            0.78
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "basoko",
+          "name": "Basoko",
+          "lonLat": [
+            23.6,
+            1.23
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "banalia",
+          "name": "Banalia",
+          "lonLat": [
+            24.5,
+            1.54
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ubundu",
+          "name": "Ubundu",
+          "lonLat": [
+            25.5,
+            -0.36
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "boyoma",
+          "name": "Boyoma Falls",
+          "kind": "natural",
+          "lonLat": [
+            25.37,
+            0.51
+          ],
+          "note": "Seven cataracts of the Lualaba, fished by weir"
+        }
+      ]
+    },
+    {
+      "id": "uele",
+      "name": "Uele",
+      "terrain": "plains",
+      "capital": "isiro",
+      "towns": [
+        {
+          "id": "isiro",
+          "name": "Isiro",
+          "lonLat": [
+            27.62,
+            2.77
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Mangbetu lands north of the forest"
+        },
+        {
+          "id": "dungu",
+          "name": "Dungu",
+          "lonLat": [
+            28.56,
+            3.63
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "buta",
+          "name": "Buta",
+          "lonLat": [
+            24.73,
+            2.79
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "niangara",
+          "name": "Niangara",
+          "lonLat": [
+            27.88,
+            3.7
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "watsa",
+          "name": "Watsa",
+          "lonLat": [
+            26.88,
+            3.14
+          ],
+          "pop": 10600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "bondo",
+          "name": "Bondo",
+          "lonLat": [
+            23.69,
+            3.8
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "garamba",
+          "name": "Garamba",
+          "kind": "natural",
+          "lonLat": [
+            28.8,
+            3.9
+          ],
+          "note": "Wooded savanna of great herds"
+        }
+      ]
+    }
+  ]
+}

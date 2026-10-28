@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mewar",
+  "name": "Kingdom of Mewar",
+  "color": "#e8553d",
+  "capital": "chittorgarh",
+  "playable": false,
+  "flag": {
+    "field": "#e8553d",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#f2c94c"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f2c94c"
+    }
+  }
+}

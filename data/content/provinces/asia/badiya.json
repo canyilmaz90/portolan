@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "badiya",
+  "name": "Badiya",
+  "holder": null,
+  "capital": "maan",
+  "counties": [
+    {
+      "id": "maan",
+      "name": "Ma'an",
+      "terrain": "desert",
+      "capital": "maan",
+      "towns": [
+        {
+          "id": "maan",
+          "name": "Ma'an",
+          "lonLat": [
+            35.74,
+            30.19
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Pilgrim station on the Hajj road"
+        },
+        {
+          "id": "jafr",
+          "name": "Jafr",
+          "lonLat": [
+            36.15,
+            30.29
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "muthanna-desert",
+      "name": "Muthanna Desert",
+      "terrain": "desert",
+      "capital": "salman",
+      "towns": [
+        {
+          "id": "salman",
+          "name": "Salman",
+          "lonLat": [
+            44.54,
+            30.5
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Wells in the Hajj road desert"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rutba",
+      "name": "Rutba",
+      "terrain": "desert",
+      "capital": "rutba",
+      "towns": [
+        {
+          "id": "rutba",
+          "name": "Rutba",
+          "lonLat": [
+            40.28,
+            33.03
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Desert wells on the Damascus road"
+        },
+        {
+          "id": "akashat",
+          "name": "Akashat",
+          "lonLat": [
+            40.9,
+            32.9
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Phosphate desert"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

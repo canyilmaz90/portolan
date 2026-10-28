@@ -1,0 +1,731 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "rio-negro",
+  "name": "Rio Negro and Solimões",
+  "holder": null,
+  "capital": "manaus-brazil",
+  "counties": [
+    {
+      "id": "manaus",
+      "name": "Manaus",
+      "terrain": "jungle",
+      "capital": "manaus-brazil",
+      "towns": [
+        {
+          "id": "acutuba",
+          "name": "Açutuba",
+          "lonLat": [
+            -60.2,
+            -3.28
+          ],
+          "pop": 63300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Great dark-earth village site, one of the largest of the central Amazon"
+        },
+        {
+          "id": "manaus-brazil",
+          "name": "Manaus",
+          "lonLat": [
+            -60.02,
+            -3.12
+          ],
+          "pop": 47500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Manaós, at the meeting of the dark Negro and Solimões"
+        },
+        {
+          "id": "manacapuru",
+          "name": "Manacapuru",
+          "lonLat": [
+            -60.62,
+            -3.3
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Terra preta farms on the Solimões"
+        },
+        {
+          "id": "itacoatiara",
+          "name": "Itacoatiara",
+          "lonLat": [
+            -58.44,
+            -3.14
+          ],
+          "pop": 55300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Amazon river-bluff villages"
+        },
+        {
+          "id": "autazes",
+          "name": "Autazes",
+          "lonLat": [
+            -59.12,
+            -3.58
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Mura floodplain and dark-earth sites"
+        },
+        {
+          "id": "parintins-brazil",
+          "name": "Parintins",
+          "lonLat": [
+            -56.74,
+            -2.63
+          ],
+          "pop": 47400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Konduri and Sateré-Mawé floodplain"
+        },
+        {
+          "id": "novo-airao",
+          "name": "Novo Airão",
+          "lonLat": [
+            -60.94,
+            -2.62
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Negro river forest"
+        },
+        {
+          "id": "nhamunda",
+          "name": "Nhamundá",
+          "lonLat": [
+            -56.715,
+            -2.195
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Konduri people on the Nhamundá"
+        },
+        {
+          "id": "borba-brazil",
+          "name": "Borba",
+          "lonLat": [
+            -59.6,
+            -4.4
+          ],
+          "pop": 31700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Madeira river village"
+        },
+        {
+          "id": "manicore",
+          "name": "Manicoré",
+          "lonLat": [
+            -61.3,
+            -5.81
+          ],
+          "pop": 26900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Madeira river forest"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "roraima",
+      "name": "Roraima",
+      "terrain": "steppe",
+      "capital": "boa-vista-brazil",
+      "towns": [
+        {
+          "id": "boa-vista-brazil",
+          "name": "Boa Vista",
+          "lonLat": [
+            -60.67,
+            2.82
+          ],
+          "pop": 12700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Wapishana and Makuxi savanna on the Branco"
+        },
+        {
+          "id": "caracarai",
+          "name": "Caracaraí",
+          "lonLat": [
+            -61.13,
+            1.82
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Branco river rapids"
+        },
+        {
+          "id": "bonfim",
+          "name": "Bonfim",
+          "lonLat": [
+            -59.83,
+            3.36
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Savanna on the Takutu"
+        },
+        {
+          "id": "mucajai",
+          "name": "Mucajaí",
+          "lonLat": [
+            -60.91,
+            2.44
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Yanomami forest foothills"
+        },
+        {
+          "id": "pacaraima",
+          "name": "Pacaraima",
+          "lonLat": [
+            -61.15,
+            4.48
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Pemon highland edge"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sao-gabriel-da-cachoeira",
+      "name": "São Gabriel da Cachoeira",
+      "terrain": "jungle",
+      "capital": "tabatinga-brazil",
+      "towns": [
+        {
+          "id": "tabatinga-brazil",
+          "name": "Tabatinga",
+          "lonLat": [
+            -69.94,
+            -4.24
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Ticuna lands at the Peru-Colombia-Brazil meeting"
+        },
+        {
+          "id": "benjamin-constant",
+          "name": "Benjamin Constant",
+          "lonLat": [
+            -70.03,
+            -4.38
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Javari river village"
+        },
+        {
+          "id": "sao-gabriel-da-cachoeira",
+          "name": "São Gabriel da Cachoeira",
+          "lonLat": [
+            -67.09,
+            -0.13
+          ],
+          "pop": 12700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Baniwa and Tukano on the upper Negro"
+        },
+        {
+          "id": "santa-isabel-do-rio-negro",
+          "name": "Santa Isabel do Rio Negro",
+          "lonLat": [
+            -65.02,
+            -0.41
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Negro river forest"
+        },
+        {
+          "id": "atalaia-do-norte",
+          "name": "Atalaia do Norte",
+          "lonLat": [
+            -70.19,
+            -4.37
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Javari forest"
+        },
+        {
+          "id": "iauarete",
+          "name": "Iauaretê",
+          "lonLat": [
+            -69.2,
+            0.6
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Tukanoan river rapids on the Uaupés"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pico-da-neblina",
+          "name": "Pico da Neblina",
+          "kind": "natural",
+          "lonLat": [
+            -66,
+            0.79
+          ],
+          "note": "Brazil's highest peak in a mist-wrapped range"
+        }
+      ]
+    },
+    {
+      "id": "tefe",
+      "name": "Tefé",
+      "terrain": "jungle",
+      "capital": "tefe-brazil",
+      "towns": [
+        {
+          "id": "tefe-brazil",
+          "name": "Tefé",
+          "lonLat": [
+            -64.71,
+            -3.35
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Omagua and Solimões lowlands"
+        },
+        {
+          "id": "coari-brazil",
+          "name": "Coari",
+          "lonLat": [
+            -63.14,
+            -4.09
+          ],
+          "pop": 33200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Solimões river bluff farms"
+        },
+        {
+          "id": "fonte-boa",
+          "name": "Fonte Boa",
+          "lonLat": [
+            -66.1,
+            -2.52
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Solimões bluff village"
+        },
+        {
+          "id": "humaita-brazil",
+          "name": "Humaitá",
+          "lonLat": [
+            -63.02,
+            -7.51
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Madeira river bluffs"
+        },
+        {
+          "id": "codajas",
+          "name": "Codajás",
+          "lonLat": [
+            -62.06,
+            -3.84
+          ],
+          "pop": 19000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Solimões floodplain"
+        },
+        {
+          "id": "carauari",
+          "name": "Carauari",
+          "lonLat": [
+            -66.9,
+            -4.88
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 2
+            }
+          ],
+          "note": "Juruá river forest"
+        },
+        {
+          "id": "labrea",
+          "name": "Lábrea",
+          "lonLat": [
+            -64.8,
+            -7.26
+          ],
+          "pop": 45900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Purus river terra firme and floodplain"
+        },
+        {
+          "id": "jutai",
+          "name": "Jutaí",
+          "lonLat": [
+            -66.77,
+            -2.75
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Jutaí river forest"
+        },
+        {
+          "id": "barcelos-brazil",
+          "name": "Barcelos",
+          "lonLat": [
+            -62.93,
+            -0.97
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Middle Negro blackwater villages"
+        },
+        {
+          "id": "eirunepe",
+          "name": "Eirunepé",
+          "lonLat": [
+            -69.87,
+            -6.66
+          ],
+          "pop": 22200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Juruá river forest"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

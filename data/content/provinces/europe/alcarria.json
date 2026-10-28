@@ -1,0 +1,345 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "alcarria",
+  "name": "Cuenca and Alcarria",
+  "holder": "castile",
+  "capital": "guadalajara",
+  "counties": [
+    {
+      "id": "cuenca",
+      "name": "Cuenca",
+      "terrain": "plateau",
+      "capital": "cuenca",
+      "towns": [
+        {
+          "id": "cuenca",
+          "name": "Cuenca",
+          "lonLat": [
+            -2.13,
+            40.07
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Kunka, fortress on gorges"
+        },
+        {
+          "id": "moya",
+          "name": "Moya",
+          "lonLat": [
+            -1.6,
+            39.97
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Serrania de Cuenca"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "guadalajara",
+      "name": "Guadalajara",
+      "terrain": "plateau",
+      "capital": "guadalajara",
+      "towns": [
+        {
+          "id": "guadalajara",
+          "name": "Guadalajara",
+          "lonLat": [
+            -3.17,
+            40.63
+          ],
+          "pop": 31800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Wadi al-Hijara, Muslim frontier fortress"
+        },
+        {
+          "id": "brihuega",
+          "name": "Brihuega",
+          "lonLat": [
+            -2.87,
+            40.76
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "La Alcarria"
+        },
+        {
+          "id": "pastrana",
+          "name": "Pastrana",
+          "lonLat": [
+            -2.92,
+            40.41
+          ],
+          "pop": 8900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Alcarria"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "huete",
+      "name": "Huete",
+      "terrain": "plateau",
+      "capital": "huete",
+      "towns": [
+        {
+          "id": "huete",
+          "name": "Huete",
+          "lonLat": [
+            -2.69,
+            40.14
+          ],
+          "pop": 14000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Wabda"
+        },
+        {
+          "id": "ucles",
+          "name": "Uclés",
+          "lonLat": [
+            -2.86,
+            39.99
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "molina",
+      "name": "Molina de Aragón",
+      "terrain": "plateau",
+      "capital": "molina",
+      "towns": [
+        {
+          "id": "molina",
+          "name": "Molina de Aragón",
+          "lonLat": [
+            -1.89,
+            40.84
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Taifa of Molina"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "requena",
+      "name": "Requena",
+      "terrain": "plains",
+      "capital": "requena",
+      "towns": [
+        {
+          "id": "requena",
+          "name": "Requena",
+          "lonLat": [
+            -1.1,
+            39.49
+          ],
+          "pop": 13300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Meseta"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "san-clemente",
+      "name": "San Clemente",
+      "terrain": "plateau",
+      "capital": "alarcon",
+      "towns": [
+        {
+          "id": "alarcon",
+          "name": "Alarcón",
+          "lonLat": [
+            -2.09,
+            39.54
+          ],
+          "pop": 8900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "On the Júcar"
+        },
+        {
+          "id": "belmonte",
+          "name": "Belmonte",
+          "lonLat": [
+            -2.71,
+            39.56
+          ],
+          "pop": 8900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "La Mancha"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "siguenza",
+      "name": "Sigüenza",
+      "terrain": "plateau",
+      "capital": "siguenza",
+      "towns": [
+        {
+          "id": "siguenza",
+          "name": "Sigüenza",
+          "lonLat": [
+            -2.64,
+            41.07
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Segontia"
+        },
+        {
+          "id": "atienza",
+          "name": "Atienza",
+          "lonLat": [
+            -2.87,
+            41.2
+          ],
+          "pop": 8900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

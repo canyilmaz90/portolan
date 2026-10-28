@@ -1,0 +1,633 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "guarani-lands",
+  "name": "Guaraní Lands",
+  "holder": null,
+  "capital": "asuncion",
+  "counties": [
+    {
+      "id": "alto-parana",
+      "name": "Alto Paraná",
+      "terrain": "forest",
+      "capital": "ciudad-del-este",
+      "towns": [
+        {
+          "id": "ciudad-del-este",
+          "name": "Ciudad del Este",
+          "lonLat": [
+            -54.61,
+            -25.51
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Guaraní forest villages above the great falls"
+        },
+        {
+          "id": "santa-rita",
+          "name": "Santa Rita",
+          "lonLat": [
+            -55.05,
+            -25.81
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "juan-e-oleary",
+          "name": "Juan E. O'Leary",
+          "lonLat": [
+            -55.43,
+            -24.9
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "asuncion",
+      "name": "Asunción",
+      "terrain": "plains",
+      "capital": "asuncion",
+      "towns": [
+        {
+          "id": "asuncion",
+          "name": "Asunción",
+          "lonLat": [
+            -57.64,
+            -25.28
+          ],
+          "pop": 19000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Guaraní and Carios villages on the bay"
+        },
+        {
+          "id": "luque-paraguay",
+          "name": "Luque",
+          "lonLat": [
+            -57.49,
+            -25.27
+          ],
+          "pop": 11100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "caacupe",
+          "name": "Caacupé",
+          "lonLat": [
+            -57.14,
+            -25.39
+          ],
+          "pop": 11100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "paraguari",
+          "name": "Paraguarí",
+          "lonLat": [
+            -57.15,
+            -25.62
+          ],
+          "pop": 11100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "villarrica-paraguay",
+          "name": "Villarrica",
+          "lonLat": [
+            -56.43,
+            -25.75
+          ],
+          "pop": 11100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "aregua",
+          "name": "Areguá",
+          "lonLat": [
+            -57.38,
+            -25.31
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Ypacaraí"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "concepcion-paraguay",
+      "name": "Concepción",
+      "terrain": "plains",
+      "capital": "concepcion-paraguay",
+      "towns": [
+        {
+          "id": "san-pedro-del-ycuamandiyu",
+          "name": "San Pedro de Ycuamandiyú",
+          "lonLat": [
+            -57.08,
+            -24.09
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "concepcion-paraguay",
+          "name": "Concepción",
+          "lonLat": [
+            -57.43,
+            -23.4
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Guaraní and Guaycurú on the Paraguay"
+        },
+        {
+          "id": "pedro-juan-caballero",
+          "name": "Pedro Juan Caballero",
+          "lonLat": [
+            -55.74,
+            -22.55
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Hills where Guaraní collected yerba"
+        },
+        {
+          "id": "horqueta",
+          "name": "Horqueta",
+          "lonLat": [
+            -57.04,
+            -23.34
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "corrientes",
+      "name": "Corrientes",
+      "terrain": "marsh",
+      "capital": "corrientes",
+      "towns": [
+        {
+          "id": "corrientes",
+          "name": "Corrientes",
+          "lonLat": [
+            -58.83,
+            -27.47
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Guaraní and Guaycurú of the Paraná shore"
+        },
+        {
+          "id": "goya-argentina",
+          "name": "Goya",
+          "lonLat": [
+            -59.26,
+            -29.14
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "paso-de-los-libres",
+          "name": "Paso de los Libres",
+          "lonLat": [
+            -57.09,
+            -29.71
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mercedes-argentina",
+          "name": "Mercedes",
+          "lonLat": [
+            -58.07,
+            -29.18
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ituzaingo",
+          "name": "Ituzaingó",
+          "lonLat": [
+            -56.69,
+            -27.59
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "esteros-del-ibera",
+          "name": "Esteros del Iberá",
+          "kind": "natural",
+          "lonLat": [
+            -57.2,
+            -28.55
+          ],
+          "note": "Vast wetlands of the Iberá"
+        }
+      ]
+    },
+    {
+      "id": "itapua",
+      "name": "Itapúa",
+      "terrain": "forest",
+      "capital": "encarnacion-paraguay",
+      "towns": [
+        {
+          "id": "encarnacion-paraguay",
+          "name": "Encarnación",
+          "lonLat": [
+            -55.87,
+            -27.33
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Guaraní villages on the Alto Paraná"
+        },
+        {
+          "id": "coronel-bogado",
+          "name": "Coronel Bogado",
+          "lonLat": [
+            -56.26,
+            -27.17
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "hohenau-paraguay",
+          "name": "Hohenau",
+          "lonLat": [
+            -55.59,
+            -27.07
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "san-cosme-y-damian",
+          "name": "San Cosme y Damián",
+          "lonLat": [
+            -56.33,
+            -27.32
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "misiones-argentina",
+      "name": "Misiones (Argentina)",
+      "terrain": "forest",
+      "capital": "posadas-argentina",
+      "towns": [
+        {
+          "id": "posadas-argentina",
+          "name": "Posadas",
+          "lonLat": [
+            -55.9,
+            -27.37
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Guaraní villages of the upper Paraná"
+        },
+        {
+          "id": "obera",
+          "name": "Oberá",
+          "lonLat": [
+            -55.12,
+            -27.49
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "puerto-iguazu",
+          "name": "Puerto Iguazú",
+          "lonLat": [
+            -54.58,
+            -25.6
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "eldorado-argentina",
+          "name": "Eldorado",
+          "lonLat": [
+            -54.64,
+            -26.4
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "apostoles",
+          "name": "Apóstoles",
+          "lonLat": [
+            -55.76,
+            -27.91
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cataratas-del-iguazu",
+          "name": "Iguazú Falls",
+          "kind": "natural",
+          "lonLat": [
+            -54.44,
+            -25.69
+          ],
+          "note": "Two hundred and seventy cataracts, Guaraní \"great water\""
+        }
+      ]
+    }
+  ]
+}

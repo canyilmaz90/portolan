@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "asti",
+  "name": "Asti",
+  "holder": "france",
+  "capital": "asti",
+  "counties": [
+    {
+      "id": "asti",
+      "name": "Asti",
+      "terrain": "hills",
+      "capital": "asti",
+      "towns": [
+        {
+          "id": "asti",
+          "name": "Asti",
+          "lonLat": [
+            8.21,
+            44.9
+          ],
+          "pop": 50300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lombard ducal city"
+        },
+        {
+          "id": "nizza-monferrato",
+          "name": "Nizza Monferrato",
+          "lonLat": [
+            8.35,
+            44.77
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Barbera hills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

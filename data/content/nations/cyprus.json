@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "cyprus",
+  "name": "Kingdom of Cyprus",
+  "color": "#4aa3df",
+  "capital": "nicosia",
+  "overlord": "venice",
+  "playable": false,
+  "flag": {
+    "field": "#2b3d9c",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#e8c34a"
+    },
+    "charge": {
+      "icon": "lion",
+      "color": "#e8c34a"
+    }
+  }
+}

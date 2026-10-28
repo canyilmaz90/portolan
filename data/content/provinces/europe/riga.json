@@ -1,0 +1,411 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "riga",
+  "name": "Archbishopric of Riga",
+  "holder": "riga",
+  "capital": "riga",
+  "counties": [
+    {
+      "id": "balvi",
+      "name": "Balvi",
+      "terrain": "hills",
+      "capital": "lubana",
+      "towns": [
+        {
+          "id": "lubana",
+          "name": "Lubāna",
+          "lonLat": [
+            26.72,
+            56.9
+          ],
+          "pop": 8600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lubāns, largest lake"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gulbene",
+      "name": "Gulbene",
+      "terrain": "hills",
+      "capital": "gulbene",
+      "towns": [
+        {
+          "id": "gulbene",
+          "name": "Gulbene",
+          "lonLat": [
+            26.75,
+            57.17
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cesvaine",
+          "name": "Cesvaine",
+          "lonLat": [
+            26.3,
+            56.97
+          ],
+          "pop": 9600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "koknese",
+      "name": "Koknese",
+      "terrain": "plains",
+      "capital": "koknese",
+      "towns": [
+        {
+          "id": "koknese",
+          "name": "Koknese",
+          "lonLat": [
+            25.44,
+            56.65
+          ],
+          "pop": 15100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Koknese, Latgallian-Selonian castle on the river"
+        },
+        {
+          "id": "ikskile",
+          "name": "Ikšķile",
+          "lonLat": [
+            24.5,
+            56.83
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Üxküll, Daugava"
+        },
+        {
+          "id": "aizkraukle",
+          "name": "Aizkraukle",
+          "lonLat": [
+            25.25,
+            56.6
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "limbazi",
+      "name": "Limbaži",
+      "terrain": "plains",
+      "capital": "limbazi",
+      "towns": [
+        {
+          "id": "limbazi",
+          "name": "Limbaži",
+          "lonLat": [
+            24.72,
+            57.51
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Livonian-Latvian ground"
+        },
+        {
+          "id": "salacgriva",
+          "name": "Salacgrīva",
+          "lonLat": [
+            24.35,
+            57.75
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Livonian coast at the Salaca's mouth"
+        },
+        {
+          "id": "saulkrasti",
+          "name": "Saulkrasti",
+          "lonLat": [
+            24.405,
+            57.26
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "amber",
+              "richness": 2
+            }
+          ],
+          "note": "Livonian coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "madona",
+      "name": "Madona",
+      "terrain": "hills",
+      "capital": "madona",
+      "towns": [
+        {
+          "id": "madona",
+          "name": "Madona",
+          "lonLat": [
+            26.22,
+            56.86
+          ],
+          "pop": 16800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Latgalian highland"
+        },
+        {
+          "id": "smiltene",
+          "name": "Smiltene",
+          "lonLat": [
+            25.9,
+            57.42
+          ],
+          "pop": 9600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "preili",
+      "name": "Preiļi",
+      "terrain": "plains",
+      "capital": "jersika",
+      "towns": [
+        {
+          "id": "jersika",
+          "name": "Jersika",
+          "lonLat": [
+            26.21,
+            56.31
+          ],
+          "pop": 24000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Jersika, the Latgalian king's seat on the Daugava"
+        },
+        {
+          "id": "livani",
+          "name": "Līvāni",
+          "lonLat": [
+            26.17,
+            56.35
+          ],
+          "pop": 9600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "riga",
+      "name": "Riga",
+      "terrain": "plains",
+      "capital": "riga",
+      "towns": [
+        {
+          "id": "riga",
+          "name": "Riga",
+          "lonLat": [
+            24.05,
+            57.02
+          ],
+          "pop": 14400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "A Liv trading harbor on the Daugava at the Gulf of Riga"
+        },
+        {
+          "id": "salaspils",
+          "name": "Salaspils",
+          "lonLat": [
+            24.35,
+            56.86
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Liv hill-forts on the Daugava"
+        },
+        {
+          "id": "jurmala",
+          "name": "Jūrmala",
+          "lonLat": [
+            23.77,
+            56.97
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "amber",
+              "richness": 1
+            }
+          ],
+          "note": "Coast of the Gulf of Riga"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

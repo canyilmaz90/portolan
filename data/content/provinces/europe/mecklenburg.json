@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mecklenburg",
+  "name": "Duchy of Mecklenburg",
+  "holder": "hre",
+  "capital": "waren",
+  "counties": [
+    {
+      "id": "ludwigslust",
+      "name": "Ludwigslust",
+      "terrain": "plains",
+      "capital": "ludwigslust",
+      "towns": [
+        {
+          "id": "ludwigslust",
+          "name": "Ludwigslust",
+          "lonLat": [
+            11.5,
+            53.32
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Elde plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mecklenburg-stargard",
+      "name": "Mecklenburg-Stargard",
+      "terrain": "forest",
+      "capital": "waren",
+      "towns": [
+        {
+          "id": "neubrandenburg",
+          "name": "Neubrandenburg",
+          "lonLat": [
+            13.26,
+            53.56
+          ],
+          "pop": 35700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Tollensesee, Liutizi stronghold region"
+        },
+        {
+          "id": "waren",
+          "name": "Waren",
+          "lonLat": [
+            12.68,
+            53.52
+          ],
+          "pop": 27000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lake Müritz"
+        },
+        {
+          "id": "neustrelitz",
+          "name": "Neustrelitz",
+          "lonLat": [
+            13.06,
+            53.36
+          ],
+          "pop": 27000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lake country"
+        },
+        {
+          "id": "robel",
+          "name": "Röbel",
+          "lonLat": [
+            12.61,
+            53.38
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Müritz lakes"
+        },
+        {
+          "id": "furstenberg",
+          "name": "Fürstenberg",
+          "lonLat": [
+            13.095,
+            53.22
+          ],
+          "pop": 18000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Havel lakes"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "rethra",
+          "name": "Rethra region",
+          "kind": "built",
+          "lonLat": [
+            13.2,
+            53.45
+          ],
+          "note": "Sacred temple of the Liutizi"
+        }
+      ]
+    },
+    {
+      "id": "rostock",
+      "name": "Rostock",
+      "terrain": "plains",
+      "capital": "rostock",
+      "towns": [
+        {
+          "id": "rostock",
+          "name": "Rostock",
+          "lonLat": [
+            12.14,
+            54.09
+          ],
+          "pop": 35700,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Warnow estuary, Slavic Roztoc"
+        },
+        {
+          "id": "gustrow",
+          "name": "Güstrow",
+          "lonLat": [
+            12.18,
+            53.8
+          ],
+          "pop": 27000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Warnow's upper valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "schwerin",
+      "name": "Schwerin",
+      "terrain": "plains",
+      "capital": "schwerin",
+      "towns": [
+        {
+          "id": "schwerin",
+          "name": "Schwerin",
+          "lonLat": [
+            11.41,
+            53.63
+          ],
+          "pop": 35700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Zuarin, Obotrite fortress on the lake"
+        },
+        {
+          "id": "mecklenburg-village",
+          "name": "Mecklenburg",
+          "lonLat": [
+            11.57,
+            53.89
+          ],
+          "pop": 35700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Mikilenburg, great fortress of the Obotrites"
+        },
+        {
+          "id": "wismar",
+          "name": "Wismar",
+          "lonLat": [
+            11.47,
+            53.89
+          ],
+          "pop": 27000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Bay of Wismar"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mikilenburg",
+          "name": "Mikilenburg",
+          "kind": "built",
+          "lonLat": [
+            11.57,
+            53.89
+          ],
+          "note": "Obotrite prince Nako's great fortress"
+        }
+      ]
+    }
+  ]
+}

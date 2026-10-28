@@ -1,0 +1,263 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "white-ruthenia",
+  "name": "White Ruthenia",
+  "holder": "lithuania",
+  "capital": "polotsk",
+  "counties": [
+    {
+      "id": "babruysk",
+      "name": "Babruysk",
+      "terrain": "plains",
+      "capital": "babruysk-seat",
+      "towns": [
+        {
+          "id": "babruysk-seat",
+          "name": "Babruysk",
+          "lonLat": [
+            29.31,
+            53.32
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lepel",
+      "name": "Lepel",
+      "terrain": "plains",
+      "capital": "lepel-seat",
+      "towns": [
+        {
+          "id": "lepel-seat",
+          "name": "Lepel",
+          "lonLat": [
+            28.01,
+            54.96
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mogilev",
+      "name": "Mogilev",
+      "terrain": "plains",
+      "capital": "mogilev",
+      "towns": [
+        {
+          "id": "mogilev",
+          "name": "Mogilev",
+          "lonLat": [
+            30.34,
+            53.9
+          ],
+          "pop": 28700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "On the upper Dnieper"
+        },
+        {
+          "id": "bykhov",
+          "name": "Bykhov",
+          "lonLat": [
+            30.25,
+            53.52
+          ],
+          "pop": 19200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "shklov",
+          "name": "Shklow",
+          "lonLat": [
+            30.28,
+            54.21
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mstislaw",
+      "name": "Mstislaw",
+      "terrain": "plains",
+      "capital": "krichev",
+      "towns": [
+        {
+          "id": "krichev",
+          "name": "Krychaw",
+          "lonLat": [
+            31.72,
+            53.71
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "orsha",
+      "name": "Orsha",
+      "terrain": "forest",
+      "capital": "orsha",
+      "towns": [
+        {
+          "id": "orsha",
+          "name": "Orsha",
+          "lonLat": [
+            30.4,
+            54.5
+          ],
+          "pop": 28700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "lukoml",
+          "name": "Lukoml",
+          "lonLat": [
+            29.7,
+            54.65
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "polotsk",
+      "name": "Polotsk",
+      "terrain": "forest",
+      "capital": "polotsk",
+      "towns": [
+        {
+          "id": "polotsk",
+          "name": "Polotsk",
+          "lonLat": [
+            28.78,
+            55.49
+          ],
+          "pop": 83800,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Polotsk, seat of Prince Rogvolod's line and the north's greatest city"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vitebsk",
+      "name": "Vitebsk",
+      "terrain": "forest",
+      "capital": "vitebsk",
+      "towns": [
+        {
+          "id": "vitebsk",
+          "name": "Vitebsk",
+          "lonLat": [
+            30.2,
+            55.19
+          ],
+          "pop": 43100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Vitebsk on the Dvina"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

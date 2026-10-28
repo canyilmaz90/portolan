@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "isles",
+  "name": "Lordship of the Isles",
+  "color": "#2f9aa8",
+  "capital": "kintyre-and-islay",
+  "flag": {
+    "field": "#2f9aa8",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#1d5a66"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#f4efe0"
+    }
+  },
+  "playable": false
+}

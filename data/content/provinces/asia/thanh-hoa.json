@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "thanh-hoa",
+  "name": "Thanh Hóa",
+  "holder": "dai-viet",
+  "capital": "thanh-hoa",
+  "counties": [
+    {
+      "id": "thanh-hoa",
+      "name": "Thanh Hóa",
+      "terrain": "plains",
+      "capital": "thanh-hoa",
+      "towns": [
+        {
+          "id": "thanh-hoa",
+          "name": "Thanh Hóa",
+          "lonLat": [
+            105.78,
+            19.81
+          ],
+          "pop": 104300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ái Châu, cradle of Lê and later dynasties"
+        },
+        {
+          "id": "tho-xuan",
+          "name": "Thọ Xuân",
+          "lonLat": [
+            105.49,
+            19.92
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ben-en",
+          "name": "Bến En",
+          "lonLat": [
+            105.38,
+            19.58
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sam-son",
+          "name": "Sầm Sơn",
+          "lonLat": [
+            105.9,
+            19.74
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

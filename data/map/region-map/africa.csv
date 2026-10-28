@@ -1,0 +1,933 @@
+adm1_code,adm1_name,country,region_id,region_name,subregion_id,subregion_name
+DZA-2188,Illizi,Algeria,ahaggar,Ahaggar,illizi,Illizi
+DZA-2189,Tamanghasset,Algeria,ahaggar,Ahaggar,split,split
+DZA-2191,El Oued,Algeria,aures-zab,Aurès and Zab,el-oued,El Oued
+DZA-2211,Biskra,Algeria,aures-zab,Aurès and Zab,biskra,Biskra
+DZA-2216,Batna,Algeria,aures-zab,Aurès and Zab,batna,Batna
+DZA-2219,Khenchela,Algeria,aures-zab,Aurès and Zab,batna,Batna
+DZA-2221,Oum el Bouaghi,Algeria,aures-zab,Aurès and Zab,tebessa,Tébessa
+DZA-2223,Tébessa,Algeria,aures-zab,Aurès and Zab,tebessa,Tébessa
+DZA-2208,Béjaïa,Algeria,bougie,Bougie and Sétif,bejaia,Béjaïa
+DZA-2215,Sétif,Algeria,bougie,Bougie and Sétif,setif,Sétif
+DZA-2163,Annaba,Algeria,constantine,Constantine,annaba,Annaba
+DZA-2164,El Tarf,Algeria,constantine,Constantine,annaba,Annaba
+DZA-2165,Jijel,Algeria,constantine,Constantine,skikda,Skikda
+DZA-2166,Skikda,Algeria,constantine,Constantine,skikda,Skikda
+DZA-2217,Constantine,Algeria,constantine,Constantine,constantine,Constantine
+DZA-2218,Guelma,Algeria,constantine,Constantine,guelma,Guelma
+DZA-2220,Mila,Algeria,constantine,Constantine,constantine,Constantine
+DZA-2222,Souk Ahras,Algeria,constantine,Constantine,guelma,Guelma
+DZA-2197,Tizi Ouzou,Algeria,hodna-bibans,Bibans and Hodna,kabylie,Kabylie
+DZA-2207,Bordj Bou Arréridj,Algeria,hodna-bibans,Bibans and Hodna,bordj-bou-arreridj,Bordj Bou Arréridj
+DZA-2210,Bouira,Algeria,hodna-bibans,Bibans and Hodna,bouira,Bouira
+DZA-2214,M'Sila,Algeria,hodna-bibans,Bibans and Hodna,msila,M'Sila
+DZA-2195,Alger,Algeria,mitidja,Algiers and the Mitidja,algiers,Algiers
+DZA-2196,Boumerdès,Algeria,mitidja,Algiers and the Mitidja,algiers,Algiers
+DZA-2198,Tipaza,Algeria,mitidja,Algiers and the Mitidja,algiers,Algiers
+DZA-2199,Aïn Defla,Algeria,mitidja,Algiers and the Mitidja,chlef,Chlef
+DZA-2200,Chlef,Algeria,mitidja,Algiers and the Mitidja,chlef,Chlef
+DZA-2206,Tissemsilt,Algeria,mitidja,Algiers and the Mitidja,medea,Médéa
+DZA-2209,Blida,Algeria,mitidja,Algiers and the Mitidja,algiers,Algiers
+DZA-2213,Médéa,Algeria,mitidja,Algiers and the Mitidja,medea,Médéa
+DZA-2192,Ghardaïa,Algeria,mzab-ouargla,Mzab and Ouargla,ghardaia,Ghardaïa
+DZA-2194,Ouargla,Algeria,mzab-ouargla,Mzab and Ouargla,ouargla,Ouargla
+DZA-2144,Aïn Témouchent,Algeria,oran-dahra,Oran and the Dahra,oran,Oran
+DZA-2145,Oran,Algeria,oran-dahra,Oran and the Dahra,oran,Oran
+DZA-2201,Mascara,Algeria,oran-dahra,Oran and the Dahra,mostaganem,Mostaganem
+DZA-2202,Mostaganem,Algeria,oran-dahra,Oran and the Dahra,mostaganem,Mostaganem
+DZA-2203,Relizane,Algeria,oran-dahra,Oran and the Dahra,mostaganem,Mostaganem
+DZA-2148,Béchar,Algeria,saoura,Saoura,bechar,Béchar
+DZA-2150,Tindouf,Algeria,saoura,Saoura,tindouf,Tindouf
+DZA-2149,Naâma,Algeria,tiaret-steppe,Tiaret and the Steppe,naama,Naâma
+DZA-2190,El Bayadh,Algeria,tiaret-steppe,Tiaret and the Steppe,el-bayadh,El Bayadh
+DZA-2193,Laghouat,Algeria,tiaret-steppe,Tiaret and the Steppe,laghouat,Laghouat
+DZA-2204,Saïda,Algeria,tiaret-steppe,Tiaret and the Steppe,saida,Saïda
+DZA-2205,Tiaret,Algeria,tiaret-steppe,Tiaret and the Steppe,tiaret,Tiaret
+DZA-2212,Djelfa,Algeria,tiaret-steppe,Tiaret and the Steppe,djelfa,Djelfa
+DZA-2146,Sidi Bel Abbès,Algeria,tlemcen,Tlemcen,sidi-bel-abbes,Sidi Bel Abbès
+DZA-2147,Tlemcen,Algeria,tlemcen,Tlemcen,tlemcen,Tlemcen
+DZA-2143,Adrar,Algeria,touat-gourara,Touat and Gourara,split,split
+AGO-1880,Luanda,Angola,angola-coast,Angola Coast,luanda,Luanda
+AGO-1887,Benguela,Angola,angola-coast,Angola Coast,benguela,Benguela
+AGO-1886,Bié,Angola,angola-highlands,Ovimbundu Highlands,huambo,Huambo
+AGO-1889,Cunene,Angola,angola-highlands,Ovimbundu Highlands,cunene,Cunene
+AGO-1890,Huambo,Angola,angola-highlands,Ovimbundu Highlands,huambo,Huambo
+AGO-1891,Huíla,Angola,angola-highlands,Ovimbundu Highlands,huila-namibe,Huíla and Namibe
+AGO-1893,Namibe,Angola,angola-highlands,Ovimbundu Highlands,huila-namibe,Huíla and Namibe
+AGO-1888,Cuando Cubango,Angola,barotseland,Barotseland,cuando-cubango,Cuando Cubango
+AGO-1877,Bengo,Angola,dande,Dande,split,split
+AGO-1885,Cabinda,Angola,loango,Loango,split,split
+AGO-1874,Lunda Norte,Angola,lunda,Lunda,lunda-norte,Lunda Norte
+AGO-1875,Lunda Sul,Angola,lunda,Lunda,lunda-sul,Lunda Sul
+AGO-1892,Moxico,Angola,lunda,Lunda,moxico,Moxico
+AGO-1882,Zaire,Angola,mpemba,Mpemba,zaire,Zaire
+AGO-1876,Malanje,Angola,ndongo,Ndongo,split,split
+AGO-1878,Cuanza Norte,Angola,ndongo,Ndongo,split,split
+AGO-1879,Cuanza Sul,Angola,ndongo,Ndongo,split,split
+AGO-1881,Uíge,Angola,nsundi,Nsundi,split,split
+BEN-2174,Atlantique,Benin,allada,Allada,allada,Allada
+BEN-2175,Littoral,Benin,allada,Allada,allada,Allada
+BEN-2176,Kouffo,Benin,allada,Allada,kouffo,Kouffo
+BEN-2178,Zou,Benin,allada,Allada,abomey,Abomey
+BEN-2180,Mono,Benin,allada,Allada,kouffo,Kouffo
+BEN-2169,Borgou,Benin,borgu,Borgu and Atakora,borgou,Borgou
+BEN-2170,Alibori,Benin,borgu,Borgu and Atakora,alibori,Alibori
+BEN-2171,Collines,Benin,borgu,Borgu and Atakora,collines,Collines
+BEN-2177,Ouémé,Benin,borgu,Borgu and Atakora,porto-novo,Porto-Novo
+BEN-2179,Plateau,Benin,borgu,Borgu and Atakora,porto-novo,Porto-Novo
+BEN-2181,Atakora,Benin,borgu,Borgu and Atakora,atakora,Atakora
+BEN-2182,Donga,Benin,borgu,Borgu and Atakora,donga,Donga
+BWA-2629,North-West,Botswana,barotseland,Barotseland,okavango,Okavango
+BWA-1191,Ghanzi,Botswana,botswana,Botswana,ghanzi,Ghanzi
+BWA-2625,Kgalagadi,Botswana,botswana,Botswana,kgalagadi,Kgalagadi
+BWA-2630,Central,Botswana,botswana,Botswana,central-botswana,Central Botswana
+BWA-2646,Kgatleng,Botswana,botswana,Botswana,gaborone,Gaborone
+BWA-2647,Kweneng,Botswana,botswana,Botswana,gaborone,Gaborone
+BWA-2648,South-East,Botswana,botswana,Botswana,gaborone,Gaborone
+BWA-2649,Southern,Botswana,botswana,Botswana,gaborone,Gaborone
+BWA-4853,North-East,Botswana,botswana,Botswana,central-botswana,Central Botswana
+BWA-5501,Gaborone,Botswana,botswana,Botswana,gaborone,Gaborone
+BWA-5502,Francistown,Botswana,botswana,Botswana,central-botswana,Central Botswana
+BWA-5503,Lobatse,Botswana,botswana,Botswana,gaborone,Gaborone
+BWA-5504,Selebi-Phikwe,Botswana,botswana,Botswana,central-botswana,Central Botswana
+BWA-5505,Sowa,Botswana,botswana,Botswana,central-botswana,Central Botswana
+BWA-5506,Jwaneng,Botswana,botswana,Botswana,gaborone,Gaborone
+BFA-2799,Houet,Burkina Faso,bobo-gurunsi,Bobo and Gurunsi Lands,bobo-dioulasso,Bobo-Dioulasso
+BFA-2801,Banwa,Burkina Faso,bobo-gurunsi,Bobo and Gurunsi Lands,banwa,Banwa
+BFA-2802,Kossi,Burkina Faso,bobo-gurunsi,Bobo and Gurunsi Lands,banwa,Banwa
+BFA-2803,Balé,Burkina Faso,bobo-gurunsi,Bobo and Gurunsi Lands,banwa,Banwa
+BFA-2804,Mou Houn,Burkina Faso,bobo-gurunsi,Bobo and Gurunsi Lands,banwa,Banwa
+BFA-2807,Nayala,Burkina Faso,bobo-gurunsi,Bobo and Gurunsi Lands,nayala,Nayala
+BFA-2808,Sourou,Burkina Faso,bobo-gurunsi,Bobo and Gurunsi Lands,nayala,Nayala
+BFA-2820,Sissili,Burkina Faso,bobo-gurunsi,Bobo and Gurunsi Lands,sissili,Sissili
+BFA-2821,Ziro,Burkina Faso,bobo-gurunsi,Bobo and Gurunsi Lands,sissili,Sissili
+BFA-2834,Tuy,Burkina Faso,bobo-gurunsi,Bobo and Gurunsi Lands,bobo-dioulasso,Bobo-Dioulasso
+BFA-2183,Kompienga,Burkina Faso,gurma,Gurma,gourma,Gourma
+BFA-2184,Gourma,Burkina Faso,gurma,Gurma,gourma,Gourma
+BFA-2874,Gnagna,Burkina Faso,gurma,Gurma,gnagna,Gnagna
+BFA-2875,Komondjari,Burkina Faso,gurma,Gurma,gnagna,Gnagna
+BFA-2878,Tapoa,Burkina Faso,gurma,Gurma,tapoa,Tapoa
+BFA-2832,Bougouriba,Burkina Faso,lobi-wala,Lobi and Wala,poni,Poni
+BFA-2833,Ioba,Burkina Faso,lobi-wala,Lobi and Wala,poni,Poni
+BFA-2836,Komoé,Burkina Faso,lobi-wala,Lobi and Wala,komoe,Komoé
+BFA-2837,Poni,Burkina Faso,lobi-wala,Lobi and Wala,poni,Poni
+BFA-5989,Noumbiel,Burkina Faso,lobi-wala,Lobi and Wala,poni,Poni
+BFA-2811,Bam,Burkina Faso,moogo,Moogo,passore,Passoré
+BFA-2812,Boulkiemdé,Burkina Faso,moogo,Moogo,koudougou,Koudougou
+BFA-2813,Kourwéogo,Burkina Faso,moogo,Moogo,ouagadougou,Ouagadougou
+BFA-2814,Bazéga,Burkina Faso,moogo,Moogo,bazega,Bazéga
+BFA-2815,Kadiogo,Burkina Faso,moogo,Moogo,ouagadougou,Ouagadougou
+BFA-2816,Oubritenga,Burkina Faso,moogo,Moogo,ouagadougou,Ouagadougou
+BFA-2817,Passoré,Burkina Faso,moogo,Moogo,passore,Passoré
+BFA-2819,Sanguié,Burkina Faso,moogo,Moogo,koudougou,Koudougou
+BFA-2824,Namentenga,Burkina Faso,moogo,Moogo,sanmatenga,Sanmatenga
+BFA-2825,Sanmatenga,Burkina Faso,moogo,Moogo,sanmatenga,Sanmatenga
+BFA-2826,Boulgou,Burkina Faso,moogo,Moogo,tenkodogo,Tenkodogo
+BFA-2827,Koulpélogo,Burkina Faso,moogo,Moogo,tenkodogo,Tenkodogo
+BFA-2828,Ganzourgou,Burkina Faso,moogo,Moogo,ganzourgou,Ganzourgou
+BFA-2829,Kouritenga,Burkina Faso,moogo,Moogo,ganzourgou,Ganzourgou
+BFA-2830,Nahouri,Burkina Faso,moogo,Moogo,bazega,Bazéga
+BFA-2831,Zoundwéogo,Burkina Faso,moogo,Moogo,bazega,Bazéga
+BFA-2805,Oudalan,Burkina Faso,sahel-burkina,Sahel of Burkina,oudalan,Oudalan
+BFA-2806,Soum,Burkina Faso,sahel-burkina,Sahel of Burkina,soum,Soum
+BFA-2876,Séno,Burkina Faso,sahel-burkina,Sahel of Burkina,liptako,Liptako
+BFA-2877,Yagha,Burkina Faso,sahel-burkina,Sahel of Burkina,liptako,Liptako
+BFA-2800,Kénédougou,Burkina Faso,senufo,Senufo Lands,kenedougou,Kénédougou
+BFA-2835,Léraba,Burkina Faso,senufo,Senufo Lands,kenedougou,Kénédougou
+BFA-2818,Zondoma,Burkina Faso,yatenga,Yatenga,yatenga,Yatenga
+BFA-2822,Loroum,Burkina Faso,yatenga,Yatenga,yatenga,Yatenga
+BFA-2823,Yatenga,Burkina Faso,yatenga,Yatenga,yatenga,Yatenga
+BDI-2632,Cankuzo,Burundi,burundi,Burundi,gitega,Gitega
+BDI-2633,Karuzi,Burundi,burundi,Burundi,gitega,Gitega
+BDI-2634,Rutana,Burundi,burundi,Burundi,bururi,Bururi
+BDI-2635,Ruyigi,Burundi,burundi,Burundi,gitega,Gitega
+BDI-2636,Bubanza,Burundi,burundi,Burundi,bujumbura,Bujumbura
+BDI-2637,Bururi,Burundi,burundi,Burundi,bururi,Bururi
+BDI-2638,Cibitoke,Burundi,burundi,Burundi,bujumbura,Bujumbura
+BDI-2639,Gitega,Burundi,burundi,Burundi,gitega,Gitega
+BDI-2640,Kayanza,Burundi,burundi,Burundi,ngozi,Ngozi
+BDI-2641,Makamba,Burundi,burundi,Burundi,bururi,Bururi
+BDI-2642,Ngozi,Burundi,burundi,Burundi,ngozi,Ngozi
+BDI-2643,Kirundo,Burundi,burundi,Burundi,ngozi,Ngozi
+BDI-2644,Muyinga,Burundi,burundi,Burundi,ngozi,Ngozi
+BDI-3364,Bujumbura Mairie,Burundi,burundi,Burundi,bujumbura,Bujumbura
+BDI-3365,Muramvya,Burundi,burundi,Burundi,bujumbura,Bujumbura
+BDI-4854,Bujumbura Rural,Burundi,burundi,Burundi,bujumbura,Bujumbura
+BDI-5588,Mwaro,Burundi,burundi,Burundi,bujumbura,Bujumbura
+CMR-1482,Adamaoua,Cameroon,adamawa,Adamawa,adamaoua,Adamaoua
+CMR-1483,Nord,Cameroon,adamawa,Adamawa,garoua,Garoua
+CMR-1476,Littoral,Cameroon,cameroon-coast,Cameroon Coast and Grassfields,littoral,Littoral
+CMR-1477,Nord-Ouest,Cameroon,cameroon-coast,Cameroon Coast and Grassfields,grassfields,Grassfields
+CMR-798,Ouest,Cameroon,cameroon-coast,Cameroon Coast and Grassfields,grassfields,Grassfields
+CMR-799,Sud-Ouest,Cameroon,cameroon-coast,Cameroon Coast and Grassfields,southwest-cameroon,Southwest
+CMR-1480,Centre,Cameroon,cameroon-plateau,Cameroon Plateau,centre-cameroon,Centre
+CMR-1481,Est,Cameroon,cameroon-plateau,Cameroon Plateau,split,split
+CMR-803,Sud,Cameroon,cameroon-plateau,Cameroon Plateau,sud-cameroon,South
+CMR-1462,Extrême-Nord,Cameroon,kotoko,Kotoko,far-north-cameroon,Far North
+CPV-5041,Brava,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5042,São Filipe,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5043,Mosteiros,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5044,Santa Catarina do Fogo,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5045,Tarrafal,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5046,Santa Catarina,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5047,São Miguel,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5048,Santa Cruz,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5049,São Salvador do Mundo,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5050,São Lourenço dos Órgãos,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5051,São Domingos,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5052,Ribeira Grande de Santiago,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5053,Praia,Cape Verde,cape-verde,Cape Verde,santiago-cape-verde,Santiago
+CPV-5054,Maio,Cape Verde,cape-verde,Cape Verde,barlavento,Barlavento
+CPV-5055,Boa Vista,Cape Verde,cape-verde,Cape Verde,barlavento,Barlavento
+CPV-5056,Sal,Cape Verde,cape-verde,Cape Verde,barlavento,Barlavento
+CPV-5057,Ribeira Brava,Cape Verde,cape-verde,Cape Verde,barlavento,Barlavento
+CPV-5058,Tarrafal de São Nicolau,Cape Verde,cape-verde,Cape Verde,barlavento,Barlavento
+CPV-5059,São Vicente,Cape Verde,cape-verde,Cape Verde,barlavento,Barlavento
+CPV-5060,Porto Novo,Cape Verde,cape-verde,Cape Verde,barlavento,Barlavento
+CPV-5061,Ribeira Grande,Cape Verde,cape-verde,Cape Verde,barlavento,Barlavento
+CPV-5062,Paul,Cape Verde,cape-verde,Cape Verde,barlavento,Barlavento
+CAF-806,Bamingui-Bangoran,Central African Republic,eastern-ubangi,Eastern Ubangi,vakaga,Vakaga and Bamingui-Bangoran
+CAF-812,Vakaga,Central African Republic,eastern-ubangi,Eastern Ubangi,vakaga,Vakaga and Bamingui-Bangoran
+CAF-866,Haute-Kotto,Central African Republic,eastern-ubangi,Eastern Ubangi,haute-kotto,Haute-Kotto
+CAF-867,Haut-Mbomou,Central African Republic,eastern-ubangi,Eastern Ubangi,mbomou,Mbomou
+CAF-868,Mbomou,Central African Republic,eastern-ubangi,Eastern Ubangi,mbomou,Mbomou
+CAF-1460,Bangui,Central African Republic,ubangi,Ubangi,bangui,Bangui
+CAF-4856,Ombella-M'Poko,Central African Republic,ubangi,Ubangi,bangui,Bangui
+CAF-794,Basse-Kotto,Central African Republic,ubangi,Ubangi,ouaka,Ouaka
+CAF-795,Lobaye,Central African Republic,ubangi,Ubangi,bangui,Bangui
+CAF-801,Mambéré-Kadéï,Central African Republic,ubangi,Ubangi,mambere,Mambéré
+CAF-802,Sangha-Mbaéré,Central African Republic,ubangi,Ubangi,mambere,Mambéré
+CAF-804,Nana-Mambéré,Central African Republic,ubangi,Ubangi,mambere,Mambéré
+CAF-805,Ouham-Pendé,Central African Republic,ubangi,Ubangi,ouham,Ouham
+CAF-807,Nana-Grébizi,Central African Republic,ubangi,Ubangi,ouaka,Ouaka
+CAF-808,Kémo,Central African Republic,ubangi,Ubangi,ouaka,Ouaka
+CAF-809,Ouaka,Central African Republic,ubangi,Ubangi,ouaka,Ouaka
+CAF-810,Ouham,Central African Republic,ubangi,Ubangi,ouham,Ouham
+TCD-1484,Logone Occidental,Chad,chari-logone,Chari and Logone,logone,Logone
+TCD-1485,Logone Oriental,Chad,chari-logone,Chari and Logone,logone,Logone
+TCD-1487,Tandjilé,Chad,chari-logone,Chari and Logone,tandjile,Tandjilé
+TCD-1488,Mandoul,Chad,chari-logone,Chari and Logone,moyen-chari,Moyen-Chari
+TCD-5583,Moyen-Chari,Chad,chari-logone,Chari and Logone,moyen-chari,Moyen-Chari
+TCD-1474,Guéra,Chad,guera-chari,Guéra and Chari,guera,Guéra
+TCD-1489,Salamat,Chad,guera-chari,Guéra and Chari,guera,Guéra
+TCD-4857,Ville de N'Djamena,Chad,guera-chari,Guéra and Chari,chari-baguirmi,Chari-Baguirmi
+TCD-5580,Chari-Baguirmi,Chad,guera-chari,Guéra and Chari,chari-baguirmi,Chari-Baguirmi
+TCD-1465,Kanem,Chad,kanem,Kanem,kanem,Kanem
+TCD-5581,Barh El Gazel,Chad,kanem,Kanem,barh-el-gazel,Barh el Gazel
+TCD-1464,Hadjer-Lamis,Chad,kotoko,Kotoko,hadjer-lamis,Hadjer-Lamis
+TCD-1466,Lac,Chad,kotoko,Kotoko,lac,Lac
+TCD-1486,Mayo-Kebbi Est,Chad,mayo-kebbi,Mayo-Kebbi,split,split
+TCD-4858,Mayo-Kebbi Ouest,Chad,mayo-kebbi,Mayo-Kebbi,split,split
+TCD-5577,Borkou,Chad,tibesti,Tibesti and Borkou,borkou,Borkou
+TCD-5578,Tibesti,Chad,tibesti,Tibesti and Borkou,tibesti,Tibesti
+TCD-5579,Ennedi,Chad,tibesti,Tibesti and Borkou,ennedi,Ennedi
+TCD-1472,Batha,Chad,wadai,Wadai,batha,Batha
+TCD-1473,Wadi Fira,Chad,wadai,Wadai,wadi-fira,Wadi Fira
+TCD-1475,Ouaddaï,Chad,wadai,Wadai,ouaddai,Ouaddaï
+TCD-5582,Sila,Chad,wadai,Wadai,ouaddai,Ouaddaï
+COM-4934,Moûhîlî,Comoros,comoros,Comoros,anjouan,"Anjouan, Mohéli and Mayotte"
+COM-4935,Andjazîdja,Comoros,comoros,Comoros,ngazidja,Ngazidja
+COM-4936,Andjouân,Comoros,comoros,Comoros,anjouan,"Anjouan, Mohéli and Mayotte"
+COD-1871,Bandundu,Democratic Republic of the Congo,bandundu,Bandundu,split,split
+COD-1461,Équateur,Democratic Republic of the Congo,congo-basin,Congo Basin,split,split
+COD-1896,Kasaï-Oriental,Democratic Republic of the Congo,luba-katanga,Luba Katanga,kasai-oriental,Kasaï-Oriental
+COD-1897,Katanga,Democratic Republic of the Congo,luba-katanga,Luba Katanga,split,split
+COD-1872,Kasaï-Occidental,Democratic Republic of the Congo,lunda,Lunda,kasai-occidental,Kasaï-Occidental
+COD-1883,Bas-Congo,Democratic Republic of the Congo,mpemba,Mpemba,split,split
+COD-1884,Kinshasa City,Democratic Republic of the Congo,mpumbu,Mpumbu,kinshasa,Kinshasa
+COD-1559,Orientale,Democratic Republic of the Congo,upper-congo,Upper Congo,split,split
+COD-1894,Sud-Kivu,Democratic Republic of the Congo,upper-congo,Upper Congo,kivu-sud,South Kivu
+COD-1895,Maniema,Democratic Republic of the Congo,upper-congo,Upper Congo,maniema,Maniema
+COD-1898,Nord-Kivu,Democratic Republic of the Congo,upper-congo,Upper Congo,kivu-nord,North Kivu
+DJI-1566,Ali Sabieh,Djibouti,zeila-djibouti,Zeila and Djibouti,djibouti,Djibouti
+DJI-1567,Djibouti,Djibouti,zeila-djibouti,Zeila and Djibouti,djibouti,Djibouti
+DJI-1568,Arta,Djibouti,zeila-djibouti,Zeila and Djibouti,djibouti,Djibouti
+DJI-1569,Dikhil,Djibouti,zeila-djibouti,Zeila and Djibouti,dikhil,Dikhil
+DJI-1570,Obock,Djibouti,zeila-djibouti,Zeila and Djibouti,tadjourah,Tadjourah
+DJI-1571,Tadjourah,Djibouti,zeila-djibouti,Zeila and Djibouti,tadjourah,Tadjourah
+EGY-1533,Al Qahirah,Egypt,cairo-giza,Cairo and Giza,cairo,Cairo
+EGY-1534,Al Qalyubiyah,Egypt,cairo-giza,Cairo and Giza,cairo,Cairo
+EGY-1542,Al Fayyum,Egypt,cairo-giza,Cairo and Giza,fayyum,Fayyum
+EGY-1544,Al Jizah,Egypt,cairo-giza,Cairo and Giza,giza,Giza
+EGY-1546,Bani Suwayf,Egypt,cairo-giza,Cairo and Giza,fayyum,Fayyum
+EGY-1556,Al Bahr al Ahmar,Egypt,eastern-desert,Eastern Desert,split,split
+EGY-1530,Al Gharbiyah,Egypt,nile-delta,Nile Delta,gharbiyah,Gharbiyah
+EGY-1532,Al Minufiyah,Egypt,nile-delta,Nile Delta,gharbiyah,Gharbiyah
+EGY-1537,Ad Daqahliyah,Egypt,nile-delta,Nile Delta,daqahliyah,Daqahliyah
+EGY-1539,Dumyat,Egypt,nile-delta,Nile Delta,daqahliyah,Daqahliyah
+EGY-1541,Al Buhayrah,Egypt,nile-delta,Nile Delta,beheira,Beheira
+EGY-1543,Al Iskandariyah,Egypt,nile-delta,Nile Delta,alexandria,Alexandria
+EGY-1547,Kafr ash Shaykh,Egypt,nile-delta,Nile Delta,gharbiyah,Gharbiyah
+EGY-1545,Al Minya,Egypt,sa-id,Upper Egypt,minya,Minya
+EGY-1548,Aswan,Egypt,sa-id,Upper Egypt,aswan,Aswan
+EGY-1549,Asyut,Egypt,sa-id,Upper Egypt,asyut,Asyut
+EGY-1551,Qina,Egypt,sa-id,Upper Egypt,qina,Qina
+EGY-1552,Suhaj,Egypt,sa-id,Upper Egypt,suhaj,Suhaj
+EGY-5494,Luxor,Egypt,sa-id,Upper Egypt,qina,Qina
+EGY-1531,Al Isma`iliyah,Egypt,sharqiyya-sinai,Sharqiyya and Sinai,sharqiyah,Sharqiyah
+EGY-1535,Ash Sharqiyah,Egypt,sharqiyya-sinai,Sharqiyya and Sinai,sharqiyah,Sharqiyah
+EGY-1536,As Suways,Egypt,sharqiyya-sinai,Sharqiyya and Sinai,suez,Suez
+EGY-1538,Bur Sa`id,Egypt,sharqiyya-sinai,Sharqiyya and Sinai,sharqiyah,Sharqiyah
+EGY-1557,Janub Sina',Egypt,sharqiyya-sinai,Sharqiyya and Sinai,south-sinai,South Sinai
+EGY-1558,Shamal Sina',Egypt,sharqiyya-sinai,Sharqiyya and Sinai,north-sinai,North Sinai
+EGY-1540,Matruh,Egypt,western-desert,Western Desert,split,split
+EGY-1550,Al Wadi at Jadid,Egypt,western-desert,Western Desert,split,split
+GNQ-1468,Centro Sur,Equatorial Guinea,gabon-interior,Gabon Interior,rio-muni,Río Muni
+GNQ-1469,Kié-Ntem,Equatorial Guinea,gabon-interior,Gabon Interior,rio-muni,Río Muni
+GNQ-1470,Litoral,Equatorial Guinea,gabon-interior,Gabon Interior,rio-muni,Río Muni
+GNQ-1471,Wele-Nzás,Equatorial Guinea,gabon-interior,Gabon Interior,rio-muni,Río Muni
+GNQ-1467,Annobón,Equatorial Guinea,gulf-of-guinea-islands,Gulf of Guinea Islands,sao-tome-principe,São Tomé and Príncipe
+GNQ-1478,Bioko Norte,Equatorial Guinea,gulf-of-guinea-islands,Gulf of Guinea Islands,bioko,Bioko
+GNQ-1479,Bioko Sur,Equatorial Guinea,gulf-of-guinea-islands,Gulf of Guinea Islands,bioko,Bioko
+ERI-1565,Debubawi Keyih Bahri,Eritrea,afar-lands,Afar Lands,southern-red-sea,Southern Red Sea
+ERI-1560,Gash Barka,Eritrea,beja-lands,Beja Lands,split,split
+ERI-1563,Semenawi Keyih Bahri,Eritrea,beja-lands,Beja Lands,northern-red-sea,Northern Red Sea
+ERI-1561,Anseba,Eritrea,medri-bahri,Medri Bahri,maekel,Maekel
+ERI-1562,Debub,Eritrea,medri-bahri,Medri Bahri,debub,Debub
+ERI-1564,Maekel,Eritrea,medri-bahri,Medri Bahri,maekel,Maekel
+ETH-3111,Afar,Ethiopia,afar-lands,Afar Lands,split,split
+ETH-3129,"Southern Nations, Nationalities and Peoples",Ethiopia,bale-hadiya,Bale and Hadiya,split,split
+ETH-3109,Amhara,Ethiopia,begemder-gojjam,Begemder and Gojjam,split,split
+ETH-3132,Benshangul-Gumaz,Ethiopia,benishangul,Benishangul,split,split
+ETH-3134,Somali,Ethiopia,hararghe,Hararghe,split,split
+ETH-3135,Dire Dawa,Ethiopia,hararghe,Hararghe,harar,Harar
+ETH-3136,Harari People,Ethiopia,hararghe,Hararghe,harar,Harar
+ETH-3131,Oromiya,Ethiopia,shewa,Shewa,split,split
+ETH-3133,Addis Ababa,Ethiopia,shewa,Shewa,shewa,Shewa
+ETH-3110,Tigray,Ethiopia,tigray,Tigray,split,split
+ETH-3130,Gambela Peoples,Ethiopia,upper-nile,Upper Nile,gambela,Gambela
+FRA-4602,Mayotte,France,comoros,Comoros,anjouan,"Anjouan, Mohéli and Mayotte"
+FRA-4601,La Réunion,France,mascarenes,Mascarenes,mascarenes,Mascarenes
+ATF-5916,Archipel des Kerguelen,French Southern and Antarctic Lands,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+ATF-5917,Archipel des Crozet,French Southern and Antarctic Lands,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+ATF-5918,Iles Saint-Paul et Nouvelle-Amsterdam,French Southern and Antarctic Lands,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+ATF-5919,Iles Eparses de l'ocean Indien,French Southern and Antarctic Lands,sakalava-coast,Sakalava Coast,menabe,Menabe
+GAB-2168,Estuaire,Gabon,gabon-coast,Gabon Coast,estuaire,Estuaire
+GAB-2621,Moyen-Ogooué,Gabon,gabon-coast,Gabon Coast,estuaire,Estuaire
+GAB-2186,Ogooué-Ivindo,Gabon,gabon-interior,Gabon Interior,woleu-ntem,Woleu-Ntem
+GAB-2187,Wouleu-Ntem,Gabon,gabon-interior,Gabon Interior,woleu-ntem,Woleu-Ntem
+GAB-2627,Haut-Ogooué,Gabon,gabon-interior,Gabon Interior,haut-ogooue,Haut-Ogooué and Ogooué-Lolo
+GAB-2628,Ogooué-Lolo,Gabon,gabon-interior,Gabon Interior,haut-ogooue,Haut-Ogooué and Ogooué-Lolo
+GAB-2622,Ngounié,Gabon,loango,Loango,split,split
+GAB-2623,Nyanga,Gabon,loango,Loango,nyanga,Nyanga
+GAB-2624,Ogooué-Maritime,Gabon,loango,Loango,split,split
+GMB-2151,Central River,Gambia,gambia,Gambia,upper-gambia,Upper Gambia
+GMB-2152,Upper River,Gambia,gambia,Gambia,upper-gambia,Upper Gambia
+GMB-2153,Banjul,Gambia,gambia,Gambia,lower-gambia,Lower Gambia
+GMB-2154,Lower River,Gambia,gambia,Gambia,lower-gambia,Lower Gambia
+GMB-5512,West Coast,Gambia,gambia,Gambia,lower-gambia,Lower Gambia
+GMB-5513,North Bank,Gambia,gambia,Gambia,north-bank,North Bank
+GHA-2158,Ashanti,Ghana,akan-forest,Akan Forest,ashanti,Ashanti
+GHA-2160,Central,Ghana,akan-forest,Akan Forest,fante-coast,Fante Coast
+GHA-2161,Eastern,Ghana,akan-forest,Akan Forest,akyem,Akyem
+GHA-2159,Brong Ahafo,Ghana,bono-state,Bono,bono,Bono
+GHA-2155,Northern,Ghana,dagbon,Dagbon,split,split
+GHA-2156,Upper East,Ghana,dagbon,Dagbon,mamprugu,Mamprugu
+GHA-2173,Volta,Ghana,ewe-coast,Ewe Lands,volta,Volta
+GHA-2162,Western,Ghana,gold-coast,Gold Coast,wassa,Wassa and Nzema
+GHA-2172,Greater Accra,Ghana,gold-coast,Gold Coast,accra,Accra
+GHA-2157,Upper West,Ghana,lobi-wala,Lobi and Wala,upper-west,Upper West
+GIN-5633,Dalaba,Guinea,futa-jallon,Futa Jallon,mamou,Mamou
+GIN-5639,Gaoual,Guinea,futa-jallon,Futa Jallon,koundara,Koundara
+GIN-5645,Koubia,Guinea,futa-jallon,Futa Jallon,labe,Labé
+GIN-5646,Koundara,Guinea,futa-jallon,Futa Jallon,koundara,Koundara
+GIN-5648,Labé,Guinea,futa-jallon,Futa Jallon,labe,Labé
+GIN-5649,Lélouma,Guinea,futa-jallon,Futa Jallon,labe,Labé
+GIN-5652,Mali,Guinea,futa-jallon,Futa Jallon,mali-guinea,Mali (Guinea)
+GIN-5653,Mamou,Guinea,futa-jallon,Futa Jallon,mamou,Mamou
+GIN-5656,Pita,Guinea,futa-jallon,Futa Jallon,mamou,Mamou
+GIN-5658,Tougué,Guinea,futa-jallon,Futa Jallon,labe,Labé
+GIN-5660,Télimélé,Guinea,futa-jallon,Futa Jallon,labe,Labé
+GIN-5627,Beyla,Guinea,guinee-forestiere,Guinée Forestière,beyla,Beyla
+GIN-5640,Guéckédou,Guinea,guinee-forestiere,Guinée Forestière,kissidougou,Kissidougou
+GIN-5642,Kérouané,Guinea,guinee-forestiere,Guinée Forestière,kerouane,Kérouané
+GIN-5644,Kissidougou,Guinea,guinee-forestiere,Guinée Forestière,kissidougou,Kissidougou
+GIN-5650,Lola,Guinea,guinee-forestiere,Guinée Forestière,nzerekore,Nzérékoré
+GIN-5651,Macenta,Guinea,guinee-forestiere,Guinée Forestière,nzerekore,Nzérékoré
+GIN-5655,Nzérékoré,Guinea,guinee-forestiere,Guinée Forestière,nzerekore,Nzérékoré
+GIN-5659,Yomou,Guinea,guinee-forestiere,Guinée Forestière,nzerekore,Nzérékoré
+GIN-5632,Dabola,Guinea,manding,Manding,faranah,Faranah
+GIN-5634,Dinguiraye,Guinea,manding,Manding,dinguiraye,Dinguiraye
+GIN-5636,Faranah,Guinea,manding,Manding,faranah,Faranah
+GIN-5641,Kankan,Guinea,manding,Manding,kankan,Kankan
+GIN-5647,Kouroussa,Guinea,manding,Manding,kouroussa,Kouroussa
+GIN-5654,Mandiana,Guinea,manding,Manding,siguiri,Siguiri
+GIN-5657,Siguiri,Guinea,manding,Manding,siguiri,Siguiri
+GIN-5628,Boffa,Guinea,rivieres-du-sud,Rivières du Sud,boke,Boké
+GIN-5629,Boke,Guinea,rivieres-du-sud,Rivières du Sud,boke,Boké
+GIN-5630,Conakry,Guinea,rivieres-du-sud,Rivières du Sud,conakry,Conakry
+GIN-5631,Coyah,Guinea,rivieres-du-sud,Rivières du Sud,conakry,Conakry
+GIN-5635,Dubréka,Guinea,rivieres-du-sud,Rivières du Sud,conakry,Conakry
+GIN-5637,Forécariah,Guinea,rivieres-du-sud,Rivières du Sud,conakry,Conakry
+GIN-5638,Fria,Guinea,rivieres-du-sud,Rivières du Sud,boke,Boké
+GIN-5643,Kindia,Guinea,rivieres-du-sud,Rivières du Sud,kindia,Kindia
+GNB-5500,Biombo,Guinea Bissau,bissau-coast,Guinea-Bissau Coast,cacheu,Cacheu
+GNB-769,Bissau,Guinea Bissau,bissau-coast,Guinea-Bissau Coast,cacheu,Cacheu
+GNB-771,Cacheu,Guinea Bissau,bissau-coast,Guinea-Bissau Coast,cacheu,Cacheu
+GNB-772,Oio,Guinea Bissau,kaabu,Kaabu,gabu,Gabú
+GNB-776,Bafatá,Guinea Bissau,kaabu,Kaabu,gabu,Gabú
+GNB-777,Gabú,Guinea Bissau,kaabu,Kaabu,gabu,Gabú
+GNB-770,Bolama,Guinea Bissau,rivieres-du-sud,Rivières du Sud,quinara,Quinara
+GNB-773,Quinara,Guinea Bissau,rivieres-du-sud,Rivières du Sud,quinara,Quinara
+GNB-778,Tombali,Guinea Bissau,rivieres-du-sud,Rivières du Sud,quinara,Quinara
+HMD+00?,Heard Island and McDonald Islands,Heard Island and McDonald Islands,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+CIV-3460,Comoe,Ivory Coast,agni,Agni Lands,comoe-ivory-coast,Comoé
+CIV-3462,Sud-Comoé,Ivory Coast,agni,Agni Lands,comoe-ivory-coast,Comoé
+CIV-3449,Zanzan,Ivory Coast,bono-state,Bono,bono,Bono
+CIV-3440,Bafing,Ivory Coast,ivory-coast,Ivory Coast,montagnes,Montagnes
+CIV-3441,Dix-Huit Montagnes,Ivory Coast,ivory-coast,Ivory Coast,montagnes,Montagnes
+CIV-3443,Worodougou,Ivory Coast,ivory-coast,Ivory Coast,montagnes,Montagnes
+CIV-3444,Marahoué,Ivory Coast,ivory-coast,Ivory Coast,haut-sassandra,Haut-Sassandra
+CIV-3445,Fromager,Ivory Coast,ivory-coast,Ivory Coast,haut-sassandra,Haut-Sassandra
+CIV-3446,Haut-Sassandra,Ivory Coast,ivory-coast,Ivory Coast,haut-sassandra,Haut-Sassandra
+CIV-3447,Sud-Bandama,Ivory Coast,ivory-coast,Ivory Coast,lagunes,Lagunes
+CIV-3448,Bas-Sassandra,Ivory Coast,ivory-coast,Ivory Coast,bas-sassandra,Bas-Sassandra
+CIV-3450,Vallée du Bandama,Ivory Coast,ivory-coast,Ivory Coast,baoule,Baoulé
+CIV-3451,Agnéby,Ivory Coast,ivory-coast,Ivory Coast,lagunes,Lagunes
+CIV-3452,N'zi-Comoé,Ivory Coast,ivory-coast,Ivory Coast,baoule,Baoulé
+CIV-3458,Lagunes,Ivory Coast,ivory-coast,Ivory Coast,lagunes,Lagunes
+CIV-3459,Cavally,Ivory Coast,ivory-coast,Ivory Coast,bas-sassandra,Bas-Sassandra
+CIV-3461,Lacs,Ivory Coast,ivory-coast,Ivory Coast,baoule,Baoulé
+CIV-3431,Savanes,Ivory Coast,senufo,Senufo Lands,savanes-ivory-coast,Savanes (Ivory Coast)
+CIV-3437,Denguélé,Ivory Coast,senufo,Senufo Lands,denguele,Denguélé
+KEN-1195,Central,Kenya,kenya-highlands,Kenya Highlands,central-kenya,Central Kenya
+KEN-1196,Nairobi,Kenya,kenya-highlands,Kenya Highlands,central-kenya,Central Kenya
+KEN-889,Eastern,Kenya,kenya-highlands,Kenya Highlands,split,split
+KEN-1197,Nyanza,Kenya,lake-victoria,Lake Victoria Basin,western-kenya,Nyanza and Western
+KEN-891,Western,Kenya,lake-victoria,Lake Victoria Basin,western-kenya,Nyanza and Western
+KEN-1193,Coast,Kenya,malindi,Malindi,split,split
+KEN-893,North-Eastern,Kenya,northern-frontier,Northern Frontier,north-eastern-kenya,North Eastern
+KEN-890,Rift Valley,Kenya,turkana,Turkana,split,split
+LSO-1202,Berea,Lesotho,lesotho,Lesotho,lesotho,Lesotho
+LSO-1203,Maseru,Lesotho,lesotho,Lesotho,lesotho,Lesotho
+LSO-1204,Mohale's Hoek,Lesotho,lesotho,Lesotho,lesotho,Lesotho
+LSO-1205,Quthing,Lesotho,lesotho,Lesotho,lesotho,Lesotho
+LSO-1211,Butha-Buthe,Lesotho,lesotho,Lesotho,lesotho,Lesotho
+LSO-1212,Leribe,Lesotho,lesotho,Lesotho,lesotho,Lesotho
+LSO-1213,Mokhotlong,Lesotho,lesotho,Lesotho,lesotho,Lesotho
+LSO-1214,Qacha's Nek,Lesotho,lesotho,Lesotho,lesotho,Lesotho
+LSO-1215,Thaba-Tseka,Lesotho,lesotho,Lesotho,lesotho,Lesotho
+LSO-3453,Mafeteng,Lesotho,lesotho,Lesotho,lesotho,Lesotho
+LBR-1458,River Gee,Liberia,kru-coast,Kru Coast,grand-gedeh,Grand Gedeh
+LBR-780,Grand Kru,Liberia,kru-coast,Kru Coast,maryland-liberia,Maryland
+LBR-781,Maryland,Liberia,kru-coast,Kru Coast,maryland-liberia,Maryland
+LBR-782,Sinoe,Liberia,kru-coast,Kru Coast,sinoe,Sinoe
+LBR-793,Grand Gedeh,Liberia,kru-coast,Kru Coast,grand-gedeh,Grand Gedeh
+LBR-1459,Gbapolu,Liberia,pepper-coast,Pepper Coast,lofa,Lofa
+LBR-783,Bomi,Liberia,pepper-coast,Pepper Coast,montserrado,Montserrado
+LBR-784,Bong,Liberia,pepper-coast,Pepper Coast,lofa,Lofa
+LBR-785,Grand Bassa,Liberia,pepper-coast,Pepper Coast,grand-bassa,Grand Bassa
+LBR-786,Grand Cape Mount,Liberia,pepper-coast,Pepper Coast,montserrado,Montserrado
+LBR-787,Lofa,Liberia,pepper-coast,Pepper Coast,lofa,Lofa
+LBR-788,Montserrado,Liberia,pepper-coast,Pepper Coast,montserrado,Montserrado
+LBR-789,Margibi,Liberia,pepper-coast,Pepper Coast,montserrado,Montserrado
+LBR-791,Nimba,Liberia,pepper-coast,Pepper Coast,nimba,Nimba
+LBR-792,River Cess,Liberia,pepper-coast,Pepper Coast,grand-bassa,Grand Bassa
+LBY-2981,Al Marj,Libya,barqa,Barqa,benghazi,Benghazi
+LBY-2982,Al Jabal al Akhdar,Libya,barqa,Barqa,jabal-al-akhdar,Jabal al Akhdar
+LBY-2983,Ajdabiya,Libya,barqa,Barqa,split,split
+LBY-2984,Benghazi,Libya,barqa,Barqa,benghazi,Benghazi
+LBY-2986,Al Qubbah,Libya,barqa,Barqa,jabal-al-akhdar,Jabal al Akhdar
+LBY-2987,Al Butnan,Libya,barqa,Barqa,tobruk,Tobruk
+LBY-2882,Ghadamis,Libya,fezzan,Fezzan,ghadames,Ghadames
+LBY-2964,Al Jufrah,Libya,fezzan,Fezzan,jufra,Jufra
+LBY-2965,Al Kufrah,Libya,fezzan,Fezzan,kufra,Kufra
+LBY-2967,Ash Shati',Libya,fezzan,Fezzan,wadi-ash-shati,Wadi ash Shati
+LBY-2968,Ghat,Libya,fezzan,Fezzan,ghat,Ghat
+LBY-2969,Murzuq,Libya,fezzan,Fezzan,murzuq,Murzuq
+LBY-2971,Sabha,Libya,fezzan,Fezzan,sabha,Sabha
+LBY-2976,Mizdah,Libya,fezzan,Fezzan,nefusa,Jebel Nefusa
+LBY-5488,Wadi al Hayaa,Libya,fezzan,Fezzan,sabha,Sabha
+LBY-2966,Al Marqab,Libya,tripolitania,Tripolitania,tripoli,Tripoli
+LBY-2970,Misratah,Libya,tripolitania,Tripolitania,misrata,Misrata
+LBY-2973,Al Jifarah,Libya,tripolitania,Tripolitania,tripoli,Tripoli
+LBY-2974,An Nuqat al Khams,Libya,tripolitania,Tripolitania,zawiya,Zawiya
+LBY-2975,Az Zawiyah,Libya,tripolitania,Tripolitania,zawiya,Zawiya
+LBY-2978,Tajura' wa an Nawahi al Arba,Libya,tripolitania,Tripolitania,tripoli,Tripoli
+LBY-2985,Surt,Libya,tripolitania,Tripolitania,sirte,Sirte
+MDG-5861,Amoron'i Mania,Madagascar,betsileo,Betsileo,betsileo,Betsileo
+MDG-5873,Haute Matsiatra,Madagascar,betsileo,Betsileo,betsileo,Betsileo
+MDG-5874,Ihorombe,Madagascar,betsileo,Betsileo,betsileo,Betsileo
+MDG-5860,Alaotra-Mangoro,Madagascar,east-madagascar,East Coast of Madagascar,analanjirofo,Analanjirofo
+MDG-5863,Analanjirofo,Madagascar,east-madagascar,East Coast of Madagascar,analanjirofo,Analanjirofo
+MDG-5867,Atsimo-Atsinanana,Madagascar,east-madagascar,East Coast of Madagascar,antemoro,Antemoro
+MDG-5868,Atsinanana,Madagascar,east-madagascar,East Coast of Madagascar,analanjirofo,Analanjirofo
+MDG-5882,Vatovavy-Fitovinany,Madagascar,east-madagascar,East Coast of Madagascar,antemoro,Antemoro
+MDG-5862,Analamanga,Madagascar,imerina,Imerina,imerina,Imerina
+MDG-5871,Bongolava,Madagascar,imerina,Imerina,imerina,Imerina
+MDG-5875,Itasy,Madagascar,imerina,Imerina,imerina,Imerina
+MDG-5881,Vakinankaratra,Madagascar,imerina,Imerina,imerina,Imerina
+MDG-5872,Diana,Madagascar,northern-madagascar,Northern Madagascar,diana,Diana
+MDG-5879,Sava,Madagascar,northern-madagascar,Northern Madagascar,sava,Sava
+MDG-5869,Betsiboka,Madagascar,sakalava-coast,Sakalava Coast,boina,Boina
+MDG-5870,Boeny,Madagascar,sakalava-coast,Sakalava Coast,boina,Boina
+MDG-5876,Melaky,Madagascar,sakalava-coast,Sakalava Coast,menabe,Menabe
+MDG-5878,Menabe,Madagascar,sakalava-coast,Sakalava Coast,menabe,Menabe
+MDG-5880,Sofia,Madagascar,sakalava-coast,Sakalava Coast,sofia-madagascar,Sofia
+MDG-5864,Androy,Madagascar,southern-madagascar,Southern Madagascar,androy,Androy
+MDG-5865,Anosy,Madagascar,southern-madagascar,Southern Madagascar,anosy,Anosy
+MDG-5866,Atsimo-Andrefana,Madagascar,southern-madagascar,Southern Madagascar,atsimo-andrefana,Atsimo-Andrefana
+MWI-1899,Kasungu,Malawi,maravi,Maravi,lilongwe,Lilongwe
+MWI-1902,Nkhotakota,Malawi,maravi,Maravi,lilongwe,Lilongwe
+MWI-1904,Machinga,Malawi,maravi,Maravi,mangochi,Mangochi
+MWI-1907,Dedza,Malawi,maravi,Maravi,lilongwe,Lilongwe
+MWI-1908,Dowa,Malawi,maravi,Maravi,lilongwe,Lilongwe
+MWI-1909,Lilongwe,Malawi,maravi,Maravi,lilongwe,Lilongwe
+MWI-1910,Mangochi,Malawi,maravi,Maravi,mangochi,Mangochi
+MWI-1911,Mchinji,Malawi,maravi,Maravi,lilongwe,Lilongwe
+MWI-1912,Ntcheu,Malawi,maravi,Maravi,lilongwe,Lilongwe
+MWI-1913,Ntchisi,Malawi,maravi,Maravi,lilongwe,Lilongwe
+MWI-1914,Salima,Malawi,maravi,Maravi,lilongwe,Lilongwe
+MWI-1915,Balaka,Malawi,maravi,Maravi,mangochi,Mangochi
+MWI-1194,Chitipa,Malawi,nyika,Nyika,karonga,Karonga
+MWI-1873,Chitipa,Malawi,nyika,Nyika,karonga,Karonga
+MWI-1900,Mzimba,Malawi,nyika,Nyika,mzimba,Mzimba
+MWI-1901,Nkhata Bay,Malawi,nyika,Nyika,mzimba,Mzimba
+MWI-1903,Rumphi,Malawi,nyika,Nyika,karonga,Karonga
+MWI-5509,Likoma,Malawi,nyika,Nyika,mzimba,Mzimba
+MWI-1916,Chikwawa,Malawi,shire,Shire,lower-shire,Lower Shire
+MWI-1917,Chiradzulu,Malawi,shire,Shire,blantyre,Blantyre
+MWI-1918,Thyolo,Malawi,shire,Shire,blantyre,Blantyre
+MWI-1919,Nsanje,Malawi,shire,Shire,lower-shire,Lower Shire
+MWI-1920,Zomba,Malawi,shire,Shire,zomba,Zomba
+MWI-1921,Blantyre,Malawi,shire,Shire,blantyre,Blantyre
+MWI-1922,Mwanza,Malawi,shire,Shire,blantyre,Blantyre
+MWI-1923,Mulanje,Malawi,shire,Shire,zomba,Zomba
+MWI-1924,Phalombe,Malawi,shire,Shire,zomba,Zomba
+MWI-5510,Neno,Malawi,shire,Shire,blantyre,Blantyre
+MLI-2689,Kidal,Mali,ahaggar,Ahaggar,kidal,Kidal
+MLI-2793,Kayes,Mali,bambuk,Bambuk and Kaarta,kayes,Kayes
+MLI-2690,Gao,Mali,gao,Gao and the Liptako,split,split
+MLI-2688,Timbuktu,Mali,kurmina,Timbuktu and Djenné,split,split
+MLI-2809,Mopti,Mali,kurmina,Timbuktu and Djenné,mopti,Mopti
+MLI-2792,Bamako,Mali,manding,Manding,koulikoro,Koulikoro
+MLI-2794,Sikasso,Mali,manding,Manding,split,split
+MLI-2810,Ségou,Mali,manding,Manding,segou,Ségou
+MLI-4860,Koulikoro,Mali,manding,Manding,koulikoro,Koulikoro
+MRT-2789,Assaba,Mauritania,aoukar,Hodh and Assaba,hodh-el-gharbi,Hodh el Gharbi
+MRT-2796,Hodh ech Chargui,Mauritania,aoukar,Hodh and Assaba,split,split
+MRT-2797,Hodh el Gharbi,Mauritania,aoukar,Hodh and Assaba,hodh-el-gharbi,Hodh el Gharbi
+MRT-2784,Brakna,Mauritania,bambuk,Bambuk and Kaarta,brakna,Brakna
+MRT-2790,Guidimaka,Mauritania,bambuk,Bambuk and Kaarta,guidimaka,Guidimaka
+MRT-2791,Gorgol,Mauritania,bambuk,Bambuk and Kaarta,gorgol,Gorgol
+MRT-2783,Tiris Zemmour,Mauritania,mauritanian-adrar,Adrar and Tagant,tiris-zemmour,Tiris Zemmour
+MRT-2795,Adrar,Mauritania,mauritanian-adrar,Adrar and Tagant,adrar-mauritania,Adrar
+MRT-2798,Tagant,Mauritania,mauritanian-adrar,Adrar and Tagant,tagant,Tagant
+MRT-2785,Dakhlet Nouadhibou,Mauritania,sahrawi-coast,Sahrawi Coast,inchiri,Inchiri
+MRT-2786,Inchiri,Mauritania,sahrawi-coast,Sahrawi Coast,inchiri,Inchiri
+MRT-2787,Nouakchott,Mauritania,sahrawi-coast,Sahrawi Coast,trarza,Trarza
+MRT-2788,Trarza,Mauritania,sahrawi-coast,Sahrawi Coast,trarza,Trarza
+MUS-5180,Agaléga,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5181,Beau Bassin-Rose Hill,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5183,Curepipe,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5184,Flacq,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5185,Grand Port,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5186,Moka,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5187,Pamplemousses,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5188,Plaines Wilhems,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5189,Port Louis,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5190,Port Louis city,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5191,Quatre Bornes,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5192,Rivière du Rempart,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5193,Rivière Noire,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5194,Rodrigues,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5195,Savanne,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MUS-5196,Vacoas-Phoenix,Mauritius,mascarenes,Mascarenes,mascarenes,Mascarenes
+MAR-1449,Chaouia - Ouardigha,Morocco,chaouia,Chaouia and the Rabat Coast,casablanca,Casablanca
+MAR-1450,Grand Casablanca,Morocco,chaouia,Chaouia and the Rabat Coast,casablanca,Casablanca
+MAR-1451,Rabat - Salé - Zemmour - Zaer,Morocco,chaouia,Chaouia and the Rabat Coast,rabat,Rabat
+MAR-1454,Oriental,Morocco,eastern-morocco,Eastern Morocco,split,split
+MAR-1446,Fès - Boulemane,Morocco,fez,Fez,fes,Fez
+MAR-1447,Taza - Al Hoceima - Taounate,Morocco,fez,Fez,taza,Taza
+MAR-1448,Gharb - Chrarda - Béni Hssen,Morocco,fez,Fez,gharb,Gharb
+MAR-1452,Meknès - Tafilalet,Morocco,fez,Fez,split,split
+MAR-1445,Tanger - Tétouan,Morocco,jebala,Jebala,split,split
+MAR-1453,Tadla - Azilal,Morocco,marrakesh,Marrakesh,tadla,Tadla
+MAR-1456,Marrakech - Tensift - Al Haouz,Morocco,marrakesh,Marrakesh,marrakesh,Marrakesh
+MAR-1457,Doukkala - Abda,Morocco,marrakesh,Marrakesh,doukkala,Doukkala
+MAR-3456,Laâyoune - Boujdour - Sakia El Hamra,Morocco,sahrawi-coast,Sahrawi Coast,saguia-el-hamra,Saguia el-Hamra
+MAR-3469,Oued el Dahab,Morocco,sahrawi-coast,Sahrawi Coast,rio-de-oro,Río de Oro
+MAR-1455,Souss - Massa - Draâ,Morocco,souss-draa,Souss and Draa,split,split
+MAR-3457,Guelmim - Es-Semara,Morocco,souss-draa,Souss and Draa,guelmim,Guelmim
+MOZ-1198,Cabo Delgado,Mozambique,makua-yao,Makua and Yao,cabo-delgado,Cabo Delgado
+MOZ-1199,Niassa,Mozambique,makua-yao,Makua and Yao,niassa,Niassa
+MOZ-1200,Nampula,Mozambique,makua-yao,Makua and Yao,nampula,Nampula
+MOZ-1192,Manica,Mozambique,manica,Manica,manica,Manica
+MOZ-1905,Sofala,Mozambique,manica,Manica,sofala,Sofala
+MOZ-1207,Gaza,Mozambique,tsongaland,Tsongaland,gaza,Gaza
+MOZ-1925,Inhambane,Mozambique,tsongaland,Tsongaland,inhambane,Inhambane
+MOZ-1927,Maputo,Mozambique,tsongaland,Tsongaland,maputo,Maputo
+MOZ-5854,Maputo,Mozambique,tsongaland,Tsongaland,maputo,Maputo
+MOZ-1190,Tete,Mozambique,zambezi-valley,Zambezi Valley,tete,Tete
+MOZ-1906,Zambezia,Mozambique,zambezi-valley,Zambezi Valley,zambezia,Zambezia
+NAM-3354,Kavango,Namibia,barotseland,Barotseland,okavango,Okavango
+NAM-3356,Caprivi,Namibia,barotseland,Barotseland,caprivi,Caprivi
+NAM-3338,Karas,Namibia,namibia,Namibia,karas,Karas
+NAM-3339,Hardap,Namibia,namibia,Namibia,hardap,Hardap
+NAM-3340,Khomas,Namibia,namibia,Namibia,khomas,Khomas
+NAM-3347,Kunene,Namibia,namibia,Namibia,kunene,Kunene
+NAM-3348,Erongo,Namibia,namibia,Namibia,erongo,Erongo
+NAM-3349,Otjozondjupa,Namibia,namibia,Namibia,otjozondjupa,Otjozondjupa
+NAM-3353,Omaheke,Namibia,namibia,Namibia,otjozondjupa,Otjozondjupa
+NAM-3350,Omusati,Namibia,ovamboland,Ovamboland,ovambo-west,Ovambo West
+NAM-3351,Oshana,Namibia,ovamboland,Ovamboland,ovambo-west,Ovambo West
+NAM-3352,Ohangwena,Namibia,ovamboland,Ovamboland,ovambo-west,Ovambo West
+NAM-3355,Oshikoto,Namibia,ovamboland,Ovamboland,ovambo-west,Ovambo West
+NER-800,Agadez,Niger,air,Aïr,split,split
+NER-796,Diffa,Niger,bornu,Bornu,diffa,Diffa
+NER-4859,Tillabéri,Niger,gao,Gao and the Liptako,tillaberi,Tillabéri
+NER-93,Dosso,Niger,gao,Gao and the Liptako,dosso,Dosso
+NER-94,Niamey,Niger,gao,Gao and the Liptako,tillaberi,Tillabéri
+NER-91,Maradi,Niger,katsina,Katsina,maradi,Maradi
+NER-95,Tahoua,Niger,western-hausaland,Western Hausaland,tahoua,Tahoua
+NER-92,Zinder,Niger,zinder,Zinder,zinder,Zinder
+NGA-2881,Adamawa,Nigeria,adamawa,Adamawa,adamawa,Adamawa
+NGA-2858,Bauchi,Nigeria,bauchi,Bauchi Plateau,bauchi,Bauchi
+NGA-2859,Gombe,Nigeria,bauchi,Bauchi Plateau,gombe,Gombe
+NGA-2866,Plateau,Nigeria,bauchi,Bauchi Plateau,plateau,Plateau
+NGA-2867,Nassarawa,Nigeria,bauchi,Bauchi Plateau,nassarawa,Nassarawa
+NGA-2860,Delta,Nigeria,benin-kingdom,Benin,delta,Delta
+NGA-2861,Edo,Nigeria,benin-kingdom,Benin,benin-city,Benin City
+NGA-2839,Borno,Nigeria,bornu,Bornu,borno,Borno
+NGA-2873,Yobe,Nigeria,bornu,Bornu,yobe,Yobe
+NGA-2853,Ondo,Nigeria,ife-kingdom,Ife,ondo,Ondo
+NGA-2854,Ekiti,Nigeria,ife-kingdom,Ife,ekiti,Ekiti
+NGA-2855,Osun,Nigeria,ife-kingdom,Ife,osun,Osun
+NGA-2865,Kogi,Nigeria,igala-okun,Igala and Okun,split,split
+NGA-3470,Federal Capital Territory,Nigeria,igala-okun,Igala and Okun,abuja,Abuja
+NGA-2868,Jigawa,Nigeria,kano,Kano,jigawa,Jigawa
+NGA-2869,Kano,Nigeria,kano,Kano,kano,Kano
+NGA-2870,Katsina,Nigeria,katsina,Katsina,katsina,Katsina
+NGA-2846,Benue,Nigeria,kwararafa,Kwararafa,benue,Benue
+NGA-2848,Taraba,Nigeria,kwararafa,Kwararafa,taraba,Taraba
+NGA-2850,Lagos,Nigeria,lagos-lagoon,Lagos Lagoon,lagos,Lagos
+NGA-2842,Akwa Ibom,Nigeria,niger-delta,Niger Delta and Calabar,calabar,Calabar
+NGA-2844,Rivers,Nigeria,niger-delta,Niger Delta and Calabar,niger-delta,Niger Delta
+NGA-2845,Bayelsa,Nigeria,niger-delta,Niger Delta and Calabar,niger-delta,Niger Delta
+NGA-2847,Cross River,Nigeria,niger-delta,Niger Delta and Calabar,calabar,Calabar
+NGA-2841,Abia,Nigeria,nri-kingdom,Nri,imo,Imo and Abia
+NGA-2843,Imo,Nigeria,nri-kingdom,Nri,imo,Imo and Abia
+NGA-2857,Anambra,Nigeria,nri-kingdom,Nri,anambra,Anambra
+NGA-2862,Enugu,Nigeria,nri-kingdom,Nri,split,split
+NGA-2863,Ebonyi,Nigeria,nri-kingdom,Nri,ebonyi,Ebonyi
+NGA-2851,Niger,Nigeria,nupe,Nupe,split,split
+NGA-2849,Kwara,Nigeria,oyo-empire,Oyo,kwara,Kwara
+NGA-2852,Ogun,Nigeria,oyo-empire,Oyo,ogun,Ogun
+NGA-2856,Oyo,Nigeria,oyo-empire,Oyo,oyo,Oyo
+NGA-2871,Sokoto,Nigeria,western-hausaland,Western Hausaland,sokoto,Sokoto
+NGA-2872,Zamfara,Nigeria,western-hausaland,Western Hausaland,zamfara,Zamfara
+NGA-2879,Kebbi,Nigeria,western-hausaland,Western Hausaland,kebbi,Kebbi
+NGA-2864,Kaduna,Nigeria,zazzau,Zazzau,split,split
+COG-2185,Cuvette-Ouest,Republic of the Congo,congo-basin,Congo Basin,sangha,Sangha
+COG-2838,Likouala,Republic of the Congo,congo-basin,Congo Basin,sangha,Sangha
+COG-2880,Sangha,Republic of the Congo,congo-basin,Congo Basin,sangha,Sangha
+COG-3342,Cuvette,Republic of the Congo,congo-basin,Congo Basin,cuvette,Cuvette
+COG-3343,Kouilou,Republic of the Congo,loango,Loango,loango,Loango
+COG-3345,Niari,Republic of the Congo,loango,Loango,split,split
+COG-5855,Pointe Noire,Republic of the Congo,loango,Loango,loango,Loango
+COG-2626,Bouenza,Republic of the Congo,mpemba,Mpemba,split,split
+COG-3341,Pool,Republic of the Congo,teke-plateau,Teke Plateau,pool,Pool
+COG-3344,Lékoumou,Republic of the Congo,teke-plateau,Teke Plateau,lekoumou,Lékoumou
+COG-3346,Plateaux,Republic of the Congo,teke-plateau,Teke Plateau,plateaux,Plateaux
+COG-4855,Brazzaville,Republic of the Congo,teke-plateau,Teke Plateau,pool,Pool
+RWA-3491,Southern,Rwanda,rwanda,Rwanda,nyanza-rwanda,Nyanza
+RWA-3492,Western,Rwanda,rwanda,Rwanda,kinyaga,Kinyaga
+RWA-3493,Eastern,Rwanda,rwanda,Rwanda,gisaka,Gisaka
+RWA-3494,Northern,Rwanda,rwanda,Rwanda,kigali,Kigali
+RWA-3495,Kigali City,Rwanda,rwanda,Rwanda,kigali,Kigali
+SDS-147,Northern Bahr el Ghazal,S. Sudan,bahr-el-ghazal,Bahr el Ghazal,northern-bahr-el-ghazal,Northern Bahr el Ghazal
+SDS-872,Warrap,S. Sudan,bahr-el-ghazal,Bahr el Ghazal,warrap,Warrap
+SDS-873,Western Bahr el Ghazal,S. Sudan,bahr-el-ghazal,Bahr el Ghazal,western-bahr-el-ghazal,Western Bahr el Ghazal
+SDS-864,Western Equatoria,S. Sudan,equatoria,Equatoria,western-equatoria,Western Equatoria
+SDS-865,Central Equatoria,S. Sudan,equatoria,Equatoria,central-equatoria,Central Equatoria
+SDS-892,Eastern Equatoria,S. Sudan,equatoria,Equatoria,eastern-equatoria,Eastern Equatoria
+SDS-863,Lakes,S. Sudan,upper-nile,Upper Nile,unity,Unity
+SDS-869,Upper Nile,S. Sudan,upper-nile,Upper Nile,upper-nile,Upper Nile
+SDS-870,Jonglei,S. Sudan,upper-nile,Upper Nile,jonglei,Jonglei
+SDS-871,Unity,S. Sudan,upper-nile,Upper Nile,unity,Unity
+SHN-4863,Ascension,Saint Helena,south-atlantic-islands,South Atlantic Islands,south-atlantic-islands,South Atlantic Islands
+SHN-4864,Saint Helena,Saint Helena,south-atlantic-islands,South Atlantic Islands,south-atlantic-islands,South Atlantic Islands
+SHN-4865,Tristan da Cunha,Saint Helena,south-atlantic-islands,South Atlantic Islands,south-atlantic-islands,South Atlantic Islands
+STP-4861,São Tomé,Sao Tome and Principe,gulf-of-guinea-islands,Gulf of Guinea Islands,sao-tome-principe,São Tomé and Príncipe
+STP-4862,Príncipe,Sao Tome and Principe,gulf-of-guinea-islands,Gulf of Guinea Islands,sao-tome-principe,São Tomé and Príncipe
+SEN-5515,Kédougou,Senegal,bambuk,Bambuk and Kaarta,kedougou,Kédougou
+SEN-779,Tambacounda,Senegal,bambuk,Bambuk and Kaarta,tambacounda,Tambacounda
+SEN-759,Dakar,Senegal,jolof-heartland,Jolof,dakar,Cayor
+SEN-763,Diourbel,Senegal,jolof-heartland,Jolof,diourbel,Diourbel
+SEN-766,Louga,Senegal,jolof-heartland,Jolof,louga,Louga
+SEN-768,Thiès,Senegal,jolof-heartland,Jolof,dakar,Cayor
+SEN-5514,Sédhiou,Senegal,kaabu,Kaabu,sedhiou,Sédhiou
+SEN-774,Kolda,Senegal,kaabu,Kaabu,kolda,Kolda
+SEN-775,Ziguinchor,Senegal,kaabu,Kaabu,ziguinchor,Ziguinchor
+SEN-5516,Kaffrine,Senegal,sine-saloum,Sine and Saloum,kaffrine,Kaffrine
+SEN-764,Fatick,Senegal,sine-saloum,Sine and Saloum,fatick,Sine
+SEN-765,Kaolack,Senegal,sine-saloum,Sine and Saloum,kaolack,Saloum
+SEN-5517,Saint-Louis,Senegal,waalo-futa,Waalo and Futa Toro,saint-louis,Waalo
+SEN-767,Matam,Senegal,waalo-futa,Waalo and Futa Toro,matam,Futa Toro
+SYC-5197,Outer Islands,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5198,Anse aux Pins,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5199,Anse Boileau,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5200,Anse Etoile,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5201,Au Cap,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5202,Anse Royale,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5203,Baie Lazare,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5204,Baie Sainte Anne,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5205,Beau Vallon,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5206,Bel Air,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5207,Bel Ombre,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5208,Cascade,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5209,Glacis,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5210,Grand'Anse,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5211,Grand'Anse Praslin,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5212,La Digue and Inner Islands,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5213,English River,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5214,Mont Buxton,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5215,Mont Fleuri,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5216,Plaisance,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5217,Pointe La Rue,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5218,Port Glaud,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5219,Saint Louis,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5220,Takamaka,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5221,Les Mamelles,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SYC-5222,Roche Caïman,Seychelles,indian-ocean-islands,Indian Ocean Islands,kerguelen,Kerguelen and the Southern Islands
+SLE-760,Southern,Sierra Leone,sierra-leone-coast,Sierra Leone,sherbro,Sherbro
+SLE-761,Western,Sierra Leone,sierra-leone-coast,Sierra Leone,sherbro,Sherbro
+SLE-762,Northern,Sierra Leone,sierra-leone-coast,Sierra Leone,northern-sierra-leone,Northern Sierra Leone
+SLE-790,Eastern,Sierra Leone,sierra-leone-coast,Sierra Leone,kenema,Kenema
+SOM-2312,Bakool,Somalia,bay-gedo,Bay and Gedo,bay,Bay and Bakool
+SOM-2313,Bay,Somalia,bay-gedo,Bay and Gedo,bay,Bay and Bakool
+SOM-2314,Gedo,Somalia,bay-gedo,Bay and Gedo,split,split
+SOM-2645,Jubbada Hoose,Somalia,gedo-lands,Gedo and Lower Juba,lower-juba,Lower Juba
+SOM-2315,Jubbada Dhexe,Somalia,juba,Juba,split,split
+SOM-1,Bari,Somalia,mudug-nugal,Mudug and Nugal,bari-somalia,Bari
+SOM-2413,Nugaal,Somalia,mudug-nugal,Mudug and Nugal,nugal,Nugal
+SOM-2316,Shabeellaha Hoose,Somalia,shabelle,Shabelle,shabelle,Shabelle
+SOM-2407,Banaadir,Somalia,shabelle,Shabelle,shabelle,Shabelle
+SOM-2408,Galguduud,Somalia,shabelle,Shabelle,split,split
+SOM-2409,Hiiraan,Somalia,shabelle,Shabelle,hiran,Hiran
+SOM-2410,Shabeellaha Dhexe,Somalia,shabelle,Shabelle,shabelle,Shabelle
+SOM-2412,Mudug,Somalia,shabelle,Shabelle,split,split
+SOL+00?,Somaliland,Somaliland,northern-somalia,Northern Somalia,split,split
+ZAF-1188,Northern Cape,South Africa,cape,The Cape,split,split
+ZAF-1189,Western Cape,South Africa,cape,The Cape,split,split
+ZAF-1201,North West,South Africa,highveld,Highveld,north-west-sa,North West
+ZAF-1206,Free State,South Africa,highveld,Highveld,split,split
+ZAF-1208,Gauteng,South Africa,highveld,Highveld,gauteng,Gauteng
+ZAF-1209,Mpumalanga,South Africa,highveld,Highveld,mpumalanga,Mpumalanga
+ZAF-1210,Limpopo,South Africa,limpopo-valley,Limpopo Valley,split,split
+ZAF-1216,KwaZulu-Natal,South Africa,natal-zululand,Natal and Zululand,split,split
+ZAF-1926,Eastern Cape,South Africa,xhosaland,Xhosaland,split,split
+ESP-5835,Melilla,Spain,eastern-morocco,Eastern Morocco,nador,Nador
+ESP-5815,Ceuta,Spain,portuguese-morocco,Portuguese Morocco,ceuta,Ceuta
+SDN-148,Blue Nile,Sudan,alodia,Alodia,blue-nile,Blue Nile
+SDN-874,Khartoum,Sudan,alodia,Alodia,khartoum,Khartoum
+SDN-875,Gezira,Sudan,alodia,Alodia,gezira,Gezira
+SDN-877,River Nile,Sudan,alodia,Alodia,meroe,Meroe
+SDN-879,White Nile,Sudan,alodia,Alodia,white-nile,White Nile
+SDN-880,Sennar,Sudan,alodia,Alodia,sennar,Sennar
+SDN-149,Red Sea,Sudan,beja-lands,Beja Lands,red-sea-sudan,Red Sea Hills
+SDN-876,Gedarif,Sudan,beja-lands,Beja Lands,gedaref,Gedaref
+SDN-884,Kassala,Sudan,beja-lands,Beja Lands,kassala,Kassala
+SDN-5856,Southern Darfur,Sudan,darfur,Darfur,jebel-marra,Jebel Marra
+SDN-5857,Eastern Darfur,Sudan,darfur,Darfur,east-darfur,East Darfur
+SDN-5858,Western Darfur,Sudan,darfur,Darfur,west-darfur,West Darfur
+SDN-5859,Central Darfur,Sudan,darfur,Darfur,jebel-marra,Jebel Marra
+SDN-881,North Darfur,Sudan,darfur,Darfur,split,split
+SDN-882,South Kordufan,Sudan,kordofan,Kordofan,split,split
+SDN-883,North Kordufan,Sudan,kordofan,Kordofan,split,split
+SDN-878,Northern,Sudan,lower-nubia,Lower Nubia and Dongola,split,split
+SWZ-534,Hhohho,Swaziland,eswatini,Eswatini,eswatini,Eswatini
+SWZ-535,Lubombo,Swaziland,eswatini,Eswatini,eswatini,Eswatini
+SWZ-536,Manzini,Swaziland,eswatini,Eswatini,eswatini,Eswatini
+SWZ-537,Shiselweni,Swaziland,eswatini,Eswatini,eswatini,Eswatini
+TGO-86,Plateaux,Togo,ewe-coast,Ewe Lands,plateaux-togo,Plateaux
+TGO-87,Maritime,Togo,ewe-coast,Ewe Lands,maritime-togo,Maritime
+TGO-88,Kara,Togo,northern-togo,Northern Togo,kara,Kara
+TGO-89,Centre,Togo,northern-togo,Northern Togo,kara,Kara
+TGO-90,Savanes,Togo,northern-togo,Northern Togo,savanes-togo,Savanes (Togo)
+TUN-103,Béja,Tunisia,beja-tunisia,Béja and the Kef,beja-tunisia,Béja
+TUN-106,Jendouba,Tunisia,beja-tunisia,Béja and the Kef,beja-tunisia,Béja
+TUN-109,Le Kef,Tunisia,beja-tunisia,Béja and the Kef,le-kef,Le Kef
+TUN-115,Siliana,Tunisia,beja-tunisia,Béja and the Kef,le-kef,Le Kef
+TUN-101,Tozeur,Tunisia,jerid,Jerid,tozeur,Tozeur
+TUN-97,Kebili,Tunisia,jerid,Jerid,tozeur,Tozeur
+TUN-114,Sfax,Tunisia,sahel-tunisia,Sahel and Kairouan,sfax,Sfax
+TUN-116,Mahdia,Tunisia,sahel-tunisia,Sahel and Kairouan,sousse,Sousse
+TUN-117,Monastir,Tunisia,sahel-tunisia,Sahel and Kairouan,sousse,Sousse
+TUN-118,Kairouan,Tunisia,sahel-tunisia,Sahel and Kairouan,kairouan,Kairouan
+TUN-119,Sousse,Tunisia,sahel-tunisia,Sahel and Kairouan,sousse,Sousse
+TUN-110,Kassérine,Tunisia,southern-ifriqiya,Gafsa and Gabès,kasserine,Kasserine
+TUN-111,Gabès,Tunisia,southern-ifriqiya,Gafsa and Gabès,gabes,Gabès
+TUN-112,Gafsa,Tunisia,southern-ifriqiya,Gafsa and Gabès,gafsa,Gafsa
+TUN-113,Sidi Bou Zid,Tunisia,southern-ifriqiya,Gafsa and Gabès,kasserine,Kasserine
+TUN-96,Médenine,Tunisia,southern-ifriqiya,Gafsa and Gabès,medenine,Médenine
+TUN-98,Tataouine,Tunisia,southern-ifriqiya,Gafsa and Gabès,tataouine,Tataouine
+TUN-102,Manubah,Tunisia,tunis,Tunis,tunis,Tunis
+TUN-104,Ben Arous (Tunis Sud),Tunisia,tunis,Tunis,tunis,Tunis
+TUN-105,Bizerte,Tunisia,tunis,Tunis,bizerte,Bizerte
+TUN-107,Nabeul,Tunisia,tunis,Tunis,cap-bon,Cap Bon
+TUN-108,Tunis,Tunisia,tunis,Tunis,tunis,Tunis
+TUN-120,Zaghouan,Tunisia,tunis,Tunis,tunis,Tunis
+UGA-2631,Kalangala,Uganda,buganda,Buganda,buddu,Buddu
+UGA-3067,Kayunga,Uganda,buganda,Buganda,kyaggwe,Kyaggwe
+UGA-3075,Mukono,Uganda,buganda,Buganda,kyaggwe,Kyaggwe
+UGA-3077,Sembabule,Uganda,buganda,Buganda,buddu,Buddu
+UGA-3078,Mpigi,Uganda,buganda,Buganda,kampala,Kampala
+UGA-3088,Kampala,Uganda,buganda,Buganda,kampala,Kampala
+UGA-3089,Kiboga,Uganda,buganda,Buganda,singo,Singo
+UGA-3090,Nakasongola,Uganda,buganda,Buganda,singo,Singo
+UGA-3091,Wakiso,Uganda,buganda,Buganda,kampala,Kampala
+UGA-3092,Luweero,Uganda,buganda,Buganda,singo,Singo
+UGA-3093,Mubende,Uganda,buganda,Buganda,singo,Singo
+UGA-3094,Mityana,Uganda,buganda,Buganda,singo,Singo
+UGA-3095,Nakaseke,Uganda,buganda,Buganda,singo,Singo
+UGA-3361,Rakai,Uganda,buganda,Buganda,buddu,Buddu
+UGA-3362,Masaka,Uganda,buganda,Buganda,buddu,Buddu
+UGA-5597,Buikwe,Uganda,buganda,Buganda,kyaggwe,Kyaggwe
+UGA-5598,Buvuma,Uganda,buganda,Buganda,kyaggwe,Kyaggwe
+UGA-5599,Butambala,Uganda,buganda,Buganda,kampala,Kampala
+UGA-5600,Gomba,Uganda,buganda,Buganda,singo,Singo
+UGA-5602,Kyankwanzi,Uganda,buganda,Buganda,singo,Singo
+UGA-5617,Lwengo,Uganda,buganda,Buganda,buddu,Buddu
+UGA-5618,Lyantonde,Uganda,buganda,Buganda,buddu,Buddu
+UGA-5619,Bukomansimbi,Uganda,buganda,Buganda,buddu,Buddu
+UGA-5620,Kalungu,Uganda,buganda,Buganda,buddu,Buddu
+UGA-3082,Buliisa,Uganda,bunyoro-kitara,Bunyoro-Kitara,bunyoro,Bunyoro
+UGA-3102,Masindi,Uganda,bunyoro-kitara,Bunyoro-Kitara,bunyoro,Bunyoro
+UGA-3105,Hoima,Uganda,bunyoro-kitara,Bunyoro-Kitara,bunyoro,Bunyoro
+UGA-3107,Kyenjojo,Uganda,bunyoro-kitara,Bunyoro-Kitara,mwenge,Mwenge
+UGA-3108,Kibale,Uganda,bunyoro-kitara,Bunyoro-Kitara,bunyoro,Bunyoro
+UGA-5609,Kiryandongo,Uganda,bunyoro-kitara,Bunyoro-Kitara,bunyoro,Bunyoro
+UGA-5611,Kyegegwa,Uganda,bunyoro-kitara,Bunyoro-Kitara,mwenge,Mwenge
+UGA-3064,Jinja,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3065,Kumi,Uganda,busoga,Busoga and Teso,teso,Teso
+UGA-3066,Kaberamaido,Uganda,busoga,Busoga and Teso,teso,Teso
+UGA-3068,Iganga,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3069,Kamuli,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3071,Kaliro,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3073,Namutumba,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3074,Soroti,Uganda,busoga,Busoga and Teso,teso,Teso
+UGA-3076,Pallisa,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3112,Kapchorwa,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3113,Bukwa,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3114,Sironko,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3115,Mbale,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3116,Manafwa,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3117,Bugiri,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3118,Busia,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3119,Butaleja,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3120,Mayuge,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3121,Tororo,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3122,Katakwi,Uganda,busoga,Busoga and Teso,teso,Teso
+UGA-3124,Amuria,Uganda,busoga,Busoga and Teso,teso,Teso
+UGA-5590,Ngora,Uganda,busoga,Busoga and Teso,teso,Teso
+UGA-5591,Bukedea,Uganda,busoga,Busoga and Teso,teso,Teso
+UGA-5592,Luuka,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-5593,Buyende,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-5594,Budaka,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-5595,Kibuku,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-5596,Serere,Uganda,busoga,Busoga and Teso,teso,Teso
+UGA-5612,Kween,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-5613,Bulambuli,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-5614,Namayingo,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-5626,Bududa,Uganda,busoga,Busoga and Teso,busoga,Busoga
+UGA-3123,Kotido,Uganda,karamoja,Karamoja,karamoja,Karamoja
+UGA-3125,Kaabong,Uganda,karamoja,Karamoja,karamoja,Karamoja
+UGA-3126,Abim,Uganda,karamoja,Karamoja,karamoja,Karamoja
+UGA-3127,Moroto,Uganda,karamoja,Karamoja,karamoja,Karamoja
+UGA-3128,Nakapiripirit,Uganda,karamoja,Karamoja,karamoja,Karamoja
+UGA-5615,Napak,Uganda,karamoja,Karamoja,karamoja,Karamoja
+UGA-5616,Amudat,Uganda,karamoja,Karamoja,karamoja,Karamoja
+UGA-3373,Rukungiri,Uganda,kigezi,Kigezi,kigezi,Kigezi
+UGA-3375,Kabale,Uganda,kigezi,Kigezi,kigezi,Kigezi
+UGA-3376,Kisoro,Uganda,kigezi,Kigezi,kigezi,Kigezi
+UGA-3377,Kanungu,Uganda,kigezi,Kigezi,kigezi,Kigezi
+UGA-3070,Amolatar,Uganda,lango-acholi,Lango and Acholi,lango,Lango
+UGA-3096,Kitgum,Uganda,lango-acholi,Lango and Acholi,acholi,Acholi
+UGA-3098,Gulu,Uganda,lango-acholi,Lango and Acholi,acholi,Acholi
+UGA-3099,Lira,Uganda,lango-acholi,Lango and Acholi,lango,Lango
+UGA-3100,Dokolo,Uganda,lango-acholi,Lango and Acholi,lango,Lango
+UGA-3101,Pader,Uganda,lango-acholi,Lango and Acholi,acholi,Acholi
+UGA-3103,Oyam,Uganda,lango-acholi,Lango and Acholi,lango,Lango
+UGA-5601,Amuru,Uganda,lango-acholi,Lango and Acholi,acholi,Acholi
+UGA-5603,Lamwo,Uganda,lango-acholi,Lango and Acholi,acholi,Acholi
+UGA-5604,Apac,Uganda,lango-acholi,Lango and Acholi,lango,Lango
+UGA-5605,Kole,Uganda,lango-acholi,Lango and Acholi,lango,Lango
+UGA-5606,Alebtong,Uganda,lango-acholi,Lango and Acholi,lango,Lango
+UGA-5607,Otuke,Uganda,lango-acholi,Lango and Acholi,lango,Lango
+UGA-5608,Agago,Uganda,lango-acholi,Lango and Acholi,acholi,Acholi
+UGA-5625,Nwoya,Uganda,lango-acholi,Lango and Acholi,acholi,Acholi
+UGA-3366,Bushenyi,Uganda,nkore,Nkore,ankole,Ankole
+UGA-3369,Ibanda,Uganda,nkore,Nkore,ankole,Ankole
+UGA-3370,Isingiro,Uganda,nkore,Nkore,ankole,Ankole
+UGA-3371,Mbarara,Uganda,nkore,Nkore,ankole,Ankole
+UGA-3372,Ntungamo,Uganda,nkore,Nkore,ankole,Ankole
+UGA-3374,Mbarara,Uganda,nkore,Nkore,ankole,Ankole
+UGA-5621,Rubirizi,Uganda,nkore,Nkore,ankole,Ankole
+UGA-5622,Mitooma,Uganda,nkore,Nkore,ankole,Ankole
+UGA-5623,Sheema,Uganda,nkore,Nkore,ankole,Ankole
+UGA-5624,Buhweju,Uganda,nkore,Nkore,ankole,Ankole
+UGA-3104,Bundibugyo,Uganda,tooro,Tooro,tooro,Tooro
+UGA-3106,Kabarole,Uganda,tooro,Tooro,tooro,Tooro
+UGA-3367,Kasese,Uganda,tooro,Tooro,tooro,Tooro
+UGA-3368,Kamwenge,Uganda,tooro,Tooro,tooro,Tooro
+UGA-5610,Ntoroko,Uganda,tooro,Tooro,tooro,Tooro
+UGA-3079,Adjumani,Uganda,west-nile,West Nile,west-nile,West Nile
+UGA-3080,Arua,Uganda,west-nile,West Nile,west-nile,West Nile
+UGA-3081,Koboko,Uganda,west-nile,West Nile,west-nile,West Nile
+UGA-3084,Nebbi,Uganda,west-nile,West Nile,west-nile,West Nile
+UGA-3085,Moyo,Uganda,west-nile,West Nile,west-nile,West Nile
+UGA-3086,Yumbe,Uganda,west-nile,West Nile,west-nile,West Nile
+UGA-3087,Maracha,Uganda,west-nile,West Nile,west-nile,West Nile
+UGA-5589,Zombo,Uganda,west-nile,West Nile,west-nile,West Nile
+TZA-3360,Kagera,United Republic of Tanzania,karagwe,Karagwe and Buhaya,kagera,Kagera
+TZA-3378,Dar-Es-Salaam,United Republic of Tanzania,kilwa,Kilwa,pwani,Pwani
+TZA-3382,Pwani,United Republic of Tanzania,kilwa,Kilwa,pwani,Pwani
+TZA-3387,Lindi,United Republic of Tanzania,kilwa,Kilwa,lindi,Lindi and Mtwara
+TZA-3388,Mtwara,United Republic of Tanzania,kilwa,Kilwa,lindi,Lindi and Mtwara
+TZA-3357,Mwanza,United Republic of Tanzania,lake-victoria,Lake Victoria Basin,mwanza,Mwanza and Mara
+TZA-3358,Shinyanga,United Republic of Tanzania,lake-victoria,Lake Victoria Basin,shinyanga,Shinyanga
+TZA-3394,Mara,United Republic of Tanzania,lake-victoria,Lake Victoria Basin,mwanza,Mwanza and Mara
+TZA-5585,Simiyu,United Republic of Tanzania,lake-victoria,Lake Victoria Basin,shinyanga,Shinyanga
+TZA-5586,Geita,United Republic of Tanzania,lake-victoria,Lake Victoria Basin,mwanza,Mwanza and Mara
+TZA-3391,Arusha,United Republic of Tanzania,maasailand,Maasailand,arusha,Arusha and Kilimanjaro
+TZA-3392,Manyara,United Republic of Tanzania,maasailand,Maasailand,manyara,Manyara
+TZA-3393,Kilimanjaro,United Republic of Tanzania,maasailand,Maasailand,arusha,Arusha and Kilimanjaro
+TZA-3389,Ruvuma,United Republic of Tanzania,makua-yao,Makua and Yao,ruvuma,Ruvuma
+TZA-3335,Mbeya,United Republic of Tanzania,nyika,Nyika,mbeya,Mbeya
+TZA-3395,Tanga,United Republic of Tanzania,tanga-coast,Tanga Coast,tanga,Tanga
+TZA-3379,Morogoro,United Republic of Tanzania,ugogo,Ugogo and Uhehe,morogoro,Morogoro
+TZA-3385,Dodoma,United Republic of Tanzania,ugogo,Ugogo and Uhehe,dodoma,Dodoma
+TZA-3386,Iringa,United Republic of Tanzania,ugogo,Ugogo and Uhehe,iringa,Iringa
+TZA-5587,Njombe,United Republic of Tanzania,ugogo,Ugogo and Uhehe,iringa,Iringa
+TZA-3336,Rukwa,United Republic of Tanzania,unyamwezi,Unyamwezi,rukwa,Rukwa
+TZA-3359,Tabora,United Republic of Tanzania,unyamwezi,Unyamwezi,tabora,Tabora
+TZA-3363,Kigoma,United Republic of Tanzania,unyamwezi,Unyamwezi,kigoma,Kigoma
+TZA-3390,Singida,United Republic of Tanzania,unyamwezi,Unyamwezi,tabora,Tabora
+TZA-5584,Katavi,United Republic of Tanzania,unyamwezi,Unyamwezi,rukwa,Rukwa
+TZA-3337,Zanzibar South and Central,United Republic of Tanzania,zanzibar,Zanzibar,unguja,Unguja and Pemba
+TZA-3380,Kaskazini-Pemba,United Republic of Tanzania,zanzibar,Zanzibar,unguja,Unguja and Pemba
+TZA-3381,Kusini-Pemba,United Republic of Tanzania,zanzibar,Zanzibar,unguja,Unguja and Pemba
+TZA-3383,Kaskazini-Unguja,United Republic of Tanzania,zanzibar,Zanzibar,unguja,Unguja and Pemba
+TZA-3384,Zanzibar West,United Republic of Tanzania,zanzibar,Zanzibar,unguja,Unguja and Pemba
+SAH+00?,Western Sahara,Western Sahara,sahrawi-coast,Sahrawi Coast,rio-de-oro,Río de Oro
+ZMB-523,Western,Zambia,barotseland,Barotseland,western-zambia,Barotse Floodplain
+ZMB-514,Luapula,Zambia,bemba,Bemba,luapula,Luapula
+ZMB-515,Northern,Zambia,bemba,Bemba,northern-zambia,Northern Zambia
+ZMB-5511,Muchinga,Zambia,bemba,Bemba,muchinga,Muchinga
+ZMB-517,Copperbelt,Zambia,luba-katanga,Luba Katanga,copperbelt,Copperbelt
+ZMB-521,North-Western,Zambia,lunda,Lunda,north-western-zambia,North-Western Zambia
+ZMB-518,Eastern,Zambia,maravi,Maravi,eastern-zambia,Eastern Zambia
+ZMB-516,Central,Zambia,tonga-plateau,Tonga Plateau,central-zambia,Central Zambia
+ZMB-520,Lusaka,Zambia,tonga-plateau,Tonga Plateau,lusaka,Lusaka
+ZMB-522,Southern,Zambia,tonga-plateau,Tonga Plateau,southern-zambia,Southern Zambia
+ZWE-526,Matabeleland North,Zimbabwe,butua,Butua,matabeleland-north,Matabeleland North
+ZWE-530,Matabeleland South,Zimbabwe,butua,Butua,matabeleland-south,Matabeleland South
+ZWE-531,Bulawayo,Zimbabwe,butua,Butua,matabeleland-south,Matabeleland South
+ZWE-527,Midlands,Zimbabwe,guruuswa,Guruuswa,midlands,Midlands
+ZWE-532,Masvingo,Zimbabwe,guruuswa,Guruuswa,masvingo,Masvingo
+ZWE-529,Manicaland,Zimbabwe,manica,Manica,manicaland,Manicaland
+ZWE-524,Mashonaland Central,Zimbabwe,mashonaland,Mashonaland,mashonaland-central,Mashonaland Central
+ZWE-525,Harare,Zimbabwe,mashonaland,Mashonaland,mashonaland-east,Mashonaland East
+ZWE-528,Mashonaland East,Zimbabwe,mashonaland,Mashonaland,mashonaland-east,Mashonaland East
+ZWE-533,Mashonaland West,Zimbabwe,mashonaland,Mashonaland,mashonaland-west,Mashonaland West

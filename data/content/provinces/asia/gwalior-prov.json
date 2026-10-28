@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gwalior-prov",
+  "name": "Gwalior",
+  "holder": "delhi",
+  "capital": "gwalior",
+  "counties": [
+    {
+      "id": "gwalior",
+      "name": "Gwalior",
+      "terrain": "plains",
+      "capital": "gwalior",
+      "towns": [
+        {
+          "id": "gwalior",
+          "name": "Gwalior",
+          "lonLat": [
+            78.18,
+            26.22
+          ],
+          "pop": 308000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Gopadri, Kachchhapaghata hill fortress"
+        },
+        {
+          "id": "datia",
+          "name": "Datia",
+          "lonLat": [
+            78.46,
+            25.67
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Dandi fort town"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gwalior-fort",
+          "name": "Gwalior Fort",
+          "kind": "built",
+          "lonLat": [
+            78.17,
+            26.23
+          ],
+          "note": "Hill fortress with Teli ka Mandir"
+        }
+      ]
+    },
+    {
+      "id": "morena",
+      "name": "Morena",
+      "terrain": "plains",
+      "capital": "morena",
+      "towns": [
+        {
+          "id": "morena",
+          "name": "Morena",
+          "lonLat": [
+            78,
+            26.5
+          ],
+          "pop": 193600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Chambal ravines"
+        },
+        {
+          "id": "bhind",
+          "name": "Bhind",
+          "lonLat": [
+            78.79,
+            26.56
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient Pandava lands"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ming",
+  "name": "Ming dynasty",
+  "color": "#d8b54a",
+  "capital": "beijing",
+  "playable": true,
+  "flag": {
+    "field": "#c8102e",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#e8c04a"
+    },
+    "charge": {
+      "icon": "dragon-head",
+      "color": "#e8c04a"
+    }
+  }
+}

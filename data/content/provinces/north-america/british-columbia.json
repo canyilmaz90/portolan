@@ -1,0 +1,821 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "british-columbia",
+  "name": "British Columbia",
+  "holder": null,
+  "capital": "campbell-river",
+  "counties": [
+    {
+      "id": "interior-plateau",
+      "name": "Interior Plateau",
+      "terrain": "hills",
+      "capital": "kelowna-british-columbia",
+      "towns": [
+        {
+          "id": "kamloops-british-columbia",
+          "name": "Kamloops",
+          "lonLat": [
+            -120.33,
+            50.67
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Secwepemc winter villages at the river fork"
+        },
+        {
+          "id": "kelowna-british-columbia",
+          "name": "Kelowna",
+          "lonLat": [
+            -119.5,
+            49.89
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Syilx villages of Okanagan Lake"
+        },
+        {
+          "id": "prince-george-british-columbia",
+          "name": "Prince George",
+          "lonLat": [
+            -122.75,
+            53.92
+          ],
+          "pop": 8700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lheidli T'enneh at the Nechako and Fraser confluence"
+        },
+        {
+          "id": "penticton-british-columbia",
+          "name": "Penticton",
+          "lonLat": [
+            -119.59,
+            49.5
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Salmon at the Okanagan River outlet"
+        },
+        {
+          "id": "williams-lake-british-columbia",
+          "name": "Williams Lake",
+          "lonLat": [
+            -122.14,
+            52.14
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Secwepemc and Tsilhqot'in on the Chilcotin plateau"
+        },
+        {
+          "id": "vernon-british-columbia",
+          "name": "Vernon",
+          "lonLat": [
+            -119.27,
+            50.27
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "nelson-british-columbia",
+          "name": "Nelson",
+          "lonLat": [
+            -117.29,
+            49.49
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Sinixt of the Columbia lakes"
+        },
+        {
+          "id": "cranbrook-british-columbia",
+          "name": "Cranbrook",
+          "lonLat": [
+            -115.77,
+            49.51
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ktunaxa lands in the Rockies' trench"
+        },
+        {
+          "id": "quesnel-british-columbia",
+          "name": "Quesnel",
+          "lonLat": [
+            -122.5,
+            53
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Dakelh and Secwepemc at the Fraser and Quesnel rivers"
+        },
+        {
+          "id": "one-hundred-mile-house",
+          "name": "100 Mile House",
+          "lonLat": [
+            -121.3,
+            51.64
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "barkerville-hills",
+          "name": "Barkerville Hills",
+          "kind": "natural",
+          "lonLat": [
+            -121.52,
+            53.07
+          ],
+          "note": "Gold sleeping in the Cariboo creeks"
+        }
+      ]
+    },
+    {
+      "id": "northern-rockies",
+      "name": "Northern Rockies",
+      "terrain": "forest",
+      "capital": "fort-st-john",
+      "towns": [
+        {
+          "id": "fort-nelson",
+          "name": "Fort Nelson",
+          "lonLat": [
+            -122.7,
+            58.81
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Dene Tha' on the Muskwa"
+        },
+        {
+          "id": "fort-st-john",
+          "name": "Fort St. John",
+          "lonLat": [
+            -120.85,
+            56.25
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Dane-zaa moose and bison hunters"
+        },
+        {
+          "id": "dawson-creek",
+          "name": "Dawson Creek",
+          "lonLat": [
+            -120.24,
+            55.76
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "tumbler-ridge",
+          "name": "Tumbler Ridge",
+          "lonLat": [
+            -120.99,
+            55.13
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Coal seams in the Peace foothills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "salish-sea",
+      "name": "Salish Sea",
+      "terrain": "forest",
+      "capital": "campbell-river",
+      "towns": [
+        {
+          "id": "vancouver-british-columbia",
+          "name": "Vancouver",
+          "lonLat": [
+            -123.12,
+            49.28
+          ],
+          "pop": 20700,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Musqueam and Squamish villages around Burrard Inlet"
+        },
+        {
+          "id": "chilliwack-british-columbia",
+          "name": "Chilliwack",
+          "lonLat": [
+            -121.95,
+            49.16
+          ],
+          "pop": 18400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Stó:lō villages of the upper Fraser valley"
+        },
+        {
+          "id": "duncan-british-columbia",
+          "name": "Duncan",
+          "lonLat": [
+            -123.71,
+            48.78
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Cowichan, a great salmon river with its large villages"
+        },
+        {
+          "id": "campbell-river",
+          "name": "Campbell River",
+          "lonLat": [
+            -125.24,
+            50.02
+          ],
+          "pop": 13700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kwakwaka'wakw and Coast Salish salmon grounds"
+        },
+        {
+          "id": "bella-coola",
+          "name": "Bella Coola",
+          "lonLat": [
+            -126.75,
+            52.37
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Nuxalk villages up the long fjord"
+        },
+        {
+          "id": "nanaimo-british-columbia",
+          "name": "Nanaimo",
+          "lonLat": [
+            -123.945,
+            49.17
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Snuneymuxw village at the harbour"
+        },
+        {
+          "id": "lillooet-british-columbia",
+          "name": "Lillooet",
+          "lonLat": [
+            -121.94,
+            50.69
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Stʼatʼimc pit-house villages, great fishing weirs on the Fraser"
+        },
+        {
+          "id": "bella-bella",
+          "name": "Bella Bella",
+          "lonLat": [
+            -128.155,
+            52.175
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Heiltsuk coast, with its fish weirs"
+        },
+        {
+          "id": "port-alberni",
+          "name": "Port Alberni",
+          "lonLat": [
+            -124.8,
+            49.24
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Nuu-chah-nulth villages on the Somass"
+        },
+        {
+          "id": "port-hardy",
+          "name": "Port Hardy",
+          "lonLat": [
+            -127.49,
+            50.72
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kwakwaka'wakw of the north island"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "marpole-midden",
+          "name": "Marpole Midden",
+          "kind": "built",
+          "lonLat": [
+            -123.11,
+            49.21
+          ],
+          "note": "A shell midden thousands of years old at the Fraser's North Arm"
+        }
+      ]
+    },
+    {
+      "id": "skeena",
+      "name": "Skeena",
+      "terrain": "forest",
+      "capital": "prince-rupert",
+      "towns": [
+        {
+          "id": "prince-rupert",
+          "name": "Prince Rupert",
+          "lonLat": [
+            -130.335,
+            54.34
+          ],
+          "pop": 22900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tsimshian harbour, one of the densest sites on the coast"
+        },
+        {
+          "id": "terrace-british-columbia",
+          "name": "Terrace",
+          "lonLat": [
+            -128.6,
+            54.52
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kitsumkalum villages on the Skeena"
+        },
+        {
+          "id": "hazelton-british-columbia",
+          "name": "Hazelton",
+          "lonLat": [
+            -127.67,
+            55.26
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Gitxsan villages of Gitanmaax, 'place of the obsidian trade'"
+        },
+        {
+          "id": "skidegate",
+          "name": "Skidegate",
+          "lonLat": [
+            -132,
+            53.26
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Haida village, the great cedar canoe makers"
+        },
+        {
+          "id": "kitimat-british-columbia",
+          "name": "Kitimat",
+          "lonLat": [
+            -128.65,
+            54.05
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Haisla at the head of Douglas Channel"
+        },
+        {
+          "id": "masset",
+          "name": "Masset",
+          "lonLat": [
+            -132.15,
+            54.02
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Haida village at the north of Haida Gwaii"
+        },
+        {
+          "id": "kitkatla",
+          "name": "Kitkatla",
+          "lonLat": [
+            -129,
+            53.8
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "ivory",
+              "richness": 1
+            }
+          ],
+          "note": "Gitxaała, Tsimshian sea hunters"
+        },
+        {
+          "id": "smithers-british-columbia",
+          "name": "Smithers",
+          "lonLat": [
+            -127.17,
+            54.78
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Wet'suwet'en on the Bulkley"
+        },
+        {
+          "id": "ninstints",
+          "name": "Ninstints",
+          "lonLat": [
+            -131.175,
+            52.125
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Haida village of SGang Gwaay"
+        },
+        {
+          "id": "atlin-british-columbia",
+          "name": "Atlin",
+          "lonLat": [
+            -133.69,
+            59.57
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Taku River Tlingit"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sgang-gwaay",
+          "name": "SGang Gwaay",
+          "kind": "built",
+          "lonLat": [
+            -131.175,
+            52.125
+          ],
+          "note": "Haida house posts and mortuary poles"
+        }
+      ]
+    }
+  ]
+}

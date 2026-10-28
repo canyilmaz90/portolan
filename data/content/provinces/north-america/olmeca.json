@@ -1,0 +1,356 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "olmeca",
+  "name": "Olmeca",
+  "holder": null,
+  "capital": "villahermosa",
+  "counties": [
+    {
+      "id": "acalan",
+      "name": "Acalan",
+      "terrain": "jungle",
+      "capital": "ciudad-del-carmen",
+      "towns": [
+        {
+          "id": "ciudad-del-carmen",
+          "name": "Ciudad del Carmen",
+          "lonLat": [
+            -91.835,
+            18.65
+          ],
+          "pop": 57400,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cocoa",
+              "richness": 2
+            }
+          ],
+          "note": "Xicalango, the Chontal Maya merchants' great port"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sotavento",
+      "name": "Sotavento",
+      "terrain": "plains",
+      "capital": "coatzacoalcos",
+      "towns": [
+        {
+          "id": "san-andres-tuxtla",
+          "name": "San Andrés Tuxtla",
+          "lonLat": [
+            -95.21,
+            18.45
+          ],
+          "pop": 68800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "tobacco",
+              "richness": 3
+            }
+          ],
+          "note": "Volcanic Tuxtlas, a rich basalt land"
+        },
+        {
+          "id": "coatzacoalcos",
+          "name": "Coatzacoalcos",
+          "lonLat": [
+            -94.42,
+            18.15
+          ],
+          "pop": 45900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Mouth of the Olmec heartland river"
+        },
+        {
+          "id": "acayucan",
+          "name": "Acayucan",
+          "lonLat": [
+            -94.91,
+            17.95
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cocoa",
+              "richness": 2
+            }
+          ],
+          "note": "Popoluca towns"
+        },
+        {
+          "id": "san-lorenzo-mexico",
+          "name": "San Lorenzo",
+          "lonLat": [
+            -94.76,
+            17.76
+          ],
+          "pop": 34400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Olmec city, long abandoned; villages remain"
+        },
+        {
+          "id": "catemaco",
+          "name": "Catemaco",
+          "lonLat": [
+            -95.11,
+            18.42
+          ],
+          "pop": 34400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 2
+            }
+          ],
+          "note": "Crater lake and rainforest"
+        },
+        {
+          "id": "minatitlan",
+          "name": "Minatitlán",
+          "lonLat": [
+            -94.54,
+            17.99
+          ],
+          "pop": 34400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Oil seeps of the Coatzacoalcos plain"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "san-lorenzo-heads",
+          "name": "San Lorenzo colossal heads",
+          "kind": "built",
+          "lonLat": [
+            -94.76,
+            17.76
+          ],
+          "note": "First Olmec capital with its giant basalt heads"
+        }
+      ]
+    },
+    {
+      "id": "tabasco",
+      "name": "Tabasco",
+      "terrain": "marsh",
+      "capital": "villahermosa",
+      "towns": [
+        {
+          "id": "comalcalco",
+          "name": "Comalcalco",
+          "lonLat": [
+            -93.22,
+            18.27
+          ],
+          "pop": 68800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Maya brick city of the cacao coast"
+        },
+        {
+          "id": "villahermosa",
+          "name": "Villahermosa",
+          "lonLat": [
+            -92.93,
+            17.99
+          ],
+          "pop": 57400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Chontal Maya cacao lands on the Grijalva"
+        },
+        {
+          "id": "cardenas-mexico",
+          "name": "Cárdenas",
+          "lonLat": [
+            -93.38,
+            18
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Cacao plantations"
+        },
+        {
+          "id": "paraiso-mexico",
+          "name": "Paraíso",
+          "lonLat": [
+            -93.21,
+            18.4
+          ],
+          "pop": 34400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "cocoa",
+              "richness": 2
+            }
+          ],
+          "note": "Coast of the Chontal traders"
+        },
+        {
+          "id": "frontera-mexico",
+          "name": "Frontera",
+          "lonLat": [
+            -92.65,
+            18.53
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Grijalva-Usumacinta mouth"
+        },
+        {
+          "id": "tenosique",
+          "name": "Tenosique",
+          "lonLat": [
+            -91.42,
+            17.47
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Usumacinta river towns"
+        },
+        {
+          "id": "la-venta",
+          "name": "La Venta",
+          "lonLat": [
+            -94.04,
+            18.1
+          ],
+          "pop": 22900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 2
+            }
+          ],
+          "note": "Olmec island city, abandoned"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "la-venta-pyramid",
+          "name": "La Venta Pyramid",
+          "kind": "built",
+          "lonLat": [
+            -94.04,
+            18.1
+          ],
+          "note": "Olmec capital's great clay pyramid"
+        }
+      ]
+    }
+  ]
+}

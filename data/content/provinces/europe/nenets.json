@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "nenets",
+  "name": "Nenets",
+  "holder": null,
+  "capital": "naryan-mar",
+  "counties": [
+    {
+      "id": "naryan-mar",
+      "name": "Naryan-Mar",
+      "terrain": "tundra",
+      "capital": "naryan-mar",
+      "towns": [
+        {
+          "id": "naryan-mar",
+          "name": "Naryan-Mar",
+          "lonLat": [
+            53,
+            67.64
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Nenets nomads on the Pechora's delta, mapped city of later centuries"
+        },
+        {
+          "id": "pustozyorsk",
+          "name": "Pustozyorsk",
+          "lonLat": [
+            52.2,
+            67.65
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Pustozersk on the Pechora delta, the fur frontier"
+        },
+        {
+          "id": "indiga",
+          "name": "Indiga",
+          "lonLat": [
+            48.8,
+            67.69
+          ],
+          "pop": 1000,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kolguyev",
+          "name": "Kolguyev Island",
+          "lonLat": [
+            49,
+            69.3
+          ],
+          "pop": 700,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Nenets hunters' island"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

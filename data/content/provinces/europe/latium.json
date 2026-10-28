@@ -1,0 +1,382 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "latium",
+  "name": "Latium",
+  "holder": "papal-states",
+  "capital": "rome",
+  "counties": [
+    {
+      "id": "castelli",
+      "name": "Castelli Romani",
+      "terrain": "hills",
+      "capital": "velletri",
+      "towns": [
+        {
+          "id": "velletri",
+          "name": "Velletri",
+          "lonLat": [
+            12.78,
+            41.69
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "In the Alban Hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "civitavecchia",
+      "name": "Civitavecchia",
+      "terrain": "hills",
+      "capital": "civitavecchia",
+      "towns": [
+        {
+          "id": "civitavecchia",
+          "name": "Civitavecchia",
+          "lonLat": [
+            11.8,
+            42.09
+          ],
+          "pop": 14700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Centumcellae, rebuilt after Saracen raids"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "frosinone",
+      "name": "Frosinone",
+      "terrain": "hills",
+      "capital": "frosinone",
+      "towns": [
+        {
+          "id": "anagni",
+          "name": "Anagni",
+          "lonLat": [
+            13.15,
+            41.74
+          ],
+          "pop": 29400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "City of the popes' kin, the Counts of Tusculum's neighbours"
+        },
+        {
+          "id": "frosinone",
+          "name": "Frosinone",
+          "lonLat": [
+            13.35,
+            41.64
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Hill town of the Ciociaria"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "latina",
+      "name": "Latina",
+      "terrain": "hills",
+      "capital": "terracina",
+      "towns": [
+        {
+          "id": "terracina",
+          "name": "Terracina",
+          "lonLat": [
+            13.245,
+            41.29
+          ],
+          "pop": 22400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Anxur, on the Via Appia by the Pontine marsh"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rieti",
+      "name": "Rieti",
+      "terrain": "hills",
+      "capital": "rieti",
+      "towns": [
+        {
+          "id": "rieti",
+          "name": "Rieti",
+          "lonLat": [
+            12.86,
+            42.4
+          ],
+          "pop": 29400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Reate, in its fertile basin"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "terrain": "hills",
+      "capital": "rome",
+      "towns": [
+        {
+          "id": "rome",
+          "name": "Rome",
+          "lonLat": [
+            12.5,
+            41.89
+          ],
+          "pop": 67300,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "marble",
+              "richness": 2
+            }
+          ],
+          "note": "The city of the popes and the Crescentii, shrunken among its ruins"
+        },
+        {
+          "id": "ostia",
+          "name": "Ostia",
+          "lonLat": [
+            12.29,
+            41.73
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Port at the Tiber's mouth, long decayed"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "st-peters",
+          "name": "St Peter's Basilica",
+          "kind": "built",
+          "lonLat": [
+            12.453,
+            41.902
+          ],
+          "note": "Constantine's basilica over the apostle's tomb, the goal of pilgrims"
+        },
+        {
+          "id": "colosseum",
+          "name": "Colosseum",
+          "kind": "built",
+          "lonLat": [
+            12.492,
+            41.89
+          ],
+          "note": "The great Roman amphitheatre, a ruin quarried for stone"
+        }
+      ]
+    },
+    {
+      "id": "tivoli",
+      "name": "Tivoli",
+      "terrain": "hills",
+      "capital": "tivoli",
+      "towns": [
+        {
+          "id": "tivoli",
+          "name": "Tivoli",
+          "lonLat": [
+            12.8,
+            41.96
+          ],
+          "pop": 22400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Tibur, quarry of travertine"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "viterbo",
+      "name": "Viterbo",
+      "terrain": "hills",
+      "capital": "viterbo",
+      "towns": [
+        {
+          "id": "viterbo",
+          "name": "Viterbo",
+          "lonLat": [
+            12.11,
+            42.42
+          ],
+          "pop": 29400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Hill town on the Cassia road"
+        },
+        {
+          "id": "tarquinia",
+          "name": "Tarquinia",
+          "lonLat": [
+            11.76,
+            42.25
+          ],
+          "pop": 22400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Corneto, near Etruscan Tarchna"
+        },
+        {
+          "id": "civita-castellana",
+          "name": "Civita Castellana",
+          "lonLat": [
+            12.41,
+            42.29
+          ],
+          "pop": 22400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Falerii Novi's successor on a tuff cliff"
+        },
+        {
+          "id": "tuscania",
+          "name": "Tuscania",
+          "lonLat": [
+            11.87,
+            42.42
+          ],
+          "pop": 18600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Toscanella, with its Romanesque churches"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "delhi",
+  "name": "Delhi",
+  "holder": "delhi",
+  "capital": "delhi",
+  "counties": [
+    {
+      "id": "alwar",
+      "name": "Alwar",
+      "terrain": "plains",
+      "capital": "alwar",
+      "towns": [
+        {
+          "id": "alwar",
+          "name": "Alwar",
+          "lonLat": [
+            76.6,
+            27.56
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Matsya country"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "terrain": "plains",
+      "capital": "delhi",
+      "towns": [
+        {
+          "id": "delhi",
+          "name": "Delhi",
+          "lonLat": [
+            77.21,
+            28.61
+          ],
+          "pop": 264000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Dhillika, Tomara fort town beside the Yamuna"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mewat",
+      "name": "Mewat",
+      "terrain": "plains",
+      "capital": "mewat-seat",
+      "towns": [
+        {
+          "id": "mewat-seat",
+          "name": "Mewat",
+          "lonLat": [
+            77.21,
+            28.14
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "panipat",
+      "name": "Panipat",
+      "terrain": "plains",
+      "capital": "panipat",
+      "towns": [
+        {
+          "id": "panipat",
+          "name": "Panipat",
+          "lonLat": [
+            76.97,
+            29.39
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Plain of the Yamuna"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rohtak",
+      "name": "Rohtak",
+      "terrain": "plains",
+      "capital": "rohtak",
+      "towns": [
+        {
+          "id": "rohtak",
+          "name": "Rohtak",
+          "lonLat": [
+            76.61,
+            28.89
+          ],
+          "pop": 193600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Rohitaka, old market town"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

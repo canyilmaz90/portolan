@@ -1,0 +1,171 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "la-mancha",
+  "name": "La Mancha",
+  "holder": "castile",
+  "capital": "ciudad-real",
+  "counties": [
+    {
+      "id": "alcazar",
+      "name": "Alcázar de San Juan",
+      "terrain": "plains",
+      "capital": "alcazar",
+      "towns": [
+        {
+          "id": "alcazar",
+          "name": "Alcázar de San Juan",
+          "lonLat": [
+            -3.21,
+            39.39
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "La Mancha"
+        },
+        {
+          "id": "manzanares-cr",
+          "name": "Manzanares",
+          "lonLat": [
+            -3.37,
+            38.99
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Manchegan plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "almaden",
+      "name": "Almadén",
+      "terrain": "plains",
+      "capital": "almaden",
+      "towns": [
+        {
+          "id": "almaden",
+          "name": "Almadén",
+          "lonLat": [
+            -4.84,
+            38.78
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Mining hills of the south"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ciudad-real",
+      "name": "Ciudad Real",
+      "terrain": "plains",
+      "capital": "ciudad-real",
+      "towns": [
+        {
+          "id": "calatrava",
+          "name": "Calatrava la Vieja",
+          "lonLat": [
+            -3.83,
+            38.93
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Qalat Rabah on the Guadiana"
+        },
+        {
+          "id": "ciudad-real",
+          "name": "Ciudad Real",
+          "lonLat": [
+            -3.93,
+            38.99
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Land of Calatrava, before Villa Real's 1255 founding"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "montiel",
+      "name": "Montiel",
+      "terrain": "plains",
+      "capital": "valdepenas",
+      "towns": [
+        {
+          "id": "valdepenas",
+          "name": "Valdepeñas",
+          "lonLat": [
+            -3.38,
+            38.76
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Wine plain"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

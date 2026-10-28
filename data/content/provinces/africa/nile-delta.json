@@ -1,0 +1,366 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "nile-delta",
+  "name": "Nile Delta",
+  "holder": "mamluks",
+  "capital": "tanta",
+  "counties": [
+    {
+      "id": "alexandria",
+      "name": "Alexandria",
+      "terrain": "plains",
+      "capital": "alexandria-egypt",
+      "towns": [
+        {
+          "id": "alexandria-egypt",
+          "name": "Alexandria",
+          "lonLat": [
+            29.92,
+            31.2
+          ],
+          "pop": 100100,
+          "slots": 8,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Al-Iskandariyya, once the world's learned port, still with its Pharos"
+        },
+        {
+          "id": "abu-qir",
+          "name": "Abu Qir",
+          "lonLat": [
+            30.06,
+            31.32
+          ],
+          "pop": 18100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "burg-el-arab",
+          "name": "Burg el Arab",
+          "lonLat": [
+            29.605,
+            30.85
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "P"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pharos",
+          "name": "Pharos of Alexandria",
+          "kind": "built",
+          "lonLat": [
+            29.885,
+            31.209
+          ],
+          "note": "Lighthouse, one of the Seven Wonders, partly toppled by quakes"
+        },
+        {
+          "id": "pompeys-pillar",
+          "name": "Pompey's Pillar",
+          "kind": "built",
+          "lonLat": [
+            29.896,
+            31.182
+          ],
+          "note": "Roman column on the hill of the Serapeum"
+        }
+      ]
+    },
+    {
+      "id": "beheira",
+      "name": "Beheira",
+      "terrain": "plains",
+      "capital": "damanhur",
+      "towns": [
+        {
+          "id": "damanhur",
+          "name": "Damanhur",
+          "lonLat": [
+            30.47,
+            31.04
+          ],
+          "pop": 72700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Town of the Beheira plains"
+        },
+        {
+          "id": "wadi-natrun",
+          "name": "Wadi Natrun",
+          "lonLat": [
+            30.34,
+            30.4
+          ],
+          "pop": 21700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Coptic monasteries amid natron lakes"
+        },
+        {
+          "id": "rashid",
+          "name": "Rashid",
+          "lonLat": [
+            30.42,
+            31.4
+          ],
+          "pop": 18100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Rosetta, at the Nile mouth"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "daqahliyah",
+      "name": "Daqahliyah",
+      "terrain": "marsh",
+      "capital": "damietta",
+      "towns": [
+        {
+          "id": "damietta",
+          "name": "Damietta",
+          "lonLat": [
+            31.81,
+            31.42
+          ],
+          "pop": 54700,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Dumyat, linen port, rich target of the Crusaders"
+        },
+        {
+          "id": "mansoura-egypt",
+          "name": "Mansoura",
+          "lonLat": [
+            31.38,
+            31.04
+          ],
+          "pop": 45400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Delta Daqahliyya's farmland"
+        },
+        {
+          "id": "tinnis",
+          "name": "Tinnis",
+          "lonLat": [
+            32.215,
+            31.28
+          ],
+          "pop": 36100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Island city of Lake Manzala famous for its fine linens"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gharbiyah",
+      "name": "Gharbiyah",
+      "terrain": "marsh",
+      "capital": "tanta",
+      "towns": [
+        {
+          "id": "tanta",
+          "name": "Tanta",
+          "lonLat": [
+            31,
+            30.79
+          ],
+          "pop": 63400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Central Delta market town"
+        },
+        {
+          "id": "mahalla",
+          "name": "Mahalla",
+          "lonLat": [
+            31.17,
+            30.97
+          ],
+          "pop": 63400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Mahalla al-Kubra, town of linen weavers"
+        },
+        {
+          "id": "kafr-el-sheikh",
+          "name": "Kafr el-Sheikh",
+          "lonLat": [
+            30.94,
+            31.11
+          ],
+          "pop": 54700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Rice paddies of the north Delta"
+        },
+        {
+          "id": "shibin-el-kom",
+          "name": "Shibin el Kom",
+          "lonLat": [
+            31.01,
+            30.55
+          ],
+          "pop": 54700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "menouf",
+          "name": "Menouf",
+          "lonLat": [
+            30.93,
+            30.47
+          ],
+          "pop": 45400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

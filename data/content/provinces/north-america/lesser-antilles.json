@@ -1,0 +1,463 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lesser-antilles",
+  "name": "Lesser Antilles",
+  "holder": null,
+  "capital": "port-of-spain",
+  "counties": [
+    {
+      "id": "leeward-islands",
+      "name": "Leeward Islands",
+      "terrain": "hills",
+      "capital": "basse-terre-guadeloupe",
+      "towns": [
+        {
+          "id": "basse-terre-guadeloupe",
+          "name": "Basse-Terre",
+          "lonLat": [
+            -61.72,
+            16.005
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Karukera, Island-Carib land"
+        },
+        {
+          "id": "pointe-a-pitre",
+          "name": "Pointe-à-Pitre",
+          "lonLat": [
+            -61.53,
+            16.24
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Grande-Terre's harbor"
+        },
+        {
+          "id": "saint-johns-antigua",
+          "name": "St. John's",
+          "lonLat": [
+            -61.85,
+            17.12
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Wadadli, Antigua"
+        },
+        {
+          "id": "basseterre-saint-kitts",
+          "name": "Basseterre",
+          "lonLat": [
+            -62.73,
+            17.3
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Liamuiga, St Kitts"
+        },
+        {
+          "id": "saint-francois-guadeloupe",
+          "name": "Saint-François",
+          "lonLat": [
+            -61.275,
+            16.25
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Grande-Terre's eastern coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "la-soufriere-guadeloupe",
+          "name": "La Soufrière",
+          "kind": "natural",
+          "lonLat": [
+            -61.66,
+            16.04
+          ],
+          "note": "Active volcano above Basse-Terre"
+        }
+      ]
+    },
+    {
+      "id": "trinidad-and-tobago",
+      "name": "Trinidad and Tobago",
+      "terrain": "jungle",
+      "capital": "port-of-spain",
+      "towns": [
+        {
+          "id": "port-of-spain",
+          "name": "Port of Spain",
+          "lonLat": [
+            -61.52,
+            10.66
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Iere, Arawakan Trinidad's coast"
+        },
+        {
+          "id": "san-fernando-trinidad",
+          "name": "San Fernando",
+          "lonLat": [
+            -61.465,
+            10.275
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Gulf of Paria"
+        },
+        {
+          "id": "arima",
+          "name": "Arima",
+          "lonLat": [
+            -61.28,
+            10.64
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Northern range valleys"
+        },
+        {
+          "id": "sangre-grande",
+          "name": "Sangre Grande",
+          "lonLat": [
+            -61.13,
+            10.58
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Eastern rainforest"
+        },
+        {
+          "id": "point-fortin",
+          "name": "Point Fortin",
+          "lonLat": [
+            -61.675,
+            10.18
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Gulf of Paria asphalt coast"
+        },
+        {
+          "id": "scarborough-tobago",
+          "name": "Scarborough",
+          "lonLat": [
+            -60.73,
+            11.185
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Tobago, Island-Carib fishing"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pitch-lake",
+          "name": "Pitch Lake",
+          "kind": "natural",
+          "lonLat": [
+            -61.63,
+            10.23
+          ],
+          "note": "Natural lake of asphalt used by islanders"
+        }
+      ]
+    },
+    {
+      "id": "windward-islands",
+      "name": "Windward Islands",
+      "terrain": "hills",
+      "capital": "fort-de-france",
+      "towns": [
+        {
+          "id": "roseau-dominica",
+          "name": "Roseau",
+          "lonLat": [
+            -61.39,
+            15.3
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Waitukubuli, Kalinago island"
+        },
+        {
+          "id": "fort-de-france",
+          "name": "Fort-de-France",
+          "lonLat": [
+            -61.07,
+            14.61
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Madinina, Kalinago island"
+        },
+        {
+          "id": "bridgetown-barbados",
+          "name": "Bridgetown",
+          "lonLat": [
+            -59.62,
+            13.1
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Ichirouganaim, Arawak-Carib Barbados"
+        },
+        {
+          "id": "marigot-dominica",
+          "name": "Marigot",
+          "lonLat": [
+            -61.295,
+            15.545
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Kalinago Territory coast"
+        },
+        {
+          "id": "castries",
+          "name": "Castries",
+          "lonLat": [
+            -60.99,
+            14.01
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Hewanorra, Saint Lucia"
+        },
+        {
+          "id": "kingstown-saint-vincent",
+          "name": "Kingstown",
+          "lonLat": [
+            -61.23,
+            13.16
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Hairouna, St Vincent"
+        },
+        {
+          "id": "st-georges-grenada",
+          "name": "St. George's",
+          "lonLat": [
+            -61.745,
+            12.05
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Camerhogne, Grenada"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-pelee",
+          "name": "Mount Pelée",
+          "kind": "natural",
+          "lonLat": [
+            -61.17,
+            14.81
+          ],
+          "note": "Martinique's volcano"
+        }
+      ]
+    }
+  ]
+}

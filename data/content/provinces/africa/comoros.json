@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "comoros",
+  "name": "Comoros",
+  "holder": null,
+  "capital": "moroni",
+  "counties": [
+    {
+      "id": "anjouan",
+      "name": "Anjouan, Mohéli and Mayotte",
+      "terrain": "hills",
+      "capital": "mutsamudu",
+      "towns": [
+        {
+          "id": "mutsamudu",
+          "name": "Mutsamudu",
+          "lonLat": [
+            44.4,
+            -12.17
+          ],
+          "pop": 10600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Ndzuwani's walled coast town"
+        },
+        {
+          "id": "domoni",
+          "name": "Domoni",
+          "lonLat": [
+            44.525,
+            -12.26
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "East coast Swahili town"
+        },
+        {
+          "id": "sima",
+          "name": "Sima",
+          "lonLat": [
+            44.285,
+            -12.18
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Terraced hill farms"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ngazidja",
+      "name": "Ngazidja",
+      "terrain": "mountains",
+      "capital": "moroni",
+      "towns": [
+        {
+          "id": "moroni",
+          "name": "Moroni",
+          "lonLat": [
+            43.26,
+            -11.7
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Early Shirazi harbor town"
+        },
+        {
+          "id": "iconi",
+          "name": "Iconi",
+          "lonLat": [
+            43.23,
+            -11.75
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Old shore town"
+        },
+        {
+          "id": "mitsamiouli",
+          "name": "Mitsamiouli",
+          "lonLat": [
+            43.29,
+            -11.38
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "North coast fishing"
+        },
+        {
+          "id": "foumbouni",
+          "name": "Foumbouni",
+          "lonLat": [
+            43.48,
+            -11.92
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "South-east coast village"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "karthala",
+          "name": "Mount Karthala",
+          "kind": "natural",
+          "lonLat": [
+            43.35,
+            -11.77
+          ],
+          "note": "Active volcano with a vast caldera"
+        }
+      ]
+    }
+  ]
+}

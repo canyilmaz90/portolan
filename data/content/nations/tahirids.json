@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tahirids",
+  "name": "Tahirid Sultanate",
+  "color": "#d9822b",
+  "capital": "zabid",
+  "playable": false,
+  "flag": {
+    "field": "#d9822b",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#7a3b0a"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#fff3d6"
+    }
+  }
+}

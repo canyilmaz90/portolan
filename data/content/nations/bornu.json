@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "bornu",
+  "name": "Bornu Empire",
+  "color": "#a04a6e",
+  "capital": "yobe",
+  "playable": true,
+  "flag": {
+    "field": "#a04a6e",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#ffffff"
+    }
+  }
+}

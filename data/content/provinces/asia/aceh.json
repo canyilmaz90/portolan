@@ -1,0 +1,156 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "aceh",
+  "name": "Aceh",
+  "holder": null,
+  "capital": "banda-aceh",
+  "counties": [
+    {
+      "id": "aceh-besar",
+      "name": "Aceh Besar",
+      "terrain": "mountains",
+      "capital": "banda-aceh",
+      "towns": [
+        {
+          "id": "banda-aceh",
+          "name": "Banda Aceh",
+          "lonLat": [
+            95.32,
+            5.55
+          ],
+          "pop": 25500,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Lamuri, the northern tip of Sumatra, first landfall for ships from India"
+        },
+        {
+          "id": "sigli",
+          "name": "Sigli",
+          "lonLat": [
+            95.96,
+            5.38
+          ],
+          "pop": 15300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Pidie coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gayo",
+      "name": "Gayo",
+      "terrain": "mountains",
+      "capital": "takengon",
+      "towns": [
+        {
+          "id": "takengon",
+          "name": "Takengon",
+          "lonLat": [
+            96.85,
+            4.63
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Gayo highland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "west-aceh",
+      "name": "West Aceh",
+      "terrain": "mountains",
+      "capital": "meulaboh",
+      "towns": [
+        {
+          "id": "meulaboh",
+          "name": "Meulaboh",
+          "lonLat": [
+            96.13,
+            4.14
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "West coast, pepper and gold"
+        },
+        {
+          "id": "singkil",
+          "name": "Singkil",
+          "lonLat": [
+            97.8,
+            2.28
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Barus coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-leuser",
+          "name": "Gunung Leuser",
+          "kind": "natural",
+          "lonLat": [
+            97.2,
+            3.7
+          ],
+          "note": "Rainforest massif"
+        }
+      ]
+    }
+  ]
+}

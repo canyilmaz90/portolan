@@ -1,0 +1,833 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "texas",
+  "name": "Texas",
+  "holder": null,
+  "capital": "dallas-texas",
+  "counties": [
+    {
+      "id": "east-texas",
+      "name": "East Texas",
+      "terrain": "forest",
+      "capital": "nacogdoches-texas",
+      "towns": [
+        {
+          "id": "nacogdoches-texas",
+          "name": "Nacogdoches",
+          "lonLat": [
+            -94.65,
+            31.6
+          ],
+          "pop": 18400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Hasinai Caddo farms at the Neches"
+        },
+        {
+          "id": "caddo-mounds",
+          "name": "Caddo Mounds",
+          "lonLat": [
+            -95.1,
+            31.6
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ceremonial centre of the Caddo, with temple mounds"
+        },
+        {
+          "id": "tyler-texas",
+          "name": "Tyler",
+          "lonLat": [
+            -95.3,
+            32.35
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Piney Woods villages"
+        },
+        {
+          "id": "longview-texas",
+          "name": "Longview",
+          "lonLat": [
+            -94.74,
+            32.5
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sabine floodplain farms"
+        },
+        {
+          "id": "texarkana-texas",
+          "name": "Texarkana",
+          "lonLat": [
+            -94.05,
+            33.43
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Great Bend of the Red River, Caddo"
+        },
+        {
+          "id": "lufkin-texas",
+          "name": "Lufkin",
+          "lonLat": [
+            -94.73,
+            31.34
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Neches pineries"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "caddo-mounds-state-historic-site",
+          "name": "Caddo Mounds State Historic Site",
+          "kind": "built",
+          "lonLat": [
+            -95.12,
+            31.6
+          ],
+          "note": "Three temple mounds"
+        }
+      ]
+    },
+    {
+      "id": "edwards-plateau",
+      "name": "Edwards Plateau",
+      "terrain": "hills",
+      "capital": "austin-texas",
+      "towns": [
+        {
+          "id": "san-antonio-texas",
+          "name": "San Antonio",
+          "lonLat": [
+            -98.49,
+            29.42
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Coahuiltecan springs of the San Antonio River"
+        },
+        {
+          "id": "austin-texas",
+          "name": "Austin",
+          "lonLat": [
+            -97.74,
+            30.27
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Springs and limestone along the Colorado"
+        },
+        {
+          "id": "san-marcos-texas",
+          "name": "San Marcos",
+          "lonLat": [
+            -97.94,
+            29.88
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Springs inhabited for twelve thousand years"
+        },
+        {
+          "id": "el-paso-texas",
+          "name": "El Paso",
+          "lonLat": [
+            -106.49,
+            31.76
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Pass of the North, Jornada Mogollon villages"
+        },
+        {
+          "id": "presidio-texas",
+          "name": "Presidio",
+          "lonLat": [
+            -104.37,
+            29.56
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "La Junta de los Ríos, farmers at the rivers' meeting"
+        },
+        {
+          "id": "kerrville-texas",
+          "name": "Kerrville",
+          "lonLat": [
+            -99.12,
+            30.05
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Guadalupe headwaters"
+        },
+        {
+          "id": "fredericksburg-texas",
+          "name": "Fredericksburg",
+          "lonLat": [
+            -98.87,
+            30.27
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Pedernales granite and flint"
+        },
+        {
+          "id": "san-angelo-texas",
+          "name": "San Angelo",
+          "lonLat": [
+            -100.44,
+            31.46
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Concho river bison grounds"
+        },
+        {
+          "id": "abilene-texas",
+          "name": "Abilene",
+          "lonLat": [
+            -99.665,
+            32.545
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Clear Fork plains hunters"
+        },
+        {
+          "id": "midland-texas",
+          "name": "Midland",
+          "lonLat": [
+            -102.08,
+            32
+          ],
+          "pop": 10200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Llano Estacado and the Permian Basin"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "big-bend",
+          "name": "Big Bend",
+          "kind": "natural",
+          "lonLat": [
+            -103.25,
+            29.25
+          ],
+          "note": "Rio Grande loop through the Chisos Mountains"
+        }
+      ]
+    },
+    {
+      "id": "north-texas",
+      "name": "North Texas",
+      "terrain": "plains",
+      "capital": "dallas-texas",
+      "towns": [
+        {
+          "id": "waco-texas",
+          "name": "Waco",
+          "lonLat": [
+            -97.15,
+            31.55
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hueco Indians at the Brazos"
+        },
+        {
+          "id": "sherman-texas",
+          "name": "Sherman",
+          "lonLat": [
+            -96.61,
+            33.64
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Red River Caddo farms"
+        },
+        {
+          "id": "dallas-texas",
+          "name": "Dallas",
+          "lonLat": [
+            -96.8,
+            32.78
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Trinity River prairies"
+        },
+        {
+          "id": "fort-worth-texas",
+          "name": "Fort Worth",
+          "lonLat": [
+            -97.33,
+            32.76
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "West Cross Timbers hunting grounds"
+        },
+        {
+          "id": "wichita-falls-texas",
+          "name": "Wichita Falls",
+          "lonLat": [
+            -98.49,
+            33.91
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Red River plains of the Wichita"
+        },
+        {
+          "id": "paris-texas",
+          "name": "Paris",
+          "lonLat": [
+            -95.56,
+            33.66
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Caddo farm towns by the Red"
+        },
+        {
+          "id": "denton-texas",
+          "name": "Denton",
+          "lonLat": [
+            -97.13,
+            33.21
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cross Timbers woods"
+        },
+        {
+          "id": "amarillo-texas",
+          "name": "Amarillo",
+          "lonLat": [
+            -101.83,
+            35.22
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ],
+          "note": "Plains bison-hunting grounds"
+        },
+        {
+          "id": "alibates",
+          "name": "Alibates",
+          "lonLat": [
+            -101.67,
+            35.58
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Flint quarries and Antelope Creek villages"
+        },
+        {
+          "id": "lubbock-texas",
+          "name": "Lubbock",
+          "lonLat": [
+            -101.86,
+            33.58
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Llano Estacado bison range"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "palo-duro-canyon",
+          "name": "Palo Duro Canyon",
+          "kind": "natural",
+          "lonLat": [
+            -101.66,
+            34.94
+          ],
+          "note": "Second largest canyon of the United States, a shelter for Plains peoples"
+        }
+      ]
+    },
+    {
+      "id": "texas-gulf-coast",
+      "name": "Gulf Coast",
+      "terrain": "marsh",
+      "capital": "houston-texas",
+      "towns": [
+        {
+          "id": "houston-texas",
+          "name": "Houston",
+          "lonLat": [
+            -95.37,
+            29.76
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Bayou lands of the Akokisa"
+        },
+        {
+          "id": "beaumont-texas",
+          "name": "Beaumont",
+          "lonLat": [
+            -94.1,
+            30.08
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Atakapa lands; oil under Spindletop"
+        },
+        {
+          "id": "galveston-texas",
+          "name": "Galveston",
+          "lonLat": [
+            -94.8,
+            29.3
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Karankawa shell middens"
+        },
+        {
+          "id": "victoria-texas",
+          "name": "Victoria",
+          "lonLat": [
+            -97,
+            28.8
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Guadalupe river plains"
+        },
+        {
+          "id": "brownsville-texas",
+          "name": "Brownsville",
+          "lonLat": [
+            -97.495,
+            25.9
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Coahuiltecan coastal bands on the Rio Grande"
+        },
+        {
+          "id": "mcallen-texas",
+          "name": "McAllen",
+          "lonLat": [
+            -98.23,
+            26.2
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Brush country of the Rio Grande delta"
+        },
+        {
+          "id": "laredo-texas",
+          "name": "Laredo",
+          "lonLat": [
+            -99.5,
+            27.51
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "River crossing, Coahuiltecan hunters"
+        },
+        {
+          "id": "port-lavaca-texas",
+          "name": "Port Lavaca",
+          "lonLat": [
+            -96.63,
+            28.61
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Matagorda Bay shell middens"
+        },
+        {
+          "id": "corpus-christi-texas",
+          "name": "Corpus Christi",
+          "lonLat": [
+            -97.4,
+            27.8
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 1
+            }
+          ],
+          "note": "Coastal bend tribes"
+        },
+        {
+          "id": "kingsville-texas",
+          "name": "Kingsville",
+          "lonLat": [
+            -97.88,
+            27.505
+          ],
+          "pop": 8000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 1
+            }
+          ],
+          "note": "South Texas sand plains"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

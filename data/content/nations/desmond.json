@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "desmond",
+  "name": "Earldom of Desmond",
+  "color": "#86b23f",
+  "capital": "limerick",
+  "overlord": "england",
+  "flag": {
+    "field": "#86b23f",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#b8312f"
+    }
+  },
+  "playable": false
+}

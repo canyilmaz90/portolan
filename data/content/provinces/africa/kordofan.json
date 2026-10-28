@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kordofan",
+  "name": "Kordofan",
+  "holder": null,
+  "capital": "kadugli",
+  "counties": [
+    {
+      "id": "el-obeid",
+      "name": "El Obeid",
+      "terrain": "plains",
+      "capital": "el-obeid",
+      "towns": [
+        {
+          "id": "el-obeid",
+          "name": "El Obeid",
+          "lonLat": [
+            30.22,
+            13.18
+          ],
+          "pop": 30900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Kordofan's market of gum and herds"
+        },
+        {
+          "id": "bara",
+          "name": "Bara",
+          "lonLat": [
+            30.38,
+            13.7
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "er-rahad",
+          "name": "Er Rahad",
+          "lonLat": [
+            30.6,
+            12.7
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "umm-ruwaba",
+          "name": "Umm Ruwaba",
+          "lonLat": [
+            31.21,
+            12.9
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "muglad",
+      "name": "Muglad",
+      "terrain": "plains",
+      "capital": "muglad",
+      "towns": [
+        {
+          "id": "muglad",
+          "name": "Muglad",
+          "lonLat": [
+            27.73,
+            11.02
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Misseriya cattle land"
+        },
+        {
+          "id": "babanusa",
+          "name": "Babanusa",
+          "lonLat": [
+            27.82,
+            11.33
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "abyei",
+          "name": "Abyei",
+          "lonLat": [
+            28.43,
+            9.6
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nuba-mountains",
+      "name": "Nuba Mountains",
+      "terrain": "hills",
+      "capital": "kadugli",
+      "towns": [
+        {
+          "id": "kadugli",
+          "name": "Kadugli",
+          "lonLat": [
+            29.7,
+            11
+          ],
+          "pop": 30900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Nuba hill farmers"
+        },
+        {
+          "id": "dilling",
+          "name": "Dilling",
+          "lonLat": [
+            29.65,
+            12.05
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "talodi",
+          "name": "Talodi",
+          "lonLat": [
+            30.38,
+            10.63
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "rashad",
+          "name": "Rashad",
+          "lonLat": [
+            31,
+            11.85
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sodari",
+      "name": "Sodari",
+      "terrain": "steppe",
+      "capital": "sodari",
+      "towns": [
+        {
+          "id": "sodari",
+          "name": "Sodari",
+          "lonLat": [
+            29,
+            14.4
+          ],
+          "pop": 10300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "um-badr",
+          "name": "Umm Badr",
+          "lonLat": [
+            27.95,
+            14.2
+          ],
+          "pop": 10300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

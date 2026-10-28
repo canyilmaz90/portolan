@@ -1,0 +1,368 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mittelmark",
+  "name": "Mittelmark",
+  "holder": "hre",
+  "capital": "brandenburg-an-der-havel",
+  "counties": [
+    {
+      "id": "berlin",
+      "name": "Berlin",
+      "terrain": "marsh",
+      "capital": "kopenick",
+      "towns": [
+        {
+          "id": "kopenick",
+          "name": "Köpenick",
+          "lonLat": [
+            13.58,
+            52.44
+          ],
+          "pop": 21800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Sprewane stronghold"
+        },
+        {
+          "id": "konigs-wusterhausen",
+          "name": "Königs Wusterhausen",
+          "lonLat": [
+            13.645,
+            52.345
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Dahme"
+        },
+        {
+          "id": "tegel",
+          "name": "Tegel",
+          "lonLat": [
+            13.29,
+            52.59
+          ],
+          "pop": 7100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lake village"
+        },
+        {
+          "id": "berlin",
+          "name": "Berlin",
+          "lonLat": [
+            13.4,
+            52.52
+          ],
+          "pop": 4500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Marshland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dahme",
+      "name": "Dahme",
+      "terrain": "forest",
+      "capital": "lubben",
+      "towns": [
+        {
+          "id": "lubben",
+          "name": "Lübben",
+          "lonLat": [
+            13.88,
+            51.94
+          ],
+          "pop": 11600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Spreewald"
+        },
+        {
+          "id": "luckau",
+          "name": "Luckau",
+          "lonLat": [
+            13.71,
+            51.85
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "havelland",
+      "name": "Havelland",
+      "terrain": "marsh",
+      "capital": "brandenburg-an-der-havel",
+      "towns": [
+        {
+          "id": "brandenburg-an-der-havel",
+          "name": "Brandenburg an der Havel",
+          "lonLat": [
+            12.56,
+            52.41
+          ],
+          "pop": 43600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Brennabor, Slavic Hevelli"
+        },
+        {
+          "id": "havelberg",
+          "name": "Havelberg",
+          "lonLat": [
+            12.21,
+            52.755
+          ],
+          "pop": 21800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bishopric"
+        },
+        {
+          "id": "spandau",
+          "name": "Spandau",
+          "lonLat": [
+            13.14,
+            52.54
+          ],
+          "pop": 17300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Hevelli fort"
+        },
+        {
+          "id": "rathenow",
+          "name": "Rathenow",
+          "lonLat": [
+            12.34,
+            52.6
+          ],
+          "pop": 11600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Havel"
+        },
+        {
+          "id": "nauen",
+          "name": "Nauen",
+          "lonLat": [
+            12.88,
+            52.6
+          ],
+          "pop": 8600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "oder-spree",
+      "name": "Oder-Spree",
+      "terrain": "marsh",
+      "capital": "frankfurt-oder",
+      "towns": [
+        {
+          "id": "frankfurt-oder",
+          "name": "Frankfurt (Oder)",
+          "lonLat": [
+            14.55,
+            52.35
+          ],
+          "pop": 11600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Oder crossing"
+        },
+        {
+          "id": "furstenwalde",
+          "name": "Fürstenwalde",
+          "lonLat": [
+            14.06,
+            52.36
+          ],
+          "pop": 8600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Spree"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "potsdam",
+      "name": "Potsdam",
+      "terrain": "marsh",
+      "capital": "potsdam",
+      "towns": [
+        {
+          "id": "potsdam",
+          "name": "Potsdam",
+          "lonLat": [
+            13.06,
+            52.4
+          ],
+          "pop": 17300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Poztupimi"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "teltow",
+      "name": "Teltow",
+      "terrain": "plains",
+      "capital": "teltow-seat",
+      "towns": [
+        {
+          "id": "teltow-seat",
+          "name": "Teltow",
+          "lonLat": [
+            13.21,
+            52.06
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

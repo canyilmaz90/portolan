@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "moldavia",
+  "name": "Principality of Moldavia",
+  "color": "#4c6da0",
+  "capital": "suceava",
+  "overlord": "ottomans",
+  "playable": false,
+  "flag": {
+    "field": "#b8312f",
+    "charge": {
+      "icon": "crown",
+      "color": "#d9a520"
+    }
+  }
+}

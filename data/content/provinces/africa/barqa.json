@@ -1,0 +1,441 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "barqa",
+  "name": "Barqa",
+  "holder": "mamluks",
+  "capital": "shahhat",
+  "counties": [
+    {
+      "id": "ajdabiya",
+      "name": "Ajdabiya",
+      "terrain": "desert",
+      "capital": "ajdabiya",
+      "towns": [
+        {
+          "id": "ajdabiya",
+          "name": "Ajdabiya",
+          "lonLat": [
+            20.23,
+            30.76
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Caravan station between Barqa and Tripolitania"
+        },
+        {
+          "id": "brega",
+          "name": "Brega",
+          "lonLat": [
+            19.585,
+            30.41
+          ],
+          "pop": 3600,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Oil lies under the Sirte Basin, of no use for centuries"
+        },
+        {
+          "id": "zuwaytina",
+          "name": "Zuwaytina",
+          "lonLat": [
+            20.12,
+            30.95
+          ],
+          "pop": 3600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "sultan",
+          "name": "Sultan",
+          "lonLat": [
+            19.93,
+            30.705
+          ],
+          "pop": 2600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "benghazi",
+      "name": "Benghazi",
+      "terrain": "plains",
+      "capital": "benghazi",
+      "towns": [
+        {
+          "id": "marj",
+          "name": "Marj",
+          "lonLat": [
+            20.83,
+            32.5
+          ],
+          "pop": 21100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Barca in the highlands, the ancient regional city"
+        },
+        {
+          "id": "benghazi",
+          "name": "Benghazi",
+          "lonLat": [
+            20.07,
+            32.12
+          ],
+          "pop": 13900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Barnik, a modest port town"
+        },
+        {
+          "id": "tocra",
+          "name": "Tocra",
+          "lonLat": [
+            20.58,
+            32.53
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Taucheira, walled Greek city"
+        },
+        {
+          "id": "ptolemais-cyrenaica",
+          "name": "Ptolemais",
+          "lonLat": [
+            21.01,
+            32.71
+          ],
+          "pop": 7200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tolmeita's ruins by the sea"
+        },
+        {
+          "id": "ghemines",
+          "name": "Qaminis",
+          "lonLat": [
+            20.03,
+            31.77
+          ],
+          "pop": 5200,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Coastal salt flats"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jabal-al-akhdar",
+      "name": "Jabal al Akhdar",
+      "terrain": "hills",
+      "capital": "shahhat",
+      "towns": [
+        {
+          "id": "derna",
+          "name": "Derna",
+          "lonLat": [
+            22.635,
+            32.77
+          ],
+          "pop": 21100,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Darnis, an oasis town of orchards"
+        },
+        {
+          "id": "shahhat",
+          "name": "Shahhat",
+          "lonLat": [
+            21.86,
+            32.82
+          ],
+          "pop": 17500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Cyrene's village, among the Green Mountain's ruins"
+        },
+        {
+          "id": "bayda",
+          "name": "Bayda",
+          "lonLat": [
+            21.76,
+            32.76
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Green Mountain farms"
+        },
+        {
+          "id": "susa-libya",
+          "name": "Susa",
+          "lonLat": [
+            21.97,
+            32.9
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Apollonia, once Cyrene's harbour"
+        },
+        {
+          "id": "al-qubba",
+          "name": "Al Qubbah",
+          "lonLat": [
+            22.25,
+            32.76
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cypress forests"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cyrene-libya",
+          "name": "Ruins of Cyrene",
+          "kind": "built",
+          "lonLat": [
+            21.86,
+            32.82
+          ],
+          "note": "Great Greek city, once a rival of Carthage"
+        },
+        {
+          "id": "apollonia-cyrenaica",
+          "name": "Ruins of Apollonia",
+          "kind": "built",
+          "lonLat": [
+            21.97,
+            32.9
+          ],
+          "note": "Cyrene's sunken port"
+        }
+      ]
+    },
+    {
+      "id": "tobruk",
+      "name": "Tobruk",
+      "terrain": "desert",
+      "capital": "tobruk",
+      "towns": [
+        {
+          "id": "tobruk",
+          "name": "Tobruk",
+          "lonLat": [
+            23.97,
+            32.08
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Antipyrgos' harbour, a natural port"
+        },
+        {
+          "id": "gazala",
+          "name": "Ain el-Gazala",
+          "lonLat": [
+            23.45,
+            32.185
+          ],
+          "pop": 5200,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "bardia",
+          "name": "Bardia",
+          "lonLat": [
+            25.09,
+            31.76
+          ],
+          "pop": 3600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "el-adem",
+          "name": "El Adem",
+          "lonLat": [
+            23.58,
+            31.85
+          ],
+          "pop": 2600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lesotho",
+  "name": "Lesotho",
+  "holder": null,
+  "capital": "maseru",
+  "counties": [
+    {
+      "id": "lesotho",
+      "name": "Lesotho",
+      "terrain": "mountains",
+      "capital": "maseru",
+      "towns": [
+        {
+          "id": "maseru",
+          "name": "Maseru",
+          "lonLat": [
+            27.48,
+            -29.31
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Sotho foothills"
+        },
+        {
+          "id": "thaba-bosiu",
+          "name": "Thaba Bosiu",
+          "lonLat": [
+            27.7,
+            -29.35
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain strongholds in the future"
+        },
+        {
+          "id": "leribe",
+          "name": "Leribe",
+          "lonLat": [
+            28.05,
+            -28.87
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Northern grain lands"
+        },
+        {
+          "id": "mokhotlong",
+          "name": "Mokhotlong",
+          "lonLat": [
+            29.07,
+            -29.29
+          ],
+          "pop": 7400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "High cattle country"
+        },
+        {
+          "id": "qacha",
+          "name": "Qacha's Nek",
+          "lonLat": [
+            28.68,
+            -30.115
+          ],
+          "pop": 7400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Southern San rock art"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sehlabathebe",
+          "name": "Maloti Rock Art",
+          "kind": "natural",
+          "lonLat": [
+            28.95,
+            -29.85
+          ],
+          "note": "San paintings on high cliffs"
+        }
+      ]
+    }
+  ]
+}

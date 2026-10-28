@@ -1,0 +1,170 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "western-pomerania",
+  "name": "Western Pomerania",
+  "holder": "hre",
+  "capital": "usedom",
+  "counties": [
+    {
+      "id": "greifswald",
+      "name": "Greifswald",
+      "terrain": "plains",
+      "capital": "usedom",
+      "towns": [
+        {
+          "id": "usedom",
+          "name": "Usedom",
+          "lonLat": [
+            14.045,
+            53.95
+          ],
+          "pop": 31200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "amber",
+              "richness": 2
+            }
+          ],
+          "note": "Island, Pomeranian trade"
+        },
+        {
+          "id": "greifswald",
+          "name": "Greifswald",
+          "lonLat": [
+            13.38,
+            54.09
+          ],
+          "pop": 27000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ryck mouth"
+        },
+        {
+          "id": "wolgast",
+          "name": "Wolgast",
+          "lonLat": [
+            13.77,
+            54.05
+          ],
+          "pop": 27000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Peene's mouth"
+        },
+        {
+          "id": "anklam",
+          "name": "Anklam",
+          "lonLat": [
+            13.69,
+            53.86
+          ],
+          "pop": 27000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Peene"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "stralsund",
+      "name": "Stralsund",
+      "terrain": "plains",
+      "capital": "stralsund",
+      "towns": [
+        {
+          "id": "arkona",
+          "name": "Arkona",
+          "lonLat": [
+            13.43,
+            54.68
+          ],
+          "pop": 35700,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "amber",
+              "richness": 2
+            }
+          ],
+          "note": "Svantevit's temple fortress of the Rani"
+        },
+        {
+          "id": "stralsund",
+          "name": "Stralsund",
+          "lonLat": [
+            13.08,
+            54.31
+          ],
+          "pop": 27000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Strelasund and Rügen's door"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "arkona-temple",
+          "name": "Arkona temple",
+          "kind": "built",
+          "lonLat": [
+            13.435,
+            54.68
+          ],
+          "note": "Rani temple of the god Svantevit"
+        }
+      ]
+    }
+  ]
+}

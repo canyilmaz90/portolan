@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "date",
+  "name": "Date",
+  "color": "#a54c27",
+  "capital": "okitama",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#a54c27",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "fuji",
+      "color": "#1c1c28"
+    }
+  }
+}

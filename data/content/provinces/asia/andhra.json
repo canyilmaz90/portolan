@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "andhra",
+  "name": "Andhra",
+  "holder": "vijayanagara",
+  "capital": "tirupati",
+  "counties": [
+    {
+      "id": "anantapur",
+      "name": "Anantapur",
+      "terrain": "plateau",
+      "capital": "anantapur",
+      "towns": [
+        {
+          "id": "anantapur",
+          "name": "Anantapur",
+          "lonLat": [
+            77.6,
+            14.68
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Dry Rayalaseema"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lepakshi",
+          "name": "Lepakshi",
+          "kind": "natural",
+          "lonLat": [
+            77.61,
+            13.81
+          ],
+          "note": "Granite hill of Veerabhadra temple (rock and shrine)"
+        }
+      ]
+    },
+    {
+      "id": "chittoor",
+      "name": "Chittoor",
+      "terrain": "plains",
+      "capital": "tirupati",
+      "towns": [
+        {
+          "id": "tirupati",
+          "name": "Tirupati",
+          "lonLat": [
+            79.42,
+            13.63
+          ],
+          "pop": 308000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Hill pilgrimage to Venkateswara"
+        },
+        {
+          "id": "chittoor",
+          "name": "Chittoor",
+          "lonLat": [
+            78.955,
+            13.255
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kadapa",
+      "name": "Kadapa",
+      "terrain": "plateau",
+      "capital": "kadapa",
+      "towns": [
+        {
+          "id": "kadapa",
+          "name": "Kadapa",
+          "lonLat": [
+            78.82,
+            14.47
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Gateway to Tirumala"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kurnool",
+      "name": "Kurnool",
+      "terrain": "plateau",
+      "capital": "kurnool",
+      "towns": [
+        {
+          "id": "kurnool",
+          "name": "Kurnool",
+          "lonLat": [
+            78.04,
+            15.83
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Kandenavolu on the Tungabhadra"
+        },
+        {
+          "id": "srisailam",
+          "name": "Srisailam",
+          "lonLat": [
+            78.845,
+            16.05
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Mallikarjuna shrine on the Krishna"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nellore",
+      "name": "Nellore",
+      "terrain": "plains",
+      "capital": "nellore",
+      "towns": [
+        {
+          "id": "nellore",
+          "name": "Nellore",
+          "lonLat": [
+            79.99,
+            14.44
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Vikrama Simhapuri, Telugu Choda country"
+        },
+        {
+          "id": "krishnapatnam",
+          "name": "Krishnapatnam",
+          "lonLat": [
+            80.12,
+            14.24
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sullurpeta",
+          "name": "Sullurpeta",
+          "lonLat": [
+            80.01,
+            13.7
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Pulicat lagoon"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "prakasam",
+      "name": "Prakasam",
+      "terrain": "plains",
+      "capital": "ongole",
+      "towns": [
+        {
+          "id": "ongole",
+          "name": "Ongole",
+          "lonLat": [
+            80.025,
+            15.415
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "chirala",
+          "name": "Chirala",
+          "lonLat": [
+            80.35,
+            15.82
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Weavers' coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

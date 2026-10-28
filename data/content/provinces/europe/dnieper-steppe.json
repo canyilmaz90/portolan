@@ -1,0 +1,372 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "dnieper-steppe",
+  "name": "Dnieper Steppe",
+  "holder": "crimea",
+  "capital": "poltava",
+  "counties": [
+    {
+      "id": "dnipro",
+      "name": "Dnipro",
+      "terrain": "steppe",
+      "capital": "dnipro",
+      "towns": [
+        {
+          "id": "dnipro",
+          "name": "Dnipro",
+          "lonLat": [
+            35.05,
+            48.46
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dnieper crossing on the steppe frontier"
+        },
+        {
+          "id": "kamianske",
+          "name": "Kamianske",
+          "lonLat": [
+            34.61,
+            48.51
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "henichesk",
+      "name": "Henichesk",
+      "terrain": "steppe",
+      "capital": "henichesk",
+      "towns": [
+        {
+          "id": "henichesk",
+          "name": "Henichesk",
+          "lonLat": [
+            34.81,
+            46.17
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Azov coast salt"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kherson",
+      "name": "Kherson",
+      "terrain": "steppe",
+      "capital": "nova-kakhovka",
+      "towns": [
+        {
+          "id": "nova-kakhovka",
+          "name": "Nova Kakhovka",
+          "lonLat": [
+            33.37,
+            46.76
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "skadovsk",
+          "name": "Skadovsk",
+          "lonLat": [
+            32.91,
+            46.12
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "melitopol",
+      "name": "Melitopol",
+      "terrain": "steppe",
+      "capital": "melitopol",
+      "towns": [
+        {
+          "id": "melitopol",
+          "name": "Melitopol",
+          "lonLat": [
+            35.37,
+            46.84
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "berdiansk",
+          "name": "Berdiansk",
+          "lonLat": [
+            36.79,
+            46.75
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Azov coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "okhtyrka",
+      "name": "Okhtyrka",
+      "terrain": "plains",
+      "capital": "okhtyrka-seat",
+      "towns": [
+        {
+          "id": "okhtyrka-seat",
+          "name": "Okhtyrka",
+          "lonLat": [
+            34.75,
+            50.43
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pavlohrad",
+      "name": "Pavlohrad",
+      "terrain": "steppe",
+      "capital": "pavlohrad",
+      "towns": [
+        {
+          "id": "pavlohrad",
+          "name": "Pavlohrad",
+          "lonLat": [
+            35.87,
+            48.52
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "poltava",
+      "name": "Poltava",
+      "terrain": "plains",
+      "capital": "poltava",
+      "towns": [
+        {
+          "id": "hadiach",
+          "name": "Hadiach",
+          "lonLat": [
+            34,
+            50.37
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "poltava",
+          "name": "Poltava",
+          "lonLat": [
+            34.55,
+            49.59
+          ],
+          "pop": 18200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ltava on the Vorskla"
+        },
+        {
+          "id": "kremenchuk",
+          "name": "Kremenchuk",
+          "lonLat": [
+            33.42,
+            49.07
+          ],
+          "pop": 14600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zaporizhzhia",
+      "name": "Zaporizhzhia",
+      "terrain": "steppe",
+      "capital": "zaporizhzhia",
+      "towns": [
+        {
+          "id": "zaporizhzhia",
+          "name": "Zaporizhzhia",
+          "lonLat": [
+            35.14,
+            47.84
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dnieper rapids and Khortytsia island"
+        },
+        {
+          "id": "orikhiv",
+          "name": "Orikhiv",
+          "lonLat": [
+            35.78,
+            47.57
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "khortytsia",
+          "name": "Khortytsia",
+          "kind": "natural",
+          "lonLat": [
+            35.08,
+            47.82
+          ],
+          "note": "Dnieper island at the rapids"
+        }
+      ]
+    }
+  ]
+}

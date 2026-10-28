@@ -1,0 +1,259 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tibesti",
+  "name": "Tibesti and Borkou",
+  "holder": null,
+  "capital": "fada",
+  "counties": [
+    {
+      "id": "borkou",
+      "name": "Borkou",
+      "terrain": "desert",
+      "capital": "faya-largeau",
+      "towns": [
+        {
+          "id": "faya-largeau",
+          "name": "Faya-Largeau",
+          "lonLat": [
+            19.11,
+            17.93
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Palm oasis on the Bodélé road"
+        },
+        {
+          "id": "kalait",
+          "name": "Kalait",
+          "lonLat": [
+            19.4,
+            18.1
+          ],
+          "pop": 3100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "emi-koussi",
+          "name": "Emi Koussi",
+          "kind": "natural",
+          "lonLat": [
+            18.55,
+            19.8
+          ],
+          "note": "The Sahara's highest volcano"
+        }
+      ]
+    },
+    {
+      "id": "ennedi",
+      "name": "Ennedi",
+      "terrain": "desert",
+      "capital": "fada",
+      "towns": [
+        {
+          "id": "ounianga-kebir",
+          "name": "Ounianga Kebir",
+          "lonLat": [
+            20.48,
+            19.07
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Lakes in the dunes"
+        },
+        {
+          "id": "fada",
+          "name": "Fada",
+          "lonLat": [
+            21.56,
+            17.2
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Gateway to the Ennedi plateau"
+        },
+        {
+          "id": "archei",
+          "name": "Archei",
+          "lonLat": [
+            21.1,
+            17.8
+          ],
+          "pop": 3100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "ounianga-serir",
+          "name": "Ounianga Serir",
+          "lonLat": [
+            20.8,
+            19
+          ],
+          "pop": 3100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ounianga-lakes",
+          "name": "Lakes of Ounianga",
+          "kind": "natural",
+          "lonLat": [
+            20.5,
+            19.05
+          ],
+          "note": "Fresh and salt lakes in the Sahara"
+        },
+        {
+          "id": "ennedi-plateau",
+          "name": "Ennedi Plateau",
+          "kind": "natural",
+          "lonLat": [
+            22.1,
+            17
+          ],
+          "note": "Sandstone arches and rock paintings"
+        }
+      ]
+    },
+    {
+      "id": "tibesti",
+      "name": "Tibesti",
+      "terrain": "mountains",
+      "capital": "bardai",
+      "towns": [
+        {
+          "id": "bardai",
+          "name": "Bardaï",
+          "lonLat": [
+            17,
+            21.35
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tebu mountain oasis"
+        },
+        {
+          "id": "zouar",
+          "name": "Zouar",
+          "lonLat": [
+            16.55,
+            20.45
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "aozou",
+          "name": "Aozou",
+          "lonLat": [
+            17.4,
+            21.8
+          ],
+          "pop": 3100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "uranium",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "trou-au-natron",
+          "name": "Trou au Natron",
+          "kind": "natural",
+          "lonLat": [
+            16.58,
+            20.97
+          ],
+          "note": "A crater of white natron salt"
+        }
+      ]
+    }
+  ]
+}

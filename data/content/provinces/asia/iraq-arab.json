@@ -1,0 +1,600 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "iraq-arab",
+  "name": "Iraq-i Arab",
+  "holder": "aq-qoyunlu",
+  "capital": "baghdad",
+  "counties": [
+    {
+      "id": "baghdad",
+      "name": "Baghdad",
+      "terrain": "plains",
+      "capital": "baghdad",
+      "towns": [
+        {
+          "id": "baghdad",
+          "name": "Baghdad",
+          "lonLat": [
+            44.37,
+            33.33
+          ],
+          "pop": 441700,
+          "slots": 11,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 1
+            }
+          ],
+          "note": "Madinat al-Salam, the Abbasid capital and the world's greatest city"
+        },
+        {
+          "id": "kadhimiya",
+          "name": "Kadhimiya",
+          "lonLat": [
+            44.34,
+            33.38
+          ],
+          "pop": 44200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Shrine town north of the round city"
+        },
+        {
+          "id": "taji",
+          "name": "Taji",
+          "lonLat": [
+            44.35,
+            33.43
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "abu-ghraib",
+          "name": "Abu Ghraib",
+          "lonLat": [
+            44.225,
+            33.29
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "round-city",
+          "name": "Round City of al-Mansur",
+          "kind": "built",
+          "lonLat": [
+            44.33,
+            33.31
+          ],
+          "note": "The caliph's circular city of 762, now swallowed by Baghdad's growth"
+        }
+      ]
+    },
+    {
+      "id": "diwaniyah",
+      "name": "Diwaniyah",
+      "terrain": "plains",
+      "capital": "diwaniyah",
+      "towns": [
+        {
+          "id": "diwaniyah",
+          "name": "Diwaniyah",
+          "lonLat": [
+            44.93,
+            31.99
+          ],
+          "pop": 27600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Euphrates rice towns"
+        },
+        {
+          "id": "afak",
+          "name": "Afak",
+          "lonLat": [
+            45.2,
+            32.06
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Niffer, the ruins of Nippur"
+        },
+        {
+          "id": "shamiya",
+          "name": "Shamiya",
+          "lonLat": [
+            44.65,
+            31.85
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "hamza",
+          "name": "Hamza",
+          "lonLat": [
+            44.95,
+            31.55
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Marshy reaches of the Euphrates"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nippur",
+          "name": "Nippur",
+          "kind": "built",
+          "lonLat": [
+            45.23,
+            32.13
+          ],
+          "note": "Sumer's holy city of Enlil, long in ruins"
+        }
+      ]
+    },
+    {
+      "id": "hillah",
+      "name": "Hillah",
+      "terrain": "plains",
+      "capital": "mahmudiyah",
+      "towns": [
+        {
+          "id": "mahmudiyah",
+          "name": "Mahmudiyah",
+          "lonLat": [
+            44.37,
+            33.06
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Date and orchard gardens along the canals"
+        },
+        {
+          "id": "ctesiphon",
+          "name": "Ctesiphon",
+          "lonLat": [
+            44.54,
+            33.085
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Salman Pak, the empty Sasanian capital"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "taq-kisra",
+          "name": "Taq Kisra",
+          "kind": "built",
+          "lonLat": [
+            44.54,
+            33.085
+          ],
+          "note": "The great Sasanian arch at Ctesiphon"
+        }
+      ]
+    },
+    {
+      "id": "karbala",
+      "name": "Karbala",
+      "terrain": "plains",
+      "capital": "karbala",
+      "towns": [
+        {
+          "id": "karbala",
+          "name": "Karbala",
+          "lonLat": [
+            44.03,
+            32.61
+          ],
+          "pop": 33100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Shrine of al-Husayn, a pilgrimage city"
+        },
+        {
+          "id": "hindiya",
+          "name": "Hindiya",
+          "lonLat": [
+            44.23,
+            32.54
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Euphrates barrage lands"
+        },
+        {
+          "id": "ain-al-tamr",
+          "name": "Ain al-Tamr",
+          "lonLat": [
+            43.48,
+            32.5
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Spring oasis on the desert edge"
+        },
+        {
+          "id": "razaza",
+          "name": "Razaza",
+          "lonLat": [
+            43.65,
+            32.65
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lake margin on the desert edge"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "imam-husayn-shrine",
+          "name": "Imam Husayn Shrine",
+          "kind": "built",
+          "lonLat": [
+            44.03,
+            32.61
+          ],
+          "note": "Burial place of the martyred grandson of the Prophet"
+        },
+        {
+          "id": "ukhaidir",
+          "name": "Ukhaidir Fortress",
+          "kind": "built",
+          "lonLat": [
+            43.6,
+            32.47
+          ],
+          "note": "Walled Abbasid palace-fortress in the desert"
+        }
+      ]
+    },
+    {
+      "id": "najaf",
+      "name": "Najaf",
+      "terrain": "plains",
+      "capital": "najaf",
+      "towns": [
+        {
+          "id": "najaf",
+          "name": "Najaf",
+          "lonLat": [
+            44.34,
+            32
+          ],
+          "pop": 44200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Shrine of Ali, burial city"
+        },
+        {
+          "id": "kufa",
+          "name": "Kufa",
+          "lonLat": [
+            44.4,
+            32.03
+          ],
+          "pop": 44200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Early Islamic garrison city and centre of Arabic scholarship"
+        },
+        {
+          "id": "manathira",
+          "name": "Manathira",
+          "lonLat": [
+            44.54,
+            32.025
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "abu-sukhayr",
+          "name": "Abu Sukhayr",
+          "lonLat": [
+            44.5,
+            31.9
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Marsh rice lands"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ali-shrine",
+          "name": "Imam Ali Shrine",
+          "kind": "built",
+          "lonLat": [
+            44.31,
+            32
+          ],
+          "note": "The tomb of the fourth caliph"
+        }
+      ]
+    },
+    {
+      "id": "ramadi",
+      "name": "Ramadi",
+      "terrain": "desert",
+      "capital": "ramadi",
+      "towns": [
+        {
+          "id": "ramadi",
+          "name": "Ramadi",
+          "lonLat": [
+            43.3,
+            33.42
+          ],
+          "pop": 22100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Euphrates town below Fallujah"
+        },
+        {
+          "id": "fallujah",
+          "name": "Fallujah",
+          "lonLat": [
+            43.78,
+            33.35
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Anbar canal farmland"
+        },
+        {
+          "id": "hit",
+          "name": "Hit",
+          "lonLat": [
+            42.82,
+            33.64
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bitumen pits since Babylon"
+        },
+        {
+          "id": "haditha",
+          "name": "Haditha",
+          "lonLat": [
+            42.53,
+            34
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hit-bitumen",
+          "name": "Hit bitumen springs",
+          "kind": "natural",
+          "lonLat": [
+            42.82,
+            33.64
+          ],
+          "note": "Natural pitch used to caulk boats and build Babylon"
+        }
+      ]
+    }
+  ]
+}

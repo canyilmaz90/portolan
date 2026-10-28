@@ -1,0 +1,343 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "carniola",
+  "name": "Carniola",
+  "holder": "austria",
+  "capital": "kranj",
+  "counties": [
+    {
+      "id": "bela-krajina",
+      "name": "Bela Krajina",
+      "terrain": "hills",
+      "capital": "metlika",
+      "towns": [
+        {
+          "id": "metlika",
+          "name": "Metlika",
+          "lonLat": [
+            15.32,
+            45.64
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kocevje",
+      "name": "Kočevje",
+      "terrain": "hills",
+      "capital": "kocevje",
+      "towns": [
+        {
+          "id": "kocevje",
+          "name": "Kočevje",
+          "lonLat": [
+            14.86,
+            45.64
+          ],
+          "pop": 15000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kranj",
+      "name": "Kranj",
+      "terrain": "mountains",
+      "capital": "kranj",
+      "towns": [
+        {
+          "id": "kranj",
+          "name": "Kranj",
+          "lonLat": [
+            14.36,
+            46.24
+          ],
+          "pop": 28200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Carnium, an old Carniolan settlement"
+        },
+        {
+          "id": "bled",
+          "name": "Bled",
+          "lonLat": [
+            14.11,
+            46.37
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lake island and castle"
+        },
+        {
+          "id": "skofja-loka",
+          "name": "Škofja Loka",
+          "lonLat": [
+            14.31,
+            46.17
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "jesenice",
+          "name": "Jesenice",
+          "lonLat": [
+            14.06,
+            46.43
+          ],
+          "pop": 15000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-bled",
+          "name": "Lake Bled",
+          "kind": "natural",
+          "lonLat": [
+            14.09,
+            46.36
+          ],
+          "note": "Alpine lake with its island"
+        }
+      ]
+    },
+    {
+      "id": "ljubljana",
+      "name": "Ljubljana",
+      "terrain": "hills",
+      "capital": "ljubljana",
+      "towns": [
+        {
+          "id": "ljubljana",
+          "name": "Ljubljana",
+          "lonLat": [
+            14.51,
+            46.06
+          ],
+          "pop": 37600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Emona's ruins, marshland on the Ljubljanica"
+        },
+        {
+          "id": "kamnik",
+          "name": "Kamnik",
+          "lonLat": [
+            14.61,
+            46.22
+          ],
+          "pop": 28200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Stein, an early Carniolan seat"
+        },
+        {
+          "id": "ig",
+          "name": "Ig",
+          "lonLat": [
+            14.52,
+            45.96
+          ],
+          "pop": 15000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Pile-dweller marsh"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ljubljana-marsh",
+          "name": "Ljubljana Marsh",
+          "kind": "natural",
+          "lonLat": [
+            14.45,
+            45.99
+          ],
+          "note": "Marshland with Europe's oldest wooden wheel"
+        }
+      ]
+    },
+    {
+      "id": "notranjska",
+      "name": "Inner Carniola",
+      "terrain": "hills",
+      "capital": "vrhnika",
+      "towns": [
+        {
+          "id": "vrhnika",
+          "name": "Vrhnika",
+          "lonLat": [
+            14.3,
+            45.96
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Nauportus"
+        },
+        {
+          "id": "postojna",
+          "name": "Postojna",
+          "lonLat": [
+            14.21,
+            45.78
+          ],
+          "pop": 15000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "postojna-cave",
+          "name": "Postojna Cave",
+          "kind": "natural",
+          "lonLat": [
+            14.2,
+            45.78
+          ],
+          "note": "Great karst cave system"
+        }
+      ]
+    },
+    {
+      "id": "novo-mesto",
+      "name": "Novo Mesto",
+      "terrain": "hills",
+      "capital": "novo-mesto",
+      "towns": [
+        {
+          "id": "novo-mesto",
+          "name": "Novo Mesto",
+          "lonLat": [
+            15.17,
+            45.8
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Krka river bend"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

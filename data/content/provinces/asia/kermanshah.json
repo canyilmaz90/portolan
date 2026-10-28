@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kermanshah",
+  "name": "Kermanshah",
+  "holder": "aq-qoyunlu",
+  "capital": "kermanshah",
+  "counties": [
+    {
+      "id": "harsin",
+      "name": "Harsin",
+      "terrain": "mountains",
+      "capital": "kangavar",
+      "towns": [
+        {
+          "id": "kangavar",
+          "name": "Kangavar",
+          "lonLat": [
+            47.97,
+            34.5
+          ],
+          "pop": 39800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Konkobar, with an ancient colonnaded terrace"
+        },
+        {
+          "id": "harsin",
+          "name": "Harsin",
+          "lonLat": [
+            47.58,
+            34.27
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sonqor",
+          "name": "Sonqor",
+          "lonLat": [
+            47.6,
+            34.78
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "behistun",
+          "name": "Behistun",
+          "kind": "built",
+          "lonLat": [
+            47.44,
+            34.39
+          ],
+          "note": "Darius's trilingual inscription on a cliff"
+        }
+      ]
+    },
+    {
+      "id": "kermanshah",
+      "name": "Kermanshah",
+      "terrain": "mountains",
+      "capital": "kermanshah",
+      "towns": [
+        {
+          "id": "kermanshah",
+          "name": "Kermanshah",
+          "lonLat": [
+            47.06,
+            34.31
+          ],
+          "pop": 110400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Qirmasin, the Hasanwayhid and Kakuyid seat"
+        },
+        {
+          "id": "islamabad-e-gharb",
+          "name": "Islamabad-e Gharb",
+          "lonLat": [
+            46.47,
+            34.11
+          ],
+          "pop": 26500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "taq-e-bostan",
+          "name": "Taq-e Bostan",
+          "kind": "built",
+          "lonLat": [
+            47.13,
+            34.39
+          ],
+          "note": "Sasanian rock reliefs and grottoes"
+        }
+      ]
+    },
+    {
+      "id": "sarpol",
+      "name": "Sarpol-e Zahab",
+      "terrain": "mountains",
+      "capital": "sarpol-e-zahab",
+      "towns": [
+        {
+          "id": "sarpol-e-zahab",
+          "name": "Sarpol-e Zahab",
+          "lonLat": [
+            45.86,
+            34.46
+          ],
+          "pop": 26500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Holwan, a big town on the Khorasan road"
+        },
+        {
+          "id": "qasr-e-shirin",
+          "name": "Qasr-e Shirin",
+          "lonLat": [
+            45.58,
+            34.51
+          ],
+          "pop": 22100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sasanian palace town on the Baghdad road"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "welsh-marches",
+  "name": "Welsh Marches",
+  "holder": "england",
+  "capital": "hereford",
+  "counties": [
+    {
+      "id": "cheshire",
+      "name": "Cheshire",
+      "terrain": "plains",
+      "capital": "cheshire-seat",
+      "towns": [
+        {
+          "id": "cheshire-seat",
+          "name": "Cheshire",
+          "lonLat": [
+            -2.58,
+            53.17
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "glamorgan",
+      "name": "Glamorgan",
+      "terrain": "hills",
+      "capital": "cardiff",
+      "towns": [
+        {
+          "id": "llantwit-major",
+          "name": "Llantwit Major",
+          "lonLat": [
+            -3.48,
+            51.4
+          ],
+          "pop": 11100,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Llanilltud, Saint Illtud's great monastic school"
+        },
+        {
+          "id": "cardiff",
+          "name": "Cardiff",
+          "lonLat": [
+            -3.18,
+            51.48
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Caerdydd, a small place by the old Roman fort"
+        },
+        {
+          "id": "caerphilly",
+          "name": "Caerphilly",
+          "lonLat": [
+            -3.22,
+            51.58
+          ],
+          "pop": 6700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 4
+            }
+          ],
+          "note": "Uplands over the great coalfield"
+        },
+        {
+          "id": "llandaff",
+          "name": "Llandaff",
+          "lonLat": [
+            -3.22,
+            51.5
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cathedral seat of the bishops of Llandaff"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "llantwit-major-stones",
+          "name": "Llantwit Major stones",
+          "kind": "built",
+          "lonLat": [
+            -3.48,
+            51.4
+          ],
+          "note": "Early Christian carved crosses of Illtud's monastery"
+        }
+      ]
+    },
+    {
+      "id": "gwent",
+      "name": "Gwent",
+      "terrain": "hills",
+      "capital": "caerleon",
+      "towns": [
+        {
+          "id": "caerleon",
+          "name": "Caerleon",
+          "lonLat": [
+            -2.96,
+            51.61
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Roman legionary fortress of Isca by the Usk"
+        },
+        {
+          "id": "chepstow",
+          "name": "Chepstow",
+          "lonLat": [
+            -2.68,
+            51.64
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Estuary of the Wye"
+        },
+        {
+          "id": "abergavenny",
+          "name": "Abergavenny",
+          "lonLat": [
+            -3.02,
+            51.82
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Y Fenni on the Usk"
+        },
+        {
+          "id": "monmouth",
+          "name": "Monmouth",
+          "lonLat": [
+            -2.72,
+            51.81
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Wye and Monnow crossing"
+        },
+        {
+          "id": "newport-gwent",
+          "name": "Newport",
+          "lonLat": [
+            -3,
+            51.59
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Usk mouth, with a harbor on the Severn Sea"
+        },
+        {
+          "id": "usk",
+          "name": "Usk",
+          "lonLat": [
+            -2.9,
+            51.7
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Brynbuga on the river"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tintern",
+          "name": "Tintern",
+          "kind": "natural",
+          "lonLat": [
+            -2.68,
+            51.7
+          ],
+          "note": "Wye gorge below wooded cliffs"
+        }
+      ]
+    },
+    {
+      "id": "herefordshire",
+      "name": "Herefordshire",
+      "terrain": "hills",
+      "capital": "hereford",
+      "towns": [
+        {
+          "id": "hereford",
+          "name": "Hereford",
+          "lonLat": [
+            -2.72,
+            52.06
+          ],
+          "pop": 24700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Cathedral seat on the Wye"
+        },
+        {
+          "id": "worcester",
+          "name": "Worcester",
+          "lonLat": [
+            -2.36,
+            52.12
+          ],
+          "pop": 24700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Burh with Droitwich salt"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "powys",
+      "name": "Powys",
+      "terrain": "mountains",
+      "capital": "welshpool",
+      "towns": [
+        {
+          "id": "brecon",
+          "name": "Brecon",
+          "lonLat": [
+            -3.39,
+            51.95
+          ],
+          "pop": 6700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Aberhonddu, seat of Brycheiniog"
+        },
+        {
+          "id": "welshpool",
+          "name": "Welshpool",
+          "lonLat": [
+            -3.15,
+            52.66
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Trallwng in the upper Severn plain"
+        },
+        {
+          "id": "builth-wells",
+          "name": "Builth Wells",
+          "lonLat": [
+            -3.4,
+            52.15
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Buellt, a kingdom of the Wye"
+        },
+        {
+          "id": "newtown",
+          "name": "Newtown",
+          "lonLat": [
+            -3.31,
+            52.51
+          ],
+          "pop": 3700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Y Drenewydd on the Severn"
+        },
+        {
+          "id": "llanidloes",
+          "name": "Llanidloes",
+          "lonLat": [
+            -3.54,
+            52.45
+          ],
+          "pop": 3700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Severn head, forest and old lead"
+        },
+        {
+          "id": "machynlleth",
+          "name": "Machynlleth",
+          "lonLat": [
+            -3.85,
+            52.59
+          ],
+          "pop": 3700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Dyfi valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "brecon-beacons",
+          "name": "Brecon Beacons",
+          "kind": "natural",
+          "lonLat": [
+            -3.44,
+            51.88
+          ],
+          "note": "Highest uplands of south Wales"
+        }
+      ]
+    },
+    {
+      "id": "shropshire",
+      "name": "Shropshire",
+      "terrain": "hills",
+      "capital": "shrewsbury",
+      "towns": [
+        {
+          "id": "shrewsbury",
+          "name": "Shrewsbury",
+          "lonLat": [
+            -2.75,
+            52.71
+          ],
+          "pop": 21200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Scrobbesbyrig, burh in a Severn loop"
+        },
+        {
+          "id": "bridgnorth",
+          "name": "Bridgnorth",
+          "lonLat": [
+            -2.43,
+            52.53
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Severn crossing"
+        },
+        {
+          "id": "oswestry",
+          "name": "Oswestry",
+          "lonLat": [
+            -3.05,
+            52.86
+          ],
+          "pop": 7100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Border town of Oswald"
+        },
+        {
+          "id": "ludlow",
+          "name": "Ludlow",
+          "lonLat": [
+            -2.72,
+            52.37
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Teme valley"
+        },
+        {
+          "id": "church-stretton",
+          "name": "Church Stretton",
+          "lonLat": [
+            -2.81,
+            52.54
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Hill pastures"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "offas-dyke",
+          "name": "Offa's Dyke",
+          "kind": "built",
+          "lonLat": [
+            -3.05,
+            52.4
+          ],
+          "note": "Great earthwork along the Welsh border"
+        }
+      ]
+    },
+    {
+      "id": "swansea",
+      "name": "Swansea",
+      "terrain": "hills",
+      "capital": "swansea",
+      "towns": [
+        {
+          "id": "swansea",
+          "name": "Swansea",
+          "lonLat": [
+            -3.94,
+            51.62
+          ],
+          "pop": 7400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Abertawe on the Tawe, over coal for later ages"
+        },
+        {
+          "id": "neath",
+          "name": "Neath",
+          "lonLat": [
+            -3.8,
+            51.66
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Nedd valley, with the coal seams below"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

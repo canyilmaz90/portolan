@@ -1,0 +1,408 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "guyenne",
+  "name": "Guyenne",
+  "holder": "france",
+  "capital": "bordeaux",
+  "counties": [
+    {
+      "id": "agen",
+      "name": "Agen",
+      "terrain": "plains",
+      "capital": "agen-seat",
+      "towns": [
+        {
+          "id": "agen-seat",
+          "name": "Agen",
+          "lonLat": [
+            0.62,
+            44.26
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bazadais",
+      "name": "Bazadais",
+      "terrain": "plains",
+      "capital": "la-reole",
+      "towns": [
+        {
+          "id": "la-reole",
+          "name": "La Réole",
+          "lonLat": [
+            -0.04,
+            44.58
+          ],
+          "pop": 37200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Priory on the Garonne"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bergerac",
+      "name": "Bergerac",
+      "terrain": "hills",
+      "capital": "bergerac",
+      "towns": [
+        {
+          "id": "bergerac",
+          "name": "Bergerac",
+          "lonLat": [
+            0.48,
+            44.85
+          ],
+          "pop": 42700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Dordogne ford"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bordeaux",
+      "name": "Bordeaux",
+      "terrain": "plains",
+      "capital": "bordeaux",
+      "towns": [
+        {
+          "id": "bordeaux",
+          "name": "Bordeaux",
+          "lonLat": [
+            -0.58,
+            44.84
+          ],
+          "pop": 185100,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Burdigala, Garonne port of the dukes of Gascony"
+        },
+        {
+          "id": "arcachon",
+          "name": "Arcachon",
+          "lonLat": [
+            -1.17,
+            44.66
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Basin of oysters and pines"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "libourne",
+      "name": "Libourne",
+      "terrain": "plains",
+      "capital": "libourne",
+      "towns": [
+        {
+          "id": "libourne",
+          "name": "Libourne",
+          "lonLat": [
+            -0.24,
+            44.91
+          ],
+          "pop": 37200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Dordogne confluence"
+        },
+        {
+          "id": "saint-emilion",
+          "name": "Saint-Émilion",
+          "lonLat": [
+            -0.16,
+            44.89
+          ],
+          "pop": 30700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 5
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Hermit's town, limestone and vines"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "marmande",
+      "name": "Marmande",
+      "terrain": "plains",
+      "capital": "marmande-seat",
+      "towns": [
+        {
+          "id": "marmande-seat",
+          "name": "Marmande",
+          "lonLat": [
+            0.26,
+            44.46
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "medoc",
+      "name": "Médoc",
+      "terrain": "plains",
+      "capital": "blaye",
+      "towns": [
+        {
+          "id": "blaye",
+          "name": "Blaye",
+          "lonLat": [
+            -0.66,
+            45.13
+          ],
+          "pop": 42700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fortress on the Gironde"
+        },
+        {
+          "id": "soulac",
+          "name": "Soulac",
+          "lonLat": [
+            -1.12,
+            45.5
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Pilgrim abbey at the Médoc tip"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "perigueux",
+      "name": "Périgueux",
+      "terrain": "hills",
+      "capital": "perigueux",
+      "towns": [
+        {
+          "id": "perigueux",
+          "name": "Périgueux",
+          "lonLat": [
+            0.72,
+            45.18
+          ],
+          "pop": 73400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Vesunna and Puy-Saint-Front, twin cities"
+        },
+        {
+          "id": "brantome",
+          "name": "Brantôme",
+          "lonLat": [
+            0.65,
+            45.36
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Abbey on the Dronne"
+        },
+        {
+          "id": "excideuil",
+          "name": "Excideuil",
+          "lonLat": [
+            1.05,
+            45.34
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Iron forges in the north"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sarlat",
+      "name": "Sarlat",
+      "terrain": "hills",
+      "capital": "sarlat",
+      "towns": [
+        {
+          "id": "sarlat",
+          "name": "Sarlat",
+          "lonLat": [
+            1.22,
+            44.89
+          ],
+          "pop": 42700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Benedictine abbey and market"
+        },
+        {
+          "id": "les-eyzies",
+          "name": "Les Eyzies",
+          "lonLat": [
+            1.01,
+            44.94
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Prehistoric caves along the Vézère"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lascaux",
+          "name": "Lascaux",
+          "kind": "natural",
+          "lonLat": [
+            1.17,
+            45.05
+          ],
+          "note": "Painted cave, buried under rock in 1000 AD"
+        }
+      ]
+    }
+  ]
+}

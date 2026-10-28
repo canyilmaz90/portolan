@@ -1,0 +1,83 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "nice",
+  "name": "County of Nice",
+  "holder": "savoy",
+  "capital": "nice",
+  "counties": [
+    {
+      "id": "nice",
+      "name": "Nice",
+      "terrain": "mountains",
+      "capital": "nice",
+      "towns": [
+        {
+          "id": "nice",
+          "name": "Nice",
+          "lonLat": [
+            7.26,
+            43.7
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Greek Nikaia, Mediterranean port"
+        },
+        {
+          "id": "sospel",
+          "name": "Sospel",
+          "lonLat": [
+            7.45,
+            43.88
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Bévéra valley"
+        },
+        {
+          "id": "monaco",
+          "name": "Monaco",
+          "lonLat": [
+            7.415,
+            43.73
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Rock of the Genoese"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

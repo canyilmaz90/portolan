@@ -1,0 +1,601 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lunda",
+  "name": "Lunda",
+  "holder": null,
+  "capital": "kananga",
+  "counties": [
+    {
+      "id": "kasai-occidental",
+      "name": "Kasaï-Occidental",
+      "terrain": "forest",
+      "capital": "kananga",
+      "towns": [
+        {
+          "id": "kananga",
+          "name": "Kananga",
+          "lonLat": [
+            22.42,
+            -5.9
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Luluwa and Lulua rivers' savannah"
+        },
+        {
+          "id": "luebo",
+          "name": "Luebo",
+          "lonLat": [
+            21.42,
+            -5.35
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Kuba forest-savannah trade"
+        },
+        {
+          "id": "mweka",
+          "name": "Mweka",
+          "lonLat": [
+            21.57,
+            -4.85
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Kuba kingdom lands, raffia cloth"
+        },
+        {
+          "id": "tshikapa",
+          "name": "Tshikapa",
+          "lonLat": [
+            20.8,
+            -6.42
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kasai gravels with diamonds, unnoticed"
+        },
+        {
+          "id": "ilebo",
+          "name": "Ilebo",
+          "lonLat": [
+            20.58,
+            -4.32
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Kasai-Sankuru junction"
+        },
+        {
+          "id": "demba",
+          "name": "Demba",
+          "lonLat": [
+            22.27,
+            -5.52
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Luntu river farmers"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kuba-capital",
+          "name": "Mushenge",
+          "kind": "built",
+          "lonLat": [
+            21.63,
+            -4.7
+          ],
+          "note": "The Kuba royal capital among raffia and palm"
+        }
+      ]
+    },
+    {
+      "id": "lunda-norte",
+      "name": "Lunda Norte",
+      "terrain": "plateau",
+      "capital": "dundo",
+      "towns": [
+        {
+          "id": "dundo",
+          "name": "Dundo",
+          "lonLat": [
+            20.83,
+            -7.37
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Chokwe forest country, diamond gravels"
+        },
+        {
+          "id": "lucapa",
+          "name": "Lucapa",
+          "lonLat": [
+            20.74,
+            -8.42
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Chokwe hunters and farmers"
+        },
+        {
+          "id": "caungula",
+          "name": "Caungula",
+          "lonLat": [
+            18.43,
+            -8.42
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Pende villages"
+        },
+        {
+          "id": "cuilo",
+          "name": "Cuilo",
+          "lonLat": [
+            21.38,
+            -8.05
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Pende and Chokwe forest"
+        },
+        {
+          "id": "cambulo",
+          "name": "Cambulo",
+          "lonLat": [
+            19.2,
+            -8.3
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kwango river lands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lunda-sul",
+      "name": "Lunda Sul",
+      "terrain": "plateau",
+      "capital": "saurimo",
+      "towns": [
+        {
+          "id": "saurimo",
+          "name": "Saurimo",
+          "lonLat": [
+            20.4,
+            -9.66
+          ],
+          "pop": 38300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 3
+            }
+          ],
+          "note": "Lunda empire's southern savannah"
+        },
+        {
+          "id": "cacolo",
+          "name": "Cacolo",
+          "lonLat": [
+            19.28,
+            -10.14
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau farms"
+        },
+        {
+          "id": "dala",
+          "name": "Dala",
+          "lonLat": [
+            20,
+            -11
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Open woodland"
+        },
+        {
+          "id": "muconda",
+          "name": "Muconda",
+          "lonLat": [
+            21.07,
+            -10.58
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Forest villages"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "moxico",
+      "name": "Moxico",
+      "terrain": "plateau",
+      "capital": "luena",
+      "towns": [
+        {
+          "id": "luena",
+          "name": "Luena",
+          "lonLat": [
+            19.92,
+            -11.78
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Luvale and Chokwe headwaters"
+        },
+        {
+          "id": "cazombo",
+          "name": "Cazombo",
+          "lonLat": [
+            22.9,
+            -11.89
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Luvale floodplain"
+        },
+        {
+          "id": "luau",
+          "name": "Luau",
+          "lonLat": [
+            22.22,
+            -10.7
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Border river town"
+        },
+        {
+          "id": "lumbala",
+          "name": "Lumbala N'guimbo",
+          "lonLat": [
+            21.35,
+            -14.07
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lungwebungu woodland"
+        },
+        {
+          "id": "camanongue",
+          "name": "Camanongue",
+          "lonLat": [
+            20.45,
+            -12.6
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Zambezi headwaters woodland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "north-western-zambia",
+      "name": "North-Western Zambia",
+      "terrain": "plateau",
+      "capital": "solwezi",
+      "towns": [
+        {
+          "id": "zambezi-town",
+          "name": "Zambezi",
+          "lonLat": [
+            23.12,
+            -13.54
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Luvale and Lunda by the river"
+        },
+        {
+          "id": "solwezi",
+          "name": "Solwezi",
+          "lonLat": [
+            26.39,
+            -12.18
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Kaonde lands with copper"
+        },
+        {
+          "id": "mwinilunga",
+          "name": "Mwinilunga",
+          "lonLat": [
+            24.43,
+            -11.74
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lunda in the Zambezi source forest"
+        },
+        {
+          "id": "kabompo",
+          "name": "Kabompo",
+          "lonLat": [
+            24.2,
+            -13.6
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kabompo river lands"
+        },
+        {
+          "id": "kasempa",
+          "name": "Kasempa",
+          "lonLat": [
+            25.84,
+            -13.46
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kafue woodland"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "source-of-zambezi",
+          "name": "Source of the Zambezi",
+          "kind": "natural",
+          "lonLat": [
+            24.3,
+            -11.37
+          ],
+          "note": "A spring in the Mwinilunga forest"
+        }
+      ]
+    }
+  ]
+}

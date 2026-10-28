@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ngari",
+  "name": "Ngari and Changtang",
+  "holder": null,
+  "capital": "shiquanhe",
+  "counties": [
+    {
+      "id": "changtang",
+      "name": "Changtang",
+      "terrain": "plateau",
+      "capital": "nyima",
+      "towns": [
+        {
+          "id": "nyima",
+          "name": "Nyima",
+          "lonLat": [
+            87.24,
+            31.78
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Nomads on the great northern lakes"
+        },
+        {
+          "id": "shuanghu",
+          "name": "Shuanghu",
+          "lonLat": [
+            88.84,
+            33.19
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Almost uninhabited northern grassland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ngari",
+      "name": "Ngari",
+      "terrain": "plateau",
+      "capital": "shiquanhe",
+      "towns": [
+        {
+          "id": "zanda",
+          "name": "Zanda",
+          "lonLat": [
+            79.8,
+            31.48
+          ],
+          "pop": 24200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Tsaparang in the Guge kingdom's red cliffs"
+        },
+        {
+          "id": "burang",
+          "name": "Burang",
+          "lonLat": [
+            81.17,
+            30.29
+          ],
+          "pop": 20200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Purang, trade at the Nepal and Kumaon passes"
+        },
+        {
+          "id": "shiquanhe",
+          "name": "Shiquanhe",
+          "lonLat": [
+            80.1,
+            32.5
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Gar, source of the Indus on the Ladakh road"
+        },
+        {
+          "id": "gerze-tibet",
+          "name": "Gêrzê",
+          "lonLat": [
+            84.06,
+            32.3
+          ],
+          "pop": 8100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Salt lake country of the western plateau"
+        },
+        {
+          "id": "rutog",
+          "name": "Rutog",
+          "lonLat": [
+            79.72,
+            33.42
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Pangong lake herders"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tholing",
+          "name": "Tholing Monastery",
+          "kind": "built",
+          "lonLat": [
+            79.79,
+            31.49
+          ],
+          "note": "Guge's great temple, founded 996 by Rinchen Zangpo"
+        },
+        {
+          "id": "kailash",
+          "name": "Mount Kailash",
+          "kind": "natural",
+          "lonLat": [
+            81.31,
+            31.07
+          ],
+          "note": "Holy mountain of four religions"
+        },
+        {
+          "id": "manasarovar",
+          "name": "Lake Manasarovar",
+          "kind": "natural",
+          "lonLat": [
+            81.48,
+            30.7
+          ],
+          "note": "Sacred lake at Kailash's foot"
+        }
+      ]
+    }
+  ]
+}

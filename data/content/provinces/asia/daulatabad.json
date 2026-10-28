@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "daulatabad",
+  "name": "Daulatabad",
+  "holder": "bahmanis",
+  "capital": "paithan",
+  "counties": [
+    {
+      "id": "ahmednagar",
+      "name": "Ahmednagar",
+      "terrain": "plains",
+      "capital": "ahmednagar-seat",
+      "towns": [
+        {
+          "id": "ahmednagar-seat",
+          "name": "Ahmednagar",
+          "lonLat": [
+            74.7,
+            19.37
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "aurangabad",
+      "name": "Aurangabad",
+      "terrain": "plateau",
+      "capital": "paithan",
+      "towns": [
+        {
+          "id": "paithan",
+          "name": "Paithan",
+          "lonLat": [
+            75.38,
+            19.48
+          ],
+          "pop": 396000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Pratishthana, ancient weavers' city"
+        },
+        {
+          "id": "aurangabad",
+          "name": "Aurangabad",
+          "lonLat": [
+            75.4,
+            19.81
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Khadki town below the Ellora caves"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ellora-caves",
+          "name": "Ellora Caves",
+          "kind": "built",
+          "lonLat": [
+            75.18,
+            20.03
+          ],
+          "note": "Rashtrakuta Kailasa temple cut from a single rock"
+        },
+        {
+          "id": "ajanta-caves",
+          "name": "Ajanta Caves",
+          "kind": "built",
+          "lonLat": [
+            75.7,
+            20.55
+          ],
+          "note": "Buddhist cave monasteries with painted walls"
+        }
+      ]
+    },
+    {
+      "id": "bid",
+      "name": "Bid",
+      "terrain": "plateau",
+      "capital": "beed",
+      "towns": [
+        {
+          "id": "beed",
+          "name": "Beed",
+          "lonLat": [
+            75.76,
+            18.99
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nashik",
+      "name": "Nashik",
+      "terrain": "plateau",
+      "capital": "nashik",
+      "towns": [
+        {
+          "id": "nashik",
+          "name": "Nashik",
+          "lonLat": [
+            73.79,
+            20
+          ],
+          "pop": 352000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Pilgrim city on the Godavari"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pune",
+      "name": "Pune",
+      "terrain": "plateau",
+      "capital": "pune",
+      "towns": [
+        {
+          "id": "pune",
+          "name": "Pune",
+          "lonLat": [
+            73.9,
+            18.52
+          ],
+          "pop": 352000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Punyakawadi, Rashtrakuta-era hamlet becoming a town"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bhimashankar",
+          "name": "Bhimashankar",
+          "kind": "built",
+          "lonLat": [
+            73.685,
+            19.105
+          ],
+          "note": "Jyotirlinga shrine in the Sahyadri hills"
+        }
+      ]
+    }
+  ]
+}

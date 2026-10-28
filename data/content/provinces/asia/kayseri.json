@@ -1,0 +1,179 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kayseri",
+  "name": "Kayseri",
+  "holder": "ottomans",
+  "capital": "kayseri",
+  "counties": [
+    {
+      "id": "develi",
+      "name": "Develi",
+      "terrain": "plateau",
+      "capital": "develi",
+      "towns": [
+        {
+          "id": "develi",
+          "name": "Develi",
+          "lonLat": [
+            35.49,
+            38.38
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "yahyali",
+          "name": "Yahyalı",
+          "lonLat": [
+            35.36,
+            38.1
+          ],
+          "pop": 10700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "tomarza",
+          "name": "Tomarza",
+          "lonLat": [
+            35.79,
+            38.46
+          ],
+          "pop": 10700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-erciyes",
+          "name": "Mount Erciyes",
+          "kind": "natural",
+          "lonLat": [
+            35.45,
+            38.53
+          ],
+          "note": "Argaeus, the snow-capped volcano above Caesarea"
+        }
+      ]
+    },
+    {
+      "id": "kayseri",
+      "name": "Kayseri",
+      "terrain": "plateau",
+      "capital": "kayseri",
+      "towns": [
+        {
+          "id": "kayseri",
+          "name": "Kayseri",
+          "lonLat": [
+            35.48,
+            38.73
+          ],
+          "pop": 42600,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Caesarea of Cappadocia, a great city of the Byzantine eastern army"
+        },
+        {
+          "id": "incesu",
+          "name": "İncesu",
+          "lonLat": [
+            35.18,
+            38.63
+          ],
+          "pop": 10700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kultepe",
+          "name": "Kültepe",
+          "kind": "built",
+          "lonLat": [
+            35.63,
+            38.85
+          ],
+          "note": "Kanesh, an ancient Assyrian merchant colony, now a mound"
+        }
+      ]
+    },
+    {
+      "id": "pinarbasi",
+      "name": "Pınarbaşı",
+      "terrain": "plateau",
+      "capital": "pinarbasi",
+      "towns": [
+        {
+          "id": "pinarbasi",
+          "name": "Pınarbaşı",
+          "lonLat": [
+            36.39,
+            38.72
+          ],
+          "pop": 10700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

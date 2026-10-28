@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "venetian-albania",
+  "name": "Venetian Albania",
+  "holder": "venice",
+  "capital": "durres",
+  "counties": [
+    {
+      "id": "bar",
+      "name": "Bar",
+      "terrain": "mountains",
+      "capital": "bar-montenegro",
+      "towns": [
+        {
+          "id": "bar-montenegro",
+          "name": "Bar",
+          "lonLat": [
+            19.09,
+            42.09
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Antivari, a coastal town of Duklja"
+        },
+        {
+          "id": "ulcinj",
+          "name": "Ulcinj",
+          "lonLat": [
+            19.22,
+            41.93
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Olcinium, a harbor of salt and pirates"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "durres",
+      "name": "Durrës",
+      "terrain": "plains",
+      "capital": "durres",
+      "towns": [
+        {
+          "id": "durres",
+          "name": "Durrës",
+          "lonLat": [
+            19.45,
+            41.32
+          ],
+          "pop": 60800,
+          "slots": 7,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Dyrrachion, start of the Via Egnatia and Byzantine capital of the theme"
+        },
+        {
+          "id": "shijak",
+          "name": "Shijak",
+          "lonLat": [
+            19.56,
+            41.35
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Delta fields"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "via-egnatia",
+          "name": "Via Egnatia",
+          "kind": "built",
+          "lonLat": [
+            19.47,
+            41.315
+          ],
+          "note": "Roman road to Constantinople, starting at Durrës"
+        }
+      ]
+    },
+    {
+      "id": "kotor",
+      "name": "Kotor",
+      "terrain": "mountains",
+      "capital": "kotor",
+      "towns": [
+        {
+          "id": "kotor",
+          "name": "Kotor",
+          "lonLat": [
+            18.765,
+            42.435
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Cattaro, Byzantine city in the gulf"
+        },
+        {
+          "id": "budva",
+          "name": "Budva",
+          "lonLat": [
+            18.84,
+            42.29
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Butua"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

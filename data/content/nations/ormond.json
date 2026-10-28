@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ormond",
+  "name": "Earldom of Ormond",
+  "color": "#6e3b2a",
+  "capital": "kilkenny",
+  "overlord": "england",
+  "flag": {
+    "field": "#2a3f7a",
+    "parted": {
+      "kind": "fess",
+      "color": "#e0b43a"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#f4efe0"
+    }
+  },
+  "playable": false
+}

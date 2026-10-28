@@ -1,0 +1,182 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "khorat",
+  "name": "Khorat",
+  "holder": "ayutthaya",
+  "capital": "khorat-city",
+  "counties": [
+    {
+      "id": "buri-ram",
+      "name": "Buri Ram",
+      "terrain": "plateau",
+      "capital": "buriram",
+      "towns": [
+        {
+          "id": "buriram",
+          "name": "Buriram",
+          "lonLat": [
+            103.1,
+            14.99
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Seat near the extinct volcanic Phanom Rung"
+        },
+        {
+          "id": "phanom-rung",
+          "name": "Phanom Rung",
+          "lonLat": [
+            102.94,
+            14.53
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Khmer hilltop temple"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "phanom-rung-temple",
+          "name": "Phanom Rung",
+          "kind": "built",
+          "lonLat": [
+            102.94,
+            14.53
+          ],
+          "note": "Khmer Shiva temple on an extinct volcano"
+        }
+      ]
+    },
+    {
+      "id": "chaiyaphum",
+      "name": "Chaiyaphum",
+      "terrain": "plateau",
+      "capital": "chaiyaphum",
+      "towns": [
+        {
+          "id": "chaiyaphum",
+          "name": "Chaiyaphum",
+          "lonLat": [
+            102.03,
+            15.8
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nakhon-ratchasima",
+      "name": "Nakhon Ratchasima",
+      "terrain": "plateau",
+      "capital": "khorat-city",
+      "towns": [
+        {
+          "id": "phimai",
+          "name": "Phimai",
+          "lonLat": [
+            102.5,
+            15.22
+          ],
+          "pop": 60900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Vimayapura, Khmer temple-city"
+        },
+        {
+          "id": "khorat-city",
+          "name": "Nakhon Ratchasima",
+          "lonLat": [
+            102.1,
+            14.97
+          ],
+          "pop": 52200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Khorat plateau gateway to Angkor"
+        },
+        {
+          "id": "pak-chong",
+          "name": "Pak Chong",
+          "lonLat": [
+            101.42,
+            14.71
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "prasat-hin-phimai",
+          "name": "Prasat Hin Phimai",
+          "kind": "built",
+          "lonLat": [
+            102.49,
+            15.22
+          ],
+          "note": "Khmer sanctuary on the road from Angkor"
+        }
+      ]
+    }
+  ]
+}

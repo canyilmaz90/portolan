@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "oman",
+  "name": "Imamate of Oman",
+  "color": "#b0262e",
+  "capital": "ad-dakhiliyah",
+  "playable": false,
+  "flag": {
+    "field": "#b0262e",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "crescent-blade",
+      "color": "#b0262e"
+    }
+  }
+}

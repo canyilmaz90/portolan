@@ -1,0 +1,173 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sistan",
+  "name": "Sistan",
+  "holder": "timurids",
+  "capital": "zaranj",
+  "counties": [
+    {
+      "id": "chakhansur",
+      "name": "Chakhansur",
+      "terrain": "desert",
+      "capital": "charburjak",
+      "towns": [
+        {
+          "id": "charburjak",
+          "name": "Charburjak",
+          "lonLat": [
+            62.2,
+            30.3
+          ],
+          "pop": 3500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rigan",
+      "name": "Rigan",
+      "terrain": "hills",
+      "capital": "rigan-seat",
+      "towns": [
+        {
+          "id": "rigan-seat",
+          "name": "Rigan",
+          "lonLat": [
+            58.52,
+            26.52
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zaranj",
+      "name": "Zaranj",
+      "terrain": "desert",
+      "capital": "zaranj",
+      "towns": [
+        {
+          "id": "zaranj",
+          "name": "Zaranj",
+          "lonLat": [
+            61.89,
+            30.96
+          ],
+          "pop": 42000,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "flax",
+              "richness": 1
+            }
+          ],
+          "note": "Zarang, capital of Sistan, a windy city of wheat and clay"
+        },
+        {
+          "id": "chakhansur",
+          "name": "Chakhansur",
+          "lonLat": [
+            62.05,
+            31.15
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kang",
+          "name": "Kang",
+          "lonLat": [
+            61.95,
+            31.5
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "delaram",
+          "name": "Delaram",
+          "lonLat": [
+            63.43,
+            32.19
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "khash-rod",
+          "name": "Khash Rod",
+          "lonLat": [
+            62.25,
+            31.5
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

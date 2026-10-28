@@ -1,0 +1,341 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pelagonia",
+  "name": "Pelagonia",
+  "holder": "ottomans",
+  "capital": "ohrid",
+  "counties": [
+    {
+      "id": "ohrid",
+      "name": "Ohrid",
+      "terrain": "mountains",
+      "capital": "ohrid",
+      "towns": [
+        {
+          "id": "ohrid",
+          "name": "Ohrid",
+          "lonLat": [
+            20.8,
+            41.12
+          ],
+          "pop": 58300,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Ohrid, capital of Tsar Samuel, seat of an archbishopric"
+        },
+        {
+          "id": "struga",
+          "name": "Struga",
+          "lonLat": [
+            20.68,
+            41.18
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Ohrid outflow"
+        },
+        {
+          "id": "resen",
+          "name": "Resen",
+          "lonLat": [
+            20.945,
+            41.155
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Prespa shore"
+        },
+        {
+          "id": "kicevo",
+          "name": "Kičevo",
+          "lonLat": [
+            20.96,
+            41.51
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Highland basin"
+        },
+        {
+          "id": "debar",
+          "name": "Debar",
+          "lonLat": [
+            20.545,
+            41.4
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Black Drin valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "samuel-s-fortress",
+          "name": "Samuel's Fortress",
+          "kind": "built",
+          "lonLat": [
+            20.79,
+            41.115
+          ],
+          "note": "Hilltop stronghold above Ohrid"
+        },
+        {
+          "id": "saint-naum-monastery",
+          "name": "Saint Naum Monastery",
+          "kind": "built",
+          "lonLat": [
+            20.74,
+            40.91
+          ],
+          "note": "Founded by Naum of Ohrid in 905"
+        }
+      ]
+    },
+    {
+      "id": "pelagonia",
+      "name": "Pelagonia",
+      "terrain": "plains",
+      "capital": "bitola",
+      "towns": [
+        {
+          "id": "bitola",
+          "name": "Bitola",
+          "lonLat": [
+            21.34,
+            41.03
+          ],
+          "pop": 23100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Monastir, Pelagonia's main town"
+        },
+        {
+          "id": "prilep",
+          "name": "Prilep",
+          "lonLat": [
+            21.55,
+            41.35
+          ],
+          "pop": 17600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pelagonia plain"
+        },
+        {
+          "id": "demir-hisar",
+          "name": "Demir Hisar",
+          "lonLat": [
+            21.2,
+            41.22
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Western uplands"
+        },
+        {
+          "id": "krusevo",
+          "name": "Kruševo",
+          "lonLat": [
+            21.25,
+            41.37
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Highest town of the plateau"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "heraclea-lyncestis",
+          "name": "Heraclea Lyncestis",
+          "kind": "built",
+          "lonLat": [
+            21.35,
+            41
+          ],
+          "note": "Roman and early Christian city beside Bitola"
+        }
+      ]
+    },
+    {
+      "id": "polog",
+      "name": "Polog",
+      "terrain": "mountains",
+      "capital": "tetovo",
+      "towns": [
+        {
+          "id": "tetovo",
+          "name": "Tetovo",
+          "lonLat": [
+            20.97,
+            42.01
+          ],
+          "pop": 17600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Polog plain"
+        },
+        {
+          "id": "gostivar",
+          "name": "Gostivar",
+          "lonLat": [
+            20.91,
+            41.8
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Vardar source"
+        },
+        {
+          "id": "mavrovo",
+          "name": "Mavrovo",
+          "lonLat": [
+            20.75,
+            41.69
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Mavrovo highlands"
+        },
+        {
+          "id": "vrapciste",
+          "name": "Vrapčište",
+          "lonLat": [
+            20.9,
+            41.84
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Polog villages"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

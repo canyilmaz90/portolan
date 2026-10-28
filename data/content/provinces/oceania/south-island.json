@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "south-island",
+  "name": "South Island",
+  "holder": null,
+  "capital": "christchurch-new-zealand",
+  "counties": [
+    {
+      "id": "canterbury",
+      "name": "Canterbury",
+      "terrain": "plains",
+      "capital": "christchurch-new-zealand",
+      "towns": [
+        {
+          "id": "christchurch-new-zealand",
+          "name": "Christchurch",
+          "lonLat": [
+            172.64,
+            -43.53
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "otago",
+      "name": "Otago",
+      "terrain": "hills",
+      "capital": "dunedin-new-zealand",
+      "towns": [
+        {
+          "id": "dunedin-new-zealand",
+          "name": "Dunedin",
+          "lonLat": [
+            170.5,
+            -45.87
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "southland",
+      "name": "Southland",
+      "terrain": "hills",
+      "capital": "invercargill-new-zealand",
+      "towns": [
+        {
+          "id": "invercargill-new-zealand",
+          "name": "Invercargill",
+          "lonLat": [
+            168.35,
+            -46.41
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "top-of-the-south",
+      "name": "Top of the South",
+      "terrain": "hills",
+      "capital": "nelson-new-zealand",
+      "towns": [
+        {
+          "id": "nelson-new-zealand",
+          "name": "Nelson",
+          "lonLat": [
+            173.28,
+            -41.27
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "west-coast",
+      "name": "West Coast",
+      "terrain": "forest",
+      "capital": "greymouth-new-zealand",
+      "towns": [
+        {
+          "id": "greymouth-new-zealand",
+          "name": "Greymouth",
+          "lonLat": [
+            171.225,
+            -42.455
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

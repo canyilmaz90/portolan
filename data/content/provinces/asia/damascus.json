@@ -1,0 +1,356 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "damascus",
+  "name": "Damascus",
+  "holder": "mamluks",
+  "capital": "damascus",
+  "counties": [
+    {
+      "id": "beqaa",
+      "name": "Beqaa",
+      "terrain": "plateau",
+      "capital": "baalbek",
+      "towns": [
+        {
+          "id": "baalbek",
+          "name": "Baalbek",
+          "lonLat": [
+            36.21,
+            34.01
+          ],
+          "pop": 33100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Heliopolis, a market town among the temples"
+        },
+        {
+          "id": "zahle",
+          "name": "Zahle",
+          "lonLat": [
+            35.9,
+            33.85
+          ],
+          "pop": 17700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "hermel",
+          "name": "Hermel",
+          "lonLat": [
+            36.38,
+            34.39
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "rashaya",
+          "name": "Rashaya",
+          "lonLat": [
+            35.84,
+            33.5
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kamed-el-lawz",
+          "name": "Kamed el-Loz",
+          "lonLat": [
+            35.8,
+            33.6
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Kamid el-Loz, an old Bronze Age town"
+        },
+        {
+          "id": "anjar",
+          "name": "Anjar",
+          "lonLat": [
+            35.93,
+            33.73
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Umayyad palace-city"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "baalbek-temples",
+          "name": "Temples of Baalbek",
+          "kind": "built",
+          "lonLat": [
+            36.2,
+            34.01
+          ],
+          "note": "Colossal Roman temples to Jupiter and Bacchus"
+        },
+        {
+          "id": "anjar-ruins",
+          "name": "Anjar Ruins",
+          "kind": "built",
+          "lonLat": [
+            35.93,
+            33.73
+          ],
+          "note": "Umayyad palace and grid-planned town"
+        }
+      ]
+    },
+    {
+      "id": "damascus",
+      "name": "Damascus",
+      "terrain": "plateau",
+      "capital": "damascus",
+      "towns": [
+        {
+          "id": "damascus",
+          "name": "Damascus",
+          "lonLat": [
+            36.29,
+            33.51
+          ],
+          "pop": 386500,
+          "slots": 10,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Dimashq, the great oasis city of the Ghouta"
+        },
+        {
+          "id": "qatana",
+          "name": "Qatana",
+          "lonLat": [
+            36.08,
+            33.44
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "zabadani",
+          "name": "Zabadani",
+          "lonLat": [
+            36.1,
+            33.72
+          ],
+          "pop": 27100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "umayyad-mosque",
+          "name": "Umayyad Mosque",
+          "kind": "built",
+          "lonLat": [
+            36.31,
+            33.51
+          ],
+          "note": "Greatest mosque of the caliphate"
+        },
+        {
+          "id": "mount-hermon",
+          "name": "Mount Hermon",
+          "kind": "natural",
+          "lonLat": [
+            35.865,
+            33.4
+          ],
+          "note": "Snow-capped peak on the border of Syria and Lebanon"
+        }
+      ]
+    },
+    {
+      "id": "qalamoun",
+      "name": "Qalamoun",
+      "terrain": "plateau",
+      "capital": "yabroud",
+      "towns": [
+        {
+          "id": "yabroud",
+          "name": "Yabroud",
+          "lonLat": [
+            36.66,
+            33.97
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nabk",
+          "name": "Nabk",
+          "lonLat": [
+            36.73,
+            34.02
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "maaloula",
+          "name": "Maaloula",
+          "lonLat": [
+            36.55,
+            33.84
+          ],
+          "pop": 11600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Aramaic-speaking mountain village"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "syrian-steppe",
+      "name": "Syrian Steppe",
+      "terrain": "plateau",
+      "capital": "douma",
+      "towns": [
+        {
+          "id": "douma",
+          "name": "Douma",
+          "lonLat": [
+            36.4,
+            33.57
+          ],
+          "pop": 58000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

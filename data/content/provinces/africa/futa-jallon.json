@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "futa-jallon",
+  "name": "Futa Jallon",
+  "holder": null,
+  "capital": "labe",
+  "counties": [
+    {
+      "id": "koundara",
+      "name": "Koundara",
+      "terrain": "hills",
+      "capital": "koundara",
+      "towns": [
+        {
+          "id": "gaoual",
+          "name": "Gaoual",
+          "lonLat": [
+            -13.2,
+            11.75
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "koundara",
+          "name": "Koundara",
+          "lonLat": [
+            -13.3,
+            12.48
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bassari and Coniagui hills"
+        },
+        {
+          "id": "sambailo",
+          "name": "Sambailo",
+          "lonLat": [
+            -13.6,
+            12.4
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "labe",
+      "name": "Labé",
+      "terrain": "plateau",
+      "capital": "labe",
+      "towns": [
+        {
+          "id": "labe",
+          "name": "Labé",
+          "lonLat": [
+            -12.28,
+            11.32
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Fouta Djallon's highland pastures"
+        },
+        {
+          "id": "pita",
+          "name": "Pita",
+          "lonLat": [
+            -12.41,
+            11.15
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tougue",
+          "name": "Tougué",
+          "lonLat": [
+            -11.67,
+            11.45
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "telimele",
+          "name": "Télimélé",
+          "lonLat": [
+            -13.03,
+            10.9
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "lelouma",
+          "name": "Lélouma",
+          "lonLat": [
+            -12.885,
+            11.42
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kinkon-falls",
+          "name": "Kinkon Falls",
+          "kind": "natural",
+          "lonLat": [
+            -12.39,
+            11.155
+          ],
+          "note": "Cataract of the Fouta plateau"
+        }
+      ]
+    },
+    {
+      "id": "mali-guinea",
+      "name": "Mali (Guinea)",
+      "terrain": "hills",
+      "capital": "mali-guinea-seat",
+      "towns": [
+        {
+          "id": "mali-guinea-seat",
+          "name": "Mali (Guinea)",
+          "lonLat": [
+            -11.98,
+            12.02
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mamou",
+      "name": "Mamou",
+      "terrain": "plateau",
+      "capital": "mamou",
+      "towns": [
+        {
+          "id": "mamou",
+          "name": "Mamou",
+          "lonLat": [
+            -12.08,
+            10.38
+          ],
+          "pop": 30900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Highland crossroads"
+        },
+        {
+          "id": "dalaba",
+          "name": "Dalaba",
+          "lonLat": [
+            -12.25,
+            10.69
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "timbo",
+          "name": "Timbo",
+          "lonLat": [
+            -11.8,
+            10.63
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Later capital of the Fouta imamate"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ardabil",
+  "name": "Ardabil",
+  "holder": "aq-qoyunlu",
+  "capital": "ardabil",
+  "counties": [
+    {
+      "id": "ardabil",
+      "name": "Ardabil",
+      "terrain": "mountains",
+      "capital": "ardabil",
+      "towns": [
+        {
+          "id": "ardabil",
+          "name": "Ardabil",
+          "lonLat": [
+            48.29,
+            38.25
+          ],
+          "pop": 99400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ardabil, an old market of Azerbaijan on the Sabalan plateau"
+        },
+        {
+          "id": "khalkhal",
+          "name": "Khalkhal",
+          "lonLat": [
+            48.53,
+            37.62
+          ],
+          "pop": 33100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "namin",
+          "name": "Namin",
+          "lonLat": [
+            48.48,
+            38.42
+          ],
+          "pop": 19900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "meshgin-shahr",
+      "name": "Meshgin Shahr",
+      "terrain": "mountains",
+      "capital": "meshgin-shahr",
+      "towns": [
+        {
+          "id": "meshgin-shahr",
+          "name": "Meshgin Shahr",
+          "lonLat": [
+            47.68,
+            38.4
+          ],
+          "pop": 33100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sabalan",
+          "name": "Mount Sabalan",
+          "kind": "natural",
+          "lonLat": [
+            47.83,
+            38.28
+          ],
+          "note": "Volcano and hot springs above Ardabil"
+        }
+      ]
+    },
+    {
+      "id": "parsabad",
+      "name": "Parsabad",
+      "terrain": "mountains",
+      "capital": "parsabad",
+      "towns": [
+        {
+          "id": "parsabad",
+          "name": "Parsabad",
+          "lonLat": [
+            47.91,
+            39.65
+          ],
+          "pop": 26500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Mughan plain, tribes' winter pasture"
+        },
+        {
+          "id": "bileh-savar",
+          "name": "Bileh Savar",
+          "lonLat": [
+            48.335,
+            39.38
+          ],
+          "pop": 19900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

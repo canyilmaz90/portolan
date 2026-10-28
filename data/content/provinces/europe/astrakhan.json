@@ -1,0 +1,229 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "astrakhan",
+  "name": "Astrakhan",
+  "holder": "great-horde",
+  "capital": "astrakhan",
+  "counties": [
+    {
+      "id": "astrakhan",
+      "name": "Astrakhan",
+      "terrain": "marsh",
+      "capital": "astrakhan",
+      "towns": [
+        {
+          "id": "astrakhan",
+          "name": "Astrakhan",
+          "lonLat": [
+            48.03,
+            46.35
+          ],
+          "pop": 21900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Itil, Khazar capital, on the Volga's delta"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "itil",
+          "name": "Itil",
+          "kind": "built",
+          "lonLat": [
+            47.75,
+            46
+          ],
+          "note": "The Khazar capital, two cities divided by the Volga"
+        }
+      ]
+    },
+    {
+      "id": "black-lands",
+      "name": "Black Lands",
+      "terrain": "steppe",
+      "capital": "lagan",
+      "towns": [
+        {
+          "id": "lagan",
+          "name": "Lagan",
+          "lonLat": [
+            47.35,
+            45.38
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Caspian coast"
+        },
+        {
+          "id": "yashkul",
+          "name": "Yashkul",
+          "lonLat": [
+            45.35,
+            46.17
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "utta",
+          "name": "Utta",
+          "lonLat": [
+            46,
+            46
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "remontnoe",
+      "name": "Remontnoe",
+      "terrain": "steppe",
+      "capital": "remontnoye",
+      "towns": [
+        {
+          "id": "remontnoye",
+          "name": "Remontnoye",
+          "lonLat": [
+            43.6,
+            46.56
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tsaritsyn",
+      "name": "Tsaritsyn",
+      "terrain": "steppe",
+      "capital": "volgograd",
+      "towns": [
+        {
+          "id": "volgograd",
+          "name": "Volgograd",
+          "lonLat": [
+            44.52,
+            48.71
+          ],
+          "pop": 9700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tsaritsyn, on the great Volga bend"
+        },
+        {
+          "id": "kotelnikovo",
+          "name": "Kotelnikovo",
+          "lonLat": [
+            43.14,
+            47.64
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yergeni",
+      "name": "Yergeni",
+      "terrain": "steppe",
+      "capital": "elista",
+      "towns": [
+        {
+          "id": "elista",
+          "name": "Elista",
+          "lonLat": [
+            44.27,
+            46.31
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

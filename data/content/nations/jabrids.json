@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "jabrids",
+  "name": "Jabrid Emirate of al-Ahsa",
+  "color": "#8c5a2b",
+  "capital": "al-ahsa",
+  "overlord": "hormuz",
+  "playable": false,
+  "flag": {
+    "field": "#8c5a2b",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#e8c36a"
+    },
+    "charge": {
+      "icon": "palm-tree",
+      "color": "#e8c36a"
+    }
+  }
+}

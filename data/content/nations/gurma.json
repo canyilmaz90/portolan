@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "gurma",
+  "name": "Kingdom of Gurma",
+  "color": "#a3b83c",
+  "capital": "gourma",
+  "playable": false,
+  "flag": {
+    "field": "#a3b83c",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#1a1a1a"
+    }
+  }
+}

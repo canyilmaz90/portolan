@@ -1,0 +1,171 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "emba",
+  "name": "Emba and Irgiz",
+  "holder": "kazakh",
+  "capital": "irgiz",
+  "counties": [
+    {
+      "id": "irgiz",
+      "name": "Irgiz",
+      "terrain": "desert",
+      "capital": "irgiz",
+      "towns": [
+        {
+          "id": "irgiz",
+          "name": "Irgiz",
+          "lonLat": [
+            61.25,
+            48.62
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "River oasis for nomads on the Aral road"
+        },
+        {
+          "id": "karabutak",
+          "name": "Karabutak",
+          "lonLat": [
+            60.19,
+            49.92
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 1
+            }
+          ],
+          "note": "Winter pastures"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "khromtau",
+      "name": "Khromtau",
+      "terrain": "steppe",
+      "capital": "khromtau",
+      "towns": [
+        {
+          "id": "khromtau",
+          "name": "Khromtau",
+          "lonLat": [
+            58.45,
+            50.25
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Chromium hills, hidden in the south Urals"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mugalzhar",
+      "name": "Mugalzhar",
+      "terrain": "plains",
+      "capital": "mugalzhar-seat",
+      "towns": [
+        {
+          "id": "mugalzhar-seat",
+          "name": "Mugalzhar",
+          "lonLat": [
+            56.48,
+            47.5
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shalkar",
+      "name": "Shalkar",
+      "terrain": "desert",
+      "capital": "shalkar",
+      "towns": [
+        {
+          "id": "shalkar",
+          "name": "Shalkar",
+          "lonLat": [
+            59.97,
+            47.83
+          ],
+          "pop": 9800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Salt lakes on the Aral road"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zhylyoy",
+      "name": "Zhylyoy",
+      "terrain": "desert",
+      "capital": "kulsary",
+      "towns": [
+        {
+          "id": "kulsary",
+          "name": "Kulsary",
+          "lonLat": [
+            54,
+            46.97
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 5
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Salt domes with oil unknown"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

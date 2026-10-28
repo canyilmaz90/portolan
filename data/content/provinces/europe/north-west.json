@@ -1,0 +1,473 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "north-west",
+  "name": "North West",
+  "holder": "england",
+  "capital": "carlisle",
+  "counties": [
+    {
+      "id": "cumbria",
+      "name": "Cumbria",
+      "terrain": "mountains",
+      "capital": "carlisle",
+      "towns": [
+        {
+          "id": "carlisle",
+          "name": "Carlisle",
+          "lonLat": [
+            -2.93,
+            54.89
+          ],
+          "pop": 11700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Luguvalium, border city of Cumbria"
+        },
+        {
+          "id": "kendal",
+          "name": "Kendal",
+          "lonLat": [
+            -2.75,
+            54.33
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Kent valley"
+        },
+        {
+          "id": "penrith",
+          "name": "Penrith",
+          "lonLat": [
+            -2.75,
+            54.66
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Eamont valley, Cumbrian royal centre"
+        },
+        {
+          "id": "whitehaven",
+          "name": "Whitehaven",
+          "lonLat": [
+            -3.59,
+            54.55
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "West Cumbrian coast"
+        },
+        {
+          "id": "keswick",
+          "name": "Keswick",
+          "lonLat": [
+            -3.13,
+            54.6
+          ],
+          "pop": 7000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lake District"
+        },
+        {
+          "id": "barrow",
+          "name": "Barrow-in-Furness",
+          "lonLat": [
+            -3.23,
+            54.11
+          ],
+          "pop": 5800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Furness peninsula"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-district",
+          "name": "Lake District",
+          "kind": "natural",
+          "lonLat": [
+            -3.1,
+            54.45
+          ],
+          "note": "Fells and lakes"
+        }
+      ]
+    },
+    {
+      "id": "lancashire",
+      "name": "Lancashire",
+      "terrain": "plains",
+      "capital": "preston",
+      "towns": [
+        {
+          "id": "preston",
+          "name": "Preston",
+          "lonLat": [
+            -2.7,
+            53.76
+          ],
+          "pop": 9800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ribble crossing"
+        },
+        {
+          "id": "lancaster",
+          "name": "Lancaster",
+          "lonLat": [
+            -2.8,
+            54.05
+          ],
+          "pop": 9800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lune"
+        },
+        {
+          "id": "blackburn",
+          "name": "Blackburn",
+          "lonLat": [
+            -2.48,
+            53.75
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Lancashire moors"
+        },
+        {
+          "id": "ormskirk",
+          "name": "Ormskirk",
+          "lonLat": [
+            -2.89,
+            53.57
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "West Lancashire plain"
+        },
+        {
+          "id": "whalley",
+          "name": "Whalley",
+          "lonLat": [
+            -2.41,
+            53.82
+          ],
+          "pop": 5800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ribble valley minster"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cuerdale",
+          "name": "Cuerdale area",
+          "kind": "built",
+          "lonLat": [
+            -2.67,
+            53.74
+          ],
+          "note": "The great Viking silver hoard"
+        }
+      ]
+    },
+    {
+      "id": "liverpool",
+      "name": "Liverpool",
+      "terrain": "plains",
+      "capital": "liverpool",
+      "towns": [
+        {
+          "id": "liverpool",
+          "name": "Liverpool",
+          "lonLat": [
+            -2.99,
+            53.41
+          ],
+          "pop": 5800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mud-pool on the Mersey"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "manchester",
+      "name": "Manchester",
+      "terrain": "hills",
+      "capital": "manchester",
+      "towns": [
+        {
+          "id": "manchester",
+          "name": "Manchester",
+          "lonLat": [
+            -2.24,
+            53.48
+          ],
+          "pop": 7700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Mamucium, Roman fort on the Irwell"
+        },
+        {
+          "id": "wigan",
+          "name": "Wigan",
+          "lonLat": [
+            -2.63,
+            53.54
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Douglas valley coalfield"
+        },
+        {
+          "id": "bolton",
+          "name": "Bolton",
+          "lonLat": [
+            -2.43,
+            53.58
+          ],
+          "pop": 7000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Moorland town"
+        },
+        {
+          "id": "rochdale",
+          "name": "Rochdale",
+          "lonLat": [
+            -2.16,
+            53.62
+          ],
+          "pop": 5800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Pennine foothills"
+        },
+        {
+          "id": "stockport",
+          "name": "Stockport",
+          "lonLat": [
+            -2.16,
+            53.41
+          ],
+          "pop": 5800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Mersey headwaters"
+        },
+        {
+          "id": "oldham",
+          "name": "Oldham",
+          "lonLat": [
+            -2.12,
+            53.54
+          ],
+          "pop": 3900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Moors above the city"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

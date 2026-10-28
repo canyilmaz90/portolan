@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "buganda",
+  "name": "Kingdom of Buganda",
+  "color": "#d8452f",
+  "capital": "kampala",
+  "playable": false,
+  "flag": {
+    "field": "#d8452f",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#1a1a1a"
+    },
+    "charge": {
+      "icon": "cow",
+      "color": "#f2e6c8"
+    }
+  }
+}

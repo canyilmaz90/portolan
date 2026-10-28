@@ -1,0 +1,427 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "komi",
+  "name": "Komi",
+  "holder": null,
+  "capital": "syktyvkar",
+  "counties": [
+    {
+      "id": "pechora",
+      "name": "Pechora",
+      "terrain": "forest",
+      "capital": "pechora",
+      "towns": [
+        {
+          "id": "pechora",
+          "name": "Pechora",
+          "lonLat": [
+            57.22,
+            65.15
+          ],
+          "pop": 6200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Komi and Nenets land on the middle Pechora"
+        },
+        {
+          "id": "usinsk",
+          "name": "Usinsk",
+          "lonLat": [
+            57.55,
+            66
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Hunters above vast oilfields"
+        },
+        {
+          "id": "vuktyl",
+          "name": "Vuktyl",
+          "lonLat": [
+            57.2,
+            63.86
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ust-usa",
+          "name": "Ust-Usa",
+          "lonLat": [
+            56.92,
+            66
+          ],
+          "pop": 3800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kozhva",
+          "name": "Kozhva",
+          "lonLat": [
+            57,
+            65.11
+          ],
+          "pop": 3100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "inta",
+          "name": "Inta",
+          "lonLat": [
+            60,
+            66.03
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Nenets and Komi hunters"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "polar-urals",
+          "name": "Polar Urals",
+          "kind": "natural",
+          "lonLat": [
+            62,
+            66.6
+          ],
+          "note": "Mountain barrier between Europe and Siberia"
+        }
+      ]
+    },
+    {
+      "id": "syktyvkar",
+      "name": "Syktyvkar",
+      "terrain": "forest",
+      "capital": "syktyvkar",
+      "towns": [
+        {
+          "id": "syktyvkar",
+          "name": "Syktyvkar",
+          "lonLat": [
+            50.82,
+            61.67
+          ],
+          "pop": 9300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Ust-Sysolsk of later centuries; Komi-Zyryan land on the Vychegda"
+        },
+        {
+          "id": "ust-vym",
+          "name": "Ust-Vym",
+          "lonLat": [
+            50.43,
+            62.21
+          ],
+          "pop": 9300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Zyryan settlement at the Vym's mouth"
+        },
+        {
+          "id": "koygorodok",
+          "name": "Koygorodok",
+          "lonLat": [
+            51.47,
+            60.43
+          ],
+          "pop": 6200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ukhta",
+      "name": "Ukhta",
+      "terrain": "forest",
+      "capital": "ukhta",
+      "towns": [
+        {
+          "id": "ukhta",
+          "name": "Ukhta",
+          "lonLat": [
+            53.7,
+            63.56
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Komi hunters on the Ukhta, oil seeping in its banks"
+        },
+        {
+          "id": "sosnogorsk",
+          "name": "Sosnogorsk",
+          "lonLat": [
+            53.88,
+            63.6
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ust-tsilma",
+      "name": "Ust-Tsilma",
+      "terrain": "tundra",
+      "capital": "ust-tsilma",
+      "towns": [
+        {
+          "id": "izhma",
+          "name": "Izhma",
+          "lonLat": [
+            53.92,
+            65.01
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Izhma Komi reindeer herders"
+        },
+        {
+          "id": "ust-tsilma",
+          "name": "Ust-Tsilma",
+          "lonLat": [
+            52.15,
+            65.44
+          ],
+          "pop": 6200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Komi-Izhma settlement on the Pechora"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ust-vym",
+      "name": "Ust-Vym",
+      "terrain": "forest",
+      "capital": "ust-kulom",
+      "towns": [
+        {
+          "id": "ust-kulom",
+          "name": "Ust-Kulom",
+          "lonLat": [
+            53.69,
+            61.68
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "troitsko-pechorsk",
+          "name": "Troitsko-Pechorsk",
+          "lonLat": [
+            56.2,
+            62.7
+          ],
+          "pop": 6200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vorkuta",
+      "name": "Vorkuta",
+      "terrain": "tundra",
+      "capital": "vorkuta",
+      "towns": [
+        {
+          "id": "vorkuta",
+          "name": "Vorkuta",
+          "lonLat": [
+            64,
+            67.5
+          ],
+          "pop": 1900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 5
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Nenets reindeer grounds above a great coalfield"
+        },
+        {
+          "id": "vorgashor",
+          "name": "Vorgashor",
+          "lonLat": [
+            63.85,
+            67.57
+          ],
+          "pop": 1000,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

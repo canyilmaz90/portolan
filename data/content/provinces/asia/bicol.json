@@ -1,0 +1,146 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bicol",
+  "name": "Bicol",
+  "holder": null,
+  "capital": "naga",
+  "counties": [
+    {
+      "id": "albay",
+      "name": "Albay",
+      "terrain": "plains",
+      "capital": "legazpi",
+      "towns": [
+        {
+          "id": "legazpi",
+          "name": "Legazpi",
+          "lonLat": [
+            123.74,
+            13.14
+          ],
+          "pop": 33900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Albay Gulf, under Mayon"
+        },
+        {
+          "id": "sorsogon",
+          "name": "Sorsogon",
+          "lonLat": [
+            123.99,
+            12.97
+          ],
+          "pop": 30600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Bay of Sorsogon"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mayon-volcano",
+          "name": "Mayon Volcano",
+          "kind": "natural",
+          "lonLat": [
+            123.69,
+            13.26
+          ],
+          "note": "The perfect cone of Albay"
+        }
+      ]
+    },
+    {
+      "id": "camarines",
+      "name": "Camarines",
+      "terrain": "plains",
+      "capital": "naga",
+      "towns": [
+        {
+          "id": "naga",
+          "name": "Naga",
+          "lonLat": [
+            123.19,
+            13.62
+          ],
+          "pop": 50900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ibalong, up the Bicol River"
+        },
+        {
+          "id": "iriga",
+          "name": "Iriga",
+          "lonLat": [
+            123.41,
+            13.42
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Buhi basin"
+        },
+        {
+          "id": "virac",
+          "name": "Virac",
+          "lonLat": [
+            124.23,
+            13.59
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Catanduanes, the Pacific island"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

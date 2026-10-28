@@ -1,0 +1,740 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "cauca-valley",
+  "name": "Cauca Valley",
+  "holder": null,
+  "capital": "popayan-colombia",
+  "counties": [
+    {
+      "id": "antioquia",
+      "name": "Antioquia",
+      "terrain": "mountains",
+      "capital": "medellin-colombia",
+      "towns": [
+        {
+          "id": "santa-fe-de-antioquia",
+          "name": "Santa Fe de Antioquia",
+          "lonLat": [
+            -75.8,
+            6.56
+          ],
+          "pop": 47500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Nutabe and Catío peoples on the Cauca canyon"
+        },
+        {
+          "id": "medellin-colombia",
+          "name": "Medellín",
+          "lonLat": [
+            -75.57,
+            6.25
+          ],
+          "pop": 31600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Aburrá valley of farming villages"
+        },
+        {
+          "id": "rionegro-antioquia",
+          "name": "Rionegro",
+          "lonLat": [
+            -75.38,
+            6.15
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "High plateau east of the Aburrá valley"
+        },
+        {
+          "id": "buritica",
+          "name": "Buriticá",
+          "lonLat": [
+            -75.9,
+            6.72
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 5
+            }
+          ],
+          "note": "Famed gold mines of the Cauca canyon"
+        },
+        {
+          "id": "turbo-colombia",
+          "name": "Turbo",
+          "lonLat": [
+            -76.73,
+            8.09
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gulf of Urabá coast"
+        },
+        {
+          "id": "apartado-colombia",
+          "name": "Apartadó",
+          "lonLat": [
+            -76.63,
+            7.88
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Urabá lowland forests"
+        },
+        {
+          "id": "puerto-berrio",
+          "name": "Puerto Berrío",
+          "lonLat": [
+            -74.41,
+            6.49
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Magdalena river villages"
+        },
+        {
+          "id": "segovia-colombia",
+          "name": "Segovia",
+          "lonLat": [
+            -74.7,
+            7.08
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gold-rich Nechí hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "cauca",
+      "name": "Cauca",
+      "terrain": "mountains",
+      "capital": "popayan-colombia",
+      "towns": [
+        {
+          "id": "popayan-colombia",
+          "name": "Popayán",
+          "lonLat": [
+            -76.61,
+            2.44
+          ],
+          "pop": 63300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Pubenza, in a valley of volcanic soil"
+        },
+        {
+          "id": "inza-cauca-valley",
+          "name": "Inzá",
+          "lonLat": [
+            -76.07,
+            2.55
+          ],
+          "pop": 55400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Páez lands with the Tierradentro tombs"
+        },
+        {
+          "id": "silvia-colombia",
+          "name": "Silvia",
+          "lonLat": [
+            -76.38,
+            2.61
+          ],
+          "pop": 47500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Guambiano farms in the Páez highlands"
+        },
+        {
+          "id": "santander-de-quilichao",
+          "name": "Santander de Quilichao",
+          "lonLat": [
+            -76.48,
+            3.01
+          ],
+          "pop": 39500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Gold and farms on the upper Cauca plain"
+        },
+        {
+          "id": "guapi",
+          "name": "Guapí",
+          "lonLat": [
+            -77.89,
+            2.57
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Pacific gold-washing coast"
+        },
+        {
+          "id": "timbiqui",
+          "name": "Timbiquí",
+          "lonLat": [
+            -77.67,
+            2.77
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Pacific river gold"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tierradentro",
+          "name": "Tierradentro Hypogea",
+          "kind": "built",
+          "lonLat": [
+            -75.98,
+            2.58
+          ],
+          "note": "Painted underground tombs of the Páez highlands"
+        }
+      ]
+    },
+    {
+      "id": "choco",
+      "name": "Chocó",
+      "terrain": "jungle",
+      "capital": "quibdo-colombia",
+      "towns": [
+        {
+          "id": "quibdo-colombia",
+          "name": "Quibdó",
+          "lonLat": [
+            -76.65,
+            5.69
+          ],
+          "pop": 15800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Emberá and Wounaan on the Atrato"
+        },
+        {
+          "id": "istmina",
+          "name": "Istmina",
+          "lonLat": [
+            -76.68,
+            5.16
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 5
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Gold and platinum of the San Juan river"
+        },
+        {
+          "id": "acandi",
+          "name": "Acandí",
+          "lonLat": [
+            -77.285,
+            8.52
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Gulf of Urabá coast"
+        },
+        {
+          "id": "riosucio-choco",
+          "name": "Riosucio",
+          "lonLat": [
+            -77.12,
+            7.44
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lower Atrato wetlands"
+        },
+        {
+          "id": "bahia-solano",
+          "name": "Bahía Solano",
+          "lonLat": [
+            -77.41,
+            6.22
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Pacific coast of the Chocó rainforest"
+        },
+        {
+          "id": "nuqui",
+          "name": "Nuquí",
+          "lonLat": [
+            -77.255,
+            5.71
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Rainforest and whale-calving coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "eje-cafetero",
+      "name": "Eje Cafetero",
+      "terrain": "mountains",
+      "capital": "manizales-colombia",
+      "towns": [
+        {
+          "id": "pereira-colombia",
+          "name": "Pereira",
+          "lonLat": [
+            -75.7,
+            4.81
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Quimbaya of the central Otún valley"
+        },
+        {
+          "id": "armenia-colombia",
+          "name": "Armenia",
+          "lonLat": [
+            -75.68,
+            4.53
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Quimbaya heartland, famous for gold work"
+        },
+        {
+          "id": "anserma",
+          "name": "Anserma",
+          "lonLat": [
+            -75.79,
+            5.23
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Ansermas people, farmers and gold workers"
+        },
+        {
+          "id": "manizales-colombia",
+          "name": "Manizales",
+          "lonLat": [
+            -75.52,
+            5.07
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "coffee",
+              "richness": 2
+            }
+          ],
+          "note": "Highland ridges of the Quimbaya and Ansermas"
+        },
+        {
+          "id": "riosucio-caldas",
+          "name": "Riosucio",
+          "lonLat": [
+            -75.7,
+            5.42
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Highland mines"
+        },
+        {
+          "id": "salento-colombia",
+          "name": "Salento",
+          "lonLat": [
+            -75.57,
+            4.64
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Wax-palm valley of the Quindío"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "valle-del-cauca",
+      "name": "Valle del Cauca",
+      "terrain": "plains",
+      "capital": "cali-colombia",
+      "towns": [
+        {
+          "id": "cali-colombia",
+          "name": "Cali",
+          "lonLat": [
+            -76.53,
+            3.45
+          ],
+          "pop": 47500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Gorrón lands under the western cordillera"
+        },
+        {
+          "id": "tulua-colombia",
+          "name": "Tuluá",
+          "lonLat": [
+            -76.2,
+            4.08
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Quimbaya and Gorrón farms on the Cauca"
+        },
+        {
+          "id": "buga-colombia",
+          "name": "Buga",
+          "lonLat": [
+            -76.3,
+            3.9
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fertile Cauca valley"
+        },
+        {
+          "id": "cartago-colombia",
+          "name": "Cartago",
+          "lonLat": [
+            -75.91,
+            4.75
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "North valley, at the edge of Quimbaya country"
+        },
+        {
+          "id": "calima",
+          "name": "Calima",
+          "lonLat": [
+            -76.48,
+            3.93
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Calima people, makers of famed goldwork"
+        },
+        {
+          "id": "buenaventura",
+          "name": "Buenaventura",
+          "lonLat": [
+            -77.03,
+            3.88
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Pacific bay of Chocó peoples"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "brabant",
+  "name": "Brabant",
+  "holder": "hre",
+  "capital": "brussels",
+  "counties": [
+    {
+      "id": "antwerp",
+      "name": "Antwerp",
+      "terrain": "plains",
+      "capital": "antwerp",
+      "towns": [
+        {
+          "id": "antwerp",
+          "name": "Antwerp",
+          "lonLat": [
+            4.4,
+            51.22
+          ],
+          "pop": 47300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Scheldt trading town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "breda",
+      "name": "Breda",
+      "terrain": "plains",
+      "capital": "breda",
+      "towns": [
+        {
+          "id": "breda",
+          "name": "Breda",
+          "lonLat": [
+            4.78,
+            51.59
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Mark and Aa farms"
+        },
+        {
+          "id": "oosterhout",
+          "name": "Oosterhout",
+          "lonLat": [
+            4.86,
+            51.64
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Heath and woods"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "brussels",
+      "name": "Brussels",
+      "terrain": "plains",
+      "capital": "brussels",
+      "towns": [
+        {
+          "id": "brussels",
+          "name": "Brussels",
+          "lonLat": [
+            4.35,
+            50.85
+          ],
+          "pop": 47300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bruocsella, fortress on the Senne"
+        },
+        {
+          "id": "nivelles",
+          "name": "Nivelles",
+          "lonLat": [
+            4.33,
+            50.6
+          ],
+          "pop": 47300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Abbey founded by Saint Gertrude"
+        },
+        {
+          "id": "wavre",
+          "name": "Wavre",
+          "lonLat": [
+            4.61,
+            50.72
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Dyle valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "eindhoven",
+      "name": "Eindhoven",
+      "terrain": "plains",
+      "capital": "eindhoven",
+      "towns": [
+        {
+          "id": "eindhoven",
+          "name": "Eindhoven",
+          "lonLat": [
+            5.48,
+            51.44
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Heath villages"
+        },
+        {
+          "id": "helmond",
+          "name": "Helmond",
+          "lonLat": [
+            5.66,
+            51.48
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Aa valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "leuven",
+      "name": "Leuven",
+      "terrain": "plains",
+      "capital": "leuven",
+      "towns": [
+        {
+          "id": "leuven",
+          "name": "Leuven",
+          "lonLat": [
+            4.7,
+            50.88
+          ],
+          "pop": 55200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Castle of the counts of Leuven"
+        },
+        {
+          "id": "tienen",
+          "name": "Tienen",
+          "lonLat": [
+            4.94,
+            50.81
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Rich Hesbaye loam"
+        },
+        {
+          "id": "halle-belgium",
+          "name": "Halle",
+          "lonLat": [
+            4.24,
+            50.73
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Senne valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mechelen",
+      "name": "Mechelen",
+      "terrain": "plains",
+      "capital": "mechelen",
+      "towns": [
+        {
+          "id": "mechelen",
+          "name": "Mechelen",
+          "lonLat": [
+            4.48,
+            51.03
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Church lands of Liège"
+        },
+        {
+          "id": "lier",
+          "name": "Lier",
+          "lonLat": [
+            4.57,
+            51.13
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Nete valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "s-hertogenbosch",
+      "name": "'s-Hertogenbosch",
+      "terrain": "plains",
+      "capital": "den-bosch",
+      "towns": [
+        {
+          "id": "den-bosch",
+          "name": "Den Bosch",
+          "lonLat": [
+            5.3,
+            51.69
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Duchy's marshland trade"
+        },
+        {
+          "id": "heusden",
+          "name": "Heusden",
+          "lonLat": [
+            5.14,
+            51.73
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Maas river harbor"
+        },
+        {
+          "id": "tilburg",
+          "name": "Tilburg",
+          "lonLat": [
+            5.09,
+            51.56
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Heath village"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "turnhout",
+      "name": "Turnhout",
+      "terrain": "plains",
+      "capital": "geel",
+      "towns": [
+        {
+          "id": "geel",
+          "name": "Geel",
+          "lonLat": [
+            4.99,
+            51.16
+          ],
+          "pop": 15800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Saint Dymphna's pilgrimage"
+        },
+        {
+          "id": "turnhout",
+          "name": "Turnhout",
+          "lonLat": [
+            4.95,
+            51.32
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Kempen heath"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

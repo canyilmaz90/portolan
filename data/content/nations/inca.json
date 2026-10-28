@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "inca",
+  "name": "Tawantinsuyu (the Inca Empire)",
+  "color": "#a8382a",
+  "capital": "cusco",
+  "playable": true,
+  "flag": {
+    "field": "#a8382a",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#e0b040"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f0c850"
+    }
+  }
+}

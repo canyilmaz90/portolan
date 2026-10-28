@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mayo-kebbi",
+  "name": "Mayo-Kebbi",
+  "holder": "bornu",
+  "capital": "bongor",
+  "counties": [
+    {
+      "id": "mayo-kebbi",
+      "name": "Mayo-Kebbi",
+      "terrain": "plains",
+      "capital": "bongor",
+      "towns": [
+        {
+          "id": "bongor",
+          "name": "Bongor",
+          "lonLat": [
+            15.37,
+            10.28
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Logone floodplain"
+        },
+        {
+          "id": "lere-ubangi-shari",
+          "name": "Léré",
+          "lonLat": [
+            14.22,
+            9.66
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lakeside by the Mayo-Kebbi lakes"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

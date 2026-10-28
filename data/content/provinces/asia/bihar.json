@@ -1,0 +1,425 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bihar",
+  "name": "Bihar",
+  "holder": "delhi",
+  "capital": "patna",
+  "counties": [
+    {
+      "id": "champaran",
+      "name": "Champaran",
+      "terrain": "plains",
+      "capital": "champaran-seat",
+      "towns": [
+        {
+          "id": "champaran-seat",
+          "name": "Champaran",
+          "lonLat": [
+            84.79,
+            26.59
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gaya",
+      "name": "Gaya",
+      "terrain": "plains",
+      "capital": "gaya-bihar",
+      "towns": [
+        {
+          "id": "gaya-bihar",
+          "name": "Gaya",
+          "lonLat": [
+            85,
+            24.8
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Pilgrim city of ancestral rites"
+        },
+        {
+          "id": "bodh-gaya",
+          "name": "Bodh Gaya",
+          "lonLat": [
+            84.99,
+            24.7
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Where the Buddha attained enlightenment"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mahabodhi-temple",
+          "name": "Mahabodhi Temple",
+          "kind": "built",
+          "lonLat": [
+            84.99,
+            24.7
+          ],
+          "note": "Temple beside the Bodhi tree, rebuilt in Pala times"
+        }
+      ]
+    },
+    {
+      "id": "patna",
+      "name": "Patna",
+      "terrain": "plains",
+      "capital": "patna",
+      "towns": [
+        {
+          "id": "patna",
+          "name": "Patna",
+          "lonLat": [
+            85.14,
+            25.59
+          ],
+          "pop": 440000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Pataliputra, once an empire's capital, still a Ganges river town"
+        },
+        {
+          "id": "nalanda",
+          "name": "Nalanda",
+          "lonLat": [
+            85.44,
+            25.14
+          ],
+          "pop": 264000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "The great Buddhist university of the Pala age"
+        },
+        {
+          "id": "bihar-sharif",
+          "name": "Bihar Sharif",
+          "lonLat": [
+            85.52,
+            25.2
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Odantapuri, Buddhist monastery town"
+        },
+        {
+          "id": "rajgir",
+          "name": "Rajgir",
+          "lonLat": [
+            85.42,
+            25.03
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Rajagriha, the first Magadhan capital among its hills"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nalanda-ruins",
+          "name": "Nalanda Mahavihara",
+          "kind": "built",
+          "lonLat": [
+            85.44,
+            25.14
+          ],
+          "note": "Monastic university of thousands of scholars"
+        }
+      ]
+    },
+    {
+      "id": "shahabad",
+      "name": "Shahabad",
+      "terrain": "plains",
+      "capital": "arrah",
+      "towns": [
+        {
+          "id": "arrah",
+          "name": "Arrah",
+          "lonLat": [
+            84.66,
+            25.56
+          ],
+          "pop": 246400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Bhojpuri heartland of the Ujjainiya Rajputs"
+        },
+        {
+          "id": "buxar",
+          "name": "Buxar",
+          "lonLat": [
+            83.98,
+            25.57
+          ],
+          "pop": 193600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Vyaghrasar on the Ganges"
+        },
+        {
+          "id": "sasaram",
+          "name": "Sasaram",
+          "lonLat": [
+            84.03,
+            24.95
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sahasram on the Kaimur edge"
+        },
+        {
+          "id": "bhabua",
+          "name": "Bhabua",
+          "lonLat": [
+            83.61,
+            25.04
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Kaimur hills and plain"
+        },
+        {
+          "id": "rohtas",
+          "name": "Rohtasgarh",
+          "lonLat": [
+            83.94,
+            24.95
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Hill fort of Harishchandra's legend"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "rohtasgarh-fort",
+          "name": "Rohtasgarh Fort",
+          "kind": "built",
+          "lonLat": [
+            83.94,
+            24.95
+          ],
+          "note": "Plateau fortress above the Son"
+        }
+      ]
+    },
+    {
+      "id": "tirhut",
+      "name": "Tirhut",
+      "terrain": "plains",
+      "capital": "darbhanga",
+      "towns": [
+        {
+          "id": "darbhanga",
+          "name": "Darbhanga",
+          "lonLat": [
+            85.9,
+            26.15
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mithila heartland of scholars and ponds"
+        },
+        {
+          "id": "madhubani",
+          "name": "Madhubani",
+          "lonLat": [
+            86.07,
+            26.35
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "dyes",
+              "richness": 2
+            }
+          ],
+          "note": "Village painting tradition of Mithila"
+        },
+        {
+          "id": "muzaffarpur",
+          "name": "Muzaffarpur",
+          "lonLat": [
+            85.39,
+            26.12
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "dyes",
+              "richness": 3
+            }
+          ],
+          "note": "Tirhut indigo and fruit fields"
+        },
+        {
+          "id": "sitamarhi",
+          "name": "Sitamarhi",
+          "lonLat": [
+            85.49,
+            26.6
+          ],
+          "pop": 193600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sita's traditional birthplace"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "vaishali-pillar",
+          "name": "Vaishali Ashokan Pillar",
+          "kind": "built",
+          "lonLat": [
+            85.13,
+            25.99
+          ],
+          "note": "Lion pillar of Ashoka at the republic of the Licchavis"
+        }
+      ]
+    }
+  ]
+}

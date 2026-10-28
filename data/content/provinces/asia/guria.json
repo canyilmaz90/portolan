@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "guria",
+  "name": "Guria",
+  "holder": "guria",
+  "capital": "batumi",
+  "counties": [
+    {
+      "id": "guria",
+      "name": "Guria",
+      "terrain": "mountains",
+      "capital": "batumi",
+      "towns": [
+        {
+          "id": "batumi",
+          "name": "Batumi",
+          "lonLat": [
+            41.64,
+            41.64
+          ],
+          "pop": 11400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Batis, a small harbor on the Black Sea"
+        },
+        {
+          "id": "khelvachauri",
+          "name": "Khelvachauri",
+          "lonLat": [
+            41.6,
+            41.58
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "kobuleti",
+          "name": "Kobuleti",
+          "lonLat": [
+            41.78,
+            41.82
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Tea-less groves and fishing shore"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gonio-fortress",
+          "name": "Gonio Fortress",
+          "kind": "built",
+          "lonLat": [
+            41.57,
+            41.57
+          ],
+          "note": "Roman Apsaros, a Byzantine border fortress"
+        }
+      ]
+    }
+  ]
+}

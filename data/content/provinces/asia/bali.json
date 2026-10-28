@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bali",
+  "name": "Bali",
+  "holder": "gelgel",
+  "capital": "ubud",
+  "counties": [
+    {
+      "id": "badung",
+      "name": "Badung",
+      "terrain": "plains",
+      "capital": "denpasar",
+      "towns": [
+        {
+          "id": "denpasar",
+          "name": "Denpasar",
+          "lonLat": [
+            115.22,
+            -8.65
+          ],
+          "pop": 67900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Rice terraces of the south"
+        },
+        {
+          "id": "tabanan",
+          "name": "Tabanan",
+          "lonLat": [
+            115.12,
+            -8.54
+          ],
+          "pop": 50900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Granary of the west"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "buleleng",
+      "name": "Buleleng",
+      "terrain": "plains",
+      "capital": "singaraja",
+      "towns": [
+        {
+          "id": "singaraja",
+          "name": "Singaraja",
+          "lonLat": [
+            115.095,
+            -8.115
+          ],
+          "pop": 50900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "North coast harbor"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "klungkung",
+      "name": "Klungkung",
+      "terrain": "plains",
+      "capital": "ubud",
+      "towns": [
+        {
+          "id": "ubud",
+          "name": "Ubud",
+          "lonLat": [
+            115.26,
+            -8.51
+          ],
+          "pop": 67900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            }
+          ],
+          "note": "Hill villages of the Pejeng kings"
+        },
+        {
+          "id": "klungkung",
+          "name": "Klungkung",
+          "lonLat": [
+            115.4,
+            -8.53
+          ],
+          "pop": 50900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Eastern kingdom's coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pura-besakih",
+          "name": "Pura Besakih",
+          "kind": "built",
+          "lonLat": [
+            115.45,
+            -8.37
+          ],
+          "note": "Mountain temple complex under Gunung Agung"
+        }
+      ]
+    }
+  ]
+}

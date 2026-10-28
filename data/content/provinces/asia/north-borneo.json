@@ -1,0 +1,368 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "north-borneo",
+  "name": "North Borneo",
+  "holder": "sulu",
+  "capital": "kota-kinabalu",
+  "counties": [
+    {
+      "id": "bulungan",
+      "name": "Bulungan",
+      "terrain": "jungle",
+      "capital": "tanjung-selor",
+      "towns": [
+        {
+          "id": "tanjung-selor",
+          "name": "Tanjung Selor",
+          "lonLat": [
+            117.37,
+            2.84
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Bulungan"
+        },
+        {
+          "id": "tarakan",
+          "name": "Tarakan",
+          "lonLat": [
+            117.58,
+            3.31
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Island"
+        },
+        {
+          "id": "nunukan",
+          "name": "Nunukan",
+          "lonLat": [
+            117.67,
+            4.14
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Island"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kota-kinabalu",
+      "name": "Kota Kinabalu",
+      "terrain": "mountains",
+      "capital": "kota-kinabalu",
+      "towns": [
+        {
+          "id": "tuaran",
+          "name": "Tuaran",
+          "lonLat": [
+            116.23,
+            6.18
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Dusun rice"
+        },
+        {
+          "id": "kota-kinabalu",
+          "name": "Kota Kinabalu",
+          "lonLat": [
+            116.09,
+            5.965
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Api-Api, a coast of the Bajau"
+        },
+        {
+          "id": "kudat",
+          "name": "Kudat",
+          "lonLat": [
+            116.84,
+            6.9
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Rungus"
+        },
+        {
+          "id": "ranau",
+          "name": "Ranau",
+          "lonLat": [
+            116.66,
+            5.96
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kinabalu foothills"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-kinabalu",
+          "name": "Mount Kinabalu",
+          "kind": "natural",
+          "lonLat": [
+            116.56,
+            6.08
+          ],
+          "note": "Sacred peak of the Kadazan-Dusun, spirits' resting place"
+        }
+      ]
+    },
+    {
+      "id": "sandakan",
+      "name": "Sandakan",
+      "terrain": "jungle",
+      "capital": "sandakan",
+      "towns": [
+        {
+          "id": "sandakan",
+          "name": "Sandakan",
+          "lonLat": [
+            118.11,
+            5.845
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Labuk Bay"
+        },
+        {
+          "id": "kinabatangan",
+          "name": "Kinabatangan",
+          "lonLat": [
+            118.3,
+            5.3
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Sungai Kinabatangan"
+        },
+        {
+          "id": "beluran",
+          "name": "Beluran",
+          "lonLat": [
+            117.55,
+            5.895
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Labuk river"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gomantong-caves",
+          "name": "Gomantong Caves",
+          "kind": "natural",
+          "lonLat": [
+            118.07,
+            5.52
+          ],
+          "note": "Limestone caves harvested for swiftlet nests"
+        }
+      ]
+    },
+    {
+      "id": "tawau",
+      "name": "Tawau",
+      "terrain": "jungle",
+      "capital": "tawau",
+      "towns": [
+        {
+          "id": "lahad-datu",
+          "name": "Lahad Datu",
+          "lonLat": [
+            118.305,
+            5.165
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Darvel Bay"
+        },
+        {
+          "id": "tawau",
+          "name": "Tawau",
+          "lonLat": [
+            117.9,
+            4.255
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tawau Bay"
+        },
+        {
+          "id": "semporna",
+          "name": "Semporna",
+          "lonLat": [
+            118.61,
+            4.48
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "pearls",
+              "richness": 3
+            }
+          ],
+          "note": "Bajau Laut"
+        },
+        {
+          "id": "kunak",
+          "name": "Kunak",
+          "lonLat": [
+            118.25,
+            4.68
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Southeast coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

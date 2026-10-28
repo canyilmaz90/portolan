@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "martaban",
+  "name": "Martaban",
+  "holder": "hanthawaddy",
+  "capital": "mawlamyine",
+  "counties": [
+    {
+      "id": "kayin",
+      "name": "Kayin",
+      "terrain": "mountains",
+      "capital": "hpa-an",
+      "towns": [
+        {
+          "id": "hpa-an",
+          "name": "Hpa-An",
+          "lonLat": [
+            97.63,
+            16.89
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "myawaddy",
+          "name": "Myawaddy",
+          "lonLat": [
+            98.49,
+            16.69
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "kawkareik",
+          "name": "Kawkareik",
+          "lonLat": [
+            98.24,
+            16.55
+          ],
+          "pop": 17400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "hlaingbwe",
+          "name": "Hlaingbwe",
+          "lonLat": [
+            97.78,
+            17.13
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mon",
+      "name": "Mon",
+      "terrain": "plains",
+      "capital": "mawlamyine",
+      "towns": [
+        {
+          "id": "thaton",
+          "name": "Thaton",
+          "lonLat": [
+            97.37,
+            16.92
+          ],
+          "pop": 78200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Suvarnabhumi, Mon centre of Theravada"
+        },
+        {
+          "id": "mawlamyine",
+          "name": "Mawlamyine",
+          "lonLat": [
+            97.64,
+            16.48
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Moulmein, later chief port"
+        },
+        {
+          "id": "ye",
+          "name": "Ye",
+          "lonLat": [
+            97.85,
+            15.25
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "kyaikto",
+          "name": "Kyaikto",
+          "lonLat": [
+            97.05,
+            17.3
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "golden-rock",
+          "name": "Kyaiktiyo Golden Rock",
+          "kind": "built",
+          "lonLat": [
+            97.1,
+            17.48
+          ],
+          "note": "Gilded boulder pagoda on a hilltop"
+        }
+      ]
+    }
+  ]
+}

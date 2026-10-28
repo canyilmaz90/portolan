@@ -1,0 +1,92 @@
+[
+  {
+    "name": "ne_10m_admin_1_states_provinces",
+    "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip",
+    "sha256": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_admin_0_countries",
+    "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+    "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_geography_marine_polys",
+    "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_geography_marine_polys.zip",
+    "sha256": "a2d3395904c41e718e02c3ec5bc988712164c524c236fad32d95d282ca303b2a",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_geography_regions_polys",
+    "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_geography_regions_polys.zip",
+    "sha256": "cb7b9db200284ed1551f20eacc7f3333e9b5f311c19f7cb2670694529f688682",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_rivers_lake_centerlines_scale_rank",
+    "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines_scale_rank.zip",
+    "sha256": "a6fc02f8d663a0cb451b2564fbc361174410cd65d14c59d11ffb870ebb8c8566",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_rivers_europe",
+    "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_europe.zip",
+    "sha256": "c730ccb4cbe21c1f03d006de4032a0dc69ade342de941d10aa1facab59019dbf",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_rivers_north_america",
+    "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_north_america.zip",
+    "sha256": "7fbe85a2acbf1f3ef4361a16bb39677ad1ea86f888be1689f7a4caeafc7529e8",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_lakes",
+    "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes.zip",
+    "sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_lakes_europe",
+    "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes_europe.zip",
+    "sha256": "c0b1f0da4dce6af3b27c49b3ed11a664d801ff3d140ca5b9814e7e85a35c1de1",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_lakes_north_america",
+    "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes_north_america.zip",
+    "sha256": "96c824a2f2646ea8b16fe6711f7906ba690788a547f51e391654c8e94271ffba",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_lakes_historic",
+    "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes_historic.zip",
+    "sha256": "f82fb212a4e472fcfd43afb78b37b20792987cda4aa239aab6818e4b0fb713ac",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "ne_10m_geography_regions_elevation_points",
+    "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_geography_regions_elevation_points.zip",
+    "sha256": "c7465b5df43045c3b639ab26ce61128273c2391b597074077a55f06fe63e1c99",
+    "license": "Public domain (Natural Earth)"
+  },
+  {
+    "name": "geoBoundariesCGAZ_ADM2",
+    "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/CGAZ/geoBoundariesCGAZ_ADM2.zip",
+    "sha256": "598f6c70893d60a35b96eb0dc31fd1c045e69177e4b8203407710306f6585de1",
+    "license": "CC BY 4.0 (geoBoundaries, www.geoboundaries.org; credit required)"
+  },
+  {
+    "name": "geoBoundaries-DEU-ADM3",
+    "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/DEU/ADM3/geoBoundaries-DEU-ADM3_simplified.geojson",
+    "sha256": "a711f65d1eafa075e24c9efe0b37af042567bea00e7b2b6d9e49d63f0a421ade",
+    "license": "Data licence Germany – attribution – 2.0 (© GeoBasis-DE / BKG, via geoBoundaries)"
+  },
+  {
+    "name": "world_1492",
+    "url": "https://raw.githubusercontent.com/aourednik/historical-basemaps/f4720f25b9f797939bf8cf4e05683391fe43f148/geojson/world_1492.geojson",
+    "sha256": "b0e6b0f299fc7b191fd427547c83dec9808087d390304a37a32bc0357e97c1b8",
+    "license": "GPL-3.0 (historical-basemaps by A. Ourednik); a coarse hint for authors in data/raw/units.tsv, never committed or shipped"
+  }
+]

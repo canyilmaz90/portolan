@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "archipelago",
+  "name": "Duchy of the Archipelago",
+  "holder": "archipelago",
+  "capital": "naxos",
+  "counties": [
+    {
+      "id": "naxos",
+      "name": "Naxos",
+      "terrain": "hills",
+      "capital": "naxos",
+      "towns": [
+        {
+          "id": "naxos",
+          "name": "Naxos",
+          "lonLat": [
+            25.385,
+            37.1
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "marble",
+              "richness": 3
+            }
+          ],
+          "note": "Biggest Cycladic island"
+        },
+        {
+          "id": "paros",
+          "name": "Paros",
+          "lonLat": [
+            25.15,
+            37.08
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "marble",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Parian marble quarries"
+        },
+        {
+          "id": "santorini",
+          "name": "Santorini",
+          "lonLat": [
+            25.43,
+            36.42
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Thera, the sunken volcano"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

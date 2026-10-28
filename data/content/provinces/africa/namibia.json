@@ -1,0 +1,862 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "namibia",
+  "name": "Namibia",
+  "holder": null,
+  "capital": "otjiwarongo",
+  "counties": [
+    {
+      "id": "erongo",
+      "name": "Erongo",
+      "terrain": "desert",
+      "capital": "swakopmund",
+      "towns": [
+        {
+          "id": "omaruru",
+          "name": "Omaruru",
+          "lonLat": [
+            15.94,
+            -21.43
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Damara-Herero cattle land"
+        },
+        {
+          "id": "karibib",
+          "name": "Karibib",
+          "lonLat": [
+            15.85,
+            -21.94
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "marble",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Marble hills"
+        },
+        {
+          "id": "usakos",
+          "name": "Usakos",
+          "lonLat": [
+            15.6,
+            -22
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "uranium",
+              "richness": 2
+            }
+          ],
+          "note": "Herero-Damara pastoral gap"
+        },
+        {
+          "id": "uis",
+          "name": "Uis",
+          "lonLat": [
+            14.82,
+            -21.22
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Brandberg tin country"
+        },
+        {
+          "id": "walvis-bay",
+          "name": "Walvis Bay",
+          "lonLat": [
+            14.51,
+            -22.96
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Wetland bay on a hostile coast"
+        },
+        {
+          "id": "swakopmund",
+          "name": "Swakopmund",
+          "lonLat": [
+            14.53,
+            -22.68
+          ],
+          "pop": 2100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Namib shore"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "brandberg",
+          "name": "Brandberg",
+          "kind": "natural",
+          "lonLat": [
+            14.57,
+            -21.15
+          ],
+          "note": "Namibia's highest peak with the White Lady painting"
+        }
+      ]
+    },
+    {
+      "id": "hardap",
+      "name": "Hardap",
+      "terrain": "desert",
+      "capital": "rehoboth",
+      "towns": [
+        {
+          "id": "rehoboth",
+          "name": "Rehoboth",
+          "lonLat": [
+            17.08,
+            -23.32
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Hot springs on the Nama plain"
+        },
+        {
+          "id": "gibeon",
+          "name": "Gibeon",
+          "lonLat": [
+            17.77,
+            -25.12
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Nama meteorite lands"
+        },
+        {
+          "id": "mariental",
+          "name": "Mariental",
+          "lonLat": [
+            17.96,
+            -24.63
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Nama pastures"
+        },
+        {
+          "id": "maltahohe",
+          "name": "Maltahöhe",
+          "lonLat": [
+            16.99,
+            -24.84
+          ],
+          "pop": 7400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Thorn-bush plateau"
+        },
+        {
+          "id": "aranos",
+          "name": "Aranos",
+          "lonLat": [
+            19.12,
+            -24.14
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Kalahari fringe"
+        },
+        {
+          "id": "sossusvlei",
+          "name": "Sossusvlei",
+          "lonLat": [
+            15.29,
+            -24.73
+          ],
+          "pop": 2100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 1
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Namib dune sea and clay pans"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sossusvlei-dunes",
+          "name": "Sossusvlei Dunes",
+          "kind": "natural",
+          "lonLat": [
+            15.29,
+            -24.73
+          ],
+          "note": "Red dunes among the highest in the world"
+        }
+      ]
+    },
+    {
+      "id": "karas",
+      "name": "Karas",
+      "terrain": "desert",
+      "capital": "keetmanshoop",
+      "towns": [
+        {
+          "id": "keetmanshoop",
+          "name": "Keetmanshoop",
+          "lonLat": [
+            18.14,
+            -26.58
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Nama pastures"
+        },
+        {
+          "id": "bethanie",
+          "name": "Bethanie",
+          "lonLat": [
+            17.15,
+            -26.5
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Nama lands"
+        },
+        {
+          "id": "warmbad",
+          "name": "Warmbad",
+          "lonLat": [
+            18.73,
+            -28.45
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Hot spring on the Nama copper track"
+        },
+        {
+          "id": "karasburg",
+          "name": "Karasburg",
+          "lonLat": [
+            18.75,
+            -28
+          ],
+          "pop": 7400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Orange river borderlands"
+        },
+        {
+          "id": "aus",
+          "name": "Aus",
+          "lonLat": [
+            16.26,
+            -26.66
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Desert escarpment"
+        },
+        {
+          "id": "luderitz",
+          "name": "Lüderitz",
+          "lonLat": [
+            15.16,
+            -26.65
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Rock-bound harbor, seals and diamonds in the sand"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "fish-river-canyon",
+          "name": "Fish River Canyon",
+          "kind": "natural",
+          "lonLat": [
+            17.6,
+            -27.6
+          ],
+          "note": "Second largest canyon on Earth"
+        }
+      ]
+    },
+    {
+      "id": "khomas",
+      "name": "Khomas",
+      "terrain": "plateau",
+      "capital": "windhoek",
+      "towns": [
+        {
+          "id": "windhoek",
+          "name": "Windhoek",
+          "lonLat": [
+            17.08,
+            -22.56
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Hot springs in the Khomas highland"
+        },
+        {
+          "id": "okahandja-hills",
+          "name": "Daan Viljoen",
+          "lonLat": [
+            16.97,
+            -22.55
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Herero cattle lands"
+        },
+        {
+          "id": "gobabis-khomas",
+          "name": "Dordabis",
+          "lonLat": [
+            17.67,
+            -22.87
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Highland farms"
+        },
+        {
+          "id": "rietfontein",
+          "name": "Rietfontein",
+          "lonLat": [
+            17.3,
+            -23
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dry hills"
+        },
+        {
+          "id": "tsumeb-pass",
+          "name": "Hochfeld",
+          "lonLat": [
+            16.75,
+            -22.235
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Northern highland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kunene",
+      "name": "Kunene",
+      "terrain": "desert",
+      "capital": "opuwo",
+      "towns": [
+        {
+          "id": "opuwo",
+          "name": "Opuwo",
+          "lonLat": [
+            13.84,
+            -18.06
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Himba cattle country"
+        },
+        {
+          "id": "khorixas",
+          "name": "Khorixas",
+          "lonLat": [
+            14.97,
+            -20.37
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Damara farms"
+        },
+        {
+          "id": "kamanjab",
+          "name": "Kamanjab",
+          "lonLat": [
+            14.84,
+            -19.62
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Cattle plains"
+        },
+        {
+          "id": "twyfelfontein",
+          "name": "Twyfelfontein",
+          "lonLat": [
+            14.37,
+            -20.6
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Thousands of rock engravings"
+        },
+        {
+          "id": "sesfontein",
+          "name": "Sesfontein",
+          "lonLat": [
+            13.63,
+            -19.12
+          ],
+          "pop": 7400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Himba oases"
+        },
+        {
+          "id": "purros",
+          "name": "Purros",
+          "lonLat": [
+            12.93,
+            -18.68
+          ],
+          "pop": 5300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Elephants of the Hoanib"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "twyfelfontein-art",
+          "name": "Twyfelfontein Engravings",
+          "kind": "built",
+          "lonLat": [
+            14.37,
+            -20.6
+          ],
+          "note": "Ancient San rock engravings"
+        }
+      ]
+    },
+    {
+      "id": "otjozondjupa",
+      "name": "Otjozondjupa",
+      "terrain": "plateau",
+      "capital": "otjiwarongo",
+      "towns": [
+        {
+          "id": "otjiwarongo",
+          "name": "Otjiwarongo",
+          "lonLat": [
+            16.84,
+            -20.46
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Herero cattle and copper"
+        },
+        {
+          "id": "gobabis",
+          "name": "Gobabis",
+          "lonLat": [
+            18.97,
+            -22.45
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "San and Herero grasslands"
+        },
+        {
+          "id": "grootfontein",
+          "name": "Grootfontein",
+          "lonLat": [
+            18.12,
+            -19.57
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Water-rich mountain land"
+        },
+        {
+          "id": "okakarara",
+          "name": "Okakarara",
+          "lonLat": [
+            17.4,
+            -20.58
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Herero lands"
+        },
+        {
+          "id": "otavi",
+          "name": "Otavi",
+          "lonLat": [
+            17.34,
+            -19.64
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient mines and springs"
+        },
+        {
+          "id": "epukiro",
+          "name": "Epukiro",
+          "lonLat": [
+            19.14,
+            -21.78
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sand-veld pastures"
+        },
+        {
+          "id": "leonardville",
+          "name": "Leonardville",
+          "lonLat": [
+            18.8,
+            -23.5
+          ],
+          "pop": 7400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kalahari border"
+        },
+        {
+          "id": "witvlei",
+          "name": "Witvlei",
+          "lonLat": [
+            18.48,
+            -22.42
+          ],
+          "pop": 7400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dry cattle ranges"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hoba-meteorite",
+          "name": "Hoba Meteorite",
+          "kind": "natural",
+          "lonLat": [
+            17.93,
+            -19.59
+          ],
+          "note": "The heaviest meteorite known, lying in the open"
+        }
+      ]
+    }
+  ]
+}

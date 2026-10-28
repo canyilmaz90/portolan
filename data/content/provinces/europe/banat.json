@@ -1,0 +1,256 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "banat",
+  "name": "Banat of Temes",
+  "holder": "hungary",
+  "capital": "resita",
+  "counties": [
+    {
+      "id": "caras-severin",
+      "name": "Caraș-Severin",
+      "terrain": "plains",
+      "capital": "resita",
+      "towns": [
+        {
+          "id": "resita",
+          "name": "Reșița",
+          "lonLat": [
+            21.89,
+            45.3
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "caransebes",
+          "name": "Caransebeș",
+          "lonLat": [
+            22.21,
+            45.42
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "orsova",
+          "name": "Orșova",
+          "lonLat": [
+            22.4,
+            44.72
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Danube gorge"
+        },
+        {
+          "id": "moldova-noua",
+          "name": "Moldova Nouă",
+          "lonLat": [
+            21.67,
+            44.73
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kikinda",
+      "name": "Kikinda",
+      "terrain": "plains",
+      "capital": "kikinda",
+      "towns": [
+        {
+          "id": "kikinda",
+          "name": "Kikinda",
+          "lonLat": [
+            20.46,
+            45.83
+          ],
+          "pop": 9700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pancevo",
+      "name": "Pančevo",
+      "terrain": "plains",
+      "capital": "pancevo",
+      "towns": [
+        {
+          "id": "pancevo",
+          "name": "Pančevo",
+          "lonLat": [
+            20.64,
+            44.87
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "vrsac",
+          "name": "Vršac",
+          "lonLat": [
+            21.3,
+            45.12
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Hills at the Banat's edge"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "timis",
+      "name": "Timiș",
+      "terrain": "plains",
+      "capital": "timisoara",
+      "towns": [
+        {
+          "id": "timisoara",
+          "name": "Timișoara",
+          "lonLat": [
+            21.23,
+            45.75
+          ],
+          "pop": 15200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "lugoj",
+          "name": "Lugoj",
+          "lonLat": [
+            21.9,
+            45.69
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zrenjanin",
+      "name": "Zrenjanin",
+      "terrain": "plains",
+      "capital": "zrenjanin",
+      "towns": [
+        {
+          "id": "zrenjanin",
+          "name": "Zrenjanin",
+          "lonLat": [
+            20.39,
+            45.38
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

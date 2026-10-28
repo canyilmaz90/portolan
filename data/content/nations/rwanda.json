@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "rwanda",
+  "name": "Kingdom of Rwanda",
+  "color": "#5f9a2f",
+  "capital": "kigali",
+  "playable": false,
+  "flag": {
+    "field": "#5f9a2f",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#a83232"
+    },
+    "charge": {
+      "icon": "drum",
+      "color": "#f2e6c8"
+    }
+  }
+}

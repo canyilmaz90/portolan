@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hung-hoa",
+  "name": "Hưng Hóa",
+  "holder": "dai-viet",
+  "capital": "hoa-binh",
+  "counties": [
+    {
+      "id": "lai-chau",
+      "name": "Lai Châu",
+      "terrain": "mountains",
+      "capital": "dien-bien-phu",
+      "towns": [
+        {
+          "id": "dien-bien-phu",
+          "name": "Điện Biên Phủ",
+          "lonLat": [
+            103.02,
+            21.38
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Mường Thanh, the largest rice plain of the northwest"
+        },
+        {
+          "id": "muong-lay",
+          "name": "Mường Lay",
+          "lonLat": [
+            103.15,
+            22.03
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Black River valley"
+        },
+        {
+          "id": "muong-cha",
+          "name": "Mường Chà",
+          "lonLat": [
+            103.17,
+            21.67
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Western highlands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "phu-tho",
+      "name": "Phú Thọ",
+      "terrain": "plains",
+      "capital": "hoa-binh",
+      "towns": [
+        {
+          "id": "hoa-binh",
+          "name": "Hòa Bình",
+          "lonLat": [
+            105.315,
+            20.915
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Mường valleys"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "son-la",
+      "name": "Sơn La",
+      "terrain": "mountains",
+      "capital": "son-la",
+      "towns": [
+        {
+          "id": "son-la",
+          "name": "Sơn La",
+          "lonLat": [
+            103.91,
+            21.33
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tai Dam valleys, hilltop gateway"
+        },
+        {
+          "id": "moc-chau",
+          "name": "Mộc Châu",
+          "lonLat": [
+            104.65,
+            20.85
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ],
+          "note": "High grassland plateau"
+        },
+        {
+          "id": "mai-son",
+          "name": "Mai Sơn",
+          "lonLat": [
+            104.03,
+            21.18
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Highland rice valley"
+        },
+        {
+          "id": "thuan-chau",
+          "name": "Thuận Châu",
+          "lonLat": [
+            103.7,
+            21.43
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Western Tai valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yen-bai",
+      "name": "Yên Bái",
+      "terrain": "mountains",
+      "capital": "lao-cai",
+      "towns": [
+        {
+          "id": "lao-cai",
+          "name": "Lào Cai",
+          "lonLat": [
+            103.96,
+            22.49
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Red River trade route to Yunnan"
+        },
+        {
+          "id": "sin-quyen",
+          "name": "Sin Quyền",
+          "lonLat": [
+            103.83,
+            22.58
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Copper hills along the Red River"
+        },
+        {
+          "id": "bac-ha",
+          "name": "Bắc Hà",
+          "lonLat": [
+            104.29,
+            22.53
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Highland Tay and Hmong valleys"
+        },
+        {
+          "id": "sa-pa",
+          "name": "Sa Pa",
+          "lonLat": [
+            103.84,
+            22.34
+          ],
+          "pop": 3500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cool highland with terraced farms"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "fansipan",
+          "name": "Fansipan",
+          "kind": "natural",
+          "lonLat": [
+            103.78,
+            22.3
+          ],
+          "note": "Highest summit of Indochina"
+        }
+      ]
+    }
+  ]
+}

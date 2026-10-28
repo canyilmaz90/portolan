@@ -1,0 +1,789 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "western-new-guinea",
+  "name": "Western New Guinea",
+  "holder": null,
+  "capital": "wamena",
+  "counties": [
+    {
+      "id": "cenderawasih",
+      "name": "Cenderawasih",
+      "terrain": "mountains",
+      "capital": "biak",
+      "towns": [
+        {
+          "id": "biak",
+          "name": "Biak",
+          "lonLat": [
+            136.1,
+            -1.17
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Island"
+        },
+        {
+          "id": "enarotali",
+          "name": "Enarotali",
+          "lonLat": [
+            136.37,
+            -3.92
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Paniai"
+        },
+        {
+          "id": "serui",
+          "name": "Serui",
+          "lonLat": [
+            136.25,
+            -1.88
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Yapen"
+        },
+        {
+          "id": "nabire",
+          "name": "Nabire",
+          "lonLat": [
+            135.48,
+            -3.37
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "fakfak",
+      "name": "Fakfak",
+      "terrain": "hills",
+      "capital": "fakfak",
+      "towns": [
+        {
+          "id": "fakfak",
+          "name": "Fakfak",
+          "lonLat": [
+            132.3,
+            -2.93
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Onin, nutmeg"
+        },
+        {
+          "id": "kaimana",
+          "name": "Kaimana",
+          "lonLat": [
+            133.75,
+            -3.65
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "wasior",
+          "name": "Wasior",
+          "lonLat": [
+            134.5,
+            -2.72
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Wondama"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jayapura",
+      "name": "Jayapura",
+      "terrain": "mountains",
+      "capital": "jayapura",
+      "towns": [
+        {
+          "id": "jayapura",
+          "name": "Jayapura",
+          "lonLat": [
+            140.71,
+            -2.53
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Humboldt bay"
+        },
+        {
+          "id": "sentani",
+          "name": "Sentani",
+          "lonLat": [
+            140.5,
+            -2.58
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lake"
+        },
+        {
+          "id": "arso",
+          "name": "Arso",
+          "lonLat": [
+            140.8,
+            -2.93
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Border"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "manokwari",
+      "name": "Manokwari",
+      "terrain": "mountains",
+      "capital": "manokwari",
+      "towns": [
+        {
+          "id": "manokwari",
+          "name": "Manokwari",
+          "lonLat": [
+            134.07,
+            -0.86
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Doreh"
+        },
+        {
+          "id": "ransiki",
+          "name": "Ransiki",
+          "lonLat": [
+            134.17,
+            -1.5
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Arfak"
+        },
+        {
+          "id": "anggi",
+          "name": "Anggi",
+          "lonLat": [
+            133.9,
+            -1.38
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Highland"
+        },
+        {
+          "id": "bintuni",
+          "name": "Bintuni",
+          "lonLat": [
+            133.52,
+            -2.12
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Bay"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "merauke",
+      "name": "Merauke",
+      "terrain": "plains",
+      "capital": "merauke",
+      "towns": [
+        {
+          "id": "merauke",
+          "name": "Merauke",
+          "lonLat": [
+            140.4,
+            -8.5
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Marind"
+        },
+        {
+          "id": "tanah-merah-papua",
+          "name": "Tanah Merah",
+          "lonLat": [
+            140.3,
+            -6.1
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Digul"
+        },
+        {
+          "id": "mindiptana",
+          "name": "Mindiptana",
+          "lonLat": [
+            140.37,
+            -5.88
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Upper"
+        },
+        {
+          "id": "kimaam",
+          "name": "Kimaam",
+          "lonLat": [
+            138.8,
+            -7.97
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Island"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mimika-and-asmat",
+      "name": "Mimika and Asmat",
+      "terrain": "mountains",
+      "capital": "agats",
+      "towns": [
+        {
+          "id": "agats",
+          "name": "Agats",
+          "lonLat": [
+            138.06,
+            -5.58
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Asmat"
+        },
+        {
+          "id": "kokonao",
+          "name": "Kokonao",
+          "lonLat": [
+            136.5,
+            -4.7
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Mimika"
+        },
+        {
+          "id": "timika",
+          "name": "Timika",
+          "lonLat": [
+            136.89,
+            -4.53
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Plain"
+        },
+        {
+          "id": "grasberg",
+          "name": "Grasberg",
+          "lonLat": [
+            137.11,
+            -4.05
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 5
+            },
+            {
+              "id": "gold",
+              "richness": 5
+            }
+          ],
+          "note": "Grasberg"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "puncak-jaya",
+          "name": "Puncak Jaya",
+          "kind": "natural",
+          "lonLat": [
+            137.19,
+            -4.08
+          ],
+          "note": "Glaciers"
+        }
+      ]
+    },
+    {
+      "id": "sorong",
+      "name": "Sorong",
+      "terrain": "hills",
+      "capital": "sorong",
+      "towns": [
+        {
+          "id": "sorong",
+          "name": "Sorong",
+          "lonLat": [
+            131.26,
+            -0.88
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Birdshead"
+        },
+        {
+          "id": "waisai",
+          "name": "Waisai",
+          "lonLat": [
+            130.83,
+            -0.43
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "pearls",
+              "richness": 3
+            }
+          ],
+          "note": "Raja Ampat"
+        },
+        {
+          "id": "teminabuan",
+          "name": "Teminabuan",
+          "lonLat": [
+            132.02,
+            -1.45
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "South"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "wamena",
+      "name": "Wamena",
+      "terrain": "mountains",
+      "capital": "wamena",
+      "towns": [
+        {
+          "id": "wamena",
+          "name": "Wamena",
+          "lonLat": [
+            138.93,
+            -4.09
+          ],
+          "pop": 67900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Baliem"
+        },
+        {
+          "id": "karubaga",
+          "name": "Karubaga",
+          "lonLat": [
+            138.5,
+            -3.79
+          ],
+          "pop": 33900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tolikara"
+        },
+        {
+          "id": "mulia",
+          "name": "Mulia",
+          "lonLat": [
+            137.9,
+            -3.7
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Puncak Jaya"
+        },
+        {
+          "id": "dekai",
+          "name": "Dekai",
+          "lonLat": [
+            139.5,
+            -4.84
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Yahukimo"
+        },
+        {
+          "id": "oksibil",
+          "name": "Oksibil",
+          "lonLat": [
+            140.63,
+            -4.91
+          ],
+          "pop": 20400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Bintang"
+        },
+        {
+          "id": "jiwika",
+          "name": "Jiwika",
+          "lonLat": [
+            138.88,
+            -4
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Salt wells"
+        },
+        {
+          "id": "sarmi",
+          "name": "Sarmi",
+          "lonLat": [
+            138.745,
+            -1.86
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "baliem-valley",
+          "name": "Baliem Valley",
+          "kind": "natural",
+          "lonLat": [
+            138.93,
+            -4.09
+          ],
+          "note": "Highland"
+        }
+      ]
+    }
+  ]
+}

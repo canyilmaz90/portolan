@@ -1,0 +1,173 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "upper-sindh",
+  "name": "Upper Sindh",
+  "holder": "sindh",
+  "capital": "sukkur",
+  "counties": [
+    {
+      "id": "dadu",
+      "name": "Dadu",
+      "terrain": "plains",
+      "capital": "sehwan",
+      "towns": [
+        {
+          "id": "sehwan",
+          "name": "Sehwan",
+          "lonLat": [
+            67.86,
+            26.42
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sivistan, ancient shrine town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jacobabad",
+      "name": "Jacobabad",
+      "terrain": "plains",
+      "capital": "larkana",
+      "towns": [
+        {
+          "id": "larkana",
+          "name": "Larkana",
+          "lonLat": [
+            68.21,
+            27.56
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Rice basin of the Indus"
+        },
+        {
+          "id": "shikarpur",
+          "name": "Shikarpur",
+          "lonLat": [
+            68.64,
+            27.96
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Northern Sindh farmland"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mohenjo-daro",
+          "name": "Mohenjo-daro",
+          "kind": "built",
+          "lonLat": [
+            68.14,
+            27.33
+          ],
+          "note": "Ruins of a Bronze Age city of 2500 BC"
+        }
+      ]
+    },
+    {
+      "id": "sukkur",
+      "name": "Sukkur",
+      "terrain": "plains",
+      "capital": "sukkur",
+      "towns": [
+        {
+          "id": "sukkur",
+          "name": "Sukkur",
+          "lonLat": [
+            68.86,
+            27.7
+          ],
+          "pop": 158400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Gorge of the Indus at Bukkur"
+        },
+        {
+          "id": "alor",
+          "name": "Alor",
+          "lonLat": [
+            68.93,
+            27.6
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Aror, Brahmin dynasty capital, ruined by the Indus shifting course"
+        },
+        {
+          "id": "ghotki",
+          "name": "Ghotki",
+          "lonLat": [
+            69.32,
+            28
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Border with Multan"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

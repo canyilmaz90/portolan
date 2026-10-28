@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tlaxcala",
+  "name": "Tlaxcala Confederacy",
+  "color": "#d9822b",
+  "capital": "tlaxcala",
+  "playable": false,
+  "flag": {
+    "field": "#d9822b",
+    "ordinary": {
+      "kind": "chevron",
+      "color": "#7a2a14"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#fff2cc"
+    }
+  }
+}

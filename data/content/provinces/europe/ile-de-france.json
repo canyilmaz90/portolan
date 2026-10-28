@@ -1,0 +1,381 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ile-de-france",
+  "name": "Île-de-France",
+  "holder": "france",
+  "capital": "paris",
+  "counties": [
+    {
+      "id": "brie",
+      "name": "Brie",
+      "terrain": "plains",
+      "capital": "meaux",
+      "towns": [
+        {
+          "id": "meaux",
+          "name": "Meaux",
+          "lonLat": [
+            2.88,
+            48.96
+          ],
+          "pop": 31800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Cathedral town on the Marne"
+        },
+        {
+          "id": "coulommiers",
+          "name": "Coulommiers",
+          "lonLat": [
+            3.09,
+            48.82
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Brie plain, home of the soft cheese"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "fontainebleau",
+      "name": "Fontainebleau",
+      "terrain": "plains",
+      "capital": "provins",
+      "towns": [
+        {
+          "id": "provins",
+          "name": "Provins",
+          "lonLat": [
+            3.3,
+            48.56
+          ],
+          "pop": 52600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Count of Champagne's rising market town"
+        },
+        {
+          "id": "melun",
+          "name": "Melun",
+          "lonLat": [
+            2.66,
+            48.54
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Seine town with a royal castle"
+        },
+        {
+          "id": "fontainebleau",
+          "name": "Fontainebleau",
+          "lonLat": [
+            2.7,
+            48.4
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Royal hunting forest and sandstone"
+        },
+        {
+          "id": "montereau-fault-yonne",
+          "name": "Montereau-Fault-Yonne",
+          "lonLat": [
+            2.95,
+            48.39
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Where Yonne meets Seine"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "terrain": "plains",
+      "capital": "paris",
+      "towns": [
+        {
+          "id": "paris",
+          "name": "Paris",
+          "lonLat": [
+            2.35,
+            48.86
+          ],
+          "pop": 104000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lutetia, the Capetian king's modest seat on the Île de la Cité"
+        },
+        {
+          "id": "saint-denis",
+          "name": "Saint-Denis",
+          "lonLat": [
+            2.36,
+            48.94
+          ],
+          "pop": 41600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Abbey of the French kings' tombs"
+        },
+        {
+          "id": "montmartre",
+          "name": "Montmartre",
+          "lonLat": [
+            2.34,
+            48.887
+          ],
+          "pop": 15300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Gypsum quarries and vines on the hill"
+        },
+        {
+          "id": "vincennes",
+          "name": "Vincennes",
+          "lonLat": [
+            2.44,
+            48.85
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Royal forest east of the city"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "notre-dame-de-paris-site",
+          "name": "Notre-Dame de Paris site",
+          "kind": "built",
+          "lonLat": [
+            2.35,
+            48.853
+          ],
+          "note": "The cathedral's predecessor, Saint-Étienne, on the island"
+        },
+        {
+          "id": "abbey-of-saint-denis",
+          "name": "Abbey of Saint-Denis",
+          "kind": "built",
+          "lonLat": [
+            2.36,
+            48.936
+          ],
+          "note": "Burial church of the Frankish kings"
+        }
+      ]
+    },
+    {
+      "id": "yvelines",
+      "name": "Yvelines",
+      "terrain": "plains",
+      "capital": "mantes-la-jolie",
+      "towns": [
+        {
+          "id": "poissy",
+          "name": "Poissy",
+          "lonLat": [
+            2.05,
+            48.93
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Royal manor where Robert the Pious held court"
+        },
+        {
+          "id": "mantes-la-jolie",
+          "name": "Mantes-la-Jolie",
+          "lonLat": [
+            1.72,
+            48.99
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Mantes, a Seine crossing on the Norman border"
+        },
+        {
+          "id": "saint-germain-en-laye",
+          "name": "Saint-Germain-en-Laye",
+          "lonLat": [
+            2.09,
+            48.9
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Royal hunting lodge above the Seine"
+        },
+        {
+          "id": "rambouillet",
+          "name": "Rambouillet",
+          "lonLat": [
+            1.83,
+            48.64
+          ],
+          "pop": 15300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Forest of Yveline"
+        },
+        {
+          "id": "montfort-lamaury",
+          "name": "Montfort-l'Amaury",
+          "lonLat": [
+            1.81,
+            48.78
+          ],
+          "pop": 15300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress of a turbulent lordly family"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "khandesh-prov",
+  "name": "Khandesh",
+  "holder": "khandesh",
+  "capital": "burhanpur-seat",
+  "counties": [
+    {
+      "id": "burhanpur",
+      "name": "Burhanpur",
+      "terrain": "plains",
+      "capital": "burhanpur-seat",
+      "towns": [
+        {
+          "id": "burhanpur-seat",
+          "name": "Burhanpur",
+          "lonLat": [
+            76.57,
+            21.83
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "omkareshwar",
+          "name": "Omkareshwar",
+          "kind": "built",
+          "lonLat": [
+            76.15,
+            22.25
+          ],
+          "note": "Narmada island shrine of Shiva"
+        }
+      ]
+    },
+    {
+      "id": "dhule",
+      "name": "Dhule",
+      "terrain": "plains",
+      "capital": "dhule",
+      "towns": [
+        {
+          "id": "dhule",
+          "name": "Dhule",
+          "lonLat": [
+            74.77,
+            20.9
+          ],
+          "pop": 220000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jalgaon",
+      "name": "Jalgaon",
+      "terrain": "plains",
+      "capital": "burhanpur",
+      "towns": [
+        {
+          "id": "burhanpur",
+          "name": "Burhanpur",
+          "lonLat": [
+            76.13,
+            21.28
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tapti valley crossing"
+        },
+        {
+          "id": "jalgaon",
+          "name": "Jalgaon",
+          "lonLat": [
+            75.57,
+            21.01
+          ],
+          "pop": 220000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "asirgarh",
+          "name": "Asirgarh",
+          "lonLat": [
+            76.085,
+            21.365
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Hill fortress guarding the Satpura pass"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

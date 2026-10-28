@@ -1,0 +1,483 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "eastern-andes",
+  "name": "Eastern Andes",
+  "holder": null,
+  "capital": "merida-venezuela",
+  "counties": [
+    {
+      "id": "cocuy",
+      "name": "El Cocuy",
+      "terrain": "mountains",
+      "capital": "cocuy-seat",
+      "towns": [
+        {
+          "id": "cocuy-seat",
+          "name": "El Cocuy",
+          "lonLat": [
+            -72.59,
+            6.09
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "merida",
+      "name": "Mérida",
+      "terrain": "mountains",
+      "capital": "merida-venezuela",
+      "towns": [
+        {
+          "id": "merida-venezuela",
+          "name": "Mérida",
+          "lonLat": [
+            -71.14,
+            8.6
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Timoto-Cuica terraces of the sierra"
+        },
+        {
+          "id": "san-cristobal-venezuela",
+          "name": "San Cristóbal",
+          "lonLat": [
+            -72.23,
+            7.77
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "coffee",
+              "richness": 1
+            }
+          ],
+          "note": "Táchira valley, Tamá and Chitarero lands"
+        },
+        {
+          "id": "trujillo-venezuela",
+          "name": "Trujillo",
+          "lonLat": [
+            -70.43,
+            9.37
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Timoto-Cuica highlands"
+        },
+        {
+          "id": "valera-venezuela",
+          "name": "Valera",
+          "lonLat": [
+            -70.62,
+            9.32
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Trujillo valley"
+        },
+        {
+          "id": "tovar-venezuela",
+          "name": "Tovar",
+          "lonLat": [
+            -71.75,
+            8.33
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Timoto-Cuica terraces"
+        },
+        {
+          "id": "la-grita-venezuela",
+          "name": "La Grita",
+          "lonLat": [
+            -71.98,
+            8.13
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Terraced farm country"
+        },
+        {
+          "id": "mucuchies",
+          "name": "Mucuchíes",
+          "lonLat": [
+            -70.9,
+            8.76
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "High páramo, where llama-like herds grazed"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pico-bolivar",
+          "name": "Pico Bolívar",
+          "kind": "natural",
+          "lonLat": [
+            -71.04,
+            8.54
+          ],
+          "note": "Venezuela's highest peak, in the Sierra Nevada de Mérida"
+        }
+      ]
+    },
+    {
+      "id": "muzo",
+      "name": "Muzo",
+      "terrain": "plateau",
+      "capital": "muzo",
+      "towns": [
+        {
+          "id": "muzo",
+          "name": "Muzo",
+          "lonLat": [
+            -74.1,
+            5.53
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 5
+            }
+          ],
+          "note": "Muzo people and the world's best emeralds"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "norte-de-santander",
+      "name": "Norte de Santander",
+      "terrain": "mountains",
+      "capital": "cucuta-colombia",
+      "towns": [
+        {
+          "id": "pamplona-colombia",
+          "name": "Pamplona",
+          "lonLat": [
+            -72.65,
+            7.38
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Chitarero highlands"
+        },
+        {
+          "id": "ocana-colombia",
+          "name": "Ocaña",
+          "lonLat": [
+            -73.36,
+            8.25
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Western valley toward the Magdalena"
+        },
+        {
+          "id": "cucuta-colombia",
+          "name": "Cúcuta",
+          "lonLat": [
+            -72.5,
+            7.89
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Chitarero and Motilón lands in a hot valley"
+        },
+        {
+          "id": "abrego",
+          "name": "Ábrego",
+          "lonLat": [
+            -73.22,
+            8.08
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Western farm plateau"
+        },
+        {
+          "id": "tibu",
+          "name": "Tibú",
+          "lonLat": [
+            -72.74,
+            8.64
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Barí lands over oil"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "santander",
+      "name": "Santander",
+      "terrain": "hills",
+      "capital": "bucaramanga",
+      "towns": [
+        {
+          "id": "socorro-colombia",
+          "name": "Socorro",
+          "lonLat": [
+            -73.26,
+            6.47
+          ],
+          "pop": 47500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Guane highlands"
+        },
+        {
+          "id": "bucaramanga",
+          "name": "Bucaramanga",
+          "lonLat": [
+            -73.12,
+            7.12
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Guane plateau lands"
+        },
+        {
+          "id": "san-gil-colombia",
+          "name": "San Gil",
+          "lonLat": [
+            -73.14,
+            6.55
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Guane river town"
+        },
+        {
+          "id": "barichara-colombia",
+          "name": "Barichara",
+          "lonLat": [
+            -73.22,
+            6.64
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Guane heartland above the Chicamocha"
+        },
+        {
+          "id": "velez-colombia",
+          "name": "Vélez",
+          "lonLat": [
+            -73.67,
+            6.01
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Muisca-Guane frontier"
+        },
+        {
+          "id": "barrancabermeja",
+          "name": "Barrancabermeja",
+          "lonLat": [
+            -73.85,
+            7.07
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "petroleum",
+              "richness": 5
+            }
+          ],
+          "note": "Yariguí on the Magdalena, over oil"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chicamocha-canyon",
+          "name": "Chicamocha Canyon",
+          "kind": "natural",
+          "lonLat": [
+            -73,
+            6.8
+          ],
+          "note": "One of the deepest gorges in the Andes"
+        }
+      ]
+    }
+  ]
+}

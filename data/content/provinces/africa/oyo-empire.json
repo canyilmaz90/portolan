@@ -1,0 +1,342 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "oyo-empire",
+  "name": "Oyo",
+  "holder": "oyo",
+  "capital": "oyo",
+  "counties": [
+    {
+      "id": "kwara",
+      "name": "Kwara",
+      "terrain": "plains",
+      "capital": "ilorin",
+      "towns": [
+        {
+          "id": "ilorin",
+          "name": "Ilorin",
+          "lonLat": [
+            4.55,
+            8.5
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Yoruba and Nupe borderland on the Asa river"
+        },
+        {
+          "id": "offa",
+          "name": "Offa",
+          "lonLat": [
+            4.72,
+            8.15
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "omu-aran",
+          "name": "Omu-Aran",
+          "lonLat": [
+            5.1,
+            8.14
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jebba",
+          "name": "Jebba",
+          "lonLat": [
+            4.83,
+            9.13
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Crossing point on the Niger"
+        },
+        {
+          "id": "patigi",
+          "name": "Patigi",
+          "lonLat": [
+            5.76,
+            8.73
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Nupe riverside"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ogun",
+      "name": "Ogun",
+      "terrain": "forest",
+      "capital": "abeokuta",
+      "towns": [
+        {
+          "id": "ijebu-ode",
+          "name": "Ijebu-Ode",
+          "lonLat": [
+            3.92,
+            6.82
+          ],
+          "pop": 74500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ],
+          "note": "Seat of the Ijebu, walled by Sungbo's Eredo"
+        },
+        {
+          "id": "abeokuta",
+          "name": "Abeokuta",
+          "lonLat": [
+            3.35,
+            7.16
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Rocky hills above the Ogun river"
+        },
+        {
+          "id": "ilaro",
+          "name": "Ilaro",
+          "lonLat": [
+            3.01,
+            6.89
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sungbo-eredo",
+          "name": "Sungbo's Eredo",
+          "kind": "built",
+          "lonLat": [
+            4,
+            6.82
+          ],
+          "note": "Vast rampart and ditch ringing Ijebu land"
+        }
+      ]
+    },
+    {
+      "id": "oyo",
+      "name": "Oyo",
+      "terrain": "plains",
+      "capital": "oyo",
+      "towns": [
+        {
+          "id": "oyo",
+          "name": "Oyo",
+          "lonLat": [
+            3.93,
+            7.85
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Oyo, the savanna kingdom later to dominate the Yoruba"
+        },
+        {
+          "id": "ogbomosho",
+          "name": "Ogbomosho",
+          "lonLat": [
+            4.24,
+            8.13
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "iseyin",
+          "name": "Iseyin",
+          "lonLat": [
+            3.6,
+            7.97
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Weavers of the Oyo plain"
+        },
+        {
+          "id": "saki",
+          "name": "Saki",
+          "lonLat": [
+            3.4,
+            8.67
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ibadan",
+          "name": "Ibadan",
+          "lonLat": [
+            3.95,
+            7.38
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "igboho",
+          "name": "Igboho",
+          "lonLat": [
+            3.75,
+            8.83
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

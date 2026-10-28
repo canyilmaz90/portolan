@@ -1,0 +1,143 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mogami",
+  "name": "Mogami",
+  "holder": "date",
+  "capital": "yonezawa",
+  "counties": [
+    {
+      "id": "mogami",
+      "name": "Mogami",
+      "terrain": "hills",
+      "capital": "yamagata",
+      "towns": [
+        {
+          "id": "yamagata",
+          "name": "Yamagata",
+          "lonLat": [
+            140.36,
+            38.25
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Mogami basin"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "risshaku-ji",
+          "name": "Risshaku-ji",
+          "kind": "built",
+          "lonLat": [
+            140.43,
+            38.31
+          ],
+          "note": "Mountain temple of the Tendai sect"
+        }
+      ]
+    },
+    {
+      "id": "okitama",
+      "name": "Okitama",
+      "terrain": "hills",
+      "capital": "yonezawa",
+      "towns": [
+        {
+          "id": "yonezawa",
+          "name": "Yonezawa",
+          "lonLat": [
+            140.12,
+            37.92
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Okitama basin"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shonai",
+      "name": "Shōnai",
+      "terrain": "hills",
+      "capital": "tsuruoka",
+      "towns": [
+        {
+          "id": "tsuruoka",
+          "name": "Tsuruoka",
+          "lonLat": [
+            139.83,
+            38.73
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Shonai plain"
+        },
+        {
+          "id": "sakata",
+          "name": "Sakata",
+          "lonLat": [
+            139.84,
+            38.91
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mogami river's sea port"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dewa-sanzan",
+          "name": "Dewa Sanzan",
+          "kind": "natural",
+          "lonLat": [
+            139.97,
+            38.55
+          ],
+          "note": "Three sacred mountains of ascetics"
+        }
+      ]
+    }
+  ]
+}

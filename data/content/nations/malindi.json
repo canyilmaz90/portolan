@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "malindi",
+  "name": "Sultanate of Malindi",
+  "color": "#1f9fb5",
+  "capital": "malindi",
+  "playable": false,
+  "flag": {
+    "field": "#1f9fb5",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#1d3f6e"
+    },
+    "charge": {
+      "icon": "ship-bow",
+      "color": "#f2e6c8"
+    }
+  }
+}

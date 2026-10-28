@@ -1,0 +1,154 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "osel-wiek",
+  "name": "Bishopric of Ösel-Wiek",
+  "holder": "osel-wiek",
+  "capital": "haapsalu",
+  "counties": [
+    {
+      "id": "hiiumaa",
+      "name": "Hiiumaa",
+      "terrain": "plains",
+      "capital": "kardla",
+      "towns": [
+        {
+          "id": "kardla",
+          "name": "Kärdla",
+          "lonLat": [
+            22.75,
+            58.99
+          ],
+          "pop": 9600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Hiiumaa, Dagö of Sweden"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "laane",
+      "name": "Lääne",
+      "terrain": "plains",
+      "capital": "haapsalu",
+      "towns": [
+        {
+          "id": "haapsalu",
+          "name": "Haapsalu",
+          "lonLat": [
+            23.54,
+            58.94
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Läänemaa coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "saaremaa",
+      "name": "Saaremaa",
+      "terrain": "plains",
+      "capital": "kuressaare",
+      "towns": [
+        {
+          "id": "valjala",
+          "name": "Valjala",
+          "lonLat": [
+            22.65,
+            58.4
+          ],
+          "pop": 19200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Valjala fort, the island's seat; Saaremaa's sea-raiders"
+        },
+        {
+          "id": "kuressaare",
+          "name": "Kuressaare",
+          "lonLat": [
+            22.48,
+            58.25
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Arensburg, Saaremaa's later capital"
+        },
+        {
+          "id": "kaali",
+          "name": "Kaali",
+          "lonLat": [
+            22.67,
+            58.37
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kaali-crater",
+          "name": "Kaali Crater",
+          "kind": "natural",
+          "lonLat": [
+            22.67,
+            58.37
+          ],
+          "note": "Meteorite craters, ancient sacred ground"
+        }
+      ]
+    }
+  ]
+}

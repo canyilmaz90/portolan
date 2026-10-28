@@ -1,0 +1,578 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "shirvan",
+  "name": "Shirvan",
+  "holder": "shirvan",
+  "capital": "shamakhi",
+  "counties": [
+    {
+      "id": "baku",
+      "name": "Baku",
+      "terrain": "hills",
+      "capital": "baku",
+      "towns": [
+        {
+          "id": "baku",
+          "name": "Baku",
+          "lonLat": [
+            49.87,
+            40.41
+          ],
+          "pop": 12600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "A small Caspian port beside burning oil seeps"
+        },
+        {
+          "id": "surakhani",
+          "name": "Surakhani",
+          "lonLat": [
+            50.01,
+            40.42
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 5
+            }
+          ],
+          "note": "Fire temple on the oil fields"
+        },
+        {
+          "id": "mardakan",
+          "name": "Mardakan",
+          "lonLat": [
+            50.15,
+            40.49
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gobustan",
+          "name": "Gobustan",
+          "lonLat": [
+            49.38,
+            40.1
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "shuvalan",
+          "name": "Shuvalan",
+          "lonLat": [
+            50.19,
+            40.5
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "maiden-tower",
+          "name": "Maiden Tower",
+          "kind": "built",
+          "lonLat": [
+            49.84,
+            40.37
+          ],
+          "note": "Old fortified tower within Baku's walls"
+        },
+        {
+          "id": "gobustan-petroglyphs",
+          "name": "Gobustan Petroglyphs",
+          "kind": "natural",
+          "lonLat": [
+            49.38,
+            40.11
+          ],
+          "note": "Rock art spread over thousands of years"
+        }
+      ]
+    },
+    {
+      "id": "gobustan",
+      "name": "Gobustan",
+      "terrain": "hills",
+      "capital": "khizi",
+      "towns": [
+        {
+          "id": "khizi",
+          "name": "Khizi",
+          "lonLat": [
+            49.07,
+            40.91
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kurdamir",
+      "name": "Kurdamir",
+      "terrain": "hills",
+      "capital": "agsu",
+      "towns": [
+        {
+          "id": "agsu",
+          "name": "Agsu",
+          "lonLat": [
+            48.4,
+            40.57
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "goychay",
+          "name": "Goychay",
+          "lonLat": [
+            47.74,
+            40.65
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kurdamir",
+          "name": "Kurdamir",
+          "lonLat": [
+            48.16,
+            40.35
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "quba",
+      "name": "Quba",
+      "terrain": "mountains",
+      "capital": "quba",
+      "towns": [
+        {
+          "id": "quba",
+          "name": "Quba",
+          "lonLat": [
+            48.51,
+            41.36
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Qubba, foothill orchards below the Caucasus"
+        },
+        {
+          "id": "qusar",
+          "name": "Qusar",
+          "lonLat": [
+            48.43,
+            41.43
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "khinalug",
+          "name": "Khinalug",
+          "lonLat": [
+            48.12,
+            41.18
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Highest village of the Caucasus"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "salyan",
+      "name": "Salyan",
+      "terrain": "plains",
+      "capital": "salyan",
+      "towns": [
+        {
+          "id": "salyan",
+          "name": "Salyan",
+          "lonLat": [
+            48.98,
+            39.6
+          ],
+          "pop": 15800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Kura delta pastures and fisheries"
+        },
+        {
+          "id": "hajigabul",
+          "name": "Hajigabul",
+          "lonLat": [
+            48.94,
+            39.98
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "shirvan-city",
+          "name": "Shirvan",
+          "lonLat": [
+            48.92,
+            39.93
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shabran",
+      "name": "Shabran",
+      "terrain": "mountains",
+      "capital": "khachmaz",
+      "towns": [
+        {
+          "id": "khachmaz",
+          "name": "Khachmaz",
+          "lonLat": [
+            48.8,
+            41.46
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "shabran",
+          "name": "Shabran",
+          "lonLat": [
+            48.99,
+            41.22
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Shabaran, a Sassanian-founded Caspian Gates town"
+        },
+        {
+          "id": "siyazan",
+          "name": "Siyazan",
+          "lonLat": [
+            49.11,
+            41.08
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Pastures near the Caspian shore"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "caspian-gates",
+          "name": "Gilgilchay Defence Wall",
+          "kind": "built",
+          "lonLat": [
+            48.97,
+            41.17
+          ],
+          "note": "Sassanian wall from the Caspian into the mountains"
+        }
+      ]
+    },
+    {
+      "id": "shamakhi",
+      "name": "Shamakhi",
+      "terrain": "hills",
+      "capital": "shamakhi",
+      "towns": [
+        {
+          "id": "shamakhi",
+          "name": "Shamakhi",
+          "lonLat": [
+            48.64,
+            40.63
+          ],
+          "pop": 55200,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 4
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Shamakhi, capital of the Shirvanshahs and a silk centre"
+        },
+        {
+          "id": "qabala",
+          "name": "Qabala",
+          "lonLat": [
+            47.95,
+            40.98
+          ],
+          "pop": 18900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Kabalaka, old capital of Caucasian Albania"
+        },
+        {
+          "id": "ismayilli",
+          "name": "Ismayilli",
+          "lonLat": [
+            48.15,
+            40.79
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "lahij-shirvan",
+          "name": "Lahij",
+          "lonLat": [
+            48.38,
+            40.85
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Coppersmiths in the hills"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "juma-mosque-shamakhi",
+          "name": "Juma Mosque of Shamakhi",
+          "kind": "built",
+          "lonLat": [
+            48.64,
+            40.63
+          ],
+          "note": "One of the oldest mosques in the Caucasus, 743"
+        },
+        {
+          "id": "diri-baba",
+          "name": "Diri Baba Mausoleum",
+          "kind": "built",
+          "lonLat": [
+            48.58,
+            40.55
+          ],
+          "note": "Cliff-hugging tomb near Maraza"
+        }
+      ]
+    }
+  ]
+}

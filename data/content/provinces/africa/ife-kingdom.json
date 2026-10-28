@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ife-kingdom",
+  "name": "Ife",
+  "holder": "ife",
+  "capital": "ile-ife",
+  "counties": [
+    {
+      "id": "ekiti",
+      "name": "Ekiti",
+      "terrain": "hills",
+      "capital": "ado-ekiti",
+      "towns": [
+        {
+          "id": "ado-ekiti",
+          "name": "Ado-Ekiti",
+          "lonLat": [
+            5.22,
+            7.62
+          ],
+          "pop": 53200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ekiti hill kingdoms"
+        },
+        {
+          "id": "ikere-ekiti",
+          "name": "Ikere-Ekiti",
+          "lonLat": [
+            5.23,
+            7.5
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ondo",
+      "name": "Ondo",
+      "terrain": "forest",
+      "capital": "akure",
+      "towns": [
+        {
+          "id": "owo",
+          "name": "Owo",
+          "lonLat": [
+            5.59,
+            7.2
+          ],
+          "pop": 63800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Owo, whose artists carved ivory and terracotta"
+        },
+        {
+          "id": "akure",
+          "name": "Akure",
+          "lonLat": [
+            5.19,
+            7.25
+          ],
+          "pop": 53200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Forest kingdom of the Yoruba east"
+        },
+        {
+          "id": "ondo-town",
+          "name": "Ondo",
+          "lonLat": [
+            4.84,
+            7.09
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ikare",
+          "name": "Ikare",
+          "lonLat": [
+            5.76,
+            7.53
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "okitipupa",
+          "name": "Okitipupa",
+          "lonLat": [
+            4.78,
+            6.5
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "osun",
+      "name": "Osun",
+      "terrain": "hills",
+      "capital": "ile-ife",
+      "towns": [
+        {
+          "id": "ile-ife",
+          "name": "Ile-Ife",
+          "lonLat": [
+            4.56,
+            7.48
+          ],
+          "pop": 127600,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Holy city where the Yoruba say the world began, famed for bronze heads"
+        },
+        {
+          "id": "ilesa",
+          "name": "Ilesa",
+          "lonLat": [
+            4.74,
+            7.62
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ijesa ironworkers"
+        },
+        {
+          "id": "osogbo",
+          "name": "Osogbo",
+          "lonLat": [
+            4.56,
+            7.77
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "iwo",
+          "name": "Iwo",
+          "lonLat": [
+            4.19,
+            7.63
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "osun-grove",
+          "name": "Osun-Osogbo Sacred Grove",
+          "kind": "natural",
+          "lonLat": [
+            4.56,
+            7.75
+          ],
+          "note": "Forest shrine of the river goddess Osun"
+        }
+      ]
+    }
+  ]
+}

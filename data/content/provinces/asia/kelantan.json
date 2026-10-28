@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kelantan",
+  "name": "Kelantan",
+  "holder": "kelantan",
+  "capital": "kota-bharu",
+  "counties": [
+    {
+      "id": "kelantan",
+      "name": "Kelantan",
+      "terrain": "plains",
+      "capital": "kota-bharu",
+      "towns": [
+        {
+          "id": "kota-bharu",
+          "name": "Kota Bharu",
+          "lonLat": [
+            102.24,
+            6.12
+          ],
+          "pop": 20400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Kelantan plains, Chi Tu"
+        },
+        {
+          "id": "tumpat",
+          "name": "Tumpat",
+          "lonLat": [
+            102.175,
+            6.2
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Estuary port"
+        },
+        {
+          "id": "tanah-merah",
+          "name": "Tanah Merah",
+          "lonLat": [
+            102.15,
+            5.8
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kelantan river"
+        },
+        {
+          "id": "kuala-krai",
+          "name": "Kuala Krai",
+          "lonLat": [
+            102.2,
+            5.53
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Mid-river valley"
+        },
+        {
+          "id": "gua-musang",
+          "name": "Gua Musang",
+          "lonLat": [
+            101.97,
+            4.88
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Limestone hills"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gua-musang-cave",
+          "name": "Gua Musang Caves",
+          "kind": "natural",
+          "lonLat": [
+            101.96,
+            4.88
+          ],
+          "note": "Limestone caves"
+        }
+      ]
+    }
+  ]
+}

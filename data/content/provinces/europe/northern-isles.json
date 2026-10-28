@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "northern-isles",
+  "name": "Northern Isles",
+  "holder": "scotland",
+  "capital": "kirkwall",
+  "counties": [
+    {
+      "id": "orkney",
+      "name": "Orkney",
+      "terrain": "plains",
+      "capital": "kirkwall",
+      "towns": [
+        {
+          "id": "birsay",
+          "name": "Birsay",
+          "lonLat": [
+            -3.315,
+            59.13
+          ],
+          "pop": 5300,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Earl Thorfinn's seat and minster"
+        },
+        {
+          "id": "kirkwall",
+          "name": "Kirkwall",
+          "lonLat": [
+            -2.96,
+            58.98
+          ],
+          "pop": 4600,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kirkjuvágr, Earl Sigurd's islands"
+        },
+        {
+          "id": "stromness",
+          "name": "Stromness",
+          "lonLat": [
+            -3.3,
+            58.96
+          ],
+          "pop": 3100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "West Mainland harbour"
+        },
+        {
+          "id": "orphir",
+          "name": "Orphir",
+          "lonLat": [
+            -3.15,
+            58.93
+          ],
+          "pop": 3100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Earl's hall on Scapa Flow"
+        },
+        {
+          "id": "st-margarets-hope",
+          "name": "St Margaret's Hope",
+          "lonLat": [
+            -2.95,
+            58.83
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "South Ronaldsay"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ring-of-brodgar",
+          "name": "Ring of Brodgar",
+          "kind": "built",
+          "lonLat": [
+            -3.215,
+            58.995
+          ],
+          "note": "Neolithic stone circle"
+        },
+        {
+          "id": "skara-brae",
+          "name": "Skara Brae",
+          "kind": "built",
+          "lonLat": [
+            -3.34,
+            59.05
+          ],
+          "note": "Stone Age village, long buried in sand"
+        }
+      ]
+    },
+    {
+      "id": "shetland",
+      "name": "Shetland",
+      "terrain": "hills",
+      "capital": "lerwick",
+      "towns": [
+        {
+          "id": "lerwick",
+          "name": "Lerwick",
+          "lonLat": [
+            -1.15,
+            60.15
+          ],
+          "pop": 3900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Shetland's sheltered sound"
+        },
+        {
+          "id": "jarlshof",
+          "name": "Jarlshof",
+          "lonLat": [
+            -1.285,
+            59.87
+          ],
+          "pop": 3100,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Norse farmstead on Sumburgh Head"
+        },
+        {
+          "id": "scalloway",
+          "name": "Scalloway",
+          "lonLat": [
+            -1.27,
+            60.145
+          ],
+          "pop": 3100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Law-thing centre of Shetland"
+        },
+        {
+          "id": "baltasound",
+          "name": "Baltasound",
+          "lonLat": [
+            -0.85,
+            60.75
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Unst, northernmost Norse settlement"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "jarlshof-site",
+          "name": "Jarlshof",
+          "kind": "built",
+          "lonLat": [
+            -1.288,
+            59.869
+          ],
+          "note": "Bronze Age to Viking Age settlement"
+        }
+      ]
+    }
+  ]
+}

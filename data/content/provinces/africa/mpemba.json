@@ -1,0 +1,237 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mpemba",
+  "name": "Mpemba",
+  "holder": "kongo",
+  "capital": "mbanza-kongo",
+  "counties": [
+    {
+      "id": "bouenza",
+      "name": "Bouenza",
+      "terrain": "hills",
+      "capital": "madingou",
+      "towns": [
+        {
+          "id": "madingou",
+          "name": "Madingou",
+          "lonLat": [
+            13.55,
+            -4.15
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kongo-central",
+      "name": "Kongo Central",
+      "terrain": "hills",
+      "capital": "matadi",
+      "towns": [
+        {
+          "id": "mbanza-ngungu",
+          "name": "Mbanza-Ngungu",
+          "lonLat": [
+            14.86,
+            -5.25
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kimpese",
+          "name": "Kimpese",
+          "lonLat": [
+            14.43,
+            -5.55
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "matadi",
+          "name": "Matadi",
+          "lonLat": [
+            13.45,
+            -5.82
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Lower Congo cataracts"
+        },
+        {
+          "id": "boma",
+          "name": "Boma",
+          "lonLat": [
+            13.05,
+            -5.85
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "moanda-cd",
+          "name": "Moanda",
+          "lonLat": [
+            12.35,
+            -5.93
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "yellala",
+          "name": "Yellala Falls",
+          "kind": "natural",
+          "lonLat": [
+            14.28,
+            -5.7
+          ],
+          "note": "Great rapids of the lower Congo"
+        }
+      ]
+    },
+    {
+      "id": "zaire",
+      "name": "Zaire",
+      "terrain": "plateau",
+      "capital": "mbanza-kongo",
+      "towns": [
+        {
+          "id": "mbanza-kongo",
+          "name": "Mbanza Kongo",
+          "lonLat": [
+            14.25,
+            -6.27
+          ],
+          "pop": 127600,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Mbanza Kongo, capital of the Kingdom of Kongo"
+        },
+        {
+          "id": "soyo",
+          "name": "Soyo",
+          "lonLat": [
+            12.37,
+            -6.13
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Sonyo"
+        },
+        {
+          "id": "nokki",
+          "name": "Nóqui",
+          "lonLat": [
+            13.42,
+            -5.88
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

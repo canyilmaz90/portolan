@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "austria",
+  "name": "Archduchy of Austria",
+  "color": "#c8102e",
+  "capital": "vienna",
+  "playable": false,
+  "overlord": "hre",
+  "flag": {
+    "field": "#c8102e",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#ffffff"
+    }
+  }
+}

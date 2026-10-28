@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "cordoba-kingdom",
+  "name": "Kingdom of Córdoba",
+  "holder": "castile",
+  "capital": "cordoba",
+  "counties": [
+    {
+      "id": "alhama",
+      "name": "Alhama",
+      "terrain": "plateau",
+      "capital": "alhama-seat",
+      "towns": [
+        {
+          "id": "alhama-seat",
+          "name": "Alhama",
+          "lonLat": [
+            -3.91,
+            37
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "cordoba-spain",
+      "name": "Córdoba",
+      "terrain": "plains",
+      "capital": "cordoba",
+      "towns": [
+        {
+          "id": "cordoba",
+          "name": "Córdoba",
+          "lonLat": [
+            -4.78,
+            37.88
+          ],
+          "pop": 222500,
+          "slots": 11,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Capital of the Umayyad Caliphate, the largest city in Western Europe"
+        },
+        {
+          "id": "madinat-zahra",
+          "name": "Madinat al-Zahra",
+          "lonLat": [
+            -4.87,
+            37.89
+          ],
+          "pop": 99100,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "marble",
+              "richness": 3
+            }
+          ],
+          "note": "Caliphal palace-city, plundered 1010"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mezquita",
+          "name": "Great Mosque of Córdoba",
+          "kind": "built",
+          "lonLat": [
+            -4.7797,
+            37.8789
+          ],
+          "note": "Hypostyle mosque with a forest of arches"
+        }
+      ]
+    },
+    {
+      "id": "lucena",
+      "name": "Lucena",
+      "terrain": "plains",
+      "capital": "lucena",
+      "towns": [
+        {
+          "id": "lucena",
+          "name": "Lucena",
+          "lonLat": [
+            -4.48,
+            37.41
+          ],
+          "pop": 99100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Jewish city, Alisana"
+        },
+        {
+          "id": "montilla",
+          "name": "Montilla",
+          "lonLat": [
+            -4.64,
+            37.59
+          ],
+          "pop": 39400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            }
+          ],
+          "note": "Wine heartland"
+        },
+        {
+          "id": "priego",
+          "name": "Priego de Córdoba",
+          "lonLat": [
+            -4.2,
+            37.44
+          ],
+          "pop": 39400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Silk uplands"
+        },
+        {
+          "id": "baena",
+          "name": "Baena",
+          "lonLat": [
+            -4.32,
+            37.62
+          ],
+          "pop": 39400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bayyana"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pedroches",
+      "name": "Los Pedroches",
+      "terrain": "plains",
+      "capital": "pozoblanco",
+      "towns": [
+        {
+          "id": "pozoblanco",
+          "name": "Pozoblanco",
+          "lonLat": [
+            -4.85,
+            38.38
+          ],
+          "pop": 29900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Los Pedroches mines"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

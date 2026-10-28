@@ -1,0 +1,402 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chiapas",
+  "name": "Chiapas",
+  "holder": null,
+  "capital": "tuxtla-gutierrez",
+  "counties": [
+    {
+      "id": "altos-de-chiapas",
+      "name": "Los Altos de Chiapas",
+      "terrain": "mountains",
+      "capital": "san-cristobal-mexico",
+      "towns": [
+        {
+          "id": "san-cristobal-mexico",
+          "name": "San Cristóbal de las Casas",
+          "lonLat": [
+            -92.64,
+            16.74
+          ],
+          "pop": 80300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tzotzil and Tzeltal highlands"
+        },
+        {
+          "id": "comitan",
+          "name": "Comitán",
+          "lonLat": [
+            -92.14,
+            16.25
+          ],
+          "pop": 80300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tojolabal plain"
+        },
+        {
+          "id": "simojovel",
+          "name": "Simojovel",
+          "lonLat": [
+            -92.72,
+            17.14
+          ],
+          "pop": 34400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "amber",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Amber-bearing mountains"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "central-chiapas",
+      "name": "Central Chiapas",
+      "terrain": "plains",
+      "capital": "tuxtla-gutierrez",
+      "towns": [
+        {
+          "id": "tuxtla-gutierrez",
+          "name": "Tuxtla Gutiérrez",
+          "lonLat": [
+            -93.12,
+            16.75
+          ],
+          "pop": 68800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Zoque lands of the Grijalva"
+        },
+        {
+          "id": "chiapa-de-corzo",
+          "name": "Chiapa de Corzo",
+          "lonLat": [
+            -92.99,
+            16.71
+          ],
+          "pop": 57400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Chiapa cacique domain by the canyon"
+        },
+        {
+          "id": "villaflores",
+          "name": "Villaflores",
+          "lonLat": [
+            -93.27,
+            16.23
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Frailesca valley"
+        },
+        {
+          "id": "tonala-chiapas",
+          "name": "Tonalá",
+          "lonLat": [
+            -93.75,
+            16.09
+          ],
+          "pop": 34400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Pacific salt coast of the Zoque"
+        },
+        {
+          "id": "arriaga",
+          "name": "Arriaga",
+          "lonLat": [
+            -93.9,
+            16.23
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Isthmus plain"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "canon-del-sumidero",
+          "name": "Sumidero Canyon",
+          "kind": "natural",
+          "lonLat": [
+            -93.09,
+            16.84
+          ],
+          "note": "Deep Grijalva canyon"
+        }
+      ]
+    },
+    {
+      "id": "pichucalco",
+      "name": "Pichucalco",
+      "terrain": "mountains",
+      "capital": "pichucalco",
+      "towns": [
+        {
+          "id": "pichucalco",
+          "name": "Pichucalco",
+          "lonLat": [
+            -93.11,
+            17.52
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Zoque cacao and salt lands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "selva-lacandona",
+      "name": "Selva Lacandona",
+      "terrain": "mountains",
+      "capital": "ocosingo",
+      "towns": [
+        {
+          "id": "ocosingo",
+          "name": "Ocosingo",
+          "lonLat": [
+            -92.09,
+            16.91
+          ],
+          "pop": 57400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Toniná, a late Classic Maya kingdom"
+        },
+        {
+          "id": "palenque-mexico",
+          "name": "Palenque",
+          "lonLat": [
+            -91.98,
+            17.51
+          ],
+          "pop": 22900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "cocoa",
+              "richness": 3
+            }
+          ],
+          "note": "Rainforest city, abandoned after 800"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "palenque-temple",
+          "name": "Temple of the Inscriptions",
+          "kind": "built",
+          "lonLat": [
+            -92.04,
+            17.48
+          ],
+          "note": "Pakal's pyramid-tomb, a ruin by 1000"
+        }
+      ]
+    },
+    {
+      "id": "soconusco",
+      "name": "Soconusco",
+      "terrain": "plains",
+      "capital": "tapachula",
+      "towns": [
+        {
+          "id": "tapachula",
+          "name": "Tapachula",
+          "lonLat": [
+            -92.26,
+            14.91
+          ],
+          "pop": 103300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Soconusco, famed cacao province"
+        },
+        {
+          "id": "huixtla",
+          "name": "Huixtla",
+          "lonLat": [
+            -92.47,
+            15.14
+          ],
+          "pop": 57400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Soconusco's coastal fields"
+        },
+        {
+          "id": "motozintla",
+          "name": "Motozintla",
+          "lonLat": [
+            -92.25,
+            15.37
+          ],
+          "pop": 34400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Mocho' highlands"
+        },
+        {
+          "id": "mapastepec",
+          "name": "Mapastepec",
+          "lonLat": [
+            -92.9,
+            15.44
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Coastal lagoons"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "izapa",
+          "name": "Izapa",
+          "kind": "built",
+          "lonLat": [
+            -92.18,
+            14.94
+          ],
+          "note": "Ancient city with carved stelae near Tapachula"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kaqchikel",
+  "name": "Kaqchikel",
+  "holder": "kaqchikel",
+  "capital": "solola",
+  "counties": [
+    {
+      "id": "kaqchikel",
+      "name": "Kaqchikel",
+      "terrain": "plateau",
+      "capital": "solola",
+      "towns": [
+        {
+          "id": "solola",
+          "name": "Sololá",
+          "lonLat": [
+            -91.18,
+            14.77
+          ],
+          "pop": 91800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Tz'utujil and Kaqchikel lakeside"
+        },
+        {
+          "id": "antigua-guatemala",
+          "name": "Antigua Guatemala",
+          "lonLat": [
+            -90.73,
+            14.56
+          ],
+          "pop": 80300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Almolonga valley, Kaqchikel lands"
+        },
+        {
+          "id": "chimaltenango",
+          "name": "Chimaltenango",
+          "lonLat": [
+            -90.82,
+            14.66
+          ],
+          "pop": 80300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Kaqchikel heartland"
+        },
+        {
+          "id": "tecpan-guatemala",
+          "name": "Tecpán",
+          "lonLat": [
+            -91,
+            14.77
+          ],
+          "pop": 68800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Iximché, later Kaqchikel capital"
+        },
+        {
+          "id": "santiago-atitlan",
+          "name": "Santiago Atitlán",
+          "lonLat": [
+            -91.23,
+            14.64
+          ],
+          "pop": 57400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Tz'utujil capital on the lake"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-atitlan",
+          "name": "Lake Atitlán",
+          "kind": "natural",
+          "lonLat": [
+            -91.2,
+            14.69
+          ],
+          "note": "Volcano-ringed crater lake"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "maremma",
+  "name": "Maremma",
+  "holder": "siena",
+  "capital": "grosseto",
+  "counties": [
+    {
+      "id": "amiata",
+      "name": "Monte Amiata",
+      "terrain": "hills",
+      "capital": "pitigliano",
+      "towns": [
+        {
+          "id": "pitigliano",
+          "name": "Pitigliano",
+          "lonLat": [
+            11.67,
+            42.63
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tuff town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "grosseto",
+      "name": "Grosseto",
+      "terrain": "hills",
+      "capital": "grosseto",
+      "towns": [
+        {
+          "id": "massa-marittima",
+          "name": "Massa Marittima",
+          "lonLat": [
+            10.89,
+            43.05
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Etruscan-Roman mining district, Colline Metallifere"
+        },
+        {
+          "id": "roselle",
+          "name": "Roselle",
+          "lonLat": [
+            11.15,
+            42.83
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ruins of Etruscan Rusellae"
+        },
+        {
+          "id": "grosseto",
+          "name": "Grosseto",
+          "lonLat": [
+            11.11,
+            42.76
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Maremma lowlands, still a village"
+        },
+        {
+          "id": "orbetello",
+          "name": "Orbetello",
+          "lonLat": [
+            11.22,
+            42.44
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Lagoon on the Argentario"
+        },
+        {
+          "id": "follonica",
+          "name": "Follonica",
+          "lonLat": [
+            10.765,
+            42.92
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Gulf iron-smelting site"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

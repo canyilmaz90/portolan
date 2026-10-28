@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "jaisalmer-prov",
+  "name": "Jaisalmer",
+  "holder": "delhi",
+  "capital": "jaisalmer",
+  "counties": [
+    {
+      "id": "jaisalmer",
+      "name": "Jaisalmer",
+      "terrain": "desert",
+      "capital": "jaisalmer",
+      "towns": [
+        {
+          "id": "jaisalmer",
+          "name": "Jaisalmer",
+          "lonLat": [
+            70.91,
+            26.92
+          ],
+          "pop": 88000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Bhati kingdom, trading route to Sindh"
+        },
+        {
+          "id": "lodhruva",
+          "name": "Lodhruva",
+          "lonLat": [
+            70.98,
+            27
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Old Bhati capital before Jaisalmer"
+        },
+        {
+          "id": "pokhran",
+          "name": "Pokhran",
+          "lonLat": [
+            71.92,
+            26.92
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Salt lake and caravan stop"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

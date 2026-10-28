@@ -1,0 +1,513 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "comancheria",
+  "name": "Comanchería",
+  "holder": null,
+  "capital": "oklahoma-city",
+  "counties": [
+    {
+      "id": "kansas",
+      "name": "Kansas",
+      "terrain": "plains",
+      "capital": "wichita-kansas",
+      "towns": [
+        {
+          "id": "wichita-kansas",
+          "name": "Wichita",
+          "lonLat": [
+            -97.34,
+            37.69
+          ],
+          "pop": 11500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Wichita people's grass-lodge villages on the Arkansas"
+        },
+        {
+          "id": "salina-kansas",
+          "name": "Salina",
+          "lonLat": [
+            -97.61,
+            38.84
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Smoky Hill valley Wichita"
+        },
+        {
+          "id": "abilene-kansas",
+          "name": "Abilene",
+          "lonLat": [
+            -97.21,
+            38.92
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Smoky Hill valley"
+        },
+        {
+          "id": "manhattan-kansas",
+          "name": "Manhattan",
+          "lonLat": [
+            -96.57,
+            39.18
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Flint Hills and Kansas River"
+        },
+        {
+          "id": "el-dorado-kansas",
+          "name": "El Dorado",
+          "lonLat": [
+            -96.86,
+            37.82
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Walnut valley Wichita"
+        },
+        {
+          "id": "great-bend",
+          "name": "Great Bend",
+          "lonLat": [
+            -98.76,
+            38.36
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Arkansas bend Wichita"
+        },
+        {
+          "id": "emporia-kansas",
+          "name": "Emporia",
+          "lonLat": [
+            -96.18,
+            38.4
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Tallgrass prairie"
+        },
+        {
+          "id": "hays-kansas",
+          "name": "Hays",
+          "lonLat": [
+            -99.33,
+            38.88
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Smoky Hill grassland"
+        },
+        {
+          "id": "dodge-city",
+          "name": "Dodge City",
+          "lonLat": [
+            -100.02,
+            37.75
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ],
+          "note": "Bison hunters of the Arkansas"
+        },
+        {
+          "id": "garden-city",
+          "name": "Garden City",
+          "lonLat": [
+            -100.87,
+            37.97
+          ],
+          "pop": 8000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Southern plains hunters"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "flint-hills-prairie",
+          "name": "Flint Hills",
+          "kind": "natural",
+          "lonLat": [
+            -96.55,
+            38.35
+          ],
+          "note": "Largest tallgrass prairie remnant"
+        },
+        {
+          "id": "etzanoa-site",
+          "name": "Etzanoa",
+          "kind": "built",
+          "lonLat": [
+            -97.03,
+            37.06
+          ],
+          "note": "Large Wichita town on the Walnut River"
+        },
+        {
+          "id": "big-basin",
+          "name": "Big Basin",
+          "kind": "natural",
+          "lonLat": [
+            -99.89,
+            37.32
+          ],
+          "note": "Sinkhole prairie"
+        }
+      ]
+    },
+    {
+      "id": "oklahoma",
+      "name": "Oklahoma",
+      "terrain": "plains",
+      "capital": "oklahoma-city",
+      "towns": [
+        {
+          "id": "spiro-oklahoma",
+          "name": "Spiro",
+          "lonLat": [
+            -94.62,
+            35.25
+          ],
+          "pop": 18400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Spiro Mounds, great Caddoan ceremonial center"
+        },
+        {
+          "id": "oklahoma-city",
+          "name": "Oklahoma City",
+          "lonLat": [
+            -97.52,
+            35.47
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Wichita and Caddoan hunter-farmers"
+        },
+        {
+          "id": "tulsa-oklahoma",
+          "name": "Tulsa",
+          "lonLat": [
+            -95.99,
+            36.15
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Caddoan farmers on the Arkansas"
+        },
+        {
+          "id": "muskogee-oklahoma",
+          "name": "Muskogee",
+          "lonLat": [
+            -95.37,
+            35.75
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Arkansas River Caddo"
+        },
+        {
+          "id": "norman-oklahoma",
+          "name": "Norman",
+          "lonLat": [
+            -97.44,
+            35.22
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Canadian valley"
+        },
+        {
+          "id": "enid-oklahoma",
+          "name": "Enid",
+          "lonLat": [
+            -97.88,
+            36.4
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Cimarron plains"
+        },
+        {
+          "id": "ardmore-oklahoma",
+          "name": "Ardmore",
+          "lonLat": [
+            -97.13,
+            34.17
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Red River Wichita"
+        },
+        {
+          "id": "lawton-oklahoma",
+          "name": "Lawton",
+          "lonLat": [
+            -98.39,
+            34.6
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Wichita Mountains"
+        },
+        {
+          "id": "ada-oklahoma",
+          "name": "Ada",
+          "lonLat": [
+            -96.68,
+            34.77
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Canadian valley"
+        },
+        {
+          "id": "altus-oklahoma",
+          "name": "Altus",
+          "lonLat": [
+            -99.33,
+            34.64
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Red River"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wichita-mountains",
+          "name": "Wichita Mountains",
+          "kind": "natural",
+          "lonLat": [
+            -98.71,
+            34.73
+          ],
+          "note": "Ancient granite peaks"
+        },
+        {
+          "id": "black-mesa",
+          "name": "Black Mesa",
+          "kind": "natural",
+          "lonLat": [
+            -102.99,
+            36.93
+          ],
+          "note": "Highest point in Oklahoma"
+        },
+        {
+          "id": "spiro-mounds",
+          "name": "Spiro Mounds",
+          "kind": "built",
+          "lonLat": [
+            -94.57,
+            35.3
+          ],
+          "note": "Caddoan Mississippian temple mounds, a great trade center"
+        }
+      ]
+    }
+  ]
+}

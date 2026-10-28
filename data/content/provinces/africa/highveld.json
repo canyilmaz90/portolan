@@ -1,0 +1,561 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "highveld",
+  "name": "Highveld",
+  "holder": null,
+  "capital": "bloemfontein",
+  "counties": [
+    {
+      "id": "free-state",
+      "name": "Free State",
+      "terrain": "plains",
+      "capital": "bloemfontein",
+      "towns": [
+        {
+          "id": "bloemfontein",
+          "name": "Bloemfontein",
+          "lonLat": [
+            26.21,
+            -29.12
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tswana-Sotho grassland"
+        },
+        {
+          "id": "thaba-nchu",
+          "name": "Thaba Nchu",
+          "lonLat": [
+            26.83,
+            -29.2
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sotho hills"
+        },
+        {
+          "id": "welkom",
+          "name": "Welkom",
+          "lonLat": [
+            26.73,
+            -27.98
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 1
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dry grassland; gold buried"
+        },
+        {
+          "id": "kroonstad",
+          "name": "Kroonstad",
+          "lonLat": [
+            27.23,
+            -27.65
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Vet river plains"
+        },
+        {
+          "id": "qwaqwa",
+          "name": "Qwaqwa",
+          "lonLat": [
+            28.82,
+            -28.52
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Maluti foothills"
+        },
+        {
+          "id": "fouriesburg",
+          "name": "Fouriesburg",
+          "lonLat": [
+            28.22,
+            -28.62
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Sandstone border"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "golden-gate",
+          "name": "Golden Gate",
+          "kind": "natural",
+          "lonLat": [
+            28.6,
+            -28.5
+          ],
+          "note": "Sandstone cliffs in the eastern Free State"
+        }
+      ]
+    },
+    {
+      "id": "gauteng",
+      "name": "Gauteng",
+      "terrain": "plains",
+      "capital": "johannesburg",
+      "towns": [
+        {
+          "id": "pretoria",
+          "name": "Pretoria",
+          "lonLat": [
+            28.19,
+            -25.75
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tswana and Ndebele villages"
+        },
+        {
+          "id": "johannesburg",
+          "name": "Johannesburg",
+          "lonLat": [
+            28.05,
+            -26.2
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 1
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Witwatersrand grassland, gold untouched"
+        },
+        {
+          "id": "magaliesberg",
+          "name": "Magaliesberg",
+          "lonLat": [
+            27.64,
+            -25.805
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hills of iron smelting"
+        },
+        {
+          "id": "sterkfontein",
+          "name": "Sterkfontein",
+          "lonLat": [
+            27.74,
+            -26.02
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Caves of early hominids"
+        },
+        {
+          "id": "vereeniging",
+          "name": "Vereeniging",
+          "lonLat": [
+            27.93,
+            -26.67
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Vaal river plains"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cradle-of-humankind",
+          "name": "Cradle of Humankind",
+          "kind": "natural",
+          "lonLat": [
+            27.8,
+            -26.02
+          ],
+          "note": "Caves rich in early hominid fossils"
+        }
+      ]
+    },
+    {
+      "id": "mpumalanga",
+      "name": "Mpumalanga",
+      "terrain": "hills",
+      "capital": "mbombela",
+      "towns": [
+        {
+          "id": "mbombela",
+          "name": "Mbombela",
+          "lonLat": [
+            30.97,
+            -25.47
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lowveld foothills"
+        },
+        {
+          "id": "emalahleni",
+          "name": "Emalahleni",
+          "lonLat": [
+            29.22,
+            -25.87
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Ndebele hill farms over coal"
+        },
+        {
+          "id": "lydenburg",
+          "name": "Lydenburg",
+          "lonLat": [
+            30.46,
+            -25.1
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lydenburg heads, Pedi smiths"
+        },
+        {
+          "id": "barberton",
+          "name": "Barberton",
+          "lonLat": [
+            31.05,
+            -25.78
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Swazi-Tsonga border gold hills"
+        },
+        {
+          "id": "ermelo",
+          "name": "Ermelo",
+          "lonLat": [
+            29.98,
+            -26.53
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Eastern high plateau"
+        },
+        {
+          "id": "phalaborwa-mp",
+          "name": "Hazyview",
+          "lonLat": [
+            31.13,
+            -25.05
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Escarpment woodlands"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "blyde-canyon",
+          "name": "Blyde River Canyon",
+          "kind": "natural",
+          "lonLat": [
+            30.8,
+            -24.57
+          ],
+          "note": "One of the largest green canyons on Earth"
+        }
+      ]
+    },
+    {
+      "id": "north-west-sa",
+      "name": "North West",
+      "terrain": "plains",
+      "capital": "mahikeng",
+      "towns": [
+        {
+          "id": "mahikeng",
+          "name": "Mahikeng",
+          "lonLat": [
+            25.64,
+            -25.86
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Tswana capital land"
+        },
+        {
+          "id": "rustenburg",
+          "name": "Rustenburg",
+          "lonLat": [
+            27.24,
+            -25.67
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Kgatla heartland, platinum underground"
+        },
+        {
+          "id": "potchefstroom",
+          "name": "Potchefstroom",
+          "lonLat": [
+            27.1,
+            -26.71
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Mooi river fields"
+        },
+        {
+          "id": "klerksdorp",
+          "name": "Klerksdorp",
+          "lonLat": [
+            26.66,
+            -26.86
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Vaal river settlement"
+        },
+        {
+          "id": "vryburg",
+          "name": "Vryburg",
+          "lonLat": [
+            24.73,
+            -26.96
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Kuruman fringe"
+        },
+        {
+          "id": "taung",
+          "name": "Taung",
+          "lonLat": [
+            24.04,
+            -27.55
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Taung child fossil site"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

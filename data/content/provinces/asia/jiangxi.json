@@ -1,0 +1,743 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "jiangxi",
+  "name": "Jiangxi",
+  "holder": "ming",
+  "capital": "jian-jiangxi",
+  "counties": [
+    {
+      "id": "ganzhou",
+      "name": "Ganzhou",
+      "terrain": "mountains",
+      "capital": "ganzhou",
+      "towns": [
+        {
+          "id": "ganzhou",
+          "name": "Ganzhou",
+          "lonLat": [
+            114.93,
+            25.83
+          ],
+          "pop": 261100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ],
+          "note": "Gan prefecture at the river's source"
+        },
+        {
+          "id": "wan-an",
+          "name": "Wan'an",
+          "lonLat": [
+            114.78,
+            26.48
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ruijin",
+          "name": "Ruijin",
+          "lonLat": [
+            116.03,
+            25.88
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "xinfeng",
+          "name": "Xinfeng",
+          "lonLat": [
+            114.93,
+            25.39
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "dayu",
+          "name": "Dayu",
+          "lonLat": [
+            114.36,
+            25.4
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Tungsten and tin to come; Meiling pass"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "meiling-pass",
+          "name": "Meiling Pass",
+          "kind": "built",
+          "lonLat": [
+            114.3,
+            25.34
+          ],
+          "note": "Route from the Gan to Lingnan"
+        }
+      ]
+    },
+    {
+      "id": "jian",
+      "name": "Ji'an",
+      "terrain": "hills",
+      "capital": "jian-jiangxi",
+      "towns": [
+        {
+          "id": "jian-jiangxi",
+          "name": "Ji'an",
+          "lonLat": [
+            114.99,
+            27.11
+          ],
+          "pop": 304600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ],
+          "note": "Ji prefecture on the Gan"
+        },
+        {
+          "id": "taihe-jian",
+          "name": "Taihe",
+          "lonLat": [
+            114.88,
+            26.79
+          ],
+          "pop": 195800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Gan river lowland"
+        },
+        {
+          "id": "ji-shui",
+          "name": "Jishui",
+          "lonLat": [
+            115.13,
+            27.22
+          ],
+          "pop": 195800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Birthplace of Ouyang Xiu, scholars' land"
+        },
+        {
+          "id": "pingxiang",
+          "name": "Pingxiang",
+          "lonLat": [
+            113.85,
+            27.62
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Coal hills of the west"
+        },
+        {
+          "id": "ningdu",
+          "name": "Ningdu",
+          "lonLat": [
+            116.01,
+            26.435
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "yongxin",
+          "name": "Yongxin",
+          "lonLat": [
+            114.24,
+            26.95
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jinggangshan",
+          "name": "Jinggangshan",
+          "lonLat": [
+            114.17,
+            26.58
+          ],
+          "pop": 65300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jingdezhen",
+      "name": "Jingdezhen",
+      "terrain": "hills",
+      "capital": "jingdezhen",
+      "towns": [
+        {
+          "id": "jingdezhen",
+          "name": "Jingdezhen",
+          "lonLat": [
+            117.18,
+            29.27
+          ],
+          "pop": 261100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Changnan, rising porcelain-kiln town"
+        },
+        {
+          "id": "poyang",
+          "name": "Poyang",
+          "lonLat": [
+            116.67,
+            29
+          ],
+          "pop": 261100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Raozhou on the lake"
+        },
+        {
+          "id": "wuyuan-jiangxi",
+          "name": "Wuyuan",
+          "lonLat": [
+            117.86,
+            29.25
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Mountain tea hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jiujiang",
+      "name": "Jiujiang",
+      "terrain": "hills",
+      "capital": "jiujiang",
+      "towns": [
+        {
+          "id": "jiujiang",
+          "name": "Jiujiang",
+          "lonLat": [
+            116,
+            29.7
+          ],
+          "pop": 304600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Jiang prefecture, port at Xunyang on the Yangtze"
+        },
+        {
+          "id": "hukou",
+          "name": "Hukou",
+          "lonLat": [
+            116.25,
+            29.74
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Where Poyang Lake meets the Yangtze"
+        },
+        {
+          "id": "ruichang",
+          "name": "Ruichang",
+          "lonLat": [
+            115.67,
+            29.68
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-lu",
+          "name": "Mount Lu",
+          "kind": "natural",
+          "lonLat": [
+            115.98,
+            29.55
+          ],
+          "note": "Misty peaks, Donglin Temple and White Deer Grotto academy"
+        }
+      ]
+    },
+    {
+      "id": "linchuan",
+      "name": "Linchuan",
+      "terrain": "plains",
+      "capital": "fengcheng-jiangxi",
+      "towns": [
+        {
+          "id": "fengcheng-jiangxi",
+          "name": "Fengcheng",
+          "lonLat": [
+            115.77,
+            28.2
+          ],
+          "pop": 217600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nanchang",
+      "name": "Nanchang",
+      "terrain": "plains",
+      "capital": "nanchang",
+      "towns": [
+        {
+          "id": "nanchang",
+          "name": "Nanchang",
+          "lonLat": [
+            115.86,
+            28.68
+          ],
+          "pop": 391700,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Hongzhou on the Gan, Pavilion of Prince Teng"
+        },
+        {
+          "id": "jinxian",
+          "name": "Jinxian",
+          "lonLat": [
+            116.18,
+            28.37
+          ],
+          "pop": 217600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Poyang Lake shore"
+        },
+        {
+          "id": "zhangshu",
+          "name": "Zhangshu",
+          "lonLat": [
+            115.54,
+            28.06
+          ],
+          "pop": 174100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Herbal medicine and salt"
+        },
+        {
+          "id": "xinjian",
+          "name": "Xinjian",
+          "lonLat": [
+            115.82,
+            28.69
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "xingzi",
+          "name": "Xingzi",
+          "lonLat": [
+            116.04,
+            29.45
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "wuning",
+          "name": "Wuning",
+          "lonLat": [
+            115.1,
+            29.28
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tengwang-pavilion",
+          "name": "Pavilion of Prince Teng",
+          "kind": "built",
+          "lonLat": [
+            115.88,
+            28.68
+          ],
+          "note": "Tang landmark above the Gan"
+        }
+      ]
+    },
+    {
+      "id": "shangrao",
+      "name": "Shangrao",
+      "terrain": "hills",
+      "capital": "shangrao",
+      "towns": [
+        {
+          "id": "shangrao",
+          "name": "Shangrao",
+          "lonLat": [
+            117.95,
+            28.46
+          ],
+          "pop": 261100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ],
+          "note": "Xin prefecture"
+        },
+        {
+          "id": "yushan",
+          "name": "Yushan",
+          "lonLat": [
+            118.25,
+            28.68
+          ],
+          "pop": 174100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Gateway on the road to Zhejiang"
+        },
+        {
+          "id": "yiyang-jx",
+          "name": "Yiyang",
+          "lonLat": [
+            117.43,
+            28.4
+          ],
+          "pop": 174100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "guixi",
+          "name": "Guixi",
+          "lonLat": [
+            117.21,
+            28.29
+          ],
+          "pop": 174100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Copper mines"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-sanqing",
+          "name": "Mount Sanqing",
+          "kind": "natural",
+          "lonLat": [
+            118.06,
+            28.91
+          ],
+          "note": "Granite peaks Daoist hermits favoured"
+        }
+      ]
+    },
+    {
+      "id": "yichun-jiangxi",
+      "name": "Yuanzhou",
+      "terrain": "plains",
+      "capital": "yichun-jiangxi",
+      "towns": [
+        {
+          "id": "yichun-jiangxi",
+          "name": "Yichun",
+          "lonLat": [
+            114.42,
+            27.81
+          ],
+          "pop": 239400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ],
+          "note": "Yuan prefecture"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

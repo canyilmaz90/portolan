@@ -1,0 +1,174 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "western-desert",
+  "name": "Western Desert",
+  "holder": "mamluks",
+  "capital": "kharga",
+  "counties": [
+    {
+      "id": "kharga",
+      "name": "Kharga",
+      "terrain": "desert",
+      "capital": "kharga",
+      "towns": [
+        {
+          "id": "kharga",
+          "name": "Kharga",
+          "lonLat": [
+            30.55,
+            25.45
+          ],
+          "pop": 18100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis capital of the Western Desert, Coptic Christians stay on"
+        },
+        {
+          "id": "baris",
+          "name": "Baris",
+          "lonLat": [
+            30.6,
+            24.69
+          ],
+          "pop": 9300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dush",
+          "name": "Dush",
+          "lonLat": [
+            30.69,
+            24.57
+          ],
+          "pop": 5700,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Ruined temple-fort"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "marsa-matruh",
+      "name": "Marsa Matruh",
+      "terrain": "desert",
+      "capital": "mersa-matruh",
+      "towns": [
+        {
+          "id": "mersa-matruh",
+          "name": "Mersa Matruh",
+          "lonLat": [
+            27.24,
+            31.35
+          ],
+          "pop": 9300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Paraetonium, a sheltered Bedouin harbour"
+        },
+        {
+          "id": "el-alamein",
+          "name": "El Alamein",
+          "lonLat": [
+            28.95,
+            30.83
+          ],
+          "pop": 3600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "dabaa",
+          "name": "El Dabaa",
+          "lonLat": [
+            28.45,
+            31.03
+          ],
+          "pop": 3600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "qara",
+          "name": "Qara",
+          "lonLat": [
+            26.5,
+            29.6
+          ],
+          "pop": 2600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Small oasis on the Qattara rim"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

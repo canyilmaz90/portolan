@@ -1,0 +1,162 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tyrol",
+  "name": "Tyrol",
+  "holder": "austria",
+  "capital": "innsbruck",
+  "counties": [
+    {
+      "id": "imst",
+      "name": "Imst",
+      "terrain": "mountains",
+      "capital": "imst",
+      "towns": [
+        {
+          "id": "imst",
+          "name": "Imst",
+          "lonLat": [
+            10.74,
+            47.24
+          ],
+          "pop": 11300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gurgl valley"
+        },
+        {
+          "id": "landeck",
+          "name": "Landeck",
+          "lonLat": [
+            10.57,
+            47.14
+          ],
+          "pop": 9400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Inn and the Arlberg"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "innsbruck",
+      "name": "Innsbruck",
+      "terrain": "mountains",
+      "capital": "innsbruck",
+      "towns": [
+        {
+          "id": "innsbruck",
+          "name": "Innsbruck",
+          "lonLat": [
+            11.39,
+            47.27
+          ],
+          "pop": 18800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Inn bridge town, not yet a city"
+        },
+        {
+          "id": "hall-in-tirol",
+          "name": "Hall in Tirol",
+          "lonLat": [
+            11.51,
+            47.28
+          ],
+          "pop": 15000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Salt mines above the Inn"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "reutte",
+      "name": "Reutte",
+      "terrain": "plateau",
+      "capital": "reutte-seat",
+      "towns": [
+        {
+          "id": "reutte-seat",
+          "name": "Reutte",
+          "lonLat": [
+            10.58,
+            47.44
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "schwaz",
+      "name": "Schwaz",
+      "terrain": "mountains",
+      "capital": "schwaz",
+      "towns": [
+        {
+          "id": "schwaz",
+          "name": "Schwaz",
+          "lonLat": [
+            11.71,
+            47.34
+          ],
+          "pop": 9400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Silver and copper mines of the Inn valley"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

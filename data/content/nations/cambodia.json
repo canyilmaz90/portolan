@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "cambodia",
+  "name": "Khmer Kingdom of Cambodia",
+  "color": "#2f55b8",
+  "capital": "kampong-cham",
+  "playable": false,
+  "flag": {
+    "field": "#2f55b8",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#c8102e"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#ffffff"
+    }
+  }
+}

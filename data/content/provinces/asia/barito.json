@@ -1,0 +1,174 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "barito",
+  "name": "Barito",
+  "holder": null,
+  "capital": "muara-teweh",
+  "counties": [
+    {
+      "id": "barito",
+      "name": "Barito",
+      "terrain": "jungle",
+      "capital": "muara-teweh",
+      "towns": [
+        {
+          "id": "muara-teweh",
+          "name": "Muara Teweh",
+          "lonLat": [
+            114.89,
+            -0.95
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Barito"
+        },
+        {
+          "id": "kuala-kapuas",
+          "name": "Kuala Kapuas",
+          "lonLat": [
+            114.39,
+            -3
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Kapuas Murung"
+        },
+        {
+          "id": "buntok",
+          "name": "Buntok",
+          "lonLat": [
+            114.83,
+            -1.71
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Barito"
+        },
+        {
+          "id": "puruk-cahu",
+          "name": "Puruk Cahu",
+          "lonLat": [
+            114.58,
+            -0.62
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Upper Barito"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "katingan",
+      "name": "Katingan",
+      "terrain": "jungle",
+      "capital": "palangkaraya",
+      "towns": [
+        {
+          "id": "sampit",
+          "name": "Sampit",
+          "lonLat": [
+            112.95,
+            -2.54
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mentaya"
+        },
+        {
+          "id": "palangkaraya",
+          "name": "Palangkaraya",
+          "lonLat": [
+            113.91,
+            -2.21
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Kahayan"
+        },
+        {
+          "id": "kasongan",
+          "name": "Kasongan",
+          "lonLat": [
+            113.38,
+            -1.89
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Katingan"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

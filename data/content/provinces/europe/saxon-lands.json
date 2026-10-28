@@ -1,0 +1,107 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "saxon-lands",
+  "name": "Saxon Lands",
+  "holder": "hungary",
+  "capital": "sibiu",
+  "counties": [
+    {
+      "id": "brasov",
+      "name": "Brașov",
+      "terrain": "hills",
+      "capital": "brasov",
+      "towns": [
+        {
+          "id": "brasov",
+          "name": "Brașov",
+          "lonLat": [
+            25.6,
+            45.66
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "fagaras",
+          "name": "Făgăraș",
+          "lonLat": [
+            24.97,
+            45.84
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sibiu",
+      "name": "Sibiu",
+      "terrain": "hills",
+      "capital": "sibiu",
+      "towns": [
+        {
+          "id": "sibiu",
+          "name": "Sibiu",
+          "lonLat": [
+            24.15,
+            45.8
+          ],
+          "pop": 15200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "medias",
+          "name": "Mediaș",
+          "lonLat": [
+            24.35,
+            46.16
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

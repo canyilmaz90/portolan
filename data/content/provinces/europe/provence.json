@@ -1,0 +1,612 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "provence",
+  "name": "Provence",
+  "holder": "france",
+  "capital": "marseille",
+  "counties": [
+    {
+      "id": "aix",
+      "name": "Aix",
+      "terrain": "hills",
+      "capital": "aix-en-provence",
+      "towns": [
+        {
+          "id": "aix-en-provence",
+          "name": "Aix-en-Provence",
+          "lonLat": [
+            5.45,
+            43.53
+          ],
+          "pop": 62400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Archbishop's seat"
+        },
+        {
+          "id": "salon-de-provence",
+          "name": "Salon-de-Provence",
+          "lonLat": [
+            5.09,
+            43.64
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Crau plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "apt",
+      "name": "Apt",
+      "terrain": "plains",
+      "capital": "apt",
+      "towns": [
+        {
+          "id": "apt",
+          "name": "Apt",
+          "lonLat": [
+            5.4,
+            43.88
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Luberon valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "arles",
+      "name": "Arles",
+      "terrain": "hills",
+      "capital": "arles",
+      "towns": [
+        {
+          "id": "arles",
+          "name": "Arles",
+          "lonLat": [
+            4.63,
+            43.68
+          ],
+          "pop": 89800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Royal kingdom of Arles"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "alyscamps",
+          "name": "Alyscamps",
+          "kind": "built",
+          "lonLat": [
+            4.65,
+            43.67
+          ],
+          "note": "Roman and early Christian necropolis at Arles"
+        }
+      ]
+    },
+    {
+      "id": "digne",
+      "name": "Digne",
+      "terrain": "mountains",
+      "capital": "digne",
+      "towns": [
+        {
+          "id": "digne",
+          "name": "Digne",
+          "lonLat": [
+            6.24,
+            44.09
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Bishop's Bléone town"
+        },
+        {
+          "id": "castellane",
+          "name": "Castellane",
+          "lonLat": [
+            6.51,
+            43.84
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Verdon gorges"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "draguignan",
+      "name": "Draguignan",
+      "terrain": "hills",
+      "capital": "frejus",
+      "towns": [
+        {
+          "id": "frejus",
+          "name": "Fréjus",
+          "lonLat": [
+            6.74,
+            43.43
+          ],
+          "pop": 40500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Roman Forum Julii, Saracen-ravaged"
+        },
+        {
+          "id": "draguignan",
+          "name": "Draguignan",
+          "lonLat": [
+            6.47,
+            43.54
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Argens plain"
+        },
+        {
+          "id": "saint-tropez",
+          "name": "Saint-Tropez",
+          "lonLat": [
+            6.645,
+            43.27
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing village of the Gulf"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "forcalquier",
+      "name": "Forcalquier",
+      "terrain": "mountains",
+      "capital": "manosque",
+      "towns": [
+        {
+          "id": "manosque",
+          "name": "Manosque",
+          "lonLat": [
+            5.78,
+            43.83
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Durance priories"
+        },
+        {
+          "id": "sisteron",
+          "name": "Sisteron",
+          "lonLat": [
+            5.94,
+            44.19
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Durance gorge fortress"
+        },
+        {
+          "id": "forcalquier",
+          "name": "Forcalquier",
+          "lonLat": [
+            5.78,
+            43.96
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Counts' hillside capital"
+        },
+        {
+          "id": "riez",
+          "name": "Riez",
+          "lonLat": [
+            6.09,
+            43.82
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau de Valensole"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gorges-du-verdon",
+          "name": "Gorges du Verdon",
+          "kind": "natural",
+          "lonLat": [
+            6.33,
+            43.75
+          ],
+          "note": "Europe's deepest canyon"
+        }
+      ]
+    },
+    {
+      "id": "grasse",
+      "name": "Grasse",
+      "terrain": "mountains",
+      "capital": "grasse",
+      "towns": [
+        {
+          "id": "grasse",
+          "name": "Grasse",
+          "lonLat": [
+            6.92,
+            43.66
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Perfume-to-be hills"
+        },
+        {
+          "id": "antibes",
+          "name": "Antibes",
+          "lonLat": [
+            7.12,
+            43.58
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Greek Antipolis"
+        },
+        {
+          "id": "cannes",
+          "name": "Cannes",
+          "lonLat": [
+            7.01,
+            43.55
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing hamlet"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "marseille",
+      "name": "Marseille",
+      "terrain": "hills",
+      "capital": "marseille",
+      "towns": [
+        {
+          "id": "marseille",
+          "name": "Marseille",
+          "lonLat": [
+            5.37,
+            43.3
+          ],
+          "pop": 89800,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Massalia, port of the Mediterranean and Saint Victor's abbey"
+        },
+        {
+          "id": "martigues",
+          "name": "Martigues",
+          "lonLat": [
+            5.05,
+            43.41
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 4
+            }
+          ],
+          "note": "Étang de Berre"
+        },
+        {
+          "id": "la-ciotat",
+          "name": "La Ciotat",
+          "lonLat": [
+            5.6,
+            43.17
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing port"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "toulon",
+      "name": "Toulon",
+      "terrain": "hills",
+      "capital": "toulon",
+      "towns": [
+        {
+          "id": "toulon",
+          "name": "Toulon",
+          "lonLat": [
+            5.935,
+            43.115
+          ],
+          "pop": 27400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Roman Telo Martius, small port"
+        },
+        {
+          "id": "hyeres",
+          "name": "Hyères",
+          "lonLat": [
+            6.13,
+            43.12
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Vineyards and saltpans"
+        },
+        {
+          "id": "brignoles",
+          "name": "Brignoles",
+          "lonLat": [
+            6.06,
+            43.41
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "bauxite",
+              "richness": 3
+            }
+          ],
+          "note": "Bauxite hills of Provence, valued only much later"
+        },
+        {
+          "id": "saint-maximin",
+          "name": "Saint-Maximin",
+          "lonLat": [
+            5.86,
+            43.45
+          ],
+          "pop": 13100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Basilica of Mary Magdalene"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

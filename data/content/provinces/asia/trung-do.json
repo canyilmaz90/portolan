@@ -1,0 +1,143 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "trung-do",
+  "name": "Trung Đô",
+  "holder": "dai-viet",
+  "capital": "hanoi",
+  "counties": [
+    {
+      "id": "hanoi",
+      "name": "Hà Nội",
+      "terrain": "plains",
+      "capital": "hanoi",
+      "towns": [
+        {
+          "id": "hanoi",
+          "name": "Hanoi",
+          "lonLat": [
+            105.85,
+            21.03
+          ],
+          "pop": 156500,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Đại La, soon Thăng Long, capital of Đại Việt"
+        },
+        {
+          "id": "viet-tri",
+          "name": "Việt Trì",
+          "lonLat": [
+            105.4,
+            21.31
+          ],
+          "pop": 78200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Where the Red and Lô rivers meet, Hùng kings' land"
+        },
+        {
+          "id": "son-tay",
+          "name": "Sơn Tây",
+          "lonLat": [
+            105.5,
+            21.14
+          ],
+          "pop": 69500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Citadel town under Ba Vì"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "co-loa",
+          "name": "Cổ Loa",
+          "kind": "built",
+          "lonLat": [
+            105.88,
+            21.11
+          ],
+          "note": "Spiral citadel of the ancient Âu Lạc kings"
+        }
+      ]
+    },
+    {
+      "id": "hoa-binh",
+      "name": "Hòa Bình",
+      "terrain": "hills",
+      "capital": "hoa-binh-seat",
+      "towns": [
+        {
+          "id": "hoa-binh-seat",
+          "name": "Hòa Bình",
+          "lonLat": [
+            105.34,
+            20.71
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vinh-phuc",
+      "name": "Vĩnh Phúc",
+      "terrain": "plains",
+      "capital": "phuc-yen",
+      "towns": [
+        {
+          "id": "phuc-yen",
+          "name": "Phúc Yên",
+          "lonLat": [
+            105.72,
+            21.23
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 1
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Foothills of Tam Đảo"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

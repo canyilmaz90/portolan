@@ -1,0 +1,350 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "adamawa",
+  "name": "Adamawa",
+  "holder": null,
+  "capital": "yola",
+  "counties": [
+    {
+      "id": "adamaoua",
+      "name": "Adamaoua",
+      "terrain": "plateau",
+      "capital": "ngaoundere",
+      "towns": [
+        {
+          "id": "ngaoundere",
+          "name": "Ngaoundéré",
+          "lonLat": [
+            13.58,
+            7.32
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mbum plateau"
+        },
+        {
+          "id": "meiganga",
+          "name": "Meiganga",
+          "lonLat": [
+            14.29,
+            6.52
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tibati",
+          "name": "Tibati",
+          "lonLat": [
+            12.63,
+            6.47
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "banyo",
+          "name": "Banyo",
+          "lonLat": [
+            11.82,
+            6.75
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tignere",
+          "name": "Tignère",
+          "lonLat": [
+            12.65,
+            7.37
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "vina-falls",
+          "name": "Vina Falls",
+          "kind": "natural",
+          "lonLat": [
+            13.6,
+            7.27
+          ],
+          "note": "Waterfall on the Adamawa escarpment"
+        }
+      ]
+    },
+    {
+      "id": "adamawa",
+      "name": "Adamawa",
+      "terrain": "hills",
+      "capital": "yola",
+      "towns": [
+        {
+          "id": "yola",
+          "name": "Yola",
+          "lonLat": [
+            12.46,
+            9.2
+          ],
+          "pop": 30900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Benue river settlement"
+        },
+        {
+          "id": "mubi",
+          "name": "Mubi",
+          "lonLat": [
+            13.27,
+            10.27
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "numan",
+          "name": "Numan",
+          "lonLat": [
+            12.03,
+            9.47
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "mayo-belwa",
+          "name": "Mayo-Belwa",
+          "lonLat": [
+            12.06,
+            9.05
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "madagali",
+          "name": "Madagali",
+          "lonLat": [
+            13.65,
+            10.88
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "garoua",
+      "name": "Garoua",
+      "terrain": "plains",
+      "capital": "garoua",
+      "towns": [
+        {
+          "id": "garoua",
+          "name": "Garoua",
+          "lonLat": [
+            13.4,
+            9.3
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Benue river port"
+        },
+        {
+          "id": "guider",
+          "name": "Guider",
+          "lonLat": [
+            13.95,
+            9.93
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "rey-bouba",
+          "name": "Rey Bouba",
+          "lonLat": [
+            14.15,
+            8.67
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tchollire",
+          "name": "Tcholliré",
+          "lonLat": [
+            14.15,
+            8.4
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "poli",
+          "name": "Poli",
+          "lonLat": [
+            13.24,
+            8.48
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

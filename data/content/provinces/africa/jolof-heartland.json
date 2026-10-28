@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "jolof-heartland",
+  "name": "Jolof",
+  "holder": "jolof",
+  "capital": "louga",
+  "counties": [
+    {
+      "id": "dakar",
+      "name": "Cayor",
+      "terrain": "plains",
+      "capital": "dakar",
+      "towns": [
+        {
+          "id": "thies",
+          "name": "Thiès",
+          "lonLat": [
+            -16.93,
+            14.79
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mbour",
+          "name": "Mbour",
+          "lonLat": [
+            -16.96,
+            14.42
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dakar",
+          "name": "Dakar",
+          "lonLat": [
+            -17.44,
+            14.69
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Lebou fishing villages on Cap-Vert"
+        },
+        {
+          "id": "rufisque",
+          "name": "Rufisque",
+          "lonLat": [
+            -17.27,
+            14.72
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lac-rose",
+          "name": "Lac Rose",
+          "kind": "natural",
+          "lonLat": [
+            -17.23,
+            14.84
+          ],
+          "note": "Pink salt lake behind the dunes"
+        }
+      ]
+    },
+    {
+      "id": "diourbel",
+      "name": "Diourbel",
+      "terrain": "plains",
+      "capital": "diourbel-seat",
+      "towns": [
+        {
+          "id": "diourbel-seat",
+          "name": "Diourbel",
+          "lonLat": [
+            -16.09,
+            14.75
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "louga",
+      "name": "Louga",
+      "terrain": "steppe",
+      "capital": "louga",
+      "towns": [
+        {
+          "id": "louga",
+          "name": "Louga",
+          "lonLat": [
+            -16.22,
+            15.62
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "linguere",
+          "name": "Linguère",
+          "lonLat": [
+            -15.12,
+            15.39
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ],
+          "note": "Wolof and Fulani herding lands"
+        },
+        {
+          "id": "kebemer",
+          "name": "Kébémer",
+          "lonLat": [
+            -16.45,
+            15.37
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

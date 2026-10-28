@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "adana",
+  "name": "Adana",
+  "holder": "ramadan",
+  "capital": "adana",
+  "counties": [
+    {
+      "id": "adana",
+      "name": "Adana",
+      "terrain": "plains",
+      "capital": "adana",
+      "towns": [
+        {
+          "id": "adana",
+          "name": "Adana",
+          "lonLat": [
+            35.32,
+            37
+          ],
+          "pop": 32800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Adana, below its Roman bridge on the Seyhan"
+        },
+        {
+          "id": "ceyhan",
+          "name": "Ceyhan",
+          "lonLat": [
+            35.82,
+            37.03
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Rich delta farmland on the Ceyhan river"
+        },
+        {
+          "id": "karatas",
+          "name": "Karataş",
+          "lonLat": [
+            35.38,
+            36.57
+          ],
+          "pop": 8200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Magarsus, a fishing harbor"
+        },
+        {
+          "id": "yumurtalik",
+          "name": "Yumurtalık",
+          "lonLat": [
+            35.775,
+            36.77
+          ],
+          "pop": 8200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Ayas, the Gulf of Alexandretta's harbor"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tas-kopru",
+          "name": "Taşköprü Roman bridge",
+          "kind": "built",
+          "lonLat": [
+            35.337,
+            36.99
+          ],
+          "note": "Roman stone bridge over the Seyhan"
+        }
+      ]
+    },
+    {
+      "id": "kozan",
+      "name": "Kozan",
+      "terrain": "plains",
+      "capital": "kozan",
+      "towns": [
+        {
+          "id": "kozan",
+          "name": "Kozan",
+          "lonLat": [
+            35.8,
+            37.45
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sis, seat of Armenian princes in the foothills"
+        },
+        {
+          "id": "pozanti",
+          "name": "Pozantı",
+          "lonLat": [
+            34.87,
+            37.43
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "At the northern end of the Cilician Gates"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "anavarza",
+          "name": "Anavarza",
+          "kind": "built",
+          "lonLat": [
+            35.9,
+            37.26
+          ],
+          "note": "Anazarbus, a great ruined Cilician city"
+        }
+      ]
+    },
+    {
+      "id": "osmaniye",
+      "name": "Osmaniye",
+      "terrain": "plains",
+      "capital": "osmaniye",
+      "towns": [
+        {
+          "id": "osmaniye",
+          "name": "Osmaniye",
+          "lonLat": [
+            36.25,
+            37.07
+          ],
+          "pop": 12300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kadirli",
+          "name": "Kadirli",
+          "lonLat": [
+            36.1,
+            37.37
+          ],
+          "pop": 12300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Flatlands beneath Karatepe"
+        },
+        {
+          "id": "duzici",
+          "name": "Düziçi",
+          "lonLat": [
+            36.45,
+            37.25
+          ],
+          "pop": 8200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "bahce",
+          "name": "Bahçe",
+          "lonLat": [
+            36.58,
+            37.2
+          ],
+          "pop": 8200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "The Amanus pass toward Aleppo"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "karatepe-aslantas",
+          "name": "Karatepe-Aslantaş",
+          "kind": "built",
+          "lonLat": [
+            36.25,
+            37.28
+          ],
+          "note": "A Neo-Hittite hill fortress with carved gates"
+        }
+      ]
+    }
+  ]
+}

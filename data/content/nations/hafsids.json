@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "hafsids",
+  "name": "Hafsid Sultanate",
+  "color": "#0e7c86",
+  "capital": "tunis",
+  "playable": true,
+  "flag": {
+    "field": "#ffffff",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#0e7c86"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#0e7c86"
+    }
+  }
+}

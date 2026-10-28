@@ -1,0 +1,268 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chaktomuk",
+  "name": "Chaktomuk",
+  "holder": "cambodia",
+  "capital": "kampong-cham",
+  "counties": [
+    {
+      "id": "kampong-cham",
+      "name": "Kampong Cham",
+      "terrain": "plains",
+      "capital": "kampong-cham",
+      "towns": [
+        {
+          "id": "kampong-cham",
+          "name": "Kampong Cham",
+          "lonLat": [
+            105.37,
+            11.99
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tobacco",
+              "richness": 2
+            }
+          ],
+          "note": "Mekong trading bank"
+        },
+        {
+          "id": "banteay-prei-nokor",
+          "name": "Banteay Prei Nokor",
+          "lonLat": [
+            105.45,
+            11.92
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Walled Khmer town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kampong-speu",
+      "name": "Kampong Speu",
+      "terrain": "plains",
+      "capital": "oudong",
+      "towns": [
+        {
+          "id": "oudong",
+          "name": "Oudong",
+          "lonLat": [
+            104.73,
+            11.8
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kampong-speu",
+          "name": "Kampong Speu",
+          "lonLat": [
+            104.52,
+            11.45
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kampong-thom",
+      "name": "Kampong Thom",
+      "terrain": "plains",
+      "capital": "kampong-thom",
+      "towns": [
+        {
+          "id": "sambor-prei-kuk",
+          "name": "Sambor Prei Kuk",
+          "lonLat": [
+            105.04,
+            12.87
+          ],
+          "pop": 52200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Isanapura, Chenla capital"
+        },
+        {
+          "id": "kampong-thom",
+          "name": "Kampong Thom",
+          "lonLat": [
+            104.89,
+            12.71
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kratie",
+      "name": "Kratié",
+      "terrain": "forest",
+      "capital": "kratie",
+      "towns": [
+        {
+          "id": "kratie",
+          "name": "Kratié",
+          "lonLat": [
+            106.02,
+            12.49
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mekong dolphin pools"
+        },
+        {
+          "id": "stung-treng",
+          "name": "Stung Treng",
+          "lonLat": [
+            105.97,
+            13.52
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "phnom-penh",
+      "name": "Phnom Penh",
+      "terrain": "plains",
+      "capital": "phnom-penh",
+      "towns": [
+        {
+          "id": "phnom-penh",
+          "name": "Phnom Penh",
+          "lonLat": [
+            104.92,
+            11.56
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Chaktomuk, a river meeting not yet a city"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "prey-veng",
+      "name": "Prey Veng",
+      "terrain": "plains",
+      "capital": "prey-veng",
+      "towns": [
+        {
+          "id": "prey-veng",
+          "name": "Prey Veng",
+          "lonLat": [
+            105.32,
+            11.48
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "croatia",
+  "name": "Croatia",
+  "holder": "hungary",
+  "capital": "zagreb",
+  "counties": [
+    {
+      "id": "bihac",
+      "name": "Bihać",
+      "terrain": "hills",
+      "capital": "bihac",
+      "towns": [
+        {
+          "id": "bihac",
+          "name": "Bihać",
+          "lonLat": [
+            15.87,
+            44.81
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "On the Una river"
+        },
+        {
+          "id": "sanski-most",
+          "name": "Sanski Most",
+          "lonLat": [
+            16.67,
+            44.77
+          ],
+          "pop": 9700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sana crossing"
+        },
+        {
+          "id": "kljuc",
+          "name": "Ključ",
+          "lonLat": [
+            16.78,
+            44.53
+          ],
+          "pop": 9700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sana fortress"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gorski-kotar",
+      "name": "Gorski Kotar",
+      "terrain": "mountains",
+      "capital": "delnice",
+      "towns": [
+        {
+          "id": "delnice",
+          "name": "Delnice",
+          "lonLat": [
+            14.8,
+            45.4
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "karlovac",
+      "name": "Karlovac",
+      "terrain": "hills",
+      "capital": "karlovac-seat",
+      "towns": [
+        {
+          "id": "karlovac-seat",
+          "name": "Karlovac",
+          "lonLat": [
+            15.38,
+            45.25
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "krbava",
+      "name": "Krbava",
+      "terrain": "hills",
+      "capital": "krbava-seat",
+      "towns": [
+        {
+          "id": "krbava-seat",
+          "name": "Krbava",
+          "lonLat": [
+            15.78,
+            44.57
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kvarner",
+      "name": "Kvarner",
+      "terrain": "mountains",
+      "capital": "senj",
+      "towns": [
+        {
+          "id": "senj",
+          "name": "Senj",
+          "lonLat": [
+            14.88,
+            45.04
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Bora-swept seaport"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lika",
+      "name": "Lika",
+      "terrain": "mountains",
+      "capital": "gospic",
+      "towns": [
+        {
+          "id": "gospic",
+          "name": "Gospić",
+          "lonLat": [
+            15.37,
+            44.55
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lika, land of the Croatian župe"
+        },
+        {
+          "id": "udbina",
+          "name": "Udbina",
+          "lonLat": [
+            15.65,
+            44.5
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 1
+            }
+          ],
+          "note": "Krbava field"
+        },
+        {
+          "id": "otocac",
+          "name": "Otočac",
+          "lonLat": [
+            15.24,
+            44.87
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Gacka valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "plitvice-lakes",
+          "name": "Plitvice Lakes",
+          "kind": "natural",
+          "lonLat": [
+            15.565,
+            44.875
+          ],
+          "note": "Chain of travertine lakes"
+        }
+      ]
+    },
+    {
+      "id": "senj",
+      "name": "Senj",
+      "terrain": "mountains",
+      "capital": "senj-dalmatia",
+      "towns": [
+        {
+          "id": "senj-dalmatia",
+          "name": "Senj",
+          "lonLat": [
+            14.905,
+            45
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Senia, Adriatic port"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sisak",
+      "name": "Sisak",
+      "terrain": "plains",
+      "capital": "sisak",
+      "towns": [
+        {
+          "id": "sisak",
+          "name": "Sisak",
+          "lonLat": [
+            16.37,
+            45.48
+          ],
+          "pop": 18200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Siscia, Sava and Kupa"
+        },
+        {
+          "id": "petrinja",
+          "name": "Petrinja",
+          "lonLat": [
+            16.28,
+            45.44
+          ],
+          "pop": 14600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kutina",
+          "name": "Kutina",
+          "lonLat": [
+            16.78,
+            45.48
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "glina",
+          "name": "Glina",
+          "lonLat": [
+            16.09,
+            45.34
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zagorje",
+      "name": "Zagorje",
+      "terrain": "hills",
+      "capital": "varazdin",
+      "towns": [
+        {
+          "id": "varazdin",
+          "name": "Varaždin",
+          "lonLat": [
+            16.34,
+            46.31
+          ],
+          "pop": 18200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cakovec",
+          "name": "Čakovec",
+          "lonLat": [
+            16.43,
+            46.39
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "krapina",
+          "name": "Krapina",
+          "lonLat": [
+            15.96,
+            46.195
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Cave of the Neanderthals"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zagreb",
+      "name": "Zagreb",
+      "terrain": "hills",
+      "capital": "zagreb",
+      "towns": [
+        {
+          "id": "zagreb",
+          "name": "Zagreb",
+          "lonLat": [
+            15.98,
+            45.81
+          ],
+          "pop": 21900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Bishopric founded 1094; Kaptol and Gradec"
+        },
+        {
+          "id": "velika-gorica",
+          "name": "Velika Gorica",
+          "lonLat": [
+            16.07,
+            45.71
+          ],
+          "pop": 14600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "samobor",
+          "name": "Samobor",
+          "lonLat": [
+            15.71,
+            45.8
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jastrebarsko",
+          "name": "Jastrebarsko",
+          "lonLat": [
+            15.65,
+            45.67
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

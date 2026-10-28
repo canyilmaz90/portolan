@@ -1,0 +1,185 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "borana",
+  "name": "Borana",
+  "holder": null,
+  "capital": "yabelo",
+  "counties": [
+    {
+      "id": "borana",
+      "name": "Borana",
+      "terrain": "steppe",
+      "capital": "yabelo",
+      "towns": [
+        {
+          "id": "yabelo",
+          "name": "Yabelo",
+          "lonLat": [
+            38.09,
+            4.88
+          ],
+          "pop": 42500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Borana pastoral wells"
+        },
+        {
+          "id": "negele",
+          "name": "Negele Borana",
+          "lonLat": [
+            39.58,
+            5.33
+          ],
+          "pop": 42500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ]
+        },
+        {
+          "id": "moyale-et",
+          "name": "Moyale",
+          "lonLat": [
+            39.05,
+            3.525
+          ],
+          "pop": 21300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "mega",
+          "name": "Mega",
+          "lonLat": [
+            38.3,
+            4.05
+          ],
+          "pop": 21300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "arero",
+          "name": "Arero",
+          "lonLat": [
+            38.83,
+            4.75
+          ],
+          "pop": 21300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "liben",
+      "name": "Liben",
+      "terrain": "steppe",
+      "capital": "dolo-odo",
+      "towns": [
+        {
+          "id": "dolo-odo",
+          "name": "Dolo Odo",
+          "lonLat": [
+            42.07,
+            4.18
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Where the Genale meets the Dawa"
+        },
+        {
+          "id": "filtu",
+          "name": "Filtu",
+          "lonLat": [
+            41.05,
+            5.37
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "bokolmayo",
+          "name": "Bokolmayo",
+          "lonLat": [
+            42.2,
+            4.62
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "hudet",
+          "name": "Hudet",
+          "lonLat": [
+            42.1,
+            5
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

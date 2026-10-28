@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Array_of_Building",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Building"
+  },
+  "$defs": {
+    "Amount": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "amount"
+      ]
+    },
+    "Boosts": {
+      "type": "object",
+      "properties": {
+        "pct": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "resources",
+        "pct"
+      ]
+    },
+    "Building": {
+      "type": "object",
+      "properties": {
+        "boosts": {
+          "description": "Raises its town's output of these resources by this percentage; the town must have one of them.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Boosts"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "buildDays": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "cost": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "era": {
+          "description": "The first era it can be built in.",
+          "$ref": "#/$defs/Era"
+        },
+        "icon": {
+          "description": "Its symbol; a building that produces shows its resource's icon unless it has its own.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "income": {
+          "description": "Earned monthly.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "materials": {
+          "description": "Needs the construction uses up, besides money.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Amount"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "port": {
+          "description": "Only at a port.",
+          "type": "boolean",
+          "default": false
+        },
+        "produces": {
+          "description": "Monthly output: perRichness times the town's richness in that resource, which it must have.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Produces"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "start": {
+          "description": "Which towns have it when the game starts: those of `pop` people or more, or that lead their province or county\n(`capital`), and, for a producer, whose resource is at least `richness`. A town takes such buildings by\n`rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving one free).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Start"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "taxPct": {
+          "description": "Raises the tax of every town in its county or province (by its scope) by this percentage.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "upkeep": {
+          "description": "Paid monthly.",
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "cost",
+        "buildDays",
+        "upkeep"
+      ]
+    },
+    "Capital": {
+      "type": "string",
+      "enum": [
+        "province",
+        "county"
+      ]
+    },
+    "Era": {
+      "type": "string",
+      "enum": [
+        "renaissance",
+        "early-modern",
+        "industrial",
+        "modern",
+        "information",
+        "future",
+        "stellar"
+      ]
+    },
+    "Produces": {
+      "type": "object",
+      "properties": {
+        "perRichness": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "resource": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "perRichness"
+      ]
+    },
+    "Scope": {
+      "description": "Where a building may go: any town; its county's capital, one per county; its province's capital, one per province.",
+      "type": "string",
+      "enum": [
+        "town",
+        "county",
+        "province"
+      ]
+    },
+    "Start": {
+      "type": "object",
+      "properties": {
+        "capital": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Capital"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pop": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "rank": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "richness": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 1,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rank"
+      ]
+    }
+  }
+}

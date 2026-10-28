@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "gajapatis",
+  "name": "Gajapati Kingdom of Orissa",
+  "color": "#b83232",
+  "capital": "cuttack",
+  "playable": false,
+  "flag": {
+    "field": "#b83232",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#f2c94c"
+    },
+    "charge": {
+      "icon": "elephant",
+      "color": "#fff3c0"
+    }
+  }
+}

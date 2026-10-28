@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mantua",
+  "name": "Mantua",
+  "holder": "mantua",
+  "capital": "mantua",
+  "counties": [
+    {
+      "id": "mantua",
+      "name": "Mantua",
+      "terrain": "plains",
+      "capital": "mantua",
+      "towns": [
+        {
+          "id": "mantua",
+          "name": "Mantua",
+          "lonLat": [
+            10.79,
+            45.16
+          ],
+          "pop": 50300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Canossa family's lagoon city"
+        },
+        {
+          "id": "castiglione-delle-stiviere",
+          "name": "Castiglione delle Stiviere",
+          "lonLat": [
+            10.49,
+            45.39
+          ],
+          "pop": 12400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Moraine hills"
+        },
+        {
+          "id": "sabbioneta",
+          "name": "Sabbioneta",
+          "lonLat": [
+            10.49,
+            45
+          ],
+          "pop": 9300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Oglio plains"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

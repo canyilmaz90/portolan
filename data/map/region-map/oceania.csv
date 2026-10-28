@@ -1,0 +1,174 @@
+adm1_code,adm1_name,country,region_id,region_name,subregion_id,subregion_name
+ASM-4998,Eastern,American Samoa,western-polynesia,Western Polynesia,american-samoa,American Samoa
+ASM-4999,Manu's,American Samoa,western-polynesia,Western Polynesia,american-samoa,American Samoa
+ASM-5000,Rose Atoll,American Samoa,western-polynesia,Western Polynesia,american-samoa,American Samoa
+ASM-5001,Swain's Island,American Samoa,western-polynesia,Western Polynesia,american-samoa,American Samoa
+ASM-5002,Western,American Samoa,western-polynesia,Western Polynesia,american-samoa,American Samoa
+ATC+00?,Ashmore and Cartier Islands,Ashmore and Cartier Islands,western-australia,Western Australia,kimberley,Kimberley
+AUS-1932,Jervis Bay Territory,Australia,new-south-wales,New South Wales,canberra,Canberra
+AUS-2653,Australian Capital Territory,Australia,new-south-wales,New South Wales,canberra,Canberra
+AUS-2654,New South Wales,Australia,new-south-wales,New South Wales,split,split
+AUS-2659,Lord Howe Island,Australia,new-south-wales,New South Wales,canberra,Canberra
+AUS-2650,Northern Territory,Australia,northern-territory,Northern Territory,split,split
+AUS-2657,Queensland,Australia,queensland,Queensland,split,split
+AUS-2655,South Australia,Australia,south-australia,South Australia,split,split
+AUS+00?,Macquarie Island,Australia,victoria,Victoria,tasmania,Tasmania
+AUS-2656,Victoria,Australia,victoria,Victoria,split,split
+AUS-2660,Tasmania,Australia,victoria,Victoria,tasmania,Tasmania
+AUS-2651,Western Australia,Australia,western-australia,Western Australia,split,split
+COK-4950,Atiu,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+COK-4951,Aitutaki,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+COK-4952,Mangaia,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+COK-4953,Rarotonga,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+COK-4954,Mitiaro,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+COK-4955,Mauke,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+COK-4956,Palmerston,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+COK-4959,Pukapuka,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+COK-4960,Rakahanga,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+COK-4961,Manihiki,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+COK-4962,Penrhyn,Cook Islands,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+CSI+00?,Coral Sea Islands,Coral Sea Islands,queensland,Queensland,far-north-queensland,Far North Queensland
+FSM-4941,Pohnpei,Federated States of Micronesia,micronesia,Micronesia,marianas,Marianas
+FSM-4942,Chuuk,Federated States of Micronesia,micronesia,Micronesia,marianas,Marianas
+FSM-4943,Yap,Federated States of Micronesia,micronesia,Micronesia,marianas,Marianas
+FSM-4944,Kosrae,Federated States of Micronesia,micronesia,Micronesia,marianas,Marianas
+FJI-2617,Central,Fiji,fiji,Fiji,central-fiji,Central Fiji
+FJI-2618,Eastern,Fiji,fiji,Fiji,lau-islands,Lau Islands
+FJI-2619,Northern,Fiji,fiji,Fiji,northern-fiji,Northern Fiji
+FJI-2620,Western,Fiji,fiji,Fiji,western-fiji,Western Fiji
+FJI-2658,Rotuma,Fiji,fiji,Fiji,northern-fiji,Northern Fiji
+PYF-4963,Windward Islands,French Polynesia,eastern-polynesia,Eastern Polynesia,tahiti,Tahiti
+PYF-4964,Leeward Islands,French Polynesia,eastern-polynesia,Eastern Polynesia,leeward-islands-society,Leeward Islands
+PYF-4965,Tuamotu-Gambier,French Polynesia,eastern-polynesia,Eastern Polynesia,tahiti,Tahiti
+PYF-4966,Austral Islands,French Polynesia,eastern-polynesia,Eastern Polynesia,tahiti,Tahiti
+PYF-4967,Marquesas Islands,French Polynesia,eastern-polynesia,Eastern Polynesia,tahiti,Tahiti
+GUM+00?,Guam,Guam,micronesia,Micronesia,marianas,Marianas
+KIR+00?,Kiribati,Kiribati,micronesia,Micronesia,marianas,Marianas
+KIR+99?,,Kiribati,micronesia,Micronesia,marianas,Marianas
+MHL-4968,Railik Chain,Marshall Islands,micronesia,Micronesia,marianas,Marianas
+MHL-4969,Ratak Chain,Marshall Islands,micronesia,Micronesia,marianas,Marianas
+NRU-4970,Buada,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4971,Boe,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4972,Aiwo,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4973,Denigomodu,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4974,Nibok,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4975,Uaboe,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4976,Baiti,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4977,Ewa,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4978,Anetan,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4979,Anabar,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4980,Ijuw,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4981,Anibare,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4982,Meneng,Nauru,micronesia,Micronesia,marianas,Marianas
+NRU-4983,Yaren,Nauru,micronesia,Micronesia,marianas,Marianas
+NCL-1258,Îles Loyauté,New Caledonia,new-caledonia-vanuatu,New Caledonia and Vanuatu,loyalty-islands,Loyalty Islands
+NCL-1259,Sud,New Caledonia,new-caledonia-vanuatu,New Caledonia and Vanuatu,southern-province,Southern Province
+NCL-559,Nord,New Caledonia,new-caledonia-vanuatu,New Caledonia and Vanuatu,northern-province,Northern Province
+NZL-3334,Manawatu-Wanganui,New Zealand,north-island,North Island,manawatu-whanganui,Manawatū-Whanganui
+NZL-3396,Gisborne District,New Zealand,north-island,North Island,east-coast,East Coast
+NZL-3397,Hawke's Bay,New Zealand,north-island,North Island,east-coast,East Coast
+NZL-3398,Auckland,New Zealand,north-island,North Island,auckland,Auckland
+NZL-3399,Bay of Plenty,New Zealand,north-island,North Island,bay-of-plenty,Bay of Plenty
+NZL-3404,Northland,New Zealand,north-island,North Island,northland,Northland
+NZL-3405,Taranaki,New Zealand,north-island,North Island,taranaki,Taranaki
+NZL-5468,Waikato,New Zealand,north-island,North Island,waikato,Waikato
+NZL-5469,Wellington,New Zealand,north-island,North Island,wellington,Wellington
+NZL-5471,Kermadec Islands,New Zealand,north-island,North Island,wellington,Wellington
+NZL-5476,Three Kings Islands,New Zealand,north-island,North Island,northland,Northland
+NZL-3400,Canterbury,New Zealand,south-island,South Island,canterbury,Canterbury
+NZL-3401,Marlborough District,New Zealand,south-island,South Island,top-of-the-south,Top of the South
+NZL-3402,Nelson City,New Zealand,south-island,South Island,top-of-the-south,Top of the South
+NZL-3403,Tasman District,New Zealand,south-island,South Island,top-of-the-south,Top of the South
+NZL-3406,West Coast,New Zealand,south-island,South Island,west-coast,West Coast
+NZL-3407,Otago,New Zealand,south-island,South Island,otago,Otago
+NZL-3408,Southland,New Zealand,south-island,South Island,southland,Southland
+NZL-5470,Chatham Islands Territory,New Zealand,south-island,South Island,southland,Southland
+NZL-5477,Antipodes Islands,New Zealand,south-island,South Island,southland,Southland
+NZL-5478,Campbell Islands,New Zealand,south-island,South Island,southland,Southland
+NZL-5479,Auckland Islands,New Zealand,south-island,South Island,southland,Southland
+NZL-5480,The Snares,New Zealand,south-island,South Island,southland,Southland
+NZL-5472,Tokelau,New Zealand,western-polynesia,Western Polynesia,american-samoa,American Samoa
+NIU-5481,Niue,Niue,western-polynesia,Western Polynesia,american-samoa,American Samoa
+NFK+00?,Norfolk Island,Norfolk Island,new-south-wales,New South Wales,canberra,Canberra
+MNP-4937,Rota,Northern Mariana Islands,micronesia,Micronesia,marianas,Marianas
+MNP-4938,Tinian,Northern Mariana Islands,micronesia,Micronesia,marianas,Marianas
+MNP-4939,Saipan,Northern Mariana Islands,micronesia,Micronesia,marianas,Marianas
+MNP-4940,Northern Islands,Northern Mariana Islands,micronesia,Micronesia,marianas,Marianas
+PLW-5244,Aimeliik,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5245,Airai,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5246,Angaur,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5247,Hatobohei,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5248,Kayangel,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5249,Koror,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5250,Melekeok,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5251,Ngaraard,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5252,Ngarchelong,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5253,Ngardmau,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5254,Ngatpang,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5255,Ngchesar,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5256,Ngeremlengui,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5257,Ngiwal,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5258,Peleliu,Palau,micronesia,Micronesia,marianas,Marianas
+PLW-5259,Sonsorol,Palau,micronesia,Micronesia,marianas,Marianas
+PNG-1245,North Solomons,Papua New Guinea,bismarck-solomons,Bismarck and Solomon Islands,bougainville,Bougainville
+PNG-1250,East New Britain,Papua New Guinea,bismarck-solomons,Bismarck and Solomon Islands,new-britain,New Britain
+PNG-1251,Manus,Papua New Guinea,bismarck-solomons,Bismarck and Solomon Islands,new-ireland,New Ireland
+PNG-1255,New Ireland,Papua New Guinea,bismarck-solomons,Bismarck and Solomon Islands,new-ireland,New Ireland
+PNG-1257,West New Britain,Papua New Guinea,bismarck-solomons,Bismarck and Solomon Islands,new-britain,New Britain
+PNG-1244,Gulf,Papua New Guinea,papua,Papua,gulf,Gulf
+PNG-1248,Western,Papua New Guinea,papua,Papua,western-province,Western Province
+PNG-1249,Central,Papua New Guinea,papua,Papua,central,Central
+PNG-1252,Milne Bay,Papua New Guinea,papua,Papua,milne-bay,Milne Bay
+PNG-1254,National Capital District,Papua New Guinea,papua,Papua,central,Central
+PNG-1256,Northern,Papua New Guinea,papua,Papua,oro,Oro
+PNG-1238,Enga,Papua New Guinea,sepik-highlands,Sepik and Highlands,western-highlands,Western Highlands
+PNG-1239,East Sepik,Papua New Guinea,sepik-highlands,Sepik and Highlands,east-sepik,East Sepik
+PNG-1240,Madang,Papua New Guinea,sepik-highlands,Sepik and Highlands,madang,Madang
+PNG-1241,Sandaun,Papua New Guinea,sepik-highlands,Sepik and Highlands,sandaun,Sandaun
+PNG-1242,Chimbu,Papua New Guinea,sepik-highlands,Sepik and Highlands,eastern-highlands,Eastern Highlands
+PNG-1243,Eastern Highlands,Papua New Guinea,sepik-highlands,Sepik and Highlands,eastern-highlands,Eastern Highlands
+PNG-1246,Southern Highlands,Papua New Guinea,sepik-highlands,Sepik and Highlands,southern-highlands,Southern Highlands
+PNG-1247,Western Highlands,Papua New Guinea,sepik-highlands,Sepik and Highlands,western-highlands,Western Highlands
+PNG-1253,Morobe,Papua New Guinea,sepik-highlands,Sepik and Highlands,morobe,Morobe
+PCN+00?,Pitcairn Islands,Pitcairn Islands,eastern-polynesia,Eastern Polynesia,tahiti,Tahiti
+WSM-4984,Tuamasaga,Samoa,western-polynesia,Western Polynesia,upolu,Upolu
+WSM-4985,A'ana,Samoa,western-polynesia,Western Polynesia,upolu,Upolu
+WSM-4986,Aiga-i-le-Tai,Samoa,western-polynesia,Western Polynesia,upolu,Upolu
+WSM-4987,Atua,Samoa,western-polynesia,Western Polynesia,upolu,Upolu
+WSM-4988,Va'a-o-Fonoti,Samoa,western-polynesia,Western Polynesia,upolu,Upolu
+WSM-4989,Fa'asaleleaga,Samoa,western-polynesia,Western Polynesia,savaii,Savaiʻi
+WSM-4990,Gaga'emauga,Samoa,western-polynesia,Western Polynesia,savaii,Savaiʻi
+WSM-4991,Gaga'ifomauga,Samoa,western-polynesia,Western Polynesia,savaii,Savaiʻi
+WSM-4992,Vaisigano,Samoa,western-polynesia,Western Polynesia,savaii,Savaiʻi
+WSM-4993,Satupa'itea,Samoa,western-polynesia,Western Polynesia,savaii,Savaiʻi
+WSM-4994,Palauli,Samoa,western-polynesia,Western Polynesia,savaii,Savaiʻi
+SLB-1260,Malaita,Solomon Islands,bismarck-solomons,Bismarck and Solomon Islands,malaita,Malaita
+SLB-1261,Rennell and Bellona,Solomon Islands,bismarck-solomons,Bismarck and Solomon Islands,makira,Makira
+SLB-1262,Central,Solomon Islands,bismarck-solomons,Bismarck and Solomon Islands,guadalcanal,Guadalcanal
+SLB-1263,Guadalcanal,Solomon Islands,bismarck-solomons,Bismarck and Solomon Islands,guadalcanal,Guadalcanal
+SLB-1264,Isabel,Solomon Islands,bismarck-solomons,Bismarck and Solomon Islands,western-solomons,Western Solomons
+SLB-1934,Temotu,Solomon Islands,bismarck-solomons,Bismarck and Solomon Islands,makira,Makira
+SLB-3507,Western,Solomon Islands,bismarck-solomons,Bismarck and Solomon Islands,western-solomons,Western Solomons
+SLB-3508,Choiseul,Solomon Islands,bismarck-solomons,Bismarck and Solomon Islands,western-solomons,Western Solomons
+SLB-3509,Makira,Solomon Islands,bismarck-solomons,Bismarck and Solomon Islands,makira,Makira
+SLB-5130,Capital Territory (Honiara),Solomon Islands,bismarck-solomons,Bismarck and Solomon Islands,guadalcanal,Guadalcanal
+TON-4945,Tongatapu,Tonga,tonga,Tonga,tonga,Tonga
+TON-4946,Vava'u,Tonga,tonga,Tonga,tonga,Tonga
+TON-4947,Niuas,Tonga,tonga,Tonga,tonga,Tonga
+TON-4948,Ha'apai,Tonga,tonga,Tonga,tonga,Tonga
+TON-4949,Eua,Tonga,tonga,Tonga,tonga,Tonga
+TUV+00?,Tuvalu,Tuvalu,western-polynesia,Western Polynesia,american-samoa,American Samoa
+UMI-5171,Baker Island,United States Minor Outlying Islands,micronesia,Micronesia,marianas,Marianas
+UMI-5172,Howland Island,United States Minor Outlying Islands,micronesia,Micronesia,marianas,Marianas
+UMI-5173,Jarvis Island,United States Minor Outlying Islands,micronesia,Micronesia,marianas,Marianas
+UMI-5178,Palmyra Atoll,United States Minor Outlying Islands,micronesia,Micronesia,marianas,Marianas
+UMI-5179,Wake Atoll,United States Minor Outlying Islands,micronesia,Micronesia,marianas,Marianas
+VUT-560,Torba,Vanuatu,new-caledonia-vanuatu,New Caledonia and Vanuatu,sanma,Sanma
+VUT-561,Sanma,Vanuatu,new-caledonia-vanuatu,New Caledonia and Vanuatu,sanma,Sanma
+VUT-562,Tafea,Vanuatu,new-caledonia-vanuatu,New Caledonia and Vanuatu,tafea,Tafea
+VUT-563,Malampa,Vanuatu,new-caledonia-vanuatu,New Caledonia and Vanuatu,malampa,Malampa
+VUT-564,Penama,Vanuatu,new-caledonia-vanuatu,New Caledonia and Vanuatu,malampa,Malampa
+VUT-565,Shefa,Vanuatu,new-caledonia-vanuatu,New Caledonia and Vanuatu,shefa,Shefa
+WLF-4995,Sigave,Wallis and Futuna,western-polynesia,Western Polynesia,savaii,Savaiʻi
+WLF-4996,`Uvea,Wallis and Futuna,western-polynesia,Western Polynesia,savaii,Savaiʻi
+WLF-4997,Alo,Wallis and Futuna,western-polynesia,Western Polynesia,savaii,Savaiʻi

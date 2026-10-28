@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "allada",
+  "name": "Kingdom of Allada",
+  "color": "#cf5c8f",
+  "capital": "allada",
+  "playable": false,
+  "flag": {
+    "field": "#cf5c8f",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#1a1a1a"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#ffffff"
+    }
+  }
+}

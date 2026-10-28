@@ -1,0 +1,456 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "alentejo",
+  "name": "Alentejo",
+  "holder": "portugal",
+  "capital": "evora",
+  "counties": [
+    {
+      "id": "beja",
+      "name": "Beja",
+      "terrain": "plains",
+      "capital": "beja",
+      "towns": [
+        {
+          "id": "beja",
+          "name": "Beja",
+          "lonLat": [
+            -7.86,
+            38.01
+          ],
+          "pop": 22900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Baja, Alentejan granary"
+        },
+        {
+          "id": "serpa",
+          "name": "Serpa",
+          "lonLat": [
+            -7.6,
+            37.94
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Frontier"
+        },
+        {
+          "id": "moura",
+          "name": "Moura",
+          "lonLat": [
+            -7.45,
+            38.14
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Moors' town"
+        },
+        {
+          "id": "aljustrel",
+          "name": "Aljustrel",
+          "lonLat": [
+            -8.16,
+            37.88
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Roman mines of the Iberian pyrite belt"
+        },
+        {
+          "id": "vila-nova-de-milfontes",
+          "name": "Vila Nova de Milfontes",
+          "lonLat": [
+            -8.78,
+            37.73
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mira estuary"
+        },
+        {
+          "id": "odemira",
+          "name": "Odemira",
+          "lonLat": [
+            -8.64,
+            37.6
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mira valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "evora",
+      "name": "Évora",
+      "terrain": "plains",
+      "capital": "evora",
+      "towns": [
+        {
+          "id": "evora",
+          "name": "Évora",
+          "lonLat": [
+            -7.91,
+            38.57
+          ],
+          "pop": 38100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Yeborah, Roman Ebora"
+        },
+        {
+          "id": "estremoz",
+          "name": "Estremoz",
+          "lonLat": [
+            -7.59,
+            38.84
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "marble",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Marble quarries"
+        },
+        {
+          "id": "montemor-o-novo",
+          "name": "Montemor-o-Novo",
+          "lonLat": [
+            -8.22,
+            38.65
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cork oak and wheat"
+        },
+        {
+          "id": "vila-vicosa",
+          "name": "Vila Viçosa",
+          "lonLat": [
+            -7.42,
+            38.78
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "marble",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Marble hills"
+        },
+        {
+          "id": "reguengos",
+          "name": "Reguengos de Monsaraz",
+          "lonLat": [
+            -7.53,
+            38.42
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Plain"
+        },
+        {
+          "id": "mourao",
+          "name": "Mourão",
+          "lonLat": [
+            -7.34,
+            38.38
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Guadiana border"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "evora-temple",
+          "name": "Roman Temple of Évora",
+          "kind": "built",
+          "lonLat": [
+            -7.907,
+            38.572
+          ],
+          "note": "Corinthian temple"
+        }
+      ]
+    },
+    {
+      "id": "mertola",
+      "name": "Mértola",
+      "terrain": "plains",
+      "capital": "mertola",
+      "towns": [
+        {
+          "id": "mertola",
+          "name": "Mértola",
+          "lonLat": [
+            -7.66,
+            37.64
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Myrtilis, Guadiana river port and copper"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "portalegre",
+      "name": "Portalegre",
+      "terrain": "hills",
+      "capital": "portalegre",
+      "towns": [
+        {
+          "id": "elvas",
+          "name": "Elvas",
+          "lonLat": [
+            -7.17,
+            38.88
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Muslim Yelbes"
+        },
+        {
+          "id": "portalegre",
+          "name": "Portalegre",
+          "lonLat": [
+            -7.43,
+            39.29
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Serra de São Mamede"
+        },
+        {
+          "id": "campo-maior",
+          "name": "Campo Maior",
+          "lonLat": [
+            -7.07,
+            39.01
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plain"
+        },
+        {
+          "id": "marvao",
+          "name": "Marvão",
+          "lonLat": [
+            -7.38,
+            39.39
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Eagle's nest fortress"
+        },
+        {
+          "id": "castelo-de-vide",
+          "name": "Castelo de Vide",
+          "lonLat": [
+            -7.46,
+            39.42
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hill town"
+        },
+        {
+          "id": "ponte-de-sor",
+          "name": "Ponte de Sor",
+          "lonLat": [
+            -8.01,
+            39.25
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cork oak lands"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

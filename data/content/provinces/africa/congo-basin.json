@@ -1,0 +1,587 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "congo-basin",
+  "name": "Congo Basin",
+  "holder": null,
+  "capital": "mbandaka",
+  "counties": [
+    {
+      "id": "cuvette",
+      "name": "Cuvette",
+      "terrain": "jungle",
+      "capital": "owando",
+      "towns": [
+        {
+          "id": "owando",
+          "name": "Owando",
+          "lonLat": [
+            15.9,
+            -0.48
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mbochi river towns"
+        },
+        {
+          "id": "makoua",
+          "name": "Makoua",
+          "lonLat": [
+            15.62,
+            0.01
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "oyo-cg",
+          "name": "Oyo",
+          "lonLat": [
+            15.99,
+            -1.17
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mossaka",
+          "name": "Mossaka",
+          "lonLat": [
+            16.8,
+            -1.21
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ]
+        },
+        {
+          "id": "ewo",
+          "name": "Ewo",
+          "lonLat": [
+            15.37,
+            -1.03
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "equateur",
+      "name": "Équateur",
+      "terrain": "jungle",
+      "capital": "mbandaka",
+      "towns": [
+        {
+          "id": "mbandaka",
+          "name": "Mbandaka",
+          "lonLat": [
+            18.26,
+            0.05
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mongo and Ngombe forest fisherfolk"
+        },
+        {
+          "id": "bikoro",
+          "name": "Bikoro",
+          "lonLat": [
+            18.12,
+            -0.74
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "basankusu",
+          "name": "Basankusu",
+          "lonLat": [
+            19.8,
+            1.22
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "boende",
+          "name": "Boende",
+          "lonLat": [
+            20.88,
+            -0.22
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ikela",
+          "name": "Ikela",
+          "lonLat": [
+            23.3,
+            -1.15
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mongala",
+      "name": "Mongala",
+      "terrain": "jungle",
+      "capital": "lisala",
+      "towns": [
+        {
+          "id": "lisala",
+          "name": "Lisala",
+          "lonLat": [
+            21.52,
+            2.15
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mongala river forest"
+        },
+        {
+          "id": "bumba",
+          "name": "Bumba",
+          "lonLat": [
+            22.46,
+            2.19
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bongandanga",
+          "name": "Bongandanga",
+          "lonLat": [
+            21.05,
+            1.87
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sangha",
+      "name": "Sangha",
+      "terrain": "jungle",
+      "capital": "ouesso",
+      "towns": [
+        {
+          "id": "ouesso",
+          "name": "Ouesso",
+          "lonLat": [
+            16.05,
+            1.62
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Sangha river forest"
+        },
+        {
+          "id": "impfondo",
+          "name": "Impfondo",
+          "lonLat": [
+            18.07,
+            1.62
+          ],
+          "pop": 10600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dongou",
+          "name": "Dongou",
+          "lonLat": [
+            18,
+            2.05
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "epena",
+          "name": "Epena",
+          "lonLat": [
+            17.5,
+            1.37
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "souanke",
+          "name": "Souanké",
+          "lonLat": [
+            14.04,
+            2.06
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sembe",
+          "name": "Sembé",
+          "lonLat": [
+            14.58,
+            1.65
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "pokola",
+          "name": "Pokola",
+          "lonLat": [
+            16.32,
+            1.57
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "betou",
+          "name": "Bétou",
+          "lonLat": [
+            18.52,
+            3.07
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "odzala",
+          "name": "Odzala Forest",
+          "kind": "natural",
+          "lonLat": [
+            14.9,
+            0.6
+          ],
+          "note": "Forest clearings where elephants gather"
+        }
+      ]
+    },
+    {
+      "id": "ubangi",
+      "name": "Ubangi",
+      "terrain": "jungle",
+      "capital": "gemena",
+      "towns": [
+        {
+          "id": "gemena",
+          "name": "Gemena",
+          "lonLat": [
+            19.77,
+            3.26
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Ngbaka and Ngbandi forest-savanna"
+        },
+        {
+          "id": "gbadolite",
+          "name": "Gbadolite",
+          "lonLat": [
+            21,
+            4.28
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "libenge",
+          "name": "Libenge",
+          "lonLat": [
+            18.64,
+            3.65
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "zongo",
+          "name": "Zongo",
+          "lonLat": [
+            18.6,
+            4.35
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Facing Bangui across the rapids"
+        },
+        {
+          "id": "businga",
+          "name": "Businga",
+          "lonLat": [
+            19.7,
+            2.62
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

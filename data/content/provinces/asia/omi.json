@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "omi",
+  "name": "Ōmi",
+  "holder": "rokkaku",
+  "capital": "otsu",
+  "counties": [
+    {
+      "id": "kohoku",
+      "name": "Kohoku",
+      "terrain": "plains",
+      "capital": "hikone",
+      "towns": [
+        {
+          "id": "hikone",
+          "name": "Hikone",
+          "lonLat": [
+            136.25,
+            35.27
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Omi's lakeshore"
+        },
+        {
+          "id": "tsuruga-no",
+          "name": "Takashima",
+          "lonLat": [
+            136.04,
+            35.35
+          ],
+          "pop": 52200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "omi",
+      "name": "Ōmi",
+      "terrain": "plains",
+      "capital": "otsu",
+      "towns": [
+        {
+          "id": "otsu",
+          "name": "Ōtsu",
+          "lonLat": [
+            135.87,
+            35.02
+          ],
+          "pop": 130600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Port on Lake Biwa"
+        },
+        {
+          "id": "enryakuji",
+          "name": "Enryaku-ji",
+          "lonLat": [
+            135.84,
+            35.07
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Tendai monastery on Mount Hiei, powerful in its own right"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

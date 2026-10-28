@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chukotka",
+  "name": "Chukotka",
+  "holder": null,
+  "capital": "lavrentiya",
+  "counties": [
+    {
+      "id": "anadyr",
+      "name": "Anadyr",
+      "terrain": "tundra",
+      "capital": "anadyr",
+      "towns": [
+        {
+          "id": "anadyr",
+          "name": "Anadyr",
+          "lonLat": [
+            177.475,
+            64.73
+          ],
+          "pop": 2600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Reindeer and sea-hunting camps at the Anadyr's estuary"
+        },
+        {
+          "id": "markovo",
+          "name": "Markovo",
+          "lonLat": [
+            170.42,
+            64.67
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Upriver on the Anadyr, where reindeer herders and fishers met"
+        },
+        {
+          "id": "beringovsky",
+          "name": "Beringovsky",
+          "lonLat": [
+            179.1,
+            63.05
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 1
+            }
+          ],
+          "note": "Coastal hunters of walrus and seal"
+        },
+        {
+          "id": "mys-shmidta",
+          "name": "Cape Schmidt",
+          "lonLat": [
+            -179.42,
+            68.895
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Whalers of the Chukchi Sea coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-elgygytgyn",
+          "name": "Lake Elgygytgyn",
+          "kind": "natural",
+          "lonLat": [
+            172.1,
+            67.5
+          ],
+          "note": "A lake in a meteorite crater, 3.6 million years old"
+        }
+      ]
+    },
+    {
+      "id": "chukchi-peninsula",
+      "name": "Chukchi Peninsula",
+      "terrain": "tundra",
+      "capital": "lavrentiya",
+      "towns": [
+        {
+          "id": "uelen",
+          "name": "Uelen",
+          "lonLat": [
+            -169.805,
+            66.155
+          ],
+          "pop": 3900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Old Bering Sea walrus-ivory carvers, the easternmost village of the Old World"
+        },
+        {
+          "id": "lavrentiya",
+          "name": "Lavrentiya",
+          "lonLat": [
+            -171.03,
+            65.58
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Whale and walrus hunters of the Bering Strait coast"
+        },
+        {
+          "id": "provideniya",
+          "name": "Provideniya",
+          "lonLat": [
+            -173.3,
+            64.38
+          ],
+          "pop": 2600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Whaling camps on Providence Bay"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cape-dezhnev",
+          "name": "Cape Dezhnev",
+          "kind": "natural",
+          "lonLat": [
+            -169.7,
+            66.07
+          ],
+          "note": "The easternmost point of Asia, above the Bering Strait"
+        }
+      ]
+    },
+    {
+      "id": "pevek",
+      "name": "Pevek",
+      "terrain": "tundra",
+      "capital": "pevek",
+      "towns": [
+        {
+          "id": "pevek",
+          "name": "Pevek",
+          "lonLat": [
+            170.27,
+            69.7
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Sea hunters on the East Siberian Sea"
+        },
+        {
+          "id": "bilibino",
+          "name": "Bilibino",
+          "lonLat": [
+            166.45,
+            68.05
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Reindeer country on the Little Anyuy, gold in the streams"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

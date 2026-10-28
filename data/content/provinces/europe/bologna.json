@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bologna",
+  "name": "Bologna",
+  "holder": "papal-states",
+  "capital": "bologna",
+  "counties": [
+    {
+      "id": "bologna",
+      "name": "Bologna",
+      "terrain": "plains",
+      "capital": "bologna",
+      "towns": [
+        {
+          "id": "bologna",
+          "name": "Bologna",
+          "lonLat": [
+            11.34,
+            44.49
+          ],
+          "pop": 93600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Emilian city and early university seat"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "imola",
+      "name": "Imola",
+      "terrain": "plains",
+      "capital": "imola",
+      "towns": [
+        {
+          "id": "imola",
+          "name": "Imola",
+          "lonLat": [
+            11.71,
+            44.35
+          ],
+          "pop": 24800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Via Emilia"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

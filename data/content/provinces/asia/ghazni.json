@@ -1,0 +1,280 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ghazni",
+  "name": "Ghazni and Paktia",
+  "holder": "timurids",
+  "capital": "ghazni",
+  "counties": [
+    {
+      "id": "ghazni",
+      "name": "Ghazni",
+      "terrain": "plateau",
+      "capital": "ghazni",
+      "towns": [
+        {
+          "id": "ghazni",
+          "name": "Ghazni",
+          "lonLat": [
+            68.43,
+            33.55
+          ],
+          "pop": 83900,
+          "slots": 10,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Ghazna, capital of Mahmud's empire"
+        },
+        {
+          "id": "jaghori",
+          "name": "Jaghori",
+          "lonLat": [
+            67.3,
+            33.4
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Jaghori, fields of the Hazarajat"
+        },
+        {
+          "id": "andar",
+          "name": "Andar",
+          "lonLat": [
+            68.3,
+            33.7
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "jaghatu",
+          "name": "Jaghatu",
+          "lonLat": [
+            67.75,
+            33.2
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "qarabagh",
+          "name": "Qarabagh",
+          "lonLat": [
+            68,
+            32.9
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "muqur-ghazni",
+          "name": "Muqur Ghazni",
+          "lonLat": [
+            67.8,
+            32.9
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mahmud-s-tomb",
+          "name": "Mahmud's Tomb",
+          "kind": "built",
+          "lonLat": [
+            68.43,
+            33.55
+          ],
+          "note": "Sultan Mahmud's garden tomb at Rawza"
+        },
+        {
+          "id": "ghazni-citadel",
+          "name": "Ghazni Citadel",
+          "kind": "built",
+          "lonLat": [
+            68.43,
+            33.57
+          ],
+          "note": "Fortress and palace of the Ghaznavids"
+        }
+      ]
+    },
+    {
+      "id": "paktia",
+      "name": "Paktia",
+      "terrain": "mountains",
+      "capital": "gardez",
+      "towns": [
+        {
+          "id": "gardez",
+          "name": "Gardez",
+          "lonLat": [
+            69.23,
+            33.6
+          ],
+          "pop": 17500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Gardēz, a hill fortress on the roads between Ghazni and India"
+        },
+        {
+          "id": "khost",
+          "name": "Khost",
+          "lonLat": [
+            69.92,
+            33.33
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Khost, forests and fields"
+        },
+        {
+          "id": "zurmat",
+          "name": "Zurmat",
+          "lonLat": [
+            68.87,
+            33.5
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sharana",
+          "name": "Sharana",
+          "lonLat": [
+            68.85,
+            32.78
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "urgun",
+          "name": "Urgun",
+          "lonLat": [
+            68.93,
+            32.93
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kutai-interior",
+  "name": "Kutai Interior",
+  "holder": null,
+  "capital": "tanjung-redeb",
+  "counties": [
+    {
+      "id": "berau",
+      "name": "Berau",
+      "terrain": "jungle",
+      "capital": "tanjung-redeb",
+      "towns": [
+        {
+          "id": "tanjung-redeb",
+          "name": "Tanjung Redeb",
+          "lonLat": [
+            117.49,
+            2.15
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Berau"
+        },
+        {
+          "id": "sangatta",
+          "name": "Sangatta",
+          "lonLat": [
+            117.54,
+            0.51
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kutai Timur"
+        },
+        {
+          "id": "malinau",
+          "name": "Malinau",
+          "lonLat": [
+            116.62,
+            3.58
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Kayan"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mahakam",
+      "name": "Mahakam",
+      "terrain": "jungle",
+      "capital": "melak",
+      "towns": [
+        {
+          "id": "melak",
+          "name": "Melak",
+          "lonLat": [
+            115.76,
+            -0.23
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Mahakam upper"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

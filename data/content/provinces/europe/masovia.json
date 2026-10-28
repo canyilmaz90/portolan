@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "masovia",
+  "name": "Masovia",
+  "holder": "masovia",
+  "capital": "warsaw",
+  "counties": [
+    {
+      "id": "ciechanow",
+      "name": "Ciechanów",
+      "terrain": "plains",
+      "capital": "raciaz",
+      "towns": [
+        {
+          "id": "raciaz",
+          "name": "Raciąż",
+          "lonLat": [
+            20.1,
+            52.78
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lomza",
+      "name": "Łomża",
+      "terrain": "plains",
+      "capital": "lomza-seat",
+      "towns": [
+        {
+          "id": "lomza-seat",
+          "name": "Łomża",
+          "lonLat": [
+            22.07,
+            53.26
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ostrow-mazowiecka",
+      "name": "Ostrów Mazowiecka",
+      "terrain": "plains",
+      "capital": "ostrow-mazowiecka-seat",
+      "towns": [
+        {
+          "id": "ostrow-mazowiecka-seat",
+          "name": "Ostrów Mazowiecka",
+          "lonLat": [
+            21.45,
+            52.88
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "plock",
+      "name": "Płock",
+      "terrain": "plains",
+      "capital": "plock",
+      "towns": [
+        {
+          "id": "plock",
+          "name": "Płock",
+          "lonLat": [
+            19.7,
+            52.55
+          ],
+          "pop": 59900,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Płock, Masovia's cathedral city on the Vistula, bishopric since 1075"
+        },
+        {
+          "id": "sierpc",
+          "name": "Sierpc",
+          "lonLat": [
+            19.67,
+            52.86
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gostynin",
+          "name": "Gostynin",
+          "lonLat": [
+            19.47,
+            52.43
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "siedlce",
+      "name": "Siedlce",
+      "terrain": "plains",
+      "capital": "siedlce-seat",
+      "towns": [
+        {
+          "id": "siedlce-seat",
+          "name": "Siedlce",
+          "lonLat": [
+            21.68,
+            51.84
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "warsaw",
+      "name": "Warsaw",
+      "terrain": "plains",
+      "capital": "warsaw",
+      "towns": [
+        {
+          "id": "czersk",
+          "name": "Czersk",
+          "lonLat": [
+            21.25,
+            52
+          ],
+          "pop": 24000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Czersk, the Masovian princes' older seat"
+        },
+        {
+          "id": "zakroczym",
+          "name": "Zakroczym",
+          "lonLat": [
+            20.6,
+            52.43
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Vistula stronghold"
+        },
+        {
+          "id": "wyszogrod",
+          "name": "Wyszogród",
+          "lonLat": [
+            20.35,
+            52.26
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "warsaw",
+          "name": "Warsaw",
+          "lonLat": [
+            21.01,
+            52.23
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "A village on the Vistula, not yet the capital"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "estonia",
+  "name": "Estonia",
+  "holder": "livonian-order",
+  "capital": "tallinn",
+  "counties": [
+    {
+      "id": "harju",
+      "name": "Harju",
+      "terrain": "plains",
+      "capital": "tallinn",
+      "towns": [
+        {
+          "id": "tallinn",
+          "name": "Tallinn",
+          "lonLat": [
+            24.75,
+            59.44
+          ],
+          "pop": 19200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lindanise and Revala, trading anchorage under the Estonian hill"
+        },
+        {
+          "id": "keila",
+          "name": "Keila",
+          "lonLat": [
+            24.41,
+            59.31
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kose-estonia",
+          "name": "Kose",
+          "lonLat": [
+            25.18,
+            59.17
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "paldiski",
+          "name": "Paldiski",
+          "lonLat": [
+            24.05,
+            59.35
+          ],
+          "pop": 9600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Limestone cliffs on the northwest coast"
+        },
+        {
+          "id": "lohusalu",
+          "name": "Lohusalu",
+          "lonLat": [
+            24.1,
+            59.37
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Coastal Estonian village"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ida-viru",
+      "name": "Ida-Viru",
+      "terrain": "plains",
+      "capital": "narva",
+      "towns": [
+        {
+          "id": "narva",
+          "name": "Narva",
+          "lonLat": [
+            28.185,
+            59.375
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Narva river rapids; the Vod/Estonian border"
+        },
+        {
+          "id": "kohtla-jarve",
+          "name": "Kohtla-Järve",
+          "lonLat": [
+            27.25,
+            59.4
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Oil shale ground"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jarva",
+      "name": "Järva",
+      "terrain": "plains",
+      "capital": "paide",
+      "towns": [
+        {
+          "id": "paide",
+          "name": "Paide",
+          "lonLat": [
+            25.56,
+            58.89
+          ],
+          "pop": 14400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Vastse-Vastsemõisa; Järvamaa's centre"
+        },
+        {
+          "id": "turi",
+          "name": "Türi",
+          "lonLat": [
+            25.43,
+            58.81
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "albu",
+          "name": "Albu",
+          "lonLat": [
+            25.75,
+            58.9
+          ],
+          "pop": 7200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "poide",
+      "name": "Pöide",
+      "terrain": "plains",
+      "capital": "poide",
+      "towns": [
+        {
+          "id": "poide",
+          "name": "Pöide",
+          "lonLat": [
+            22.9,
+            58.52
+          ],
+          "pop": 9600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Pöide, Muhu's gateway"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rapla",
+      "name": "Rapla",
+      "terrain": "plains",
+      "capital": "lihula",
+      "towns": [
+        {
+          "id": "lihula",
+          "name": "Lihula",
+          "lonLat": [
+            23.83,
+            58.68
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Leal, a fortress of the Läänemaa Estonians"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "virumaa",
+      "name": "Virumaa",
+      "terrain": "plains",
+      "capital": "rakvere",
+      "towns": [
+        {
+          "id": "rakvere",
+          "name": "Rakvere",
+          "lonLat": [
+            26.36,
+            59.35
+          ],
+          "pop": 16800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tarvanpea, Virumaa's stronghold"
+        },
+        {
+          "id": "kunda",
+          "name": "Kunda",
+          "lonLat": [
+            26.53,
+            59.5
+          ],
+          "pop": 7200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Limestone on the Virumaa coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

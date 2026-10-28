@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "saoura",
+  "name": "Saoura",
+  "holder": null,
+  "capital": "bechar",
+  "counties": [
+    {
+      "id": "bechar",
+      "name": "Béchar",
+      "terrain": "desert",
+      "capital": "bechar",
+      "towns": [
+        {
+          "id": "bechar",
+          "name": "Béchar",
+          "lonLat": [
+            -2.22,
+            31.62
+          ],
+          "pop": 7200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Oasis on the Oued Bechar"
+        },
+        {
+          "id": "kenadsa",
+          "name": "Kenadsa",
+          "lonLat": [
+            -2.43,
+            31.55
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Holy qsar of the Saoura"
+        },
+        {
+          "id": "taghit",
+          "name": "Taghit",
+          "lonLat": [
+            -2,
+            30.93
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            }
+          ],
+          "note": "Palm oasis between dunes"
+        },
+        {
+          "id": "beni-abbes-saoura",
+          "name": "Béni Abbès",
+          "lonLat": [
+            -2.17,
+            30.13
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Palm oasis of the Saoura valley"
+        },
+        {
+          "id": "abadla",
+          "name": "Abadla",
+          "lonLat": [
+            -2.72,
+            31.02
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "beni-ounif",
+          "name": "Béni Ounif",
+          "lonLat": [
+            -1.25,
+            32.03
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Border oasis"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tindouf",
+      "name": "Tindouf",
+      "terrain": "desert",
+      "capital": "tindouf",
+      "towns": [
+        {
+          "id": "tindouf",
+          "name": "Tindouf",
+          "lonLat": [
+            -8.15,
+            27.67
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Caravan wells on the road from Sijilmasa to Timbuktu"
+        },
+        {
+          "id": "oum-el-assel",
+          "name": "Oum el Assel",
+          "lonLat": [
+            -5.7,
+            27.9
+          ],
+          "pop": 3100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gara-djebilet",
+          "name": "Gara Djebilet",
+          "lonLat": [
+            -7,
+            26.89
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Huge iron ore deposit, of no use for centuries"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

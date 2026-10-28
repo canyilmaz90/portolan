@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tver",
+  "name": "Grand Principality of Tver",
+  "color": "#8e3fb0",
+  "capital": "tver",
+  "playable": false,
+  "flag": {
+    "field": "#8e3fb0",
+    "charge": {
+      "icon": "crown",
+      "color": "#e0c050"
+    }
+  }
+}

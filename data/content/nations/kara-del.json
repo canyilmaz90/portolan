@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kara-del",
+  "name": "Kara Del (Hami)",
+  "color": "#c2487a",
+  "capital": "hami",
+  "overlord": "ming",
+  "playable": false,
+  "flag": {
+    "field": "#c2487a",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f0e0b0"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#f0e0b0"
+    }
+  }
+}

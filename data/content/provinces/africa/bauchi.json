@@ -1,0 +1,449 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bauchi",
+  "name": "Bauchi Plateau",
+  "holder": null,
+  "capital": "lafia",
+  "counties": [
+    {
+      "id": "bauchi",
+      "name": "Bauchi",
+      "terrain": "plateau",
+      "capital": "bauchi",
+      "towns": [
+        {
+          "id": "azare",
+          "name": "Azare",
+          "lonLat": [
+            10.19,
+            11.67
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "bauchi",
+          "name": "Bauchi",
+          "lonLat": [
+            9.84,
+            10.31
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "misau",
+          "name": "Misau",
+          "lonLat": [
+            10.47,
+            11.31
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "ningi",
+          "name": "Ningi",
+          "lonLat": [
+            9.56,
+            11.07
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "yankari",
+          "name": "Yankari",
+          "lonLat": [
+            10.5,
+            9.8
+          ],
+          "pop": 10300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "yankari-springs",
+          "name": "Wikki warm springs",
+          "kind": "natural",
+          "lonLat": [
+            10.5,
+            9.75
+          ],
+          "note": "Warm springs in the Yankari savanna"
+        }
+      ]
+    },
+    {
+      "id": "gombe",
+      "name": "Gombe",
+      "terrain": "hills",
+      "capital": "gombe",
+      "towns": [
+        {
+          "id": "gombe",
+          "name": "Gombe",
+          "lonLat": [
+            11.17,
+            10.29
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kaltungo",
+          "name": "Kaltungo",
+          "lonLat": [
+            11.32,
+            9.82
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dukku",
+          "name": "Dukku",
+          "lonLat": [
+            10.77,
+            10.82
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "bajoga",
+          "name": "Bajoga",
+          "lonLat": [
+            11.47,
+            10.86
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nassarawa",
+      "name": "Nassarawa",
+      "terrain": "plains",
+      "capital": "lafia",
+      "towns": [
+        {
+          "id": "lafia",
+          "name": "Lafia",
+          "lonLat": [
+            8.52,
+            8.49
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "keffi",
+          "name": "Keffi",
+          "lonLat": [
+            7.87,
+            8.84
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "doma",
+          "name": "Doma",
+          "lonLat": [
+            8.35,
+            8.4
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "akwanga",
+          "name": "Akwanga",
+          "lonLat": [
+            8.4,
+            8.9
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "keana",
+          "name": "Keana",
+          "lonLat": [
+            8.8,
+            8.15
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Salt springs"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "plateau",
+      "name": "Plateau",
+      "terrain": "plateau",
+      "capital": "jos",
+      "towns": [
+        {
+          "id": "jos",
+          "name": "Jos",
+          "lonLat": [
+            8.89,
+            9.92
+          ],
+          "pop": 25800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Highland tin-bearing plateau"
+        },
+        {
+          "id": "pankshin",
+          "name": "Pankshin",
+          "lonLat": [
+            9.43,
+            9.33
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "shendam",
+          "name": "Shendam",
+          "lonLat": [
+            9.52,
+            8.88
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bukuru",
+          "name": "Bukuru",
+          "lonLat": [
+            8.86,
+            9.8
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 5
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "wase",
+          "name": "Wase",
+          "lonLat": [
+            9.95,
+            9.1
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wase-rock",
+          "name": "Wase Rock",
+          "kind": "natural",
+          "lonLat": [
+            9.95,
+            9.1
+          ],
+          "note": "Granite monolith above the plain"
+        }
+      ]
+    }
+  ]
+}

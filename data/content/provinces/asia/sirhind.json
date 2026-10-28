@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sirhind",
+  "name": "Sirhind",
+  "holder": "delhi",
+  "capital": "sirhind",
+  "counties": [
+    {
+      "id": "ambala",
+      "name": "Ambala",
+      "terrain": "plains",
+      "capital": "thanesar",
+      "towns": [
+        {
+          "id": "thanesar",
+          "name": "Thanesar",
+          "lonLat": [
+            76.83,
+            29.97
+          ],
+          "pop": 264000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kurukshetra, battlefield of the Mahabharata and a great pilgrimage"
+        },
+        {
+          "id": "ambala",
+          "name": "Ambala",
+          "lonLat": [
+            76.78,
+            30.38
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Gateway to the Shivalik hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bathinda",
+      "name": "Bathinda",
+      "terrain": "plains",
+      "capital": "bathinda",
+      "towns": [
+        {
+          "id": "bathinda",
+          "name": "Bathinda",
+          "lonLat": [
+            74.95,
+            30.21
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Tabarhind, fort of the Hindu Shahis"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "firozpur",
+      "name": "Firozpur",
+      "terrain": "plains",
+      "capital": "firozpur-seat",
+      "towns": [
+        {
+          "id": "firozpur-seat",
+          "name": "Firozpur",
+          "lonLat": [
+            74.33,
+            30.31
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ludhiana",
+      "name": "Ludhiana",
+      "terrain": "plains",
+      "capital": "sirhind",
+      "towns": [
+        {
+          "id": "sirhind",
+          "name": "Sirhind",
+          "lonLat": [
+            76.38,
+            30.64
+          ],
+          "pop": 308000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Sihrind, frontier fort and market on the royal road"
+        },
+        {
+          "id": "ropar",
+          "name": "Ropar",
+          "lonLat": [
+            76.53,
+            30.97
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Sutlej crossing at the foot of the hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "patiala",
+      "name": "Patiala",
+      "terrain": "plains",
+      "capital": "patiala",
+      "towns": [
+        {
+          "id": "patiala",
+          "name": "Patiala",
+          "lonLat": [
+            76.39,
+            30.34
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Villages of the Malwa plain"
+        },
+        {
+          "id": "sangrur",
+          "name": "Sangrur",
+          "lonLat": [
+            75.84,
+            30.24
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dry tracts between Sutlej and Ghaggar"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

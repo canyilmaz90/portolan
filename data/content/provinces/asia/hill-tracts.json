@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hill-tracts",
+  "name": "Chittagong Hill Tracts",
+  "holder": null,
+  "capital": "rangamati",
+  "counties": [
+    {
+      "id": "chittagong-hill-tracts",
+      "name": "Chittagong Hill Tracts",
+      "terrain": "hills",
+      "capital": "rangamati",
+      "towns": [
+        {
+          "id": "rangamati",
+          "name": "Rangamati",
+          "lonLat": [
+            92.2,
+            22.65
+          ],
+          "pop": 70400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Hill tracts lake and forests"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

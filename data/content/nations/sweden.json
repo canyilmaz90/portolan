@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "sweden",
+  "name": "Kingdom of Sweden",
+  "color": "#e3c21f",
+  "capital": "stockholm",
+  "playable": true,
+  "flag": {
+    "field": "#006aa7",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#fecc00"
+    }
+  }
+}

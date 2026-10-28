@@ -1,0 +1,409 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "strathclyde",
+  "name": "Strathclyde",
+  "holder": "scotland",
+  "capital": "ayr",
+  "counties": [
+    {
+      "id": "ayrshire",
+      "name": "Ayrshire",
+      "terrain": "hills",
+      "capital": "ayr",
+      "towns": [
+        {
+          "id": "ayr",
+          "name": "Ayr",
+          "lonLat": [
+            -4.63,
+            55.46
+          ],
+          "pop": 6200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ayr river mouth"
+        },
+        {
+          "id": "kilmarnock",
+          "name": "Kilmarnock",
+          "lonLat": [
+            -4.5,
+            55.61
+          ],
+          "pop": 6200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Irvine valley"
+        },
+        {
+          "id": "irvine",
+          "name": "Irvine",
+          "lonLat": [
+            -4.67,
+            55.61
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Irvine mouth"
+        },
+        {
+          "id": "girvan",
+          "name": "Girvan",
+          "lonLat": [
+            -4.86,
+            55.24
+          ],
+          "pop": 3700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "South Ayrshire coast"
+        },
+        {
+          "id": "cumnock",
+          "name": "Cumnock",
+          "lonLat": [
+            -4.27,
+            55.45
+          ],
+          "pop": 3700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Uplands"
+        },
+        {
+          "id": "largs",
+          "name": "Largs",
+          "lonLat": [
+            -4.87,
+            55.8
+          ],
+          "pop": 3700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Firth of Clyde, scene of a later battle with Norway"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "glasgow",
+      "name": "Glasgow",
+      "terrain": "hills",
+      "capital": "glasgow",
+      "towns": [
+        {
+          "id": "glasgow",
+          "name": "Glasgow",
+          "lonLat": [
+            -4.25,
+            55.86
+          ],
+          "pop": 7400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Cathures, St Mungo's Clyde settlement"
+        },
+        {
+          "id": "dumbarton",
+          "name": "Dumbarton",
+          "lonLat": [
+            -4.57,
+            55.94
+          ],
+          "pop": 6200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Alt Clut, royal rock of the Strathclyde Britons"
+        },
+        {
+          "id": "govan",
+          "name": "Govan",
+          "lonLat": [
+            -4.31,
+            55.86
+          ],
+          "pop": 6200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Royal church and sarcophagus"
+        },
+        {
+          "id": "paisley",
+          "name": "Paisley",
+          "lonLat": [
+            -4.42,
+            55.85
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "White Cart Water"
+        },
+        {
+          "id": "greenock",
+          "name": "Greenock",
+          "lonLat": [
+            -4.76,
+            55.95
+          ],
+          "pop": 3700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Firth of Clyde coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "govan-sarcophagus",
+          "name": "Govan sarcophagus",
+          "kind": "built",
+          "lonLat": [
+            -4.31,
+            55.862
+          ],
+          "note": "Hogback stones and carved cross of the Strathclyde kings"
+        }
+      ]
+    },
+    {
+      "id": "lanarkshire",
+      "name": "Lanarkshire",
+      "terrain": "hills",
+      "capital": "hamilton",
+      "towns": [
+        {
+          "id": "hamilton",
+          "name": "Hamilton",
+          "lonLat": [
+            -4.04,
+            55.78
+          ],
+          "pop": 6200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Clyde middle valley"
+        },
+        {
+          "id": "lanark",
+          "name": "Lanark",
+          "lonLat": [
+            -3.78,
+            55.67
+          ],
+          "pop": 6200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Clyde falls"
+        },
+        {
+          "id": "motherwell",
+          "name": "Motherwell",
+          "lonLat": [
+            -3.99,
+            55.79
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Future ironworks"
+        },
+        {
+          "id": "biggar",
+          "name": "Biggar",
+          "lonLat": [
+            -3.52,
+            55.62
+          ],
+          "pop": 4400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Upper Clyde"
+        },
+        {
+          "id": "coatbridge",
+          "name": "Coatbridge",
+          "lonLat": [
+            -4.03,
+            55.86
+          ],
+          "pop": 3700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Monklands, with ironstone and coal"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

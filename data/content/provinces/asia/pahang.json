@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pahang",
+  "name": "Pahang",
+  "holder": "malacca",
+  "capital": "pekan",
+  "counties": [
+    {
+      "id": "pahang",
+      "name": "Pahang",
+      "terrain": "forest",
+      "capital": "pekan",
+      "towns": [
+        {
+          "id": "pekan",
+          "name": "Pekan",
+          "lonLat": [
+            103.39,
+            3.49
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Inderapura, Pahang, a gold-trading river port"
+        },
+        {
+          "id": "kuantan",
+          "name": "Kuantan",
+          "lonLat": [
+            103.33,
+            3.81
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ],
+          "note": "River mouth on the South China Sea"
+        },
+        {
+          "id": "temerloh",
+          "name": "Temerloh",
+          "lonLat": [
+            102.42,
+            3.45
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "River Pahang plain"
+        },
+        {
+          "id": "raub",
+          "name": "Raub",
+          "lonLat": [
+            101.86,
+            3.79
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Old gold mine of Malaya"
+        },
+        {
+          "id": "bentong",
+          "name": "Bentong",
+          "lonLat": [
+            101.91,
+            3.52
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Main range foothills"
+        },
+        {
+          "id": "kuala-lipis",
+          "name": "Kuala Lipis",
+          "lonLat": [
+            102,
+            4.19
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Jelai river"
+        },
+        {
+          "id": "tanah-rata",
+          "name": "Cameron Highlands",
+          "lonLat": [
+            101.38,
+            4.47
+          ],
+          "pop": 1700,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Highland jungle"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "taman-negara",
+          "name": "Taman Negara",
+          "kind": "natural",
+          "lonLat": [
+            102.4,
+            4.5
+          ],
+          "note": "One of the oldest rainforests in the world"
+        }
+      ]
+    },
+    {
+      "id": "terengganu",
+      "name": "Terengganu",
+      "terrain": "plains",
+      "capital": "kuala-terengganu",
+      "towns": [
+        {
+          "id": "kuala-terengganu",
+          "name": "Kuala Terengganu",
+          "lonLat": [
+            103.14,
+            5.33
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Tanjong Terengganu on the river mouth"
+        },
+        {
+          "id": "dungun",
+          "name": "Dungun",
+          "lonLat": [
+            103.42,
+            4.76
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "East coast, iron"
+        },
+        {
+          "id": "kemaman",
+          "name": "Kemaman",
+          "lonLat": [
+            103.42,
+            4.23
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Kemaman river"
+        },
+        {
+          "id": "kuala-besut",
+          "name": "Besut",
+          "lonLat": [
+            102.56,
+            5.83
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Northern east coast"
+        },
+        {
+          "id": "kuala-berang",
+          "name": "Kuala Berang",
+          "lonLat": [
+            103.01,
+            5.07
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Tembeling forest"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

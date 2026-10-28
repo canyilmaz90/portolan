@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "urbino",
+  "name": "Urbino",
+  "holder": "papal-states",
+  "capital": "pesaro",
+  "counties": [
+    {
+      "id": "gubbio",
+      "name": "Gubbio",
+      "terrain": "mountains",
+      "capital": "gubbio",
+      "towns": [
+        {
+          "id": "gubbio",
+          "name": "Gubbio",
+          "lonLat": [
+            12.58,
+            43.35
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Eugubium, in the Apennines"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "urbino",
+      "name": "Urbino",
+      "terrain": "hills",
+      "capital": "pesaro",
+      "towns": [
+        {
+          "id": "pesaro",
+          "name": "Pesaro",
+          "lonLat": [
+            12.91,
+            43.91
+          ],
+          "pop": 22400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Pisaurum, one of the Pentapolis"
+        },
+        {
+          "id": "fano",
+          "name": "Fano",
+          "lonLat": [
+            13.02,
+            43.84
+          ],
+          "pop": 22400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Fanum Fortunae, of the Pentapolis"
+        },
+        {
+          "id": "urbino",
+          "name": "Urbino",
+          "lonLat": [
+            12.64,
+            43.73
+          ],
+          "pop": 14700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Hill town in the Montefeltro"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

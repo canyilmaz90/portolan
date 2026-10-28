@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kano",
+  "name": "Kano",
+  "holder": "kano",
+  "capital": "kano",
+  "counties": [
+    {
+      "id": "jigawa",
+      "name": "Jigawa",
+      "terrain": "plains",
+      "capital": "jigawa-seat",
+      "towns": [
+        {
+          "id": "jigawa-seat",
+          "name": "Jigawa",
+          "lonLat": [
+            9.6,
+            12.35
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kano",
+      "name": "Kano",
+      "terrain": "plains",
+      "capital": "kano",
+      "towns": [
+        {
+          "id": "kano",
+          "name": "Kano",
+          "lonLat": [
+            8.52,
+            12
+          ],
+          "pop": 51600,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "dyes",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Hausa trade city, indigo and Sahara caravans"
+        },
+        {
+          "id": "rano",
+          "name": "Rano",
+          "lonLat": [
+            8.58,
+            11.56
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "dyes",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "gaya-hausaland",
+          "name": "Gaya",
+          "lonLat": [
+            9,
+            11.86
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dambatta",
+          "name": "Dambatta",
+          "lonLat": [
+            8.52,
+            12.43
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dala-hill",
+          "name": "Dala Hill",
+          "kind": "natural",
+          "lonLat": [
+            8.51,
+            12
+          ],
+          "note": "Granite hill in Kano, where its founders settled"
+        }
+      ]
+    }
+  ]
+}

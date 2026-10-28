@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kolathunadu-prov",
+  "name": "Kolathunadu",
+  "holder": "vijayanagara",
+  "capital": "kannur",
+  "counties": [
+    {
+      "id": "kolathunadu",
+      "name": "Kolathunadu",
+      "terrain": "hills",
+      "capital": "kannur",
+      "towns": [
+        {
+          "id": "kannur",
+          "name": "Kannur",
+          "lonLat": [
+            75.37,
+            11.87
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Cannanore, pepper and horses"
+        },
+        {
+          "id": "kasaragod",
+          "name": "Kasaragod",
+          "lonLat": [
+            74.99,
+            12.5
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

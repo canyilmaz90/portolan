@@ -1,0 +1,875 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "iroquoia",
+  "name": "Iroquoia",
+  "holder": null,
+  "capital": "ithaca-new-york",
+  "counties": [
+    {
+      "id": "adirondacks",
+      "name": "Adirondacks",
+      "terrain": "mountains",
+      "capital": "plattsburgh-new-york",
+      "towns": [
+        {
+          "id": "massena-new-york",
+          "name": "Massena",
+          "lonLat": [
+            -74.9,
+            44.93
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "St. Lawrence Iroquoian farmers"
+        },
+        {
+          "id": "plattsburgh-new-york",
+          "name": "Plattsburgh",
+          "lonLat": [
+            -73.45,
+            44.7
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Champlain shore"
+        },
+        {
+          "id": "saratoga-springs",
+          "name": "Saratoga Springs",
+          "lonLat": [
+            -73.755,
+            42.975
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Mineral springs sacred to local tribes"
+        },
+        {
+          "id": "lake-george-new-york",
+          "name": "Lake George",
+          "lonLat": [
+            -73.71,
+            43.43
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Andia-ta-roc-te, the lake that closes"
+        },
+        {
+          "id": "saranac-lake",
+          "name": "Saranac Lake",
+          "lonLat": [
+            -74.13,
+            44.33
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Mohawk and Algonquin hunting grounds"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-marcy",
+          "name": "Mount Marcy",
+          "kind": "natural",
+          "lonLat": [
+            -73.93,
+            44.11
+          ],
+          "note": "Tahawus, cloud splitter"
+        }
+      ]
+    },
+    {
+      "id": "finger-lakes",
+      "name": "Finger Lakes",
+      "terrain": "hills",
+      "capital": "ithaca-new-york",
+      "towns": [
+        {
+          "id": "geneva-new-york",
+          "name": "Geneva",
+          "lonLat": [
+            -76.98,
+            42.87
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Seneca villages at Seneca Lake"
+        },
+        {
+          "id": "canandaigua-new-york",
+          "name": "Canandaigua",
+          "lonLat": [
+            -77.28,
+            42.89
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Seneca town by the lake"
+        },
+        {
+          "id": "ithaca-new-york",
+          "name": "Ithaca",
+          "lonLat": [
+            -76.56,
+            42.51
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Cayuga lake shore towns"
+        },
+        {
+          "id": "auburn-new-york",
+          "name": "Auburn",
+          "lonLat": [
+            -76.57,
+            42.93
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Cayuga towns"
+        },
+        {
+          "id": "rochester-new-york",
+          "name": "Rochester",
+          "lonLat": [
+            -77.61,
+            43.16
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Genesee Seneca"
+        },
+        {
+          "id": "buffalo-new-york",
+          "name": "Buffalo",
+          "lonLat": [
+            -78.88,
+            42.89
+          ],
+          "pop": 10300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Neutral Nation villages on the Niagara"
+        },
+        {
+          "id": "dunkirk-new-york",
+          "name": "Dunkirk",
+          "lonLat": [
+            -79.34,
+            42.48
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Erie shore towns"
+        },
+        {
+          "id": "binghamton-new-york",
+          "name": "Binghamton",
+          "lonLat": [
+            -75.91,
+            42.1
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Susquehanna confluence towns"
+        },
+        {
+          "id": "elmira-new-york",
+          "name": "Elmira",
+          "lonLat": [
+            -76.8,
+            42.09
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Chemung valley Susquehannock lands"
+        },
+        {
+          "id": "jamestown-new-york",
+          "name": "Jamestown",
+          "lonLat": [
+            -79.24,
+            42.1
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Erie and Seneca woodlands"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "seneca-lake",
+          "name": "Seneca Lake",
+          "kind": "natural",
+          "lonLat": [
+            -76.95,
+            42.7
+          ],
+          "note": "Deepest of the Finger Lakes"
+        },
+        {
+          "id": "niagara-falls-landmark",
+          "name": "Niagara Gorge",
+          "kind": "natural",
+          "lonLat": [
+            -79.055,
+            43.09
+          ],
+          "note": "Great falls known across the Lakes"
+        }
+      ]
+    },
+    {
+      "id": "hudson-valley",
+      "name": "Hudson Valley",
+      "terrain": "hills",
+      "capital": "albany-new-york",
+      "towns": [
+        {
+          "id": "albany-new-york",
+          "name": "Albany",
+          "lonLat": [
+            -73.76,
+            42.65
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Mahican villages at Mohawk confluence"
+        },
+        {
+          "id": "kingston-new-york",
+          "name": "Kingston",
+          "lonLat": [
+            -73.99,
+            41.93
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Esopus Lenape"
+        },
+        {
+          "id": "poughkeepsie-new-york",
+          "name": "Poughkeepsie",
+          "lonLat": [
+            -73.92,
+            41.7
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Wappinger villages on the Hudson"
+        },
+        {
+          "id": "newburgh-new-york",
+          "name": "Newburgh",
+          "lonLat": [
+            -74.01,
+            41.5
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lower Hudson highlands"
+        },
+        {
+          "id": "catskill-new-york",
+          "name": "Catskill",
+          "lonLat": [
+            -73.87,
+            42.22
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Mahican foothill settlements"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "catskill-mountains",
+          "name": "Catskill Mountains",
+          "kind": "natural",
+          "lonLat": [
+            -74.25,
+            42.1
+          ],
+          "note": "Forested highland between Hudson and Delaware"
+        }
+      ]
+    },
+    {
+      "id": "mohawk-valley",
+      "name": "Mohawk Valley",
+      "terrain": "hills",
+      "capital": "onondaga-new-york",
+      "towns": [
+        {
+          "id": "onondaga-new-york",
+          "name": "Onondaga",
+          "lonLat": [
+            -76.15,
+            42.99
+          ],
+          "pop": 13800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Onondaga Nation's central council fire"
+        },
+        {
+          "id": "oneida-new-york",
+          "name": "Oneida",
+          "lonLat": [
+            -75.65,
+            43.09
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Oneida villages by Oneida Lake"
+        },
+        {
+          "id": "utica-new-york",
+          "name": "Utica",
+          "lonLat": [
+            -75.23,
+            43.1
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Mohawk river settlements"
+        },
+        {
+          "id": "syracuse-new-york",
+          "name": "Syracuse",
+          "lonLat": [
+            -76.15,
+            43.05
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Salt springs of Onondaga Lake"
+        },
+        {
+          "id": "watertown-new-york",
+          "name": "Watertown",
+          "lonLat": [
+            -75.765,
+            44.1
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Eastern Ontario shore"
+        },
+        {
+          "id": "cooperstown-new-york",
+          "name": "Cooperstown",
+          "lonLat": [
+            -74.92,
+            42.7
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Susquehanna headwaters"
+        },
+        {
+          "id": "gloversville-new-york",
+          "name": "Gloversville",
+          "lonLat": [
+            -74.34,
+            43.05
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mohawk hunting grounds"
+        },
+        {
+          "id": "lowville",
+          "name": "Lowville",
+          "lonLat": [
+            -75.405,
+            43.88
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Black River valley"
+        },
+        {
+          "id": "skaneateles-new-york",
+          "name": "Skaneateles",
+          "lonLat": [
+            -76.43,
+            42.95
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Lake shore settlements"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "onondaga-lake",
+          "name": "Onondaga Lake",
+          "kind": "natural",
+          "lonLat": [
+            -76.2,
+            43.1
+          ],
+          "note": "Where the Peacemaker founded the Confederacy"
+        }
+      ]
+    },
+    {
+      "id": "new-york-city",
+      "name": "New York City",
+      "terrain": "plains",
+      "capital": "new-york-city",
+      "towns": [
+        {
+          "id": "new-york-city",
+          "name": "New York City",
+          "lonLat": [
+            -73.995,
+            40.695
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Lenape Lenapehoking, Manhattan, oyster beds"
+        },
+        {
+          "id": "brooklyn-new-york",
+          "name": "Brooklyn",
+          "lonLat": [
+            -73.95,
+            40.65
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Canarsee village on Long Island"
+        },
+        {
+          "id": "hempstead-new-york",
+          "name": "Hempstead",
+          "lonLat": [
+            -73.62,
+            40.71
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Rockaway and Massapequa"
+        },
+        {
+          "id": "montauk-new-york",
+          "name": "Montauk",
+          "lonLat": [
+            -71.95,
+            41.04
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Montaukett on Long Island's tip"
+        },
+        {
+          "id": "huntington-new-york",
+          "name": "Huntington",
+          "lonLat": [
+            -73.43,
+            40.87
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Matinecock settlements on the north shore"
+        },
+        {
+          "id": "staten-island",
+          "name": "Staten Island",
+          "lonLat": [
+            -74.15,
+            40.58
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Lenape fishing station"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "manhattan-hills",
+          "name": "Manhattan Rock Shelters",
+          "kind": "natural",
+          "lonLat": [
+            -73.91,
+            40.865
+          ],
+          "note": "Inwood caves used by Lenape"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kildare",
+  "name": "Earldom of Kildare",
+  "color": "#e07a9a",
+  "capital": "kildare",
+  "overlord": "england",
+  "flag": {
+    "field": "#e07a9a",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#b8312f"
+    }
+  },
+  "playable": false
+}

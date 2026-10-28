@@ -1,0 +1,352 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "logudoro",
+  "name": "Logudoro and Gallura",
+  "holder": "aragon",
+  "capital": "sassari",
+  "counties": [
+    {
+      "id": "alghero",
+      "name": "Alghero",
+      "terrain": "hills",
+      "capital": "alghero-seat",
+      "towns": [
+        {
+          "id": "alghero-seat",
+          "name": "Alghero",
+          "lonLat": [
+            8.42,
+            40.55
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gallura",
+      "name": "Gallura",
+      "terrain": "hills",
+      "capital": "olbia",
+      "towns": [
+        {
+          "id": "olbia",
+          "name": "Olbia",
+          "lonLat": [
+            9.5,
+            40.92
+          ],
+          "pop": 12400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Civita, capital of the Judicate of Gallura"
+        },
+        {
+          "id": "tempio",
+          "name": "Tempio Pausania",
+          "lonLat": [
+            9.1,
+            40.9
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Granite town"
+        },
+        {
+          "id": "arzachena",
+          "name": "Arzachena",
+          "lonLat": [
+            9.38,
+            41.08
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Granite hills"
+        },
+        {
+          "id": "palau",
+          "name": "Palau",
+          "lonLat": [
+            9.38,
+            41.18
+          ],
+          "pop": 6200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Strait of Bonifacio"
+        },
+        {
+          "id": "santa-teresa",
+          "name": "Santa Teresa Gallura",
+          "lonLat": [
+            9.19,
+            41.24
+          ],
+          "pop": 3900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Gallura's north tip"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nuoro",
+      "name": "Nuoro",
+      "terrain": "mountains",
+      "capital": "nuoro",
+      "towns": [
+        {
+          "id": "nuoro",
+          "name": "Nuoro",
+          "lonLat": [
+            9.33,
+            40.32
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Barbagia"
+        },
+        {
+          "id": "orosei",
+          "name": "Orosei",
+          "lonLat": [
+            9.7,
+            40.38
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Cedrino mouth"
+        },
+        {
+          "id": "dorgali",
+          "name": "Dorgali",
+          "lonLat": [
+            9.59,
+            40.29
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Supramonte"
+        },
+        {
+          "id": "fonni",
+          "name": "Fonni",
+          "lonLat": [
+            9.25,
+            40.12
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gennargentu villages"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sassari",
+      "name": "Sassari",
+      "terrain": "hills",
+      "capital": "sassari",
+      "towns": [
+        {
+          "id": "porto-torres",
+          "name": "Porto Torres",
+          "lonLat": [
+            8.4,
+            40.84
+          ],
+          "pop": 16200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Turris Libisonis, capital of the Judicate of Torres"
+        },
+        {
+          "id": "sassari",
+          "name": "Sassari",
+          "lonLat": [
+            8.56,
+            40.73
+          ],
+          "pop": 12400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Tathari village of Logudoro"
+        },
+        {
+          "id": "ardara",
+          "name": "Ardara",
+          "lonLat": [
+            8.82,
+            40.62
+          ],
+          "pop": 12400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Royal seat of Logudoro"
+        },
+        {
+          "id": "ozieri",
+          "name": "Ozieri",
+          "lonLat": [
+            9,
+            40.59
+          ],
+          "pop": 12400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Logudoro"
+        },
+        {
+          "id": "ittiri",
+          "name": "Ittiri",
+          "lonLat": [
+            8.54,
+            40.62
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Coros"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

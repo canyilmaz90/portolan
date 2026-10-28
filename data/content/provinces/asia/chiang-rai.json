@@ -1,0 +1,180 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chiang-rai",
+  "name": "Chiang Rai",
+  "holder": "lan-na",
+  "capital": "chiang-rai",
+  "counties": [
+    {
+      "id": "chiang-rai",
+      "name": "Chiang Rai",
+      "terrain": "mountains",
+      "capital": "chiang-rai",
+      "towns": [
+        {
+          "id": "chiang-rai",
+          "name": "Chiang Rai",
+          "lonLat": [
+            99.83,
+            19.91
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ngoenyang, Tai Yuan principality"
+        },
+        {
+          "id": "chiang-saen",
+          "name": "Chiang Saen",
+          "lonLat": [
+            100.08,
+            20.27
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Mekong riverside town"
+        },
+        {
+          "id": "mae-sai",
+          "name": "Mae Sai",
+          "lonLat": [
+            99.88,
+            20.43
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nan",
+      "name": "Nan",
+      "terrain": "mountains",
+      "capital": "nan",
+      "towns": [
+        {
+          "id": "nan",
+          "name": "Nan",
+          "lonLat": [
+            100.77,
+            18.78
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Muang Pua salt wells"
+        },
+        {
+          "id": "pua",
+          "name": "Pua",
+          "lonLat": [
+            101.18,
+            19.17
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tha-wang-pha",
+          "name": "Tha Wang Pha",
+          "lonLat": [
+            100.8,
+            19.12
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "phayao",
+      "name": "Phayao",
+      "terrain": "mountains",
+      "capital": "phayao",
+      "towns": [
+        {
+          "id": "phayao",
+          "name": "Phayao",
+          "lonLat": [
+            99.88,
+            19.17
+          ],
+          "pop": 31300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Lake town"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kirsehir",
+  "name": "Kırşehir",
+  "holder": "ottomans",
+  "capital": "yozgat",
+  "counties": [
+    {
+      "id": "kirikkale",
+      "name": "Kırıkkale",
+      "terrain": "steppe",
+      "capital": "kirikkale",
+      "towns": [
+        {
+          "id": "kirikkale",
+          "name": "Kırıkkale",
+          "lonLat": [
+            33.51,
+            39.85
+          ],
+          "pop": 7300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "A village on the Kızılırmak"
+        },
+        {
+          "id": "keskin",
+          "name": "Keskin",
+          "lonLat": [
+            33.61,
+            39.68
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "delice",
+          "name": "Delice",
+          "lonLat": [
+            34.03,
+            39.91
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sulakyurt",
+          "name": "Sulakyurt",
+          "lonLat": [
+            33.71,
+            40.17
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kirsehir",
+      "name": "Kırşehir",
+      "terrain": "steppe",
+      "capital": "kirsehir",
+      "towns": [
+        {
+          "id": "kirsehir",
+          "name": "Kırşehir",
+          "lonLat": [
+            34.16,
+            39.15
+          ],
+          "pop": 15200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Justinianoupolis, a market town"
+        },
+        {
+          "id": "kaman",
+          "name": "Kaman",
+          "lonLat": [
+            33.72,
+            39.36
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mucur",
+          "name": "Mucur",
+          "lonLat": [
+            34.39,
+            39.06
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cicekdagi",
+          "name": "Çiçekdağı",
+          "lonLat": [
+            34.4,
+            39.6
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yozgat",
+      "name": "Yozgat",
+      "terrain": "plateau",
+      "capital": "yozgat",
+      "towns": [
+        {
+          "id": "yozgat",
+          "name": "Yozgat",
+          "lonLat": [
+            34.81,
+            39.82
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sorgun",
+          "name": "Sorgun",
+          "lonLat": [
+            35.19,
+            39.81
+          ],
+          "pop": 10700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bogazliyan",
+          "name": "Boğazlıyan",
+          "lonLat": [
+            35.25,
+            39.19
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "akdagmadeni",
+          "name": "Akdağmadeni",
+          "lonLat": [
+            35.89,
+            39.66
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Silver and lead in the mountain"
+        },
+        {
+          "id": "yerkoy",
+          "name": "Yerköy",
+          "lonLat": [
+            34.47,
+            39.64
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sarikaya",
+          "name": "Sarıkaya",
+          "lonLat": [
+            35.37,
+            39.49
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Hot springs since Roman days"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

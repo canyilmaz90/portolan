@@ -1,0 +1,376 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ahaggar",
+  "name": "Ahaggar",
+  "holder": null,
+  "capital": "tadmekka",
+  "counties": [
+    {
+      "id": "ahaggar",
+      "name": "Ahaggar",
+      "terrain": "mountains",
+      "capital": "abalessa",
+      "towns": [
+        {
+          "id": "abalessa",
+          "name": "Abalessa",
+          "lonLat": [
+            4.82,
+            22.88
+          ],
+          "pop": 4100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Tuareg queen Tin Hinan's seat"
+        },
+        {
+          "id": "tamanrasset",
+          "name": "Tamanrasset",
+          "lonLat": [
+            5.52,
+            22.79
+          ],
+          "pop": 2600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Wadi settlement under the Hoggar mountains"
+        },
+        {
+          "id": "ideles",
+          "name": "Idelès",
+          "lonLat": [
+            5.91,
+            23.82
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "in-guezzam",
+          "name": "In Guezzam",
+          "lonLat": [
+            5.77,
+            19.57
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "assekrem",
+          "name": "Assekrem",
+          "kind": "natural",
+          "lonLat": [
+            5.64,
+            23.27
+          ],
+          "note": "Volcanic peaks of the Hoggar"
+        },
+        {
+          "id": "tin-hinan-tomb",
+          "name": "Tomb of Tin Hinan",
+          "kind": "built",
+          "lonLat": [
+            4.83,
+            22.88
+          ],
+          "note": "Tomb of the legendary founding queen of the Tuareg"
+        }
+      ]
+    },
+    {
+      "id": "illizi",
+      "name": "Illizi",
+      "terrain": "desert",
+      "capital": "djanet",
+      "towns": [
+        {
+          "id": "djanet",
+          "name": "Djanet",
+          "lonLat": [
+            9.48,
+            24.55
+          ],
+          "pop": 4100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tassili n'Ajjer's Tuareg oasis"
+        },
+        {
+          "id": "illizi",
+          "name": "Illizi",
+          "lonLat": [
+            8.48,
+            26.5
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "in-amenas",
+          "name": "In Amenas",
+          "lonLat": [
+            9.56,
+            28.05
+          ],
+          "pop": 1500,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Gas and oil beneath the desert, of no use for centuries"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tassili-najjer",
+          "name": "Tassili n'Ajjer",
+          "kind": "natural",
+          "lonLat": [
+            9.5,
+            25
+          ],
+          "note": "Plateau of 15,000 rock paintings"
+        }
+      ]
+    },
+    {
+      "id": "kidal",
+      "name": "Kidal",
+      "terrain": "desert",
+      "capital": "tadmekka",
+      "towns": [
+        {
+          "id": "tadmekka",
+          "name": "Tadmekka",
+          "lonLat": [
+            1.07,
+            18.41
+          ],
+          "pop": 13900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Es-Suk, Tuareg caravan metropolis with a Quranic school"
+        },
+        {
+          "id": "kidal",
+          "name": "Kidal",
+          "lonLat": [
+            1.41,
+            18.44
+          ],
+          "pop": 2600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tessalit",
+          "name": "Tessalit",
+          "lonLat": [
+            1,
+            20.2
+          ],
+          "pop": 2600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "aguelhok",
+          "name": "Aguelhok",
+          "lonLat": [
+            0.88,
+            19.47
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "menaka",
+      "name": "Ménaka",
+      "terrain": "plains",
+      "capital": "menaka-seat",
+      "towns": [
+        {
+          "id": "menaka-seat",
+          "name": "Ménaka",
+          "lonLat": [
+            2.96,
+            17.02
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tidikelt",
+      "name": "Tidikelt",
+      "terrain": "desert",
+      "capital": "in-salah",
+      "towns": [
+        {
+          "id": "in-salah",
+          "name": "In Salah",
+          "lonLat": [
+            2.48,
+            27.2
+          ],
+          "pop": 11300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Tidikelt oasis on the gold and salt roads"
+        },
+        {
+          "id": "foggaret-ez-zoua",
+          "name": "Foggaret ez Zoua",
+          "lonLat": [
+            2.8,
+            27.35
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "arak",
+          "name": "Arak",
+          "lonLat": [
+            3.7,
+            25.3
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

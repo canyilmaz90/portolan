@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "medri-bahri",
+  "name": "Medri Bahri",
+  "color": "#2a9d8f",
+  "capital": "debub",
+  "playable": false,
+  "overlord": "ethiopia",
+  "flag": {
+    "field": "#2a9d8f",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#f2c200"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#ffffff"
+    }
+  }
+}

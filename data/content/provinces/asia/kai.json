@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kai",
+  "name": "Kai",
+  "holder": "takeda",
+  "capital": "kai-seat",
+  "counties": [
+    {
+      "id": "gunnai",
+      "name": "Gunnai",
+      "terrain": "hills",
+      "capital": "gunnai-seat",
+      "towns": [
+        {
+          "id": "gunnai-seat",
+          "name": "Gunnai",
+          "lonLat": [
+            138.95,
+            35.56
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-fuji",
+          "name": "Mount Fuji",
+          "kind": "natural",
+          "lonLat": [
+            138.73,
+            35.36
+          ],
+          "note": "Sacred volcano, last erupted in 1083 era"
+        }
+      ]
+    },
+    {
+      "id": "kai",
+      "name": "Kai",
+      "terrain": "mountains",
+      "capital": "kai-seat",
+      "towns": [
+        {
+          "id": "kai-seat",
+          "name": "Kai",
+          "lonLat": [
+            138.45,
+            35.68
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

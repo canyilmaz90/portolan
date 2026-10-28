@@ -1,0 +1,177 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "perak",
+  "name": "Perak",
+  "holder": "malacca",
+  "capital": "ipoh",
+  "counties": [
+    {
+      "id": "perak",
+      "name": "Perak",
+      "terrain": "hills",
+      "capital": "ipoh",
+      "towns": [
+        {
+          "id": "ipoh",
+          "name": "Ipoh",
+          "lonLat": [
+            101.08,
+            4.6
+          ],
+          "pop": 20400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 5
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Kinta Valley's tin"
+        },
+        {
+          "id": "taiping",
+          "name": "Taiping",
+          "lonLat": [
+            100.74,
+            4.85
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Larut tin"
+        },
+        {
+          "id": "kuala-kangsar",
+          "name": "Kuala Kangsar",
+          "lonLat": [
+            100.93,
+            4.77
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 3
+            }
+          ],
+          "note": "Perak river"
+        },
+        {
+          "id": "teluk-intan",
+          "name": "Teluk Intan",
+          "lonLat": [
+            101.02,
+            4.02
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "River basin"
+        },
+        {
+          "id": "lumut",
+          "name": "Lumut",
+          "lonLat": [
+            100.63,
+            4.23
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ],
+          "note": "Dindings coast"
+        },
+        {
+          "id": "gerik",
+          "name": "Gerik",
+          "lonLat": [
+            101.13,
+            5.43
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Perak"
+        },
+        {
+          "id": "lenggong",
+          "name": "Lenggong",
+          "lonLat": [
+            100.98,
+            5.1
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Lenggong Valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "perak-man",
+          "name": "Lenggong Valley",
+          "kind": "natural",
+          "lonLat": [
+            100.98,
+            5.1
+          ],
+          "note": "Stone age sites of Perak Man, 11,000 years old"
+        }
+      ]
+    }
+  ]
+}

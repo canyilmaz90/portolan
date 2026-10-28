@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "nogai",
+  "name": "Nogai Horde",
+  "color": "#a8601f",
+  "capital": "atyrau",
+  "playable": false,
+  "flag": {
+    "field": "#a8601f",
+    "charge": {
+      "icon": "wolf-head",
+      "color": "#2b1a0c"
+    }
+  }
+}

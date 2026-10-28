@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "connacht",
+  "name": "Kingdom of Connacht",
+  "color": "#4f86c6",
+  "capital": "roscommon",
+  "flag": {
+    "field": "#4f86c6",
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#e0b43a"
+    }
+  },
+  "playable": false
+}

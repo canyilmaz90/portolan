@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ife",
+  "name": "Kingdom of Ife",
+  "color": "#9a3ab0",
+  "capital": "osun",
+  "playable": false,
+  "flag": {
+    "field": "#9a3ab0",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f2e6c8"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#f2c94c"
+    }
+  }
+}

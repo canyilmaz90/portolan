@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chola-nadu",
+  "name": "Chola Nadu",
+  "holder": "vijayanagara",
+  "capital": "thanjavur",
+  "counties": [
+    {
+      "id": "pudukkottai",
+      "name": "Pudukkottai",
+      "terrain": "plains",
+      "capital": "sivaganga",
+      "towns": [
+        {
+          "id": "sivaganga",
+          "name": "Sivaganga",
+          "lonLat": [
+            78.48,
+            9.85
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "thanjavur",
+      "name": "Thanjavur",
+      "terrain": "plains",
+      "capital": "thanjavur",
+      "towns": [
+        {
+          "id": "thanjavur",
+          "name": "Thanjavur",
+          "lonLat": [
+            79.14,
+            10.79
+          ],
+          "pop": 792000,
+          "slots": 9,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 5
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Rajaraja Chola's new capital; the Brihadisvara rises c. 1010"
+        },
+        {
+          "id": "gangaikonda",
+          "name": "Kumbakonam",
+          "lonLat": [
+            79.38,
+            10.96
+          ],
+          "pop": 440000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 5
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Pazhaiyarai and the Chola royal towns"
+        },
+        {
+          "id": "nagapattinam",
+          "name": "Nagapattinam",
+          "lonLat": [
+            79.84,
+            10.77
+          ],
+          "pop": 352000,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Great Chola port, with a Srivijayan Buddhist vihara"
+        },
+        {
+          "id": "poompuhar",
+          "name": "Poompuhar",
+          "lonLat": [
+            79.85,
+            11.14
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Kaveripattinam, ancient port"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "brihadisvara",
+          "name": "Brihadisvara Temple",
+          "kind": "built",
+          "lonLat": [
+            79.13,
+            10.78
+          ],
+          "note": "Rajaraja's 66-metre Shiva temple, completed c. 1010"
+        }
+      ]
+    },
+    {
+      "id": "tiruchirappalli",
+      "name": "Tiruchirappalli",
+      "terrain": "plains",
+      "capital": "tiruchirappalli",
+      "towns": [
+        {
+          "id": "tiruchirappalli",
+          "name": "Tiruchirappalli",
+          "lonLat": [
+            78.7,
+            10.8
+          ],
+          "pop": 352000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Uraiyur's old fort on the Kaveri"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

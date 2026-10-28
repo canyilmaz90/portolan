@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "portugal",
+  "name": "Kingdom of Portugal",
+  "color": "#2e7d32",
+  "capital": "lisbon",
+  "playable": true,
+  "flag": {
+    "field": "#f2f2f2",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#b8312f"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#2b4f9e"
+    }
+  }
+}

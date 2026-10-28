@@ -1,0 +1,174 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "rajahmundry",
+  "name": "Rajahmundry",
+  "holder": "bahmanis",
+  "capital": "rajahmundry",
+  "counties": [
+    {
+      "id": "east-godavari",
+      "name": "East Godavari",
+      "terrain": "plains",
+      "capital": "rajahmundry",
+      "towns": [
+        {
+          "id": "rajahmundry",
+          "name": "Rajahmundry",
+          "lonLat": [
+            81.78,
+            17
+          ],
+          "pop": 308000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Rajamahendravaram, Eastern Chalukya capital"
+        },
+        {
+          "id": "kakinada",
+          "name": "Kakinada",
+          "lonLat": [
+            82.25,
+            16.96
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "draksharamam",
+          "name": "Draksharamam",
+          "lonLat": [
+            82.06,
+            16.79
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Bhimeswara temple"
+        },
+        {
+          "id": "amalapuram",
+          "name": "Amalapuram",
+          "lonLat": [
+            82,
+            16.58
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Konaseema delta"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "krishna",
+      "name": "Krishna",
+      "terrain": "plains",
+      "capital": "vijayawada",
+      "towns": [
+        {
+          "id": "vijayawada",
+          "name": "Vijayawada",
+          "lonLat": [
+            80.65,
+            16.51
+          ],
+          "pop": 264000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "At the Krishna's gap"
+        },
+        {
+          "id": "eluru",
+          "name": "Eluru",
+          "lonLat": [
+            81.1,
+            16.71
+          ],
+          "pop": 220000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "machilipatnam",
+          "name": "Machilipatnam",
+          "lonLat": [
+            81.14,
+            16.17
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Masulipatam, cloth port"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

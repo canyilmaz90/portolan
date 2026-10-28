@@ -1,0 +1,278 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "huasteca",
+  "name": "Huasteca",
+  "holder": null,
+  "capital": "tantoyuca",
+  "counties": [
+    {
+      "id": "huasteca-hidalguense",
+      "name": "Huasteca Hidalguense",
+      "terrain": "plateau",
+      "capital": "huejutla",
+      "towns": [
+        {
+          "id": "huejutla",
+          "name": "Huejutla",
+          "lonLat": [
+            -98.42,
+            21.14
+          ],
+          "pop": 62000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Huasteca lowland gate"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "huasteca-potosina",
+      "name": "Huasteca Potosina",
+      "terrain": "jungle",
+      "capital": "ciudad-valles",
+      "towns": [
+        {
+          "id": "ciudad-valles",
+          "name": "Ciudad Valles",
+          "lonLat": [
+            -99,
+            21.99
+          ],
+          "pop": 34400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Huastec towns on the Pánuco headwaters"
+        },
+        {
+          "id": "tamazunchale-mexico",
+          "name": "Tamazunchale",
+          "lonLat": [
+            -98.79,
+            21.26
+          ],
+          "pop": 34400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Sierra foothill farms of the Huastec"
+        },
+        {
+          "id": "rioverde",
+          "name": "Rioverde",
+          "lonLat": [
+            -99.99,
+            21.93
+          ],
+          "pop": 32100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Spring-fed Rioverde valley, Pame farmers"
+        },
+        {
+          "id": "tamuin",
+          "name": "Tamuín",
+          "lonLat": [
+            -98.78,
+            22
+          ],
+          "pop": 27500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Tamtoc, a Huastec city of monumental platforms"
+        },
+        {
+          "id": "xilitla-mexico",
+          "name": "Xilitla",
+          "lonLat": [
+            -99,
+            21.39
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coffee",
+              "richness": 1
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Cloud forest villages"
+        },
+        {
+          "id": "aquismon",
+          "name": "Aquismón",
+          "lonLat": [
+            -99.03,
+            21.62
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Huasteca mountain valleys"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tamtoc",
+          "name": "Tamtoc",
+          "kind": "built",
+          "lonLat": [
+            -98.8,
+            21.95
+          ],
+          "note": "Huastec ceremonial centre of carved stones and platforms"
+        }
+      ]
+    },
+    {
+      "id": "huasteca-veracruzana",
+      "name": "Huasteca Veracruzana",
+      "terrain": "plains",
+      "capital": "tantoyuca",
+      "towns": [
+        {
+          "id": "tantoyuca",
+          "name": "Tantoyuca",
+          "lonLat": [
+            -98.23,
+            21.35
+          ],
+          "pop": 57400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Huasteca interior"
+        },
+        {
+          "id": "panuco",
+          "name": "Pánuco",
+          "lonLat": [
+            -98.18,
+            22.05
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Huastec river city"
+        },
+        {
+          "id": "tuxpan",
+          "name": "Tuxpan",
+          "lonLat": [
+            -97.4,
+            20.96
+          ],
+          "pop": 34400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Huastec river mouth"
+        },
+        {
+          "id": "tampico-mexico",
+          "name": "Tampico",
+          "lonLat": [
+            -97.88,
+            22.235
+          ],
+          "pop": 22900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Huastec coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

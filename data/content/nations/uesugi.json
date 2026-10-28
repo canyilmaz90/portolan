@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "uesugi",
+  "name": "Yamanouchi Uesugi",
+  "color": "#2795a5",
+  "capital": "joetsu",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#2795a5",
+    "ordinary": {
+      "kind": "pale",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "anchor",
+      "color": "#1c1c28"
+    }
+  }
+}

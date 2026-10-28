@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tigris-valley",
+  "name": "Tigris Valley",
+  "holder": "aq-qoyunlu",
+  "capital": "tikrit",
+  "counties": [
+    {
+      "id": "baquba",
+      "name": "Baquba",
+      "terrain": "plains",
+      "capital": "baqubah",
+      "towns": [
+        {
+          "id": "baqubah",
+          "name": "Baqubah",
+          "lonLat": [
+            44.64,
+            33.75
+          ],
+          "pop": 33100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Orange and date groves"
+        },
+        {
+          "id": "khalis",
+          "name": "Khalis",
+          "lonLat": [
+            44.53,
+            33.85
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Canal farmland of the Diyala"
+        },
+        {
+          "id": "muqdadiyah",
+          "name": "Muqdadiyah",
+          "lonLat": [
+            44.93,
+            33.98
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "khanaqin",
+      "name": "Khanaqin",
+      "terrain": "plains",
+      "capital": "khanaqin",
+      "towns": [
+        {
+          "id": "khanaqin",
+          "name": "Khanaqin",
+          "lonLat": [
+            45.38,
+            34.35
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Trade gate to Persia"
+        },
+        {
+          "id": "qasr-shirin",
+          "name": "Qasr-e Shirin",
+          "lonLat": [
+            45.59,
+            34.565
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Frontier fort on the Khorasan road"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "samarra",
+      "name": "Samarra",
+      "terrain": "plains",
+      "capital": "balad",
+      "towns": [
+        {
+          "id": "balad",
+          "name": "Balad",
+          "lonLat": [
+            44.15,
+            34.02
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dujail",
+          "name": "Dujail",
+          "lonLat": [
+            44.23,
+            33.84
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tikrit",
+      "name": "Tikrit",
+      "terrain": "plains",
+      "capital": "tikrit",
+      "towns": [
+        {
+          "id": "samarra",
+          "name": "Samarra",
+          "lonLat": [
+            43.87,
+            34.2
+          ],
+          "pop": 66300,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Abbasid capital of 836 to 892, now past its prime"
+        },
+        {
+          "id": "tikrit",
+          "name": "Tikrit",
+          "lonLat": [
+            43.68,
+            34.6
+          ],
+          "pop": 27600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress town on the Tigris"
+        },
+        {
+          "id": "baiji",
+          "name": "Baiji",
+          "lonLat": [
+            43.49,
+            34.93
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tuz-khurmatu-mesopotamia",
+          "name": "Tuz Khurmatu",
+          "lonLat": [
+            44.64,
+            34.88
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Salt springs on the road to Kirkuk"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "great-mosque-samarra",
+          "name": "Great Mosque of Samarra",
+          "kind": "built",
+          "lonLat": [
+            43.87,
+            34.34
+          ],
+          "note": "The Malwiya minaret, a spiral tower beside the world's largest mosque"
+        }
+      ]
+    }
+  ]
+}

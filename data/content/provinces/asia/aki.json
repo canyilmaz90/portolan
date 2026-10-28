@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "aki",
+  "name": "Aki",
+  "holder": "ouchi",
+  "capital": "hiroshima",
+  "counties": [
+    {
+      "id": "aki",
+      "name": "Aki",
+      "terrain": "hills",
+      "capital": "hiroshima",
+      "towns": [
+        {
+          "id": "hiroshima",
+          "name": "Hiroshima",
+          "lonLat": [
+            132.46,
+            34.39
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Delta of the Ota river"
+        },
+        {
+          "id": "miyajima",
+          "name": "Itsukushima",
+          "lonLat": [
+            132.3,
+            34.315
+          ],
+          "pop": 34800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Shrine island; the Taira will build here"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "itsukushima-shrine",
+          "name": "Itsukushima Shrine",
+          "kind": "built",
+          "lonLat": [
+            132.3,
+            34.315
+          ],
+          "note": "Shrine with a torii in the tide"
+        }
+      ]
+    }
+  ]
+}

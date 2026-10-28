@@ -1,0 +1,239 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "malay-sumatra",
+  "name": "Malay Sumatra",
+  "holder": "malacca",
+  "capital": "rengat",
+  "counties": [
+    {
+      "id": "indragiri",
+      "name": "Indragiri",
+      "terrain": "marsh",
+      "capital": "rengat",
+      "towns": [
+        {
+          "id": "rengat",
+          "name": "Rengat",
+          "lonLat": [
+            102.54,
+            -0.37
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Indragiri"
+        },
+        {
+          "id": "tembilahan",
+          "name": "Tembilahan",
+          "lonLat": [
+            103.15,
+            -0.32
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Peat coast"
+        },
+        {
+          "id": "kuala-enok",
+          "name": "Kuala Enok",
+          "lonLat": [
+            103.4,
+            -0.3
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Delta"
+        },
+        {
+          "id": "peranap",
+          "name": "Peranap",
+          "lonLat": [
+            102.1,
+            -0.5
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Upper Indragiri"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kampar",
+      "name": "Kampar",
+      "terrain": "marsh",
+      "capital": "pekanbaru",
+      "towns": [
+        {
+          "id": "pekanbaru",
+          "name": "Pekanbaru",
+          "lonLat": [
+            101.45,
+            0.51
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Siak"
+        },
+        {
+          "id": "muara-takus",
+          "name": "Muara Takus",
+          "lonLat": [
+            100.655,
+            0.34
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kampar river"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "muara-takus-temple",
+          "name": "Muara Takus",
+          "kind": "built",
+          "lonLat": [
+            100.655,
+            0.34
+          ],
+          "note": "Brick stupa complex"
+        }
+      ]
+    },
+    {
+      "id": "siak",
+      "name": "Siak",
+      "terrain": "marsh",
+      "capital": "dumai",
+      "towns": [
+        {
+          "id": "dumai",
+          "name": "Dumai",
+          "lonLat": [
+            101.45,
+            1.67
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Rupat strait"
+        },
+        {
+          "id": "bengkalis",
+          "name": "Bengkalis",
+          "lonLat": [
+            102.1,
+            1.475
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Island"
+        },
+        {
+          "id": "siak",
+          "name": "Siak Sri Indrapura",
+          "lonLat": [
+            102.05,
+            0.8
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Siak river"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

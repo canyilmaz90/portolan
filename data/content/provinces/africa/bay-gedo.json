@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bay-gedo",
+  "name": "Bay and Gedo",
+  "holder": "ajuran",
+  "capital": "baidoa",
+  "counties": [
+    {
+      "id": "bay",
+      "name": "Bay and Bakool",
+      "terrain": "plains",
+      "capital": "baidoa",
+      "towns": [
+        {
+          "id": "baidoa",
+          "name": "Baidoa",
+          "lonLat": [
+            43.65,
+            3.12
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Rahanweyn sorghum country"
+        },
+        {
+          "id": "hudur",
+          "name": "Hudur",
+          "lonLat": [
+            43.89,
+            4.12
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "burhakaba",
+          "name": "Burhakaba",
+          "lonLat": [
+            44.09,
+            2.79
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dinsoor",
+          "name": "Dinsoor",
+          "lonLat": [
+            43.13,
+            2.41
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "berdale",
+      "name": "Berdale",
+      "terrain": "plains",
+      "capital": "berdale-seat",
+      "towns": [
+        {
+          "id": "berdale-seat",
+          "name": "Berdale",
+          "lonLat": [
+            42.78,
+            3.28
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "sindh",
+  "name": "Samma Sultanate of Sindh",
+  "color": "#e07fa0",
+  "capital": "thatta",
+  "playable": false,
+  "flag": {
+    "field": "#e07fa0",
+    "ordinary": {
+      "kind": "pale",
+      "color": "#8a2a4c"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#fff0f4"
+    }
+  }
+}

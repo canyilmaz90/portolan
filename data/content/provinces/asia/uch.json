@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "uch",
+  "name": "Uch and Bahawalpur",
+  "holder": "multan",
+  "capital": "uch",
+  "counties": [
+    {
+      "id": "bahawalpur",
+      "name": "Bahawalpur",
+      "terrain": "plains",
+      "capital": "uch",
+      "towns": [
+        {
+          "id": "uch",
+          "name": "Uch",
+          "lonLat": [
+            71.07,
+            29.24
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Confluence of the Indus and Chenab"
+        },
+        {
+          "id": "bahawalpur",
+          "name": "Bahawalpur",
+          "lonLat": [
+            71.68,
+            29.4
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Edge of the Cholistan desert"
+        },
+        {
+          "id": "rahim-yar-khan",
+          "name": "Rahim Yar Khan",
+          "lonLat": [
+            70.3,
+            28.42
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Southern Indus plain"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

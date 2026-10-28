@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "przemysl-land",
+  "name": "Przemyśl Land",
+  "holder": "poland",
+  "capital": "przemysl",
+  "counties": [
+    {
+      "id": "przemysl",
+      "name": "Przemyśl",
+      "terrain": "hills",
+      "capital": "przemysl",
+      "towns": [
+        {
+          "id": "przemysl",
+          "name": "Przemyśl",
+          "lonLat": [
+            22.77,
+            49.78
+          ],
+          "pop": 47900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Peremyshl, a Cherven city contested with Rus"
+        },
+        {
+          "id": "jaroslaw",
+          "name": "Jarosław",
+          "lonLat": [
+            22.68,
+            50.02
+          ],
+          "pop": 19200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Salt trade on the San"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rzeszow",
+      "name": "Rzeszów",
+      "terrain": "hills",
+      "capital": "rzeszow",
+      "towns": [
+        {
+          "id": "rzeszow",
+          "name": "Rzeszów",
+          "lonLat": [
+            22,
+            50.04
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sanok",
+      "name": "Sanok",
+      "terrain": "hills",
+      "capital": "sanok",
+      "towns": [
+        {
+          "id": "sanok",
+          "name": "Sanok",
+          "lonLat": [
+            22.2,
+            49.56
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

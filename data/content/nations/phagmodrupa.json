@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "phagmodrupa",
+  "name": "Phagmodrupa Dynasty of Tibet",
+  "color": "#b0532f",
+  "capital": "lhokha",
+  "playable": false,
+  "flag": {
+    "field": "#a8321e",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#f2d36b"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f2d36b"
+    }
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "al-hasa",
+  "name": "Al-Hasa",
+  "holder": "jabrids",
+  "capital": "al-ahsa-seat",
+  "counties": [
+    {
+      "id": "al-ahsa",
+      "name": "Al-Ahsa",
+      "terrain": "hills",
+      "capital": "al-ahsa-seat",
+      "towns": [
+        {
+          "id": "al-ahsa-seat",
+          "name": "Al-Ahsa",
+          "lonLat": [
+            47.59,
+            25.38
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bahrain",
+      "name": "Bahrain",
+      "terrain": "desert",
+      "capital": "manama",
+      "towns": [
+        {
+          "id": "manama",
+          "name": "Manama",
+          "lonLat": [
+            50.58,
+            26.23
+          ],
+          "pop": 11000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Awal, the pearl fishery of the Gulf"
+        },
+        {
+          "id": "muharraq",
+          "name": "Muharraq",
+          "lonLat": [
+            50.59,
+            26.24
+          ],
+          "pop": 11000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Pearl-fishers' island"
+        },
+        {
+          "id": "riffa",
+          "name": "Riffa",
+          "lonLat": [
+            50.55,
+            26.13
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Date gardens of Bahrain"
+        },
+        {
+          "id": "budaiya",
+          "name": "Budaiya",
+          "lonLat": [
+            50.46,
+            26.21
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Palm gardens on the north coast"
+        },
+        {
+          "id": "isa-town",
+          "name": "Zallaq",
+          "lonLat": [
+            50.49,
+            26.045
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "West coast fishing villages"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "qalat-bahrain",
+          "name": "Qal'at al-Bahrain",
+          "kind": "built",
+          "lonLat": [
+            50.52,
+            26.23
+          ],
+          "note": "Dilmun's tell and the fort above it"
+        },
+        {
+          "id": "tree-of-life",
+          "name": "Tree of Life",
+          "kind": "natural",
+          "lonLat": [
+            50.58,
+            25.99
+          ],
+          "note": "A lone mesquite in the desert"
+        }
+      ]
+    },
+    {
+      "id": "qatar",
+      "name": "Qatar",
+      "terrain": "desert",
+      "capital": "doha",
+      "towns": [
+        {
+          "id": "doha",
+          "name": "Doha",
+          "lonLat": [
+            51.53,
+            25.29
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Al-Bida, a pearling village"
+        },
+        {
+          "id": "zubarah",
+          "name": "Zubarah",
+          "lonLat": [
+            51.04,
+            25.99
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Pearling and trading town of the north-west coast"
+        },
+        {
+          "id": "wakrah",
+          "name": "Al Wakrah",
+          "lonLat": [
+            51.6,
+            25.17
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing village"
+        },
+        {
+          "id": "ruwais",
+          "name": "Ar Ruways",
+          "lonLat": [
+            51.2,
+            26.13
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "North cape fishing village"
+        },
+        {
+          "id": "dukhan",
+          "name": "Dukhan",
+          "lonLat": [
+            50.78,
+            25.43
+          ],
+          "pop": 600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Bedouin wells over oil"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "qatif",
+      "name": "Qatif",
+      "terrain": "marsh",
+      "capital": "qatif",
+      "towns": [
+        {
+          "id": "qatif",
+          "name": "Qatif",
+          "lonLat": [
+            50.005,
+            26.56
+          ],
+          "pop": 16600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Date palms, springs and pearl divers"
+        },
+        {
+          "id": "tarut",
+          "name": "Tarut",
+          "lonLat": [
+            50.005,
+            26.565
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Tarut Island, since the Bronze Age"
+        },
+        {
+          "id": "jubail",
+          "name": "Jubail",
+          "lonLat": [
+            49.655,
+            27.01
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal fishers' village"
+        },
+        {
+          "id": "dammam",
+          "name": "Dammam",
+          "lonLat": [
+            50.1,
+            26.43
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing village, oil beneath"
+        },
+        {
+          "id": "khobar",
+          "name": "Khobar",
+          "lonLat": [
+            50.2,
+            26.28
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal village"
+        },
+        {
+          "id": "nairiyah",
+          "name": "Nairiyah",
+          "lonLat": [
+            48.385,
+            27.51
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Desert wells"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

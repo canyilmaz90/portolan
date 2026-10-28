@@ -1,0 +1,467 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "jabal-shammar",
+  "name": "Jabal Shammar",
+  "holder": null,
+  "capital": "hail",
+  "counties": [
+    {
+      "id": "arar",
+      "name": "Arar",
+      "terrain": "desert",
+      "capital": "arar",
+      "towns": [
+        {
+          "id": "arar",
+          "name": "Arar",
+          "lonLat": [
+            41.02,
+            30.97
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Wells on the Darb Zubayda"
+        },
+        {
+          "id": "turaif",
+          "name": "Turaif",
+          "lonLat": [
+            38.65,
+            31.67
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jadidat",
+          "name": "Jadidat Arar",
+          "lonLat": [
+            41.5,
+            31.1
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "darb-zubayda",
+          "name": "Darb Zubayda",
+          "kind": "built",
+          "lonLat": [
+            42,
+            30
+          ],
+          "note": "Caliphal pilgrim road from Kufa to Mecca, with wells and stops"
+        }
+      ]
+    },
+    {
+      "id": "hafar-al-batin",
+      "name": "Hafar al-Batin",
+      "terrain": "desert",
+      "capital": "hafar-al-batin",
+      "towns": [
+        {
+          "id": "hafar-al-batin",
+          "name": "Hafar al-Batin",
+          "lonLat": [
+            45.97,
+            28.43
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Wells in the dry Wadi al-Batin"
+        },
+        {
+          "id": "qaryat-al-ulya",
+          "name": "Qaryat al-Ulya",
+          "lonLat": [
+            47.51,
+            27.5
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "khafji",
+          "name": "Khafji",
+          "lonLat": [
+            48.49,
+            28.43
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal village at the border"
+        },
+        {
+          "id": "raudhat",
+          "name": "Raudhat Bin Habbas",
+          "lonLat": [
+            46.25,
+            28.1
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hail",
+      "name": "Ha'il",
+      "terrain": "steppe",
+      "capital": "hail",
+      "towns": [
+        {
+          "id": "hail",
+          "name": "Ha'il",
+          "lonLat": [
+            41.69,
+            27.52
+          ],
+          "pop": 22100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Oasis between Aja and Salma, on the pilgrim road from Kufa"
+        },
+        {
+          "id": "fayd",
+          "name": "Fayd",
+          "lonLat": [
+            42.52,
+            27
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Halfway station on the Hajj road"
+        },
+        {
+          "id": "baqaa",
+          "name": "Baqa'a",
+          "lonLat": [
+            42.4,
+            27.9
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jubbah",
+          "name": "Jubbah",
+          "lonLat": [
+            40.93,
+            28.02
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis beside the rock art of the dunes"
+        },
+        {
+          "id": "samira",
+          "name": "Samira",
+          "lonLat": [
+            42.2,
+            26.81
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "jubbah-rock-art",
+          "name": "Jubbah rock art",
+          "kind": "natural",
+          "lonLat": [
+            40.9,
+            28.02
+          ],
+          "note": "Carvings of giants and animals, 9000 years old"
+        },
+        {
+          "id": "aja",
+          "name": "Mount Aja",
+          "kind": "natural",
+          "lonLat": [
+            41.6,
+            27.5
+          ],
+          "note": "Granite range above Ha'il"
+        }
+      ]
+    },
+    {
+      "id": "qurayyat",
+      "name": "Qurayyat",
+      "terrain": "desert",
+      "capital": "qurayyat",
+      "towns": [
+        {
+          "id": "qurayyat",
+          "name": "Qurayyat",
+          "lonLat": [
+            37.34,
+            31.33
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Salt flats north of Wadi Sirhan"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rafha",
+      "name": "Rafha",
+      "terrain": "desert",
+      "capital": "rafha",
+      "towns": [
+        {
+          "id": "rafha",
+          "name": "Rafha",
+          "lonLat": [
+            43.48,
+            29.62
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Wells on the Kufa road"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sakaka",
+      "name": "Sakaka",
+      "terrain": "desert",
+      "capital": "sakaka",
+      "towns": [
+        {
+          "id": "sakaka",
+          "name": "Sakaka",
+          "lonLat": [
+            40.21,
+            29.97
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Jawf oasis of date palms"
+        },
+        {
+          "id": "dumat-al-jandal",
+          "name": "Dumat al-Jandal",
+          "lonLat": [
+            39.87,
+            29.81
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress oasis since Assyrian times"
+        },
+        {
+          "id": "tabarjal",
+          "name": "Tabarjal",
+          "lonLat": [
+            38.22,
+            30.5
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Wadi Sirhan village"
+        },
+        {
+          "id": "dumat-fort",
+          "name": "Qasr Marid",
+          "lonLat": [
+            39.88,
+            29.82
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Citadel overlooking the oasis"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "marid-fort",
+          "name": "Qasr Marid",
+          "kind": "built",
+          "lonLat": [
+            39.88,
+            29.82
+          ],
+          "note": "Fort of the old oasis capital"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "oldenburg",
+  "name": "County of Oldenburg",
+  "holder": "hre",
+  "capital": "oldenburg-lower-saxony",
+  "counties": [
+    {
+      "id": "delmenhorst",
+      "name": "Delmenhorst",
+      "terrain": "plains",
+      "capital": "delmenhorst-seat",
+      "towns": [
+        {
+          "id": "delmenhorst-seat",
+          "name": "Delmenhorst",
+          "lonLat": [
+            8.39,
+            53.36
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "oldenburg",
+      "name": "Oldenburg",
+      "terrain": "marsh",
+      "capital": "oldenburg-lower-saxony",
+      "towns": [
+        {
+          "id": "oldenburg-lower-saxony",
+          "name": "Oldenburg",
+          "lonLat": [
+            8.22,
+            53.14
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Hunte"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

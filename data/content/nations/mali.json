@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mali",
+  "name": "Mali Empire",
+  "color": "#f2c12e",
+  "capital": "siguiri",
+  "playable": true,
+  "flag": {
+    "field": "#f2c12e",
+    "parted": {
+      "kind": "pale",
+      "color": "#2e7d32"
+    },
+    "charge": {
+      "icon": "lion",
+      "color": "#b71c1c"
+    }
+  }
+}

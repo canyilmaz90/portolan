@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "iwashiro",
+  "name": "Iwashiro",
+  "holder": "ashina",
+  "capital": "aizu",
+  "counties": [
+    {
+      "id": "aizu",
+      "name": "Aizu",
+      "terrain": "hills",
+      "capital": "aizu",
+      "towns": [
+        {
+          "id": "aizu",
+          "name": "Aizu Wakamatsu",
+          "lonLat": [
+            139.93,
+            37.49
+          ],
+          "pop": 152300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Aizu basin, early Buddhist centre"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "iwaki",
+      "name": "Iwaki",
+      "terrain": "hills",
+      "capital": "iwaki",
+      "towns": [
+        {
+          "id": "iwaki",
+          "name": "Iwaki",
+          "lonLat": [
+            140.89,
+            37.05
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Coal-lined coast, only used later"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nakadori",
+      "name": "Nakadōri",
+      "terrain": "hills",
+      "capital": "fukushima",
+      "towns": [
+        {
+          "id": "fukushima",
+          "name": "Fukushima",
+          "lonLat": [
+            140.47,
+            37.76
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Shinobu basin"
+        },
+        {
+          "id": "shirakawa",
+          "name": "Shirakawa",
+          "lonLat": [
+            140.21,
+            37.12
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Frontier barrier with the Emishi"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

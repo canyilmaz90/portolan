@@ -1,0 +1,745 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "khorasan",
+  "name": "Khorasan",
+  "holder": "timurids",
+  "capital": "nishapur",
+  "counties": [
+    {
+      "id": "gonabad",
+      "name": "Gonabad",
+      "terrain": "plateau",
+      "capital": "gonabad",
+      "towns": [
+        {
+          "id": "gonabad",
+          "name": "Gonabad",
+          "lonLat": [
+            58.68,
+            34.35
+          ],
+          "pop": 21000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Junabad, fed by qanats"
+        },
+        {
+          "id": "ferdows",
+          "name": "Ferdows",
+          "lonLat": [
+            58.17,
+            34.02
+          ],
+          "pop": 8400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Tūn, once the capital of Quhistan"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "khaf",
+      "name": "Khaf",
+      "terrain": "plateau",
+      "capital": "torbat-e-jam",
+      "towns": [
+        {
+          "id": "torbat-e-jam",
+          "name": "Torbat-e Jam",
+          "lonLat": [
+            60.6,
+            35.24
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Jam, the shrine town of Sheikh Ahmad"
+        },
+        {
+          "id": "khaf",
+          "name": "Khaf",
+          "lonLat": [
+            60.14,
+            34.57
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Khwaf, a district of villages and watermills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mashhad",
+      "name": "Mashhad",
+      "terrain": "plains",
+      "capital": "mashhad",
+      "towns": [
+        {
+          "id": "tus",
+          "name": "Tus",
+          "lonLat": [
+            59.51,
+            36.5
+          ],
+          "pop": 28000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Tus, the Samanid-era town of Ferdowsi"
+        },
+        {
+          "id": "mashhad",
+          "name": "Mashhad",
+          "lonLat": [
+            59.6,
+            36.3
+          ],
+          "pop": 17500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sanabad, a village by Tus where Harun al-Rashid lies buried"
+        },
+        {
+          "id": "sarakhs",
+          "name": "Sarakhs",
+          "lonLat": [
+            61.15,
+            36.54
+          ],
+          "pop": 17500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "A frontier town on the Tejen river"
+        },
+        {
+          "id": "chenaran",
+          "name": "Chenaran",
+          "lonLat": [
+            59.12,
+            36.65
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tomb-of-ferdowsi",
+          "name": "Tomb of Ferdowsi",
+          "kind": "built",
+          "lonLat": [
+            59.49,
+            36.48
+          ],
+          "note": "The Shahnameh poet died about 1020 and was buried at Tus"
+        }
+      ]
+    },
+    {
+      "id": "nishapur",
+      "name": "Nishapur",
+      "terrain": "plains",
+      "capital": "nishapur",
+      "towns": [
+        {
+          "id": "nishapur",
+          "name": "Nishapur",
+          "lonLat": [
+            58.8,
+            36.21
+          ],
+          "pop": 104900,
+          "slots": 10,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Nishapur, capital of Khorasan, famed for turquoise and scholars"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "turquoise-mines-of-nishapur",
+          "name": "Turquoise Mines of Nishapur",
+          "kind": "natural",
+          "lonLat": [
+            58.64,
+            36.375
+          ],
+          "note": "Abu Ishaq's mines, the world's finest turquoise"
+        }
+      ]
+    },
+    {
+      "id": "north-khorasan",
+      "name": "North Khorasan",
+      "terrain": "hills",
+      "capital": "bojnord",
+      "towns": [
+        {
+          "id": "esfarayen",
+          "name": "Esfarayen",
+          "lonLat": [
+            57.51,
+            37.08
+          ],
+          "pop": 24500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Isfarayin, a prosperous town of the Nishapur road"
+        },
+        {
+          "id": "bojnord",
+          "name": "Bojnord",
+          "lonLat": [
+            57.33,
+            37.47
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Kurdish and Turkic herders in the Kopet Dag foothills"
+        },
+        {
+          "id": "shirvan",
+          "name": "Shirvan",
+          "lonLat": [
+            57.93,
+            37.4
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jajarm",
+          "name": "Jajarm",
+          "lonLat": [
+            56.38,
+            36.95
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Jajarm, on the road to Gurgan"
+        },
+        {
+          "id": "garmeh",
+          "name": "Garmeh",
+          "lonLat": [
+            56.3,
+            36.99
+          ],
+          "pop": 8400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "quchan",
+      "name": "Quchan",
+      "terrain": "plains",
+      "capital": "quchan",
+      "towns": [
+        {
+          "id": "quchan",
+          "name": "Quchan",
+          "lonLat": [
+            58.58,
+            37.125
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Khabushan, a market town on the road to Merv"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sabzevar",
+      "name": "Sabzevar",
+      "terrain": "plains",
+      "capital": "sabzevar",
+      "towns": [
+        {
+          "id": "sabzevar",
+          "name": "Sabzevar",
+          "lonLat": [
+            57.68,
+            36.21
+          ],
+          "pop": 42000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Sabzevar and Beyhaq, whose cities lay on the great Khorasan road"
+        },
+        {
+          "id": "jovain",
+          "name": "Jovain",
+          "lonLat": [
+            57.47,
+            36.63
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "sheshtamad",
+          "name": "Sheshtamad",
+          "lonLat": [
+            57.78,
+            35.95
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "joghatai",
+          "name": "Joghatai",
+          "lonLat": [
+            57.27,
+            36.62
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "davarzan",
+          "name": "Davarzan",
+          "lonLat": [
+            56.8,
+            36.35
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "semnan",
+      "name": "Semnan",
+      "terrain": "plateau",
+      "capital": "semnan",
+      "towns": [
+        {
+          "id": "semnan",
+          "name": "Semnan",
+          "lonLat": [
+            53.39,
+            35.58
+          ],
+          "pop": 28000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Simnan, a walled town on the Khorasan road"
+        },
+        {
+          "id": "sorkheh",
+          "name": "Sorkheh",
+          "lonLat": [
+            53.21,
+            35.46
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shahrud",
+      "name": "Shahrud",
+      "terrain": "plateau",
+      "capital": "shahrud",
+      "towns": [
+        {
+          "id": "bastam",
+          "name": "Bastam",
+          "lonLat": [
+            54.99,
+            36.49
+          ],
+          "pop": 24500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Bistam, burial place of the mystic Bayazid"
+        },
+        {
+          "id": "shahrud",
+          "name": "Shahrud",
+          "lonLat": [
+            54.97,
+            36.42
+          ],
+          "pop": 21000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Bistam's neighbor on the high road to Nishapur"
+        },
+        {
+          "id": "beyarjomand",
+          "name": "Beyarjomand",
+          "lonLat": [
+            55.8,
+            36.09
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tomb-of-bayazid-bastami",
+          "name": "Tomb of Bayazid Bastami",
+          "kind": "built",
+          "lonLat": [
+            54.99,
+            36.48
+          ],
+          "note": "Shrine of the ninth-century Sufi master"
+        }
+      ]
+    },
+    {
+      "id": "torbat-heydarieh",
+      "name": "Torbat-e Heydarieh",
+      "terrain": "plateau",
+      "capital": "torbat-e-heydarieh",
+      "towns": [
+        {
+          "id": "torbat-e-heydarieh",
+          "name": "Torbat-e Heydarieh",
+          "lonLat": [
+            59.22,
+            35.27
+          ],
+          "pop": 24500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Zaveh, a market town of the saffron lands"
+        },
+        {
+          "id": "kashmar",
+          "name": "Kashmar",
+          "lonLat": [
+            58.47,
+            35.24
+          ],
+          "pop": 24500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Turaythith, famed for saffron and a legendary cypress"
+        },
+        {
+          "id": "fariman",
+          "name": "Fariman",
+          "lonLat": [
+            59.85,
+            35.7
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cypress-of-kashmar",
+          "name": "Cypress of Kashmar",
+          "kind": "natural",
+          "lonLat": [
+            58.47,
+            35.24
+          ],
+          "note": "A legendary ancient cypress, said to be planted by Zoroaster"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "bunyoro-kitara",
+  "name": "Bunyoro-Kitara",
+  "color": "#8a5a3a",
+  "capital": "bunyoro",
+  "playable": false,
+  "flag": {
+    "field": "#6e3b1f",
+    "ordinary": {
+      "kind": "chevron",
+      "color": "#d9a520"
+    },
+    "charge": {
+      "icon": "drum",
+      "color": "#f2c94c"
+    }
+  }
+}

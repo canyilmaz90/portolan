@@ -1,0 +1,444 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "goias",
+  "name": "Goiás",
+  "holder": null,
+  "capital": "goiania",
+  "counties": [
+    {
+      "id": "goiania",
+      "name": "Goiânia",
+      "terrain": "plateau",
+      "capital": "goiania",
+      "towns": [
+        {
+          "id": "goiania",
+          "name": "Goiânia",
+          "lonLat": [
+            -49.25,
+            -16.68
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cerrado villages of the Jê and Tupi"
+        },
+        {
+          "id": "brasilia",
+          "name": "Brasília",
+          "lonLat": [
+            -47.93,
+            -15.78
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Cerrado plateau, hunting grounds of the Jê"
+        },
+        {
+          "id": "cidade-de-goias",
+          "name": "Goiás",
+          "lonLat": [
+            -50.14,
+            -15.93
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "rio-verde",
+          "name": "Rio Verde",
+          "lonLat": [
+            -50.92,
+            -17.8
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "catalao",
+          "name": "Catalão",
+          "lonLat": [
+            -47.94,
+            -18.17
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "formosa-brazil",
+          "name": "Formosa",
+          "lonLat": [
+            -47.33,
+            -15.54
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "planaltina",
+          "name": "Planaltina",
+          "lonLat": [
+            -47.61,
+            -15.62
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "caldas-novas",
+          "name": "Caldas Novas",
+          "lonLat": [
+            -48.62,
+            -17.74
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Hot springs"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "porangatu",
+      "name": "Porangatu",
+      "terrain": "plains",
+      "capital": "porangatu",
+      "towns": [
+        {
+          "id": "porangatu",
+          "name": "Porangatu",
+          "lonLat": [
+            -49.15,
+            -13.44
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "uruacu",
+          "name": "Uruaçu",
+          "lonLat": [
+            -49.14,
+            -14.52
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cavalcante",
+          "name": "Cavalcante",
+          "lonLat": [
+            -47.46,
+            -13.8
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Quartz crystal hills of the Chapada dos Veadeiros"
+        },
+        {
+          "id": "minacu",
+          "name": "Minaçu",
+          "lonLat": [
+            -48.22,
+            -13.53
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tocantins",
+      "name": "Tocantins",
+      "terrain": "plains",
+      "capital": "araguaina",
+      "towns": [
+        {
+          "id": "araguaina",
+          "name": "Araguaína",
+          "lonLat": [
+            -48.2,
+            -7.19
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Villages along the Tocantins"
+        },
+        {
+          "id": "xambioa",
+          "name": "Xambioá",
+          "lonLat": [
+            -48.53,
+            -6.41
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Karajá fishing villages on the Araguaia"
+        },
+        {
+          "id": "colinas-do-tocantins",
+          "name": "Colinas do Tocantins",
+          "lonLat": [
+            -48.47,
+            -8.06
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "palmas-brazil",
+          "name": "Palmas",
+          "lonLat": [
+            -48.33,
+            -10.18
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tocantins river bluffs"
+        },
+        {
+          "id": "porto-nacional",
+          "name": "Porto Nacional",
+          "lonLat": [
+            -48.42,
+            -10.71
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gurupi",
+          "name": "Gurupi",
+          "lonLat": [
+            -49.07,
+            -11.73
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dianopolis",
+          "name": "Dianópolis",
+          "lonLat": [
+            -46.82,
+            -11.62
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ilha-do-bananal",
+          "name": "Ilha do Bananal",
+          "kind": "natural",
+          "lonLat": [
+            -50.2,
+            -10.9
+          ],
+          "note": "The world's largest river island, Javaé homeland"
+        },
+        {
+          "id": "jalapao",
+          "name": "Jalapão",
+          "kind": "natural",
+          "lonLat": [
+            -46.5,
+            -10.5
+          ],
+          "note": "Cerrado sand dunes and springs"
+        }
+      ]
+    }
+  ]
+}

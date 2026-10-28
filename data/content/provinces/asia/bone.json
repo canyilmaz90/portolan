@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bone",
+  "name": "Bone",
+  "holder": "bone",
+  "capital": "watampone",
+  "counties": [
+    {
+      "id": "bone",
+      "name": "Bone",
+      "terrain": "plains",
+      "capital": "watampone",
+      "towns": [
+        {
+          "id": "watampone",
+          "name": "Watampone",
+          "lonLat": [
+            120.33,
+            -4.54
+          ],
+          "pop": 42400,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Bone"
+        },
+        {
+          "id": "sinjai",
+          "name": "Sinjai",
+          "lonLat": [
+            120.25,
+            -5.12
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

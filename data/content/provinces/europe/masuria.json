@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "masuria",
+  "name": "Masuria and Oberland",
+  "holder": "teutonic-order",
+  "capital": "gizycko",
+  "counties": [
+    {
+      "id": "ketrzyn",
+      "name": "Kętrzyn",
+      "terrain": "plains",
+      "capital": "ketrzyn-seat",
+      "towns": [
+        {
+          "id": "ketrzyn-seat",
+          "name": "Kętrzyn",
+          "lonLat": [
+            21.16,
+            54.21
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "masuria",
+      "name": "Masuria",
+      "terrain": "forest",
+      "capital": "gizycko",
+      "towns": [
+        {
+          "id": "gizycko",
+          "name": "Giżycko",
+          "lonLat": [
+            21.76,
+            54.04
+          ],
+          "pop": 9600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Among the thousand lakes of Galindia"
+        },
+        {
+          "id": "elk",
+          "name": "Ełk",
+          "lonLat": [
+            22.36,
+            53.83
+          ],
+          "pop": 9600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sudovian marches"
+        },
+        {
+          "id": "mragowo",
+          "name": "Mrągowo",
+          "lonLat": [
+            21.3,
+            53.86
+          ],
+          "pop": 9600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ostroda",
+      "name": "Ostróda",
+      "terrain": "forest",
+      "capital": "ostroda",
+      "towns": [
+        {
+          "id": "ostroda",
+          "name": "Ostróda",
+          "lonLat": [
+            19.97,
+            53.7
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

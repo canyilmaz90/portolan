@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kru-coast",
+  "name": "Kru Coast",
+  "holder": null,
+  "capital": "zwedru",
+  "counties": [
+    {
+      "id": "grand-gedeh",
+      "name": "Grand Gedeh",
+      "terrain": "jungle",
+      "capital": "zwedru",
+      "towns": [
+        {
+          "id": "zwedru",
+          "name": "Zwedru",
+          "lonLat": [
+            -8.13,
+            6.07
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "maryland-liberia",
+      "name": "Maryland",
+      "terrain": "jungle",
+      "capital": "harper",
+      "towns": [
+        {
+          "id": "harper",
+          "name": "Harper",
+          "lonLat": [
+            -7.72,
+            4.38
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Cape Palmas, Grebo fishers"
+        },
+        {
+          "id": "sasstown",
+          "name": "Sasstown",
+          "lonLat": [
+            -8.5,
+            4.75
+          ],
+          "pop": 10300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sinoe",
+      "name": "Sinoe",
+      "terrain": "jungle",
+      "capital": "greenville",
+      "towns": [
+        {
+          "id": "greenville",
+          "name": "Greenville",
+          "lonLat": [
+            -9.04,
+            5.01
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kru coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sapo-forest",
+          "name": "Sapo rainforest",
+          "kind": "natural",
+          "lonLat": [
+            -8.6,
+            5.4
+          ],
+          "note": "Primary rainforest of the Kru lands"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "shinano",
+  "name": "Shinano",
+  "holder": "ogasawara",
+  "capital": "matsumoto",
+  "counties": [
+    {
+      "id": "chushin",
+      "name": "Chūshin",
+      "terrain": "mountains",
+      "capital": "matsumoto",
+      "towns": [
+        {
+          "id": "matsumoto",
+          "name": "Matsumoto",
+          "lonLat": [
+            137.97,
+            36.24
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Shinano's provincial seat"
+        },
+        {
+          "id": "suwa",
+          "name": "Suwa",
+          "lonLat": [
+            138.12,
+            36.04
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Suwa shrine"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hokushin",
+      "name": "Hokushin",
+      "terrain": "mountains",
+      "capital": "nagano",
+      "towns": [
+        {
+          "id": "nagano",
+          "name": "Nagano",
+          "lonLat": [
+            138.19,
+            36.65
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Zenko-ji, a temple town"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "zenko-ji",
+          "name": "Zenkō-ji",
+          "kind": "built",
+          "lonLat": [
+            138.19,
+            36.66
+          ],
+          "note": "Temple of the first Buddhist image in Japan"
+        }
+      ]
+    },
+    {
+      "id": "nanshin",
+      "name": "Nanshin",
+      "terrain": "mountains",
+      "capital": "iida",
+      "towns": [
+        {
+          "id": "iida",
+          "name": "Iida",
+          "lonLat": [
+            137.82,
+            35.52
+          ],
+          "pop": 87000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "toshin",
+      "name": "Tōshin",
+      "terrain": "mountains",
+      "capital": "ueda",
+      "towns": [
+        {
+          "id": "ueda",
+          "name": "Ueda",
+          "lonLat": [
+            138.25,
+            36.4
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

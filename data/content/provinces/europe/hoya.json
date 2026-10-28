@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hoya",
+  "name": "Hoya and Diepholz",
+  "holder": "hre",
+  "capital": "nienburg",
+  "counties": [
+    {
+      "id": "diepholz",
+      "name": "Diepholz",
+      "terrain": "plains",
+      "capital": "diepholz-seat",
+      "towns": [
+        {
+          "id": "diepholz-seat",
+          "name": "Diepholz",
+          "lonLat": [
+            8.7,
+            52.69
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nienburg",
+      "name": "Nienburg",
+      "terrain": "plains",
+      "capital": "nienburg",
+      "towns": [
+        {
+          "id": "nienburg",
+          "name": "Nienburg",
+          "lonLat": [
+            9.22,
+            52.64
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Weser"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

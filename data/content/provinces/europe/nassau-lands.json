@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "nassau-lands",
+  "name": "Nassau Lands",
+  "holder": "hre",
+  "capital": "mainz",
+  "counties": [
+    {
+      "id": "dillenburg",
+      "name": "Dillenburg",
+      "terrain": "hills",
+      "capital": "wetzlar",
+      "towns": [
+        {
+          "id": "wetzlar",
+          "name": "Wetzlar",
+          "lonLat": [
+            8.5,
+            50.56
+          ],
+          "pop": 28600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lahn"
+        },
+        {
+          "id": "siegen",
+          "name": "Siegen",
+          "lonLat": [
+            8.02,
+            50.87
+          ],
+          "pop": 15800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Siegerland iron"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "weilburg",
+      "name": "Weilburg",
+      "terrain": "hills",
+      "capital": "limburg",
+      "towns": [
+        {
+          "id": "limburg",
+          "name": "Limburg",
+          "lonLat": [
+            8.06,
+            50.38
+          ],
+          "pop": 35700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Lahn"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "wiesbaden",
+      "name": "Wiesbaden",
+      "terrain": "hills",
+      "capital": "mainz",
+      "towns": [
+        {
+          "id": "mainz",
+          "name": "Mainz",
+          "lonLat": [
+            8.275,
+            50.005
+          ],
+          "pop": 48800,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Archbishopric, primate of Germany"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

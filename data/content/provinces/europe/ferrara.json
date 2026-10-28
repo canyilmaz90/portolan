@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ferrara",
+  "name": "Ferrara",
+  "holder": "ferrara",
+  "capital": "ferrara",
+  "counties": [
+    {
+      "id": "ferrara",
+      "name": "Ferrara",
+      "terrain": "plains",
+      "capital": "ferrara",
+      "towns": [
+        {
+          "id": "ferrara",
+          "name": "Ferrara",
+          "lonLat": [
+            11.62,
+            44.84
+          ],
+          "pop": 50300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Po ford"
+        },
+        {
+          "id": "comacchio",
+          "name": "Comacchio",
+          "lonLat": [
+            12.18,
+            44.69
+          ],
+          "pop": 24800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 4
+            }
+          ],
+          "note": "Lagoon and salt port of the Po delta"
+        },
+        {
+          "id": "pomposa",
+          "name": "Pomposa",
+          "lonLat": [
+            12.19,
+            44.84
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Benedictine abbey in the delta"
+        },
+        {
+          "id": "cento",
+          "name": "Cento",
+          "lonLat": [
+            11.29,
+            44.73
+          ],
+          "pop": 12400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Reno plain"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

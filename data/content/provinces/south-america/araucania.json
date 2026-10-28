@@ -1,0 +1,664 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "araucania",
+  "name": "Araucanía",
+  "holder": null,
+  "capital": "temuco",
+  "counties": [
+    {
+      "id": "araucania",
+      "name": "Araucanía",
+      "terrain": "forest",
+      "capital": "temuco",
+      "towns": [
+        {
+          "id": "temuco",
+          "name": "Temuco",
+          "lonLat": [
+            -72.59,
+            -38.74
+          ],
+          "pop": 12700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Mapuche farming lof of the Cautín"
+        },
+        {
+          "id": "angol",
+          "name": "Angol",
+          "lonLat": [
+            -72.71,
+            -37.8
+          ],
+          "pop": 11100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nueva-imperial",
+          "name": "Nueva Imperial",
+          "lonLat": [
+            -72.95,
+            -38.74
+          ],
+          "pop": 11100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "villarrica-chile",
+          "name": "Villarrica",
+          "lonLat": [
+            -72.22,
+            -39.28
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lakeside Mapuche and Pehuenche"
+        },
+        {
+          "id": "puerto-saavedra",
+          "name": "Puerto Saavedra",
+          "lonLat": [
+            -73.4,
+            -38.78
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "pucon",
+          "name": "Pucón",
+          "lonLat": [
+            -71.97,
+            -39.27
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "volcan-villarrica",
+          "name": "Villarrica Volcano",
+          "kind": "natural",
+          "lonLat": [
+            -71.93,
+            -39.42
+          ],
+          "note": "Snow-capped Rukapillán, \"house of the spirit\""
+        }
+      ]
+    },
+    {
+      "id": "biobio",
+      "name": "Biobío",
+      "terrain": "forest",
+      "capital": "concepcion-chile",
+      "towns": [
+        {
+          "id": "concepcion-chile",
+          "name": "Concepción",
+          "lonLat": [
+            -73.03,
+            -36.83
+          ],
+          "pop": 12700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mapuche and Huilliche coast of the Biobío"
+        },
+        {
+          "id": "los-angeles-chile",
+          "name": "Los Ángeles",
+          "lonLat": [
+            -72.35,
+            -37.47
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "arauco",
+          "name": "Arauco",
+          "lonLat": [
+            -73.32,
+            -37.25
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "lota",
+          "name": "Lota",
+          "lonLat": [
+            -73.16,
+            -37.09
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Coal beneath the coastal hills"
+        },
+        {
+          "id": "canete",
+          "name": "Cañete",
+          "lonLat": [
+            -73.4,
+            -37.8
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "talcahuano",
+          "name": "Talcahuano",
+          "lonLat": [
+            -73.12,
+            -36.72
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "lebu",
+          "name": "Lebu",
+          "lonLat": [
+            -73.65,
+            -37.61
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "los-lagos",
+      "name": "Los Lagos",
+      "terrain": "forest",
+      "capital": "osorno-chile",
+      "towns": [
+        {
+          "id": "osorno-chile",
+          "name": "Osorno",
+          "lonLat": [
+            -73.14,
+            -40.57
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Huilliche lands"
+        },
+        {
+          "id": "castro-chile",
+          "name": "Castro",
+          "lonLat": [
+            -73.76,
+            -42.48
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Chiloé"
+        },
+        {
+          "id": "ancud",
+          "name": "Ancud",
+          "lonLat": [
+            -73.83,
+            -41.87
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "puerto-montt",
+          "name": "Puerto Montt",
+          "lonLat": [
+            -72.94,
+            -41.47
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "puerto-varas",
+          "name": "Puerto Varas",
+          "lonLat": [
+            -72.99,
+            -41.32
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lake Llanquihue"
+        },
+        {
+          "id": "chaiten",
+          "name": "Chaitén",
+          "lonLat": [
+            -72.71,
+            -42.92
+          ],
+          "pop": 1600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "los-rios-chile",
+      "name": "Los Ríos",
+      "terrain": "forest",
+      "capital": "valdivia",
+      "towns": [
+        {
+          "id": "valdivia",
+          "name": "Valdivia",
+          "lonLat": [
+            -73.25,
+            -39.81
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Huilliche villages at the river mouth"
+        },
+        {
+          "id": "la-union-chile",
+          "name": "La Unión",
+          "lonLat": [
+            -73.08,
+            -40.29
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "panguipulli",
+          "name": "Panguipulli",
+          "lonLat": [
+            -72.29,
+            -39.72
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "rio-bueno",
+          "name": "Río Bueno",
+          "lonLat": [
+            -72.96,
+            -40.33
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "corral-chile",
+          "name": "Corral",
+          "lonLat": [
+            -73.43,
+            -39.89
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "neuquen",
+      "name": "Neuquén",
+      "terrain": "steppe",
+      "capital": "neuquen",
+      "towns": [
+        {
+          "id": "neuquen",
+          "name": "Neuquén",
+          "lonLat": [
+            -68.06,
+            -38.95
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pehuenche and Puelche hunters"
+        },
+        {
+          "id": "chos-malal",
+          "name": "Chos Malal",
+          "lonLat": [
+            -70.26,
+            -37.38
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "zapala",
+          "name": "Zapala",
+          "lonLat": [
+            -70.06,
+            -38.9
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "san-martin-de-los-andes",
+          "name": "San Martín de los Andes",
+          "lonLat": [
+            -71.35,
+            -40.16
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "junin-de-los-andes",
+          "name": "Junín de los Andes",
+          "lonLat": [
+            -71.07,
+            -39.95
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

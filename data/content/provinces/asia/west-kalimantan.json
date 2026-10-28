@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "west-kalimantan",
+  "name": "West Kalimantan",
+  "holder": null,
+  "capital": "sintang",
+  "counties": [
+    {
+      "id": "sintang",
+      "name": "Sintang",
+      "terrain": "jungle",
+      "capital": "sintang",
+      "towns": [
+        {
+          "id": "sintang",
+          "name": "Sintang",
+          "lonLat": [
+            111.49,
+            0.07
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Kapuas-Melawi"
+        },
+        {
+          "id": "putussibau",
+          "name": "Putussibau",
+          "lonLat": [
+            112.93,
+            0.84
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Kapuas"
+        },
+        {
+          "id": "nanga-pinoh",
+          "name": "Nanga Pinoh",
+          "lonLat": [
+            111.73,
+            -0.33
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Melawi"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "danau-sentarum",
+          "name": "Danau Sentarum",
+          "kind": "natural",
+          "lonLat": [
+            112.1,
+            0.8
+          ],
+          "note": "Seasonal lake"
+        }
+      ]
+    }
+  ]
+}

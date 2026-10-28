@@ -1,0 +1,1651 @@
+adm1_code,adm1_name,country,region_id,region_name,subregion_id,subregion_name
+ALD-4810,Jomala,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALD-4812,Eckerö,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALD-4814,Föglö,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALD-4817,Mariehamn,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALD-4818,Lemland,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALD-4819,Lumparland,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALD-4820,Vårdö,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALD-4821,Sottunga,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALD-4822,Kumlinge,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALD-4823,Brändö,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALD-4824,Kökar,Aland,southwest-finland,Southwest Finland,aland,Åland
+ALB-1494,Durrës,Albania,central-albania,Central Albania,split,split
+ALB-1495,Fier,Albania,central-albania,Central Albania,myzeqe,Myzeqe
+ALB-1523,Berat,Albania,central-albania,Central Albania,myzeqe,Myzeqe
+ALB-1524,Elbasan,Albania,central-albania,Central Albania,elbasan,Elbasan
+ALB-1529,Tiranë,Albania,central-albania,Central Albania,tirana,Tiranë
+ALB-1504,Vlorë,Albania,southern-albania,Southern Albania,vlore,Vlorë
+ALB-1521,Korçë,Albania,southern-albania,Southern Albania,korce,Korçë
+ALB-1525,Gjirokastër,Albania,southern-albania,Southern Albania,gjirokaster,Gjirokastër
+ALB-1498,Shkodër,Albania,upper-albania,Upper Albania,shkoder,Shkodër
+ALB-1502,Kukës,Albania,upper-albania,Upper Albania,kukes,Kukës
+ALB-1526,Dibër,Albania,upper-albania,Upper Albania,diber,Dibër
+ALB-1528,Lezhë,Albania,upper-albania,Upper Albania,lezhe,Lezhë
+AND-4876,Andorra la Vella,Andorra,catalonia,Catalonia,urgell,Urgell
+AND-4877,La Massana,Andorra,catalonia,Catalonia,urgell,Urgell
+AND-4878,Ordino,Andorra,catalonia,Catalonia,urgell,Urgell
+AND-4879,Canillo,Andorra,catalonia,Catalonia,urgell,Urgell
+AND-4880,Encamp,Andorra,catalonia,Catalonia,urgell,Urgell
+AND-4881,Escaldes-Engordany,Andorra,catalonia,Catalonia,urgell,Urgell
+AND-4882,Sant Julià de Lòria,Andorra,catalonia,Catalonia,urgell,Urgell
+AUT-2325,Kärnten,Austria,carinthia,Carinthia,split,split
+AUT-2331,Wien,Austria,lower-austria,Lower Austria,vienna,Vienna
+AUT-2327,Salzburg,Austria,salzburg,Archbishopric of Salzburg,split,split
+AUT-2323,Steiermark,Austria,styria,Styria,split,split
+AUT-2329,Tirol,Austria,tyrol,Tyrol,split,split
+AUT-2326,Oberösterreich,Austria,upper-austria,Upper Austria,split,split
+AUT-2320,Vorarlberg,Austria,vorarlberg,Vorarlberg,split,split
+AUT-2322,Burgenland,Austria,western-hungary,Western Hungary,split,split
+AUT-2330,Niederösterreich,Austria,western-hungary,Western Hungary,split,split
+BLR-2344,Grodno,Belarus,black-ruthenia,Black Ruthenia,split,split
+BLR-2345,Minsk,Belarus,black-ruthenia,Black Ruthenia,split,split
+BLR-4825,City of Minsk,Belarus,black-ruthenia,Black Ruthenia,minsk,Minsk
+BLR-2338,Brest,Belarus,polesia,Polesia,split,split
+BLR-2339,Gomel,Belarus,polesia,Polesia,split,split
+BLR-2340,Mogilev,Belarus,white-ruthenia,White Ruthenia,split,split
+BLR-2341,Vitebsk,Belarus,white-ruthenia,White Ruthenia,split,split
+BEL-3474,Brussels,Belgium,brabant,Brabant,brussels,Brussels
+BEL-3475,Flemish Brabant,Belgium,brabant,Brabant,leuven,Leuven
+BEL-3480,Antwerp,Belgium,brabant,Brabant,split,split
+BEL-3482,Walloon Brabant,Belgium,brabant,Brabant,brussels,Brussels
+BEL-3478,East Flanders,Belgium,county-of-flanders,Flanders,split,split
+BEL-3479,West Flanders,Belgium,county-of-flanders,Flanders,split,split
+BEL-2,Hainaut,Belgium,hainaut,Hainaut and Namur,split,split
+BEL-3476,Namur,Belgium,hainaut,Hainaut and Namur,split,split
+BEL-3,Limburg,Belgium,liege,Prince-Bishopric of Liège,split,split
+BEL-3481,Liege,Belgium,liege,Prince-Bishopric of Liège,split,split
+BEL-3477,Luxembourg,Belgium,luxembourg,Duchy of Luxembourg,split,split
+BIH-2226,Central Bosnia,Bosnia and Herzegovina,bosnia,Bosnia,split,split
+BIH-2887,Tuzla,Bosnia and Herzegovina,bosnia,Bosnia,tuzla,Tuzla
+BIH-2889,Zenica-Doboj,Bosnia and Herzegovina,bosnia,Bosnia,travnik,Travnik
+BIH-2890,Sarajevo,Bosnia and Herzegovina,bosnia,Bosnia,sarajevo,Sarajevo
+BIH-3153,Posavina,Bosnia and Herzegovina,bosnia,Bosnia,split,split
+BIH-4801,Doboj,Bosnia and Herzegovina,bosnia,Bosnia,posavina,Posavina
+BIH-4803,Brčko Distrikt,Bosnia and Herzegovina,bosnia,Bosnia,posavina,Posavina
+BIH-4804,Bijeljina,Bosnia and Herzegovina,bosnia,Bosnia,posavina,Posavina
+BIH-4805,Vlasenica,Bosnia and Herzegovina,bosnia,Bosnia,tuzla,Tuzla
+BIH-4806,Sarajevo-romanija,Bosnia and Herzegovina,bosnia,Bosnia,sarajevo,Sarajevo
+BIH-2225,Una-Sana,Bosnia and Herzegovina,croatia,Croatia,bihac,Bihać
+BIH-2224,West Bosnia,Bosnia and Herzegovina,herzegovina,Herzegovina,livno,Livno
+BIH-2227,West Herzegovina,Bosnia and Herzegovina,herzegovina,Herzegovina,west-herzegovina,West Herzegovina
+BIH-2228,Herzegovina-Neretva,Bosnia and Herzegovina,herzegovina,Herzegovina,mostar,Mostar
+BIH-2891,Bosnian Podrinje,Bosnia and Herzegovina,herzegovina,Herzegovina,foca,Foča
+BIH-4807,Foča,Bosnia and Herzegovina,herzegovina,Herzegovina,foca,Foča
+BIH-4808,Trebinje,Bosnia and Herzegovina,herzegovina,Herzegovina,trebinje,Trebinje
+BIH-4802,Banja Luka,Bosnia and Herzegovina,jajce,Banate of Jajce,split,split
+BGR-2259,Dobrich,Bulgaria,dobruja,Dobruja,dobrich,Dobrich
+BGR-2261,Silistra,Bulgaria,dobruja,Dobruja,silistra,Silistra
+BGR-2231,Sliven,Bulgaria,eastern-rumelia,Eastern Rumelia,sliven,Sliven
+BGR-2233,Stara Zagora,Bulgaria,eastern-rumelia,Eastern Rumelia,stara-zagora,Stara Zagora
+BGR-2254,Burgas,Bulgaria,eastern-rumelia,Eastern Rumelia,burgas,Burgas
+BGR-2255,Yambol,Bulgaria,eastern-rumelia,Eastern Rumelia,sliven,Sliven
+BGR-3002,Blagoevgrad,Bulgaria,macedonia,Macedonia,blagoevgrad,Blagoevgrad
+BGR-2246,Gabrovo,Bulgaria,moesia,Moesia,veliko-tarnovo,Veliko Tarnovo
+BGR-2247,Lovech,Bulgaria,moesia,Moesia,pleven,Pleven
+BGR-2248,Pleven,Bulgaria,moesia,Moesia,pleven,Pleven
+BGR-2249,Veliko Tarnovo,Bulgaria,moesia,Moesia,veliko-tarnovo,Veliko Tarnovo
+BGR-2250,Montana,Bulgaria,moesia,Moesia,vidin,Vidin
+BGR-2251,Vratsa,Bulgaria,moesia,Moesia,vratsa,Vratsa
+BGR-2253,Vidin,Bulgaria,moesia,Moesia,vidin,Vidin
+BGR-2256,Razgrad,Bulgaria,moesia,Moesia,ruse,Ruse
+BGR-2257,Targovishte,Bulgaria,moesia,Moesia,shumen,Shumen
+BGR-2258,Shumen,Bulgaria,moesia,Moesia,shumen,Shumen
+BGR-2260,Varna,Bulgaria,moesia,Moesia,varna,Varna
+BGR-2262,Ruse,Bulgaria,moesia,Moesia,ruse,Ruse
+BGR-2232,Haskovo,Bulgaria,rhodope-thrace,Rhodope Thrace,haskovo,Haskovo
+BGR-2234,Pazardzhik,Bulgaria,rhodope-thrace,Rhodope Thrace,pazardzhik,Pazardzhik
+BGR-2235,Plovdiv,Bulgaria,rhodope-thrace,Rhodope Thrace,plovdiv,Plovdiv
+BGR-2236,Smolyan,Bulgaria,rhodope-thrace,Rhodope Thrace,smolyan,Smolyan
+BGR-2237,Kardzhali,Bulgaria,rhodope-thrace,Rhodope Thrace,haskovo,Haskovo
+BGR-2243,Grad Sofiya,Bulgaria,sofia,Sofia,sofia,Sofia
+BGR-2244,Sofia,Bulgaria,sofia,Sofia,sofia,Sofia
+BGR-2245,Pernik,Bulgaria,sofia,Sofia,kyustendil,Kyustendil
+BGR-2252,Kyustendil,Bulgaria,sofia,Sofia,kyustendil,Kyustendil
+HRV-1582,Krapinsko-Zagorska,Croatia,croatia,Croatia,zagorje,Zagorje
+HRV-1583,Karlovacka,Croatia,croatia,Croatia,karlovac,Karlovac
+HRV-1584,Licko-Senjska,Croatia,croatia,Croatia,split,split
+HRV-1586,Primorsko-Goranska,Croatia,croatia,Croatia,split,split
+HRV-1587,Sisacko-Moslavacka,Croatia,croatia,Croatia,sisak,Sisak
+HRV-1588,Zagrebacka,Croatia,croatia,Croatia,zagreb,Zagreb
+HRV-1589,Grad Zagreb,Croatia,croatia,Croatia,zagreb,Zagreb
+HRV-1609,Medimurska,Croatia,croatia,Croatia,zagorje,Zagorje
+HRV-1610,Varaždinska,Croatia,croatia,Croatia,zagorje,Zagorje
+HRV-1491,Šibensko-Kninska,Croatia,dalmatia,Venetian Dalmatia,sibenik,Šibenik
+HRV-1492,Splitsko-Dalmatinska,Croatia,dalmatia,Venetian Dalmatia,split,split
+HRV-1493,Zadarska,Croatia,dalmatia,Venetian Dalmatia,split,split
+HRV-1592,Istarska,Croatia,istria,Venetian Istria,split,split
+HRV-1490,Dubrovacko-Neretvanska,Croatia,ragusa,Republic of Ragusa,split,split
+HRV-1602,Brodsko-Posavska,Croatia,slavonia,Slavonia,pozega,Požega
+HRV-1603,Osjecko-Baranjska,Croatia,slavonia,Slavonia,osijek,Osijek
+HRV-1604,Brodsko-Posavska,Croatia,slavonia,Slavonia,pozega,Požega
+HRV-1605,Vukovarsko-Srijemska,Croatia,slavonia,Slavonia,vukovar,Vukovar
+HRV-1606,Viroviticko-Podravska,Croatia,slavonia,Slavonia,virovitica,Virovitica
+HRV-1607,Bjelovarsko-bilogorska,Croatia,slavonia,Slavonia,krizevci,Križevci
+HRV-1608,Koprivničko-Križevačka,Croatia,slavonia,Slavonia,krizevci,Križevci
+CZE-10373,Pardubický,Czech Republic,east-bohemia,East Bohemia,split,split
+CZE-1598,Královéhradecký,Czech Republic,east-bohemia,East Bohemia,split,split
+CZE-10370,Jihomoravský,Czech Republic,moravia,Moravia,split,split
+CZE-10371,Zlínský,Czech Republic,moravia,Moravia,split,split
+CZE-10372,Olomoucký,Czech Republic,moravia,Moravia,split,split
+CZE-1594,Vysočina,Czech Republic,moravia,Moravia,split,split
+CZE-10368,Ústecký,Czech Republic,north-bohemia,North Bohemia,split,split
+CZE-1597,Liberecký,Czech Republic,north-bohemia,North Bohemia,liberec,Liberec
+CZE-1595,Prague,Czech Republic,prague-central,Prague and Central Bohemia,prague,Prague
+CZE-1596,Středočeský,Czech Republic,prague-central,Prague and Central Bohemia,split,split
+CZE-1612,Moravskoslezský,Czech Republic,silesia-opava,Opava and Teschen,split,split
+CZE-1593,Jihočeský,Czech Republic,south-bohemia,South Bohemia,split,split
+CZE-10369,Plzeňský,Czech Republic,west-bohemia,West Bohemia,split,split
+CZE-1590,Karlovarský,Czech Republic,west-bohemia,West Bohemia,split,split
+DNK-3416,Midtjylland,Denmark,jutland,Jutland,split,split
+DNK-3418,Nordjylland,Denmark,jutland,Jutland,north-jutland,North Jutland
+DNK-3417,Syddanmark,Denmark,south-denmark,Southern Jutland and Funen,split,split
+DNK-3419,Hovedstaden,Denmark,zealand,Zealand,split,split
+DNK-3420,Sjaælland,Denmark,zealand,Zealand,zealand,Zealand
+EST-1659,Tartu,Estonia,dorpat,Bishopric of Dorpat,split,split
+EST-2347,Põlva,Estonia,dorpat,Bishopric of Dorpat,tartu,Tartu
+EST-2349,Valga,Estonia,dorpat,Bishopric of Dorpat,split,split
+EST-2351,Võru,Estonia,dorpat,Bishopric of Dorpat,voru,Võru
+EST-1654,Harju,Estonia,estonia,Estonia,harju,Harju
+EST-1655,Ida-Viru,Estonia,estonia,Estonia,ida-viru,Ida-Viru
+EST-1656,Järva,Estonia,estonia,Estonia,jarva,Järva
+EST-1657,Jõgeva,Estonia,estonia,Estonia,split,split
+EST-1658,Lääne-Viru,Estonia,estonia,Estonia,virumaa,Virumaa
+EST-2348,Rapla,Estonia,estonia,Estonia,split,split
+EST-2350,Viljandi,Estonia,livonia,Livonia,viljandi,Viljandi
+EST-1660,Hiiu,Estonia,osel-wiek,Bishopric of Ösel-Wiek,split,split
+EST-1661,Lääne,Estonia,osel-wiek,Bishopric of Ösel-Wiek,split,split
+EST-2346,Pärnu,Estonia,osel-wiek,Bishopric of Ösel-Wiek,split,split
+EST-2352,Saare,Estonia,osel-wiek,Bishopric of Ösel-Wiek,split,split
+FRO-1443,Eysturoyar,Faroe Islands,faroe-islands,Faroe Islands,faroe-islands,Faroe Islands
+FIN-3179,Kainuu,Finland,kainuu-province,Kainuu,kainuu,Kainuu
+FIN-3187,Kymenlaakso,Finland,nyland,Nyland and Viborg,kymenlaakso,Kymenlaakso
+FIN-3188,South Karelia,Finland,nyland,Nyland and Viborg,south-karelia,South Karelia
+FIN-3193,Uusimaa,Finland,nyland,Nyland and Viborg,uusimaa,Uusimaa
+FIN-3180,Northern Ostrobothnia,Finland,ostrobothnia-province,Ostrobothnia,split,split
+FIN-3181,Central Ostrobothnia,Finland,ostrobothnia-province,Ostrobothnia,ostrobothnia,Ostrobothnia
+FIN-3182,Ostrobothnia,Finland,ostrobothnia-province,Ostrobothnia,ostrobothnia,Ostrobothnia
+FIN-3183,Southern Ostrobothnia,Finland,ostrobothnia-province,Ostrobothnia,southern-ostrobothnia,Southern Ostrobothnia
+FIN-3190,North Karelia,Finland,pielinen-karelia,Pielinen Karelia,north-karelia,North Karelia
+FIN-3176,Lapland,Finland,sapmi,Sápmi,split,split
+FIN-3177,Central Finland,Finland,savonia,Savonia,central-finland,Central Finland
+FIN-3178,Northern Savonia,Finland,savonia,Savonia,split,split
+FIN-3189,Southern Savonia,Finland,savonia,Savonia,southern-savonia,Southern Savonia
+FIN-3191,Finland Proper,Finland,southwest-finland,Southwest Finland,varsinais-suomi,Finland Proper
+FIN-3192,Satakunta,Finland,southwest-finland,Southwest Finland,satakunta,Satakunta
+FIN-3184,Päijät-Häme,Finland,tavastia-province,Tavastia,paijat-hame,Päijät-Häme
+FIN-3185,Tavastia Proper,Finland,tavastia-province,Tavastia,tavastia,Tavastia
+FIN-3186,Pirkanmaa,Finland,tavastia-province,Tavastia,pirkanmaa,Pirkanmaa
+FRA-5273,Bas-Rhin,France,alsace,Alsace,split,split
+FRA-5296,Haute-Rhin,France,alsace,Alsace,split,split
+FRA-5348,Territoire de Belfort,France,alsace,Alsace,belfort,Belfort
+FRA-5321,Maine-et-Loire,France,anjou,Anjou,split,split
+FRA-5334,Pas-de-Calais,France,artois,Artois,split,split
+FRA-5276,Cantal,France,auvergne,Auvergne,split,split
+FRA-5299,Haute-Loire,France,auvergne,Auvergne,velay,Velay
+FRA-5335,Puy-de-Dôme,France,auvergne,Auvergne,split,split
+FRA-5326,Meuse,France,barrois,Barrois,split,split
+FRA-5305,Hautes-Pyrénées,France,bearn,Béarn and Bigorre,split,split
+FRA-5336,Pyrénées-Atlantiques,France,bearn,Béarn and Bigorre,split,split
+FRA-5279,Cher,France,berry,Berry,split,split
+FRA-5309,Indre,France,berry,Berry,split,split
+FRA-5264,Allier,France,bourbonnais,Bourbonnais and Marche,split,split
+FRA-5284,Creuse,France,bourbonnais,Bourbonnais and Marche,split,split
+FRA-5262,Ain,France,bresse-bugey,Bresse and Bugey,split,split
+FRA-5283,Côtes-d'Armor,France,brittany,Lower Brittany,split,split
+FRA-5292,Finistère,France,brittany,Lower Brittany,split,split
+FRA-5327,Morbihan,France,brittany,Lower Brittany,split,split
+FRA-5308,Ille-et-Vilaine,France,brittany-upper,Upper Brittany,split,split
+FRA-5316,Loire-Atlantique,France,brittany-upper,Upper Brittany,split,split
+FRA-5282,Côte-d'Or,France,burgundy,Burgundy,split,split
+FRA-5329,Nièvre,France,burgundy,Burgundy,split,split
+FRA-5339,Saône-et-Loire,France,burgundy,Burgundy,split,split
+FRA-5356,Yonne,France,burgundy,Burgundy,split,split
+FRA-5268,Ardennes,France,champagne,Champagne,split,split
+FRA-5270,Aube,France,champagne,Champagne,split,split
+FRA-5300,Haute-Marne,France,champagne,Champagne,split,split
+FRA-5323,Marne,France,champagne,Champagne,split,split
+FRA-5352,Vaucluse,France,comtat-venaissin,Comtat Venaissin,split,split
+FRA-5281,Corse-du-Sud,France,corsica,Corsica,split,split
+FRA-5297,Haute-Corse,France,corsica,Corsica,split,split
+FRA-5288,Drôme,France,dauphine,Dauphiné,split,split
+FRA-5304,Hautes-Alpes,France,dauphine,Dauphiné,split,split
+FRA-5311,Isère,France,dauphine,Dauphiné,split,split
+FRA-5330,Nord,France,flanders,French Flanders,split,split
+FRA-5269,Ariège,France,foix,Foix,split,split
+FRA-5287,Doubs,France,franche-comte,Franche-Comté,split,split
+FRA-5301,Haute-Saône,France,franche-comte,Franche-Comté,split,split
+FRA-5312,Jura,France,franche-comte,Franche-Comté,split,split
+FRA-5294,Gers,France,gascony,Gascony,split,split
+FRA-5313,Landes,France,gascony,Gascony,split,split
+FRA-5286,Dordogne,France,guyenne,Guyenne,split,split
+FRA-5295,Gironde,France,guyenne,Guyenne,split,split
+FRA-5319,Lot-et-Garonne,France,guyenne,Guyenne,split,split
+FRA-5298,Haute-Garonne,France,haut-languedoc,Haut-Languedoc,split,split
+FRA-5346,Tarn,France,haut-languedoc,Haut-Languedoc,split,split
+FRA-5289,Essonne,France,ile-de-france,Île-de-France,paris,Paris
+FRA-5306,Hauts-de-Seine,France,ile-de-france,Île-de-France,paris,Paris
+FRA-5333,Paris,France,ile-de-france,Île-de-France,paris,Paris
+FRA-5342,Seien-et-Marne,France,ile-de-france,Île-de-France,split,split
+FRA-5344,Seine-Saint-Denis,France,ile-de-france,Île-de-France,paris,Paris
+FRA-5349,Val-d'Oise,France,ile-de-france,Île-de-France,yvelines,Yvelines
+FRA-5350,Val-de-Marne,France,ile-de-france,Île-de-France,paris,Paris
+FRA-5357,Yvelines,France,ile-de-france,Île-de-France,yvelines,Yvelines
+FRA-5267,Ardèche,France,languedoc,Languedoc,vivarais,Vivarais
+FRA-5271,Aude,France,languedoc,Languedoc,split,split
+FRA-5293,Gard,France,languedoc,Languedoc,split,split
+FRA-5307,Hérault,France,languedoc,Languedoc,split,split
+FRA-5320,Lozère,France,languedoc,Languedoc,gevaudan,Gévaudan
+FRA-5280,Corrèze,France,limousin,Limousin,split,split
+FRA-5303,Haute-Vienne,France,limousin,Limousin,split,split
+FRA-5325,Meurthe-et-Moselle,France,lorraine,Lorraine,split,split
+FRA-5328,Moselle,France,lorraine,Lorraine,split,split
+FRA-5355,Vosges,France,lorraine,Lorraine,split,split
+FRA-5315,Loire,France,lyonnais,Lyonnais,split,split
+FRA-5338,Rhône,France,lyonnais,Lyonnais,lyon,Lyon
+FRA-5324,Mayenne,France,maine,Maine,split,split
+FRA-5340,Sarthe,France,maine,Maine,split,split
+FRA-5266,Alpes-Maritimes,France,nice,County of Nice,split,split
+FRA-5275,Calvados,France,normandy,Normandy,split,split
+FRA-5290,Eure,France,normandy,Normandy,split,split
+FRA-5322,Manche,France,normandy,Normandy,split,split
+FRA-5332,Orne,France,normandy,Normandy,split,split
+FRA-5343,Seine-Maritime,France,normandy,Normandy,split,split
+FRA-5291,Eure-et-Loir,France,orleanais,Orléanais,split,split
+FRA-5314,Loir-et-Cher,France,orleanais,Orléanais,split,split
+FRA-5317,Loiret,France,orleanais,Orléanais,split,split
+FRA-5263,Aisne,France,picardy,Picardy,split,split
+FRA-5331,Oise,France,picardy,Picardy,split,split
+FRA-5345,Somme,France,picardy,Picardy,split,split
+FRA-5285,Deux-Sèvres,France,poitou,Poitou,split,split
+FRA-5353,Vendée,France,poitou,Poitou,split,split
+FRA-5354,Vienne,France,poitou,Poitou,split,split
+FRA-5265,Alpes-de-Haute-Provence,France,provence,Provence,split,split
+FRA-5274,Bouches-du-Rhône,France,provence,Provence,split,split
+FRA-5351,Var,France,provence,Provence,split,split
+FRA-5272,Aveyron,France,quercy-rouergue,Quercy and Rouergue,split,split
+FRA-5318,Lot,France,quercy-rouergue,Quercy and Rouergue,split,split
+FRA-5347,Tarn-et-Garonne,France,quercy-rouergue,Quercy and Rouergue,montauban,Montauban
+FRA-5337,Pyrénées-Orientales,France,roussillon,Roussillon,split,split
+FRA-5277,Charente,France,saintonge,Saintonge and Aunis,split,split
+FRA-5278,Charente-Maritime,France,saintonge,Saintonge and Aunis,split,split
+FRA-5302,Haute-Savoie,France,savoy,Savoy,split,split
+FRA-5341,Savoie,France,savoy,Savoy,split,split
+FRA-5310,Indre-et-Loire,France,touraine,Touraine,split,split
+DEU-1575,Bremen,Germany,bremen,Archbishopric of Bremen,split,split
+DEU-1574,Hessen,Germany,hesse-upper,Upper Hesse,split,split
+DEU-1579,Schleswig-Holstein,Germany,holstein,Duchy of Holstein,split,split
+DEU-1578,Hamburg,Germany,lauenburg,Lauenburg and the Hanse cities,hamburg,Hamburg
+DEU-1591,Bayern,Germany,lower-bavaria,Lower Bavaria,split,split
+DEU-1601,Sachsen,Germany,lusatia,Lusatia,split,split
+DEU-1600,Sachsen-Anhalt,Germany,magdeburg,Magdeburg and Anhalt,split,split
+DEU-1572,Nordrhein-Westfalen,Germany,mark,Mark and Sauerland,split,split
+DEU-3488,Mecklenburg-Vorpommern,Germany,mecklenburg,Duchy of Mecklenburg,split,split
+DEU-1599,Berlin,Germany,mittelmark,Mittelmark,berlin,Berlin
+DEU-1576,Niedersachsen,Germany,munsterland,Münsterland and Osnabrück,split,split
+DEU-1580,Rheinland-Pfalz,Germany,pfalz-zweibrucken,Zweibrücken and Simmern,split,split
+DEU-1581,Saarland,Germany,saar,Saar,split,split
+DEU-1577,Thüringen,Germany,thuringia,Landgraviate of Thuringia,split,split
+DEU-3487,Brandenburg,Germany,uckermark,Uckermark and Barnim,split,split
+DEU-1573,Baden-Württemberg,Germany,upper-swabia,Upper Swabia and Lake Constance,split,split
+GIB+00?,Gibraltar,Gibraltar,seville-kingdom,Kingdom of Seville,medina-sidonia,Medina Sidonia
+GRC-2988,Voreio Aigaio,Greece,aegean-islands,Aegean Islands,split,split
+GRC-2990,Kriti,Greece,crete,Crete,split,split
+GRC-2949,Ipeiros,Greece,epirus,Epirus,split,split
+GRC-2884,Attiki,Greece,hellas,Hellas,attica,Attica
+GRC-2989,Stereá Elláda,Greece,hellas,Hellas,split,split
+GRC-2892,Dytiki Makedonia,Greece,macedonia-greece,Aegean Macedonia,split,split
+GRC-2991,Kentriki Makedonia,Greece,macedonia-greece,Aegean Macedonia,split,split
+GRC-2992,Ayion Oros,Greece,macedonia-greece,Aegean Macedonia,chalkidiki,Chalkidiki
+GRC-2883,Ionioi Nisoi,Greece,morea,Morea,split,split
+GRC-2885,Peloponnisos,Greece,morea,Morea,split,split
+GRC-2886,Dytiki Ellada,Greece,morea,Morea,split,split
+GRC-3013,Notio Aigaio,Greece,rhodes,Rhodes and the Dodecanese,split,split
+GRC-3001,Anatoliki Makedonia kai Thraki,Greece,rhodope-thrace,Rhodope Thrace,split,split
+GRC-2900,Thessalia,Greece,thessaly,Thessaly,split,split
+GGY+00?,Sark,Guernsey,channel-islands,Channel Islands,guernsey,Guernsey
+HUN-3160,Budapest,Hungary,buda-pest,Buda and Pest,budapest,Buda
+HUN-3164,Pest,Hungary,buda-pest,Buda and Pest,pest,Pest
+HUN-4907,Érd,Hungary,buda-pest,Buda and Pest,budapest,Buda
+HUN-3158,Veszprém,Hungary,central-transdanubia,Central Transdanubia,veszprem,Veszprém
+HUN-3162,Fejér,Hungary,central-transdanubia,Central Transdanubia,fejer,Fejér
+HUN-3163,Komárom-Esztergom,Hungary,central-transdanubia,Central Transdanubia,komarom-esztergom,Komárom-Esztergom
+HUN-4906,Tatabánya,Hungary,central-transdanubia,Central Transdanubia,komarom-esztergom,Komárom-Esztergom
+HUN-4908,Székesfehérvár,Hungary,central-transdanubia,Central Transdanubia,fejer,Fejér
+HUN-4909,Veszprém,Hungary,central-transdanubia,Central Transdanubia,veszprem,Veszprém
+HUN-4925,Dunaújváros,Hungary,central-transdanubia,Central Transdanubia,fejer,Fejér
+HUN-3161,Bács-Kiskun,Hungary,great-plain,Great Plain,bacs-kiskun,Bács-Kiskun
+HUN-3169,Szabolcs-Szatmár-Bereg,Hungary,great-plain,Great Plain,szabolcs,Szabolcs
+HUN-3171,Békés,Hungary,great-plain,Great Plain,bekes,Békés
+HUN-3172,Csongrád,Hungary,great-plain,Great Plain,csongrad,Csongrád
+HUN-3173,Hajdú-Bihar,Hungary,great-plain,Great Plain,hajdu-bihar,Hajdú-Bihar
+HUN-3175,Jász-Nagykun-Szolnok,Hungary,great-plain,Great Plain,szolnok,Szolnok
+HUN-4915,Kecskemét,Hungary,great-plain,Great Plain,bacs-kiskun,Bács-Kiskun
+HUN-4916,Szeged,Hungary,great-plain,Great Plain,csongrad,Csongrád
+HUN-4917,Hódmezôvásárhely,Hungary,great-plain,Great Plain,csongrad,Csongrád
+HUN-4918,Szolnok,Hungary,great-plain,Great Plain,szolnok,Szolnok
+HUN-4919,Békéscsaba,Hungary,great-plain,Great Plain,bekes,Békés
+HUN-4923,Nyíregyháza,Hungary,great-plain,Great Plain,szabolcs,Szabolcs
+HUN-4924,Debrecen,Hungary,great-plain,Great Plain,hajdu-bihar,Hajdú-Bihar
+HUN-3166,Nógrád,Hungary,northern-hungary,Northern Hungary,nograd,Nógrád
+HUN-3168,Borsod-Abaúj-Zemplén,Hungary,northern-hungary,Northern Hungary,borsod,Borsod
+HUN-3174,Heves,Hungary,northern-hungary,Northern Hungary,heves,Heves
+HUN-4920,Eger,Hungary,northern-hungary,Northern Hungary,heves,Heves
+HUN-4921,Salgótarján,Hungary,northern-hungary,Northern Hungary,nograd,Nógrád
+HUN-4922,Miskolc,Hungary,northern-hungary,Northern Hungary,borsod,Borsod
+HUN-3155,Baranya,Hungary,southern-transdanubia,Southern Transdanubia,baranya,Baranya
+HUN-3157,Somogy,Hungary,southern-transdanubia,Southern Transdanubia,somogy,Somogy
+HUN-3165,Tolna,Hungary,southern-transdanubia,Southern Transdanubia,tolna,Tolna
+HUN-4912,Kaposvár,Hungary,southern-transdanubia,Southern Transdanubia,somogy,Somogy
+HUN-4913,Pécs,Hungary,southern-transdanubia,Southern Transdanubia,baranya,Baranya
+HUN-4914,Szekszárd,Hungary,southern-transdanubia,Southern Transdanubia,tolna,Tolna
+HUN-3138,Vas,Hungary,western-transdanubia,Western Transdanubia,vas,Vas
+HUN-3156,Gyor-Moson-Sopron,Hungary,western-transdanubia,Western Transdanubia,gyor-moson-sopron,Győr-Moson-Sopron
+HUN-3159,Zala,Hungary,western-transdanubia,Western Transdanubia,zala,Zala
+HUN-4903,Szombathely,Hungary,western-transdanubia,Western Transdanubia,vas,Vas
+HUN-4904,Sopron,Hungary,western-transdanubia,Western Transdanubia,gyor-moson-sopron,Győr-Moson-Sopron
+HUN-4905,Gyôr,Hungary,western-transdanubia,Western Transdanubia,gyor-moson-sopron,Győr-Moson-Sopron
+HUN-4910,Zalaegerszeg,Hungary,western-transdanubia,Western Transdanubia,zala,Zala
+HUN-4911,Nagykanizsa,Hungary,western-transdanubia,Western Transdanubia,zala,Zala
+ISL-5131,Reykjavík,Iceland,iceland,Iceland,reykjavik,Reykjavík
+ISL-690,Vestfirðir,Iceland,iceland,Iceland,westfjords,Westfjords
+ISL-695,Austurland,Iceland,iceland,Iceland,east-iceland,East Iceland
+ISL-697,Norðurland vestra,Iceland,iceland,Iceland,north-iceland,North Iceland
+ISL-702,Norðurland eystra,Iceland,iceland,Iceland,north-iceland,North Iceland
+ISL-704,Suðurnes,Iceland,iceland,Iceland,reykjavik,Reykjavík
+ISL-705,Suðurland,Iceland,iceland,Iceland,south-iceland,South Iceland
+ISL-709,Höfuðborgarsvæði,Iceland,iceland,Iceland,reykjavik,Reykjavík
+ISL-710,Vesturland,Iceland,iceland,Iceland,reykjavik,Reykjavík
+IRL-3412,Monaghan,Ireland,breifne,Oriel and Breifne,monaghan,Monaghan
+IRL-79,Cavan,Ireland,breifne,Oriel and Breifne,cavan,Cavan
+IRL-725,Kerry,Ireland,desmond-mccarthy,Desmond (MacCarthy Mór),split,split
+IRL-5569,Cork,Ireland,earldom-of-desmond,Earldom of Desmond,cork,Cork
+IRL-5570,Limerick,Ireland,earldom-of-desmond,Earldom of Desmond,limerick,Limerick
+IRL-726,Limerick,Ireland,earldom-of-desmond,Earldom of Desmond,limerick,Limerick
+IRL-78,Cork,Ireland,earldom-of-desmond,Earldom of Desmond,split,split
+IRL-721,Kildare,Ireland,kildare,Earldom of Kildare,kildare,Kildare
+IRL-77,Carlow,Ireland,kildare,Earldom of Kildare,carlow,Carlow
+IRL-716,Offaly,Ireland,midlands,Offaly and the Midlands,offaly,Offaly
+IRL-717,Westmeath,Ireland,midlands,Offaly and the Midlands,westmeath,Westmeath
+IRL-723,Laoighis,Ireland,midlands,Offaly and the Midlands,laois,Laois
+IRL-731,Longford,Ireland,midlands,Offaly and the Midlands,longford,Longford
+IRL-727,Roscommon,Ireland,north-connacht,North Connacht,roscommon,Roscommon
+IRL-728,Sligo,Ireland,north-connacht,North Connacht,sligo,Sligo
+IRL-730,Leitrim,Ireland,north-connacht,North Connacht,leitrim,Leitrim
+IRL-5572,South Tipperary,Ireland,ormond,Earldom of Ormond,tipperary,Tipperary
+IRL-722,Kilkenny,Ireland,ormond,Earldom of Ormond,kilkenny,Kilkenny
+IRL-724,North Tipperary,Ireland,ormond,Earldom of Ormond,tipperary,Tipperary
+IRL-5573,South Dublin,Ireland,the-pale,The Pale,dublin,Dublin
+IRL-5574,Fingal,Ireland,the-pale,The Pale,dublin,Dublin
+IRL-5575,Dublin,Ireland,the-pale,The Pale,dublin,Dublin
+IRL-5576,Dún Laoghaire–Rathdown,Ireland,the-pale,The Pale,dublin,Dublin
+IRL-712,Louth,Ireland,the-pale,The Pale,louth,Louth
+IRL-715,Meath,Ireland,the-pale,The Pale,meath,Meath
+IRL-719,Wicklow,Ireland,the-pale,The Pale,wicklow,Wicklow
+IRL-76,Clare,Ireland,thomond,Thomond,clare,Clare
+IRL-729,Donegal,Ireland,tyrconnell,Tír Chonaill,donegal,Donegal
+IRL-5568,Galway,Ireland,west-connacht,West Connacht,galway,Galway
+IRL-713,Galway,Ireland,west-connacht,West Connacht,galway,Galway
+IRL-714,Mayo,Ireland,west-connacht,West Connacht,mayo,Mayo
+IRL-1444,Waterford,Ireland,wexford-waterford,Wexford and Waterford,waterford,Waterford
+IRL-5571,Waterford,Ireland,wexford-waterford,Wexford and Waterford,waterford,Waterford
+IRL-718,Wexford,Ireland,wexford-waterford,Wexford and Waterford,wexford,Wexford
+IMN+00?,Isle of Man,Isle of Man,isle-of-man,Isle of Man,isle-of-man,Isle of Man
+ITA-5418,Pescara,Italy,abruzzo,Abruzzo,pescara,Pescara
+ITA-5419,Teramo,Italy,abruzzo,Abruzzo,teramo,Teramo
+ITA-5420,L'Aquila,Italy,abruzzo,Abruzzo,split,split
+ITA-5421,Chieti,Italy,abruzzo,Abruzzo,chieti,Chieti
+ITA-5442,Aoste,Italy,aosta,Aosta Valley,aosta,Aosta
+ITA-5387,Arezzo,Italy,arezzo,Arezzo,split,split
+ITA-5440,Asti,Italy,asti,Asti,asti,Asti
+ITA-5389,Matera,Italy,basilicata,Basilicata,matera,Matera
+ITA-5390,Potenza,Italy,basilicata,Basilicata,split,split
+ITA-5362,Bologna,Italy,bologna,Bologna,split,split
+ITA-5391,Cosenza,Italy,calabria-citra,Calabria Citra,split,split
+ITA-5392,Crotene,Italy,calabria-ultra,Calabria Ultra,crotone,Crotone
+ITA-5393,Catanzaro,Italy,calabria-ultra,Calabria Ultra,catanzaro,Catanzaro
+ITA-5394,Vibo Valentia,Italy,calabria-ultra,Calabria Ultra,vibo-valentia,Vibo Valentia
+ITA-5395,Reggio Calabria,Italy,calabria-ultra,Calabria Ultra,reggio-calabria,Reggio Calabria
+ITA-5371,Carbonia-Iglesias,Italy,campidano,Campidano and Cagliari,sulcis,Sulcis
+ITA-5372,Medio Campidano,Italy,campidano,Campidano and Cagliari,medio-campidano,Medio Campidano
+ITA-5373,Oristrano,Italy,campidano,Campidano and Cagliari,oristano,Oristano
+ITA-5377,Ogliastra,Italy,campidano,Campidano and Cagliari,ogliastra,Ogliastra
+ITA-5378,Cagliari,Italy,campidano,Campidano and Cagliari,cagliari,Cagliari
+ITA-5404,Foggia,Italy,capitanata,Capitanata,split,split
+ITA-5360,Parma,Italy,cremonese,"Cremona, Parma and Lunigiana",parma,Parma
+ITA-5361,Piacenza,Italy,cremonese,"Cremona, Parma and Lunigiana",piacenza,Piacenza
+ITA-5382,Massa-Carrara,Italy,cremonese,"Cremona, Parma and Lunigiana",massa-carrara,Massa-Carrara
+ITA-5447,Cremona,Italy,cremonese,"Cremona, Parma and Lunigiana",split,split
+ITA-5441,Cuneo,Italy,cuneese,Cuneese,split,split
+ITA-5461,Venezia,Italy,dogado,"Dogado, Padua and Polesine",venice,Venice
+ITA-5462,Rovigo,Italy,dogado,"Dogado, Padua and Polesine",rovigo,Rovigo
+ITA-5463,Padova,Italy,dogado,"Dogado, Padua and Polesine",padua,Padua
+ITA-5363,Ferrara,Italy,ferrara,Ferrara,ferrara,Ferrara
+ITA-5384,Pistoia,Italy,florence,Florence,pistoia,Pistoia
+ITA-5385,Prato,Italy,florence,Florence,pistoia,Pistoia
+ITA-5386,Firenze,Italy,florence,Florence,split,split
+ITA-5455,Udine,Italy,friuli,Friuli,split,split
+ITA-5456,Pordenone,Italy,friuli,Friuli,split,split
+ITA-5367,Genova,Italy,genoa,Genoa,split,split
+ITA-5457,Gorizia,Italy,gorizia,Gorizia and Trieste,gorizia,Gorizia
+ITA-5458,Trieste,Italy,gorizia,Gorizia and Trieste,trieste,Trieste
+ITA-5422,Roma,Italy,latium,Latium,split,split
+ITA-5423,Viterbo,Italy,latium,Latium,viterbo,Viterbo
+ITA-5424,Rieti,Italy,latium,Latium,rieti,Rieti
+ITA-5425,Frosinone,Italy,latium,Latium,split,split
+ITA-5426,Latina,Italy,latium,Latium,split,split
+ITA-5374,Sassari,Italy,logudoro,Logudoro and Gallura,split,split
+ITA-5375,Olbia-Tempio,Italy,logudoro,Logudoro and Gallura,gallura,Gallura
+ITA-5376,Nuoro,Italy,logudoro,Logudoro and Gallura,nuoro,Nuoro
+ITA-5443,Bergamo,Italy,lombard-terraferma,Lombard Terraferma,bergamo,Bergamo
+ITA-5445,Brescia,Italy,lombard-terraferma,Lombard Terraferma,split,split
+ITA-5383,Lucca,Italy,lucca,Lucca,lucca,Lucca
+ITA-5446,Mantova,Italy,mantua,Mantua,mantua,Mantua
+ITA-5466,Treviso,Italy,marca-trevigiana,Marca Trevigiana,treviso,Treviso
+ITA-5467,Belluno,Italy,marca-trevigiana,Marca Trevigiana,belluno,Belluno
+ITA-5427,Ancona,Italy,marche,The Marches,ancona,Ancona
+ITA-5429,Macerata,Italy,marche,The Marches,split,split
+ITA-5430,Fermo,Italy,marche,The Marches,fermo,Fermo
+ITA-5431,Ascoli Piceno,Italy,marche,The Marches,ascoli,Ascoli Piceno
+ITA-5379,Grosseto,Italy,maremma,Maremma,split,split
+ITA-5444,Sondrio,Italy,milanese,Milanese,valtellina,Valtellina
+ITA-5448,Lodi,Italy,milanese,Milanese,lodi,Lodi
+ITA-5450,Milano,Italy,milanese,Milanese,milan,Milan
+ITA-5451,Varese,Italy,milanese,Milanese,varese,Varese
+ITA-5452,Como,Italy,milanese,Milanese,como,Como
+ITA-5453,Lecco,Italy,milanese,Milanese,lecco,Lecco
+ITA-5454,Monza e Brianza,Italy,milanese,Milanese,milan,Milan
+ITA-5358,Modena,Italy,modena-reggio,Modena and Reggio,split,split
+ITA-5359,Reggio Emilia,Italy,modena-reggio,Modena and Reggio,reggio-emilia,Reggio Emilia
+ITA-5401,Campobasso,Italy,molise,Molise,campobasso,Campobasso
+ITA-5402,Isernia,Italy,molise,Molise,isernia,Isernia
+ITA-5439,Alessandria,Italy,montferrat,Montferrat,split,split
+ITA-5437,Verbano-Cusio-Ossola,Italy,pavese,Pavia and Novara,ossola,Ossola
+ITA-5438,Novara,Italy,pavese,Pavia and Novara,novara,Novara
+ITA-5449,Pavia,Italy,pavese,Pavia and Novara,split,split
+ITA-5434,Turin,Italy,piedmont,Piedmont,split,split
+ITA-5435,Biella,Italy,piedmont,Piedmont,biella,Biella
+ITA-5436,Vercelli,Italy,piedmont,Piedmont,vercelli,Vercelli
+ITA-5380,Livorno,Italy,pisa,Pisa,split,split
+ITA-5381,Pisa,Italy,pisa,Pisa,split,split
+ITA-5399,Avellino,Italy,principato,Principato,avellino,Avellino
+ITA-5400,Salerno,Italy,principato,Principato,split,split
+ITA-5364,Ravenna,Italy,ravenna,Ravenna,ravenna,Ravenna
+ITA-5370,La Spezia,Italy,riviera-di-levante,Riviera di Levante,la-spezia,La Spezia
+ITA-5368,Savona,Italy,riviera-di-ponente,Riviera di Ponente,savona,Savona
+ITA-5369,Imperia,Italy,riviera-di-ponente,Riviera di Ponente,imperia,Imperia
+ITA-5365,Forlì-Cesena,Italy,romagna,Romagna,split,split
+ITA-5366,Rimini,Italy,romagna,Romagna,rimini,Rimini
+ITA-5388,Siena,Italy,siena,Siena,split,split
+ITA-5459,Bozen,Italy,south-tyrol,South Tyrol,split,split
+ITA-5403,Bari,Italy,terra-di-bari,Terra di Bari,split,split
+ITA-5405,Barletta-Andria Trani,Italy,terra-di-bari,Terra di Bari,barletta,Barletta
+ITA-5396,Caserta,Italy,terra-di-lavoro,Terra di Lavoro,caserta,Caserta
+ITA-5397,Napoli,Italy,terra-di-lavoro,Terra di Lavoro,naples,Naples
+ITA-5398,Benevento,Italy,terra-di-lavoro,Terra di Lavoro,benevento,Benevento
+ITA-5406,Brindisi,Italy,terra-dotranto,Terra d'Otranto,brindisi,Brindisi
+ITA-5407,Lecce,Italy,terra-dotranto,Terra d'Otranto,lecce,Lecce
+ITA-5408,Taranto,Italy,terra-dotranto,Terra d'Otranto,taranto,Taranto
+ITA-5460,Trento,Italy,trentino,Trentino,split,split
+ITA-5432,Perugia,Italy,umbria,Umbria,split,split
+ITA-5433,Terni,Italy,umbria,Umbria,split,split
+ITA-5428,Pesaro e Urbino,Italy,urbino,Urbino,urbino,Urbino
+ITA-5411,Messina,Italy,val-demone,Val Demone,split,split
+ITA-5412,Enna,Italy,val-demone,Val Demone,enna,Enna
+ITA-5413,Catania,Italy,val-demone,Val Demone,catania,Catania
+ITA-5409,Trapani,Italy,val-di-mazara,Val di Mazara,trapani,Trapani
+ITA-5410,Palermo,Italy,val-di-mazara,Val di Mazara,split,split
+ITA-5416,Caltanissetta,Italy,val-di-mazara,Val di Mazara,caltanissetta,Caltanissetta
+ITA-5417,Agrigento,Italy,val-di-mazara,Val di Mazara,agrigento,Agrigento
+ITA-5414,Siracusa,Italy,val-di-noto,Val di Noto,syracuse,Syracuse
+ITA-5415,Ragusa,Italy,val-di-noto,Val di Noto,ragusa,Ragusa
+ITA-5464,Verona,Italy,veronese,Verona and Vicenza,split,split
+ITA-5465,Vicenza,Italy,veronese,Verona and Vicenza,split,split
+JEY+00?,Jersey,Jersey,channel-islands,Channel Islands,jersey,Jersey
+KOS-5886,Peć,Kosovo,kosovo,Kosovo,metohija,Metohija
+KOS-5887,Istok,Kosovo,kosovo,Kosovo,metohija,Metohija
+KOS-5888,Klina,Kosovo,kosovo,Kosovo,metohija,Metohija
+KOS-5889,Dečani,Kosovo,kosovo,Kosovo,metohija,Metohija
+KOS-5890,Đakovica,Kosovo,kosovo,Kosovo,metohija,Metohija
+KOS-5891,Orahovac,Kosovo,kosovo,Kosovo,metohija,Metohija
+KOS-5892,Zvečan,Kosovo,kosovo,Kosovo,mitrovica,Mitrovica
+KOS-5893,Leposavić,Kosovo,kosovo,Kosovo,mitrovica,Mitrovica
+KOS-5894,Kosovska Mitrovica,Kosovo,kosovo,Kosovo,mitrovica,Mitrovica
+KOS-5895,Vučitrn,Kosovo,kosovo,Kosovo,mitrovica,Mitrovica
+KOS-5896,Srbica,Kosovo,kosovo,Kosovo,pristina,Pristina
+KOS-5897,Zubin Potok,Kosovo,kosovo,Kosovo,mitrovica,Mitrovica
+KOS-5898,Kosovo Polje,Kosovo,kosovo,Kosovo,pristina,Pristina
+KOS-5899,Glogovac,Kosovo,kosovo,Kosovo,pristina,Pristina
+KOS-5900,Obilić,Kosovo,kosovo,Kosovo,pristina,Pristina
+KOS-5901,Podujevo,Kosovo,kosovo,Kosovo,pristina,Pristina
+KOS-5902,Priština,Kosovo,kosovo,Kosovo,pristina,Pristina
+KOS-5903,Lipljan,Kosovo,kosovo,Kosovo,pristina,Pristina
+KOS-5904,Gnjilane,Kosovo,kosovo,Kosovo,gjilan,Gjilan
+KOS-5905,Vitina,Kosovo,kosovo,Kosovo,gjilan,Gjilan
+KOS-5906,Novo Brdo,Kosovo,kosovo,Kosovo,pristina,Pristina
+KOS-5907,Kosovska Kamenica,Kosovo,kosovo,Kosovo,gjilan,Gjilan
+KOS-5908,Prizren,Kosovo,kosovo,Kosovo,prizren,Prizren
+KOS-5909,Dragaš,Kosovo,kosovo,Kosovo,prizren,Prizren
+KOS-5910,Suva Reka,Kosovo,kosovo,Kosovo,prizren,Prizren
+KOS-5911,Mališevo,Kosovo,kosovo,Kosovo,metohija,Metohija
+KOS-5912,Štimlje,Kosovo,kosovo,Kosovo,pristina,Pristina
+KOS-5913,Uroševac,Kosovo,kosovo,Kosovo,gjilan,Gjilan
+KOS-5914,Štrpce,Kosovo,kosovo,Kosovo,prizren,Prizren
+KOS-5915,Kačanik,Kosovo,kosovo,Kosovo,gjilan,Gjilan
+LVA-1068,Saldus,Latvia,courland,Courland,split,split
+LVA-1091,Talsi,Latvia,courland,Courland,split,split
+LVA-1092,Tukums,Latvia,courland,Courland,tukums,Tukums
+LVA-4848,Liepāja,Latvia,courland,Courland,liepaja,Liepāja
+LVA-5709,Kuldigas,Latvia,courland,Courland,split,split
+LVA-5710,Alsungas,Latvia,courland,Courland,kuldiga,Kuldīga
+LVA-5711,Brocenu,Latvia,courland,Courland,saldus,Saldus
+LVA-5712,Skrundas,Latvia,courland,Courland,split,split
+LVA-5715,Priekules,Latvia,courland,Courland,liepaja,Liepāja
+LVA-5716,Grobinas,Latvia,courland,Courland,liepaja,Liepāja
+LVA-5717,Nicas,Latvia,courland,Courland,liepaja,Liepāja
+LVA-5718,Rucavas,Latvia,courland,Courland,liepaja,Liepāja
+LVA-5720,Durbes,Latvia,courland,Courland,liepaja,Liepāja
+LVA-5722,Rojas,Latvia,courland,Courland,talsi,Talsi
+LVA-5723,Mersraga,Latvia,courland,Courland,talsi,Talsi
+LVA-5759,Engures,Latvia,courland,Courland,tukums,Tukums
+LVA-5763,Jaunpils,Latvia,courland,Courland,tukums,Tukums
+LVA-5765,Kandavas,Latvia,courland,Courland,tukums,Tukums
+LVA-1064,Kraslavas,Latvia,latgale,Latgale,daugavpils,Daugavpils
+LVA-1065,Ludzas,Latvia,latgale,Latgale,ludza,Ludza
+LVA-1066,Rezeknes,Latvia,latgale,Latgale,split,split
+LVA-1081,Daugavpils,Latvia,latgale,Latgale,split,split
+LVA-4850,Daugavpils,Latvia,latgale,Latgale,daugavpils,Daugavpils
+LVA-4851,Rezekne,Latvia,latgale,Latgale,rezekne,Rēzekne
+LVA-5745,Ciblas,Latvia,latgale,Latgale,ludza,Ludza
+LVA-5746,Zilupes,Latvia,latgale,Latgale,ludza,Ludza
+LVA-5747,Dagdas,Latvia,latgale,Latgale,ludza,Ludza
+LVA-5748,Aglonas,Latvia,latgale,Latgale,daugavpils,Daugavpils
+LVA-5749,Ilukstes,Latvia,latgale,Latgale,daugavpils,Daugavpils
+LVA-5753,Vilanu,Latvia,latgale,Latgale,rezekne,Rēzekne
+LVA-5800,Varaklanu,Latvia,latgale,Latgale,rezekne,Rēzekne
+LVA-1076,Aluksne,Latvia,livonia,Livonia,split,split
+LVA-1077,Valkas,Latvia,livonia,Livonia,valga,Valga
+LVA-1080,Cesu,Latvia,livonia,Livonia,cesis,Cēsis
+LVA-1093,Valmiera,Latvia,livonia,Livonia,valmiera,Valmiera
+LVA-5757,Baldones,Latvia,livonia,Livonia,sigulda,Sigulda
+LVA-5758,Carnikavas,Latvia,livonia,Livonia,sigulda,Sigulda
+LVA-5760,Garkalnes,Latvia,livonia,Livonia,sigulda,Sigulda
+LVA-5762,Incukalna,Latvia,livonia,Livonia,split,split
+LVA-5770,Malpils,Latvia,livonia,Livonia,sigulda,Sigulda
+LVA-5773,Ropazu,Latvia,livonia,Livonia,sigulda,Sigulda
+LVA-5775,Salaspils,Latvia,livonia,Livonia,split,split
+LVA-5778,Siguldas,Latvia,livonia,Livonia,split,split
+LVA-5780,Stopinu,Latvia,livonia,Livonia,sigulda,Sigulda
+LVA-5781,Amatas,Latvia,livonia,Livonia,cesis,Cēsis
+LVA-5782,Apes,Latvia,livonia,Livonia,aluksne,Alūksne
+LVA-5783,Beverinas,Latvia,livonia,Livonia,valmiera,Valmiera
+LVA-5784,Burtnieku,Latvia,livonia,Livonia,valmiera,Valmiera
+LVA-5789,Ligatnes,Latvia,livonia,Livonia,split,split
+LVA-5791,Mazsalacas,Latvia,livonia,Livonia,valmiera,Valmiera
+LVA-5792,Nauksenu,Latvia,livonia,Livonia,valga,Valga
+LVA-5795,Strencu,Latvia,livonia,Livonia,valmiera,Valmiera
+LVA-5796,Rujienas,Latvia,livonia,Livonia,valmiera,Valmiera
+LVA-4852,Ventspils,Latvia,piltene,Bishopric of Courland,ventspils,Ventspils
+LVA-5713,Vainodes,Latvia,piltene,Bishopric of Courland,aizpute,Aizpute
+LVA-5714,Aizputes,Latvia,piltene,Bishopric of Courland,split,split
+LVA-5719,Pavilostas,Latvia,piltene,Bishopric of Courland,split,split
+LVA-5721,Dundagas,Latvia,piltene,Bishopric of Courland,piltene,Piltene
+LVA-934,Ventspils,Latvia,piltene,Bishopric of Courland,split,split
+LVA-1063,Balvu,Latvia,riga,Archbishopric of Riga,balvi,Balvi
+LVA-1083,Gulbene,Latvia,riga,Archbishopric of Riga,gulbene,Gulbene
+LVA-1086,Limbaži,Latvia,riga,Archbishopric of Riga,limbazi,Limbaži
+LVA-1087,Madona,Latvia,riga,Archbishopric of Riga,split,split
+LVA-1088,Ogre,Latvia,riga,Archbishopric of Riga,split,split
+LVA-1089,Preilu,Latvia,riga,Archbishopric of Riga,split,split
+LVA-1094,Riga,Latvia,riga,Archbishopric of Riga,riga,Riga
+LVA-5726,Krustpils,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5728,Plavinu,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5729,Kokneses,Latvia,riga,Archbishopric of Riga,koknese,Koknese
+LVA-5730,Aizkraukles,Latvia,riga,Archbishopric of Riga,koknese,Koknese
+LVA-5731,Skriveru,Latvia,riga,Archbishopric of Riga,koknese,Koknese
+LVA-5741,Rugaju,Latvia,riga,Archbishopric of Riga,balvi,Balvi
+LVA-5742,Vilakas,Latvia,riga,Archbishopric of Riga,balvi,Balvi
+LVA-5743,Baltinavas,Latvia,riga,Archbishopric of Riga,balvi,Balvi
+LVA-5744,Karsavas,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5750,Livanu,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5751,Varkavas,Latvia,riga,Archbishopric of Riga,preili,Preiļi
+LVA-5752,Riebinu,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5754,Ādaži,Latvia,riga,Archbishopric of Riga,limbazi,Limbaži
+LVA-5755,Alojas,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5756,Babites,Latvia,riga,Archbishopric of Riga,riga,Riga
+LVA-5761,Ikskiles,Latvia,riga,Archbishopric of Riga,koknese,Koknese
+LVA-5764,Jurmala,Latvia,riga,Archbishopric of Riga,riga,Riga
+LVA-5767,Kekavas,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5768,Krimuldas,Latvia,riga,Archbishopric of Riga,limbazi,Limbaži
+LVA-5769,Lielvardes,Latvia,riga,Archbishopric of Riga,koknese,Koknese
+LVA-5771,Marupes,Latvia,riga,Archbishopric of Riga,riga,Riga
+LVA-5772,Olaines,Latvia,riga,Archbishopric of Riga,riga,Riga
+LVA-5774,Salacgrivas,Latvia,riga,Archbishopric of Riga,limbazi,Limbaži
+LVA-5776,Saulkrastu,Latvia,riga,Archbishopric of Riga,limbazi,Limbaži
+LVA-5777,Sejas,Latvia,riga,Archbishopric of Riga,limbazi,Limbaži
+LVA-5785,Cesvaines,Latvia,riga,Archbishopric of Riga,gulbene,Gulbene
+LVA-5786,Erglu,Latvia,riga,Archbishopric of Riga,madona,Madona
+LVA-5787,Jaunpiebalgas,Latvia,riga,Archbishopric of Riga,madona,Madona
+LVA-5788,Kocenu,Latvia,riga,Archbishopric of Riga,limbazi,Limbaži
+LVA-5790,Lubanas,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5793,Pargaujas,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5794,Priekulu,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5797,Vecpiebalgas,Latvia,riga,Archbishopric of Riga,madona,Madona
+LVA-5798,Smiltenes,Latvia,riga,Archbishopric of Riga,split,split
+LVA-5799,Raunas,Latvia,riga,Archbishopric of Riga,madona,Madona
+LVA-1079,Bauska,Latvia,zemgale,Semigallia,bauska,Bauska
+LVA-1082,Dobele,Latvia,zemgale,Semigallia,dobele,Dobele
+LVA-1084,Jelgava,Latvia,zemgale,Semigallia,jelgava,Jelgava
+LVA-1085,Jekabpils,Latvia,zemgale,Semigallia,selonia,Selonia
+LVA-4849,Jelgava,Latvia,zemgale,Semigallia,jelgava,Jelgava
+LVA-5724,Neretas,Latvia,zemgale,Semigallia,selonia,Selonia
+LVA-5725,Jekabpils,Latvia,zemgale,Semigallia,selonia,Selonia
+LVA-5727,Salas,Latvia,zemgale,Semigallia,selonia,Selonia
+LVA-5732,Jaunjelgavas,Latvia,zemgale,Semigallia,selonia,Selonia
+LVA-5733,Viesites,Latvia,zemgale,Semigallia,selonia,Selonia
+LVA-5734,Aknistes,Latvia,zemgale,Semigallia,selonia,Selonia
+LVA-5735,Vecumnieku,Latvia,zemgale,Semigallia,bauska,Bauska
+LVA-5736,Iecavas,Latvia,zemgale,Semigallia,jelgava,Jelgava
+LVA-5737,Ozolnieku,Latvia,zemgale,Semigallia,jelgava,Jelgava
+LVA-5738,Rundales,Latvia,zemgale,Semigallia,jelgava,Jelgava
+LVA-5739,Tervetes,Latvia,zemgale,Semigallia,dobele,Dobele
+LVA-5740,Auces,Latvia,zemgale,Semigallia,dobele,Dobele
+LVA-5766,Keguma,Latvia,zemgale,Semigallia,split,split
+LIE-4892,Triesenberg,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4893,Triesen,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4894,Balzers,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4895,Vaduz,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4896,Schaan,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4897,Gamprin,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4898,Ruggell,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4899,Schellenberg,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4900,Mauren,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4901,Planken,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4902,Eschen,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LTU-1067,Alytaus,Lithuania,lithuania,Lithuania Proper,alytus,Alytus
+LTU-1069,Kauno,Lithuania,lithuania,Lithuania Proper,kaunas,Kaunas
+LTU-1070,Marijampoles,Lithuania,lithuania,Lithuania Proper,marijampole,Marijampolė
+LTU-1071,Panevezio,Lithuania,lithuania,Lithuania Proper,panevezys,Panevėžys
+LTU-1074,Utenos,Lithuania,lithuania,Lithuania Proper,utena,Utena
+LTU-1075,Vilniaus,Lithuania,lithuania,Lithuania Proper,vilnius,Vilnius
+LTU-935,Klaipedos,Lithuania,prussia,Prussia,split,split
+LTU-1072,Šiauliai,Lithuania,samogitia,Samogitia,siauliai,Šiauliai
+LTU-1073,Taurages,Lithuania,samogitia,Samogitia,taurage,Tauragė
+LTU-936,Telšiai,Lithuania,samogitia,Samogitia,telsiai,Telšiai
+LUX-906,Diekirch,Luxembourg,luxembourg,Duchy of Luxembourg,diekirch,Diekirch
+LUX-907,Grevenmacher,Luxembourg,luxembourg,Duchy of Luxembourg,grevenmacher,Grevenmacher
+LUX-908,Luxembourg,Luxembourg,luxembourg,Duchy of Luxembourg,luxembourg,Luxembourg
+MKD-2901,Skopje,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2904,Probištip,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-2905,Radoviš,Macedonia,macedonia,Macedonia,strumica,Strumica
+MKD-2906,Kriva Palanka,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2907,Rosoman,Macedonia,macedonia,Macedonia,vardar,Vardar
+MKD-2908,Saraj,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2909,Sopište,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2910,Staro Nagoričane,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2911,Štip,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-2912,Studeničani,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2913,Čair,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2914,Sveti Nikole,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-2915,Veles,Macedonia,macedonia,Macedonia,vardar,Vardar
+MKD-2917,Zelenikovo,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2919,Aračinovo,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2920,Lipkovo,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2921,Butel,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2922,Čaška,Macedonia,macedonia,Macedonia,vardar,Vardar
+MKD-2923,Centar,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2924,Zrnovci,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-2925,Češinovo-Obleševo,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-2926,Čučer Sandevo,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2927,Demir Kapija,Macedonia,macedonia,Macedonia,vardar,Vardar
+MKD-2929,Gazi Baba,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2930,Gradsko,Macedonia,macedonia,Macedonia,vardar,Vardar
+MKD-2931,Lozovo,Macedonia,macedonia,Macedonia,vardar,Vardar
+MKD-2932,Konče,Macedonia,macedonia,Macedonia,strumica,Strumica
+MKD-2933,Ilinden,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2934,Karbinci,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-2935,Karpoš,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2936,Kavadartsi,Macedonia,macedonia,Macedonia,vardar,Vardar
+MKD-2937,Aerodrom,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2938,Kisela Voda,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2939,Kočani,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-2940,Kratovo,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-2943,Kumanovo,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2946,Negotino,Macedonia,macedonia,Macedonia,vardar,Vardar
+MKD-2948,Gjorče Petrov,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2993,Strumitsa,Macedonia,macedonia,Macedonia,strumica,Strumica
+MKD-2994,Valandovo,Macedonia,macedonia,Macedonia,strumica,Strumica
+MKD-2995,Vasilevo,Macedonia,macedonia,Macedonia,strumica,Strumica
+MKD-2996,Bogdanci,Macedonia,macedonia,Macedonia,strumica,Strumica
+MKD-2997,Bosilovo,Macedonia,macedonia,Macedonia,strumica,Strumica
+MKD-2998,Gevgelija,Macedonia,macedonia,Macedonia,strumica,Strumica
+MKD-2999,Novo Selo,Macedonia,macedonia,Macedonia,strumica,Strumica
+MKD-3000,Dojran,Macedonia,macedonia,Macedonia,strumica,Strumica
+MKD-3003,Vinica,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-3004,Berovo,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-3005,Delčevo,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-3006,Makedonska Kamenica,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-3007,Pehčevo,Macedonia,macedonia,Macedonia,stip,Štip
+MKD-4846,Rankovce,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-5883,Šuto Orizari,Macedonia,macedonia,Macedonia,skopje,Skopje
+MKD-2894,Resen,Macedonia,pelagonia,Pelagonia,pelagonia,Pelagonia
+MKD-2895,Vevčani,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MKD-2896,Bitola,Macedonia,pelagonia,Pelagonia,pelagonia,Pelagonia
+MKD-2897,Demir Hisar,Macedonia,pelagonia,Pelagonia,pelagonia,Pelagonia
+MKD-2898,Ohrid,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MKD-2899,Debarca,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MKD-2902,Plasnica,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MKD-2903,Prilep,Macedonia,pelagonia,Pelagonia,pelagonia,Pelagonia
+MKD-2916,Vraneštica,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MKD-2918,Želino,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-2928,Dolneni,Macedonia,pelagonia,Pelagonia,pelagonia,Pelagonia
+MKD-2941,Krivogaštani,Macedonia,pelagonia,Pelagonia,pelagonia,Pelagonia
+MKD-2942,Kruševo,Macedonia,pelagonia,Pelagonia,pelagonia,Pelagonia
+MKD-2944,Brod,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MKD-2945,Mogila,Macedonia,pelagonia,Pelagonia,pelagonia,Pelagonia
+MKD-2947,Novaci,Macedonia,pelagonia,Pelagonia,pelagonia,Pelagonia
+MKD-2950,Zajas,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MKD-2951,Centar župa,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-2952,Debar,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-2953,Drugovo,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MKD-2954,Kičevo,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MKD-2955,Mavrovo and Rostusa,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-2956,Oslomej,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MKD-2957,Tearce,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-2958,Tetovo,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-2959,Vrapcište,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-2960,Bogovinje,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-2961,Brvenica,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-2962,Gostivar,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-2963,Jegunovce,Macedonia,pelagonia,Pelagonia,polog,Polog
+MKD-4845,Struga,Macedonia,pelagonia,Pelagonia,ohrid,Ohrid
+MLT-5920,Attard,Malta,malta,Malta,malta,Malta
+MLT-5921,Mdina,Malta,malta,Malta,malta,Malta
+MLT-5922,Mtarfa,Malta,malta,Malta,malta,Malta
+MLT-5923,Rabat,Malta,malta,Malta,malta,Malta
+MLT-5924,Mġarr,Malta,malta,Malta,malta,Malta
+MLT-5925,Mellieħa,Malta,malta,Malta,malta,Malta
+MLT-5926,San Pawl il-Bahar,Malta,malta,Malta,malta,Malta
+MLT-5927,Mosta,Malta,malta,Malta,malta,Malta
+MLT-5928,Naxxar,Malta,malta,Malta,malta,Malta
+MLT-5929,Lija,Malta,malta,Malta,malta,Malta
+MLT-5930,Balzan,Malta,malta,Malta,malta,Malta
+MLT-5931,Iklin,Malta,malta,Malta,malta,Malta
+MLT-5932,Għargħur,Malta,malta,Malta,malta,Malta
+MLT-5933,Swieqi,Malta,malta,Malta,malta,Malta
+MLT-5934,Pembroke,Malta,malta,Malta,malta,Malta
+MLT-5935,San Giljan,Malta,malta,Malta,malta,Malta
+MLT-5936,Sliema,Malta,malta,Malta,malta,Malta
+MLT-5937,San Ġwann,Malta,malta,Malta,malta,Malta
+MLT-5938,Gżira,Malta,malta,Malta,malta,Malta
+MLT-5939,Birkirkara,Malta,malta,Malta,malta,Malta
+MLT-5940,Msida,Malta,malta,Malta,malta,Malta
+MLT-5941,Ta' Xbiex,Malta,malta,Malta,malta,Malta
+MLT-5942,Pietà,Malta,malta,Malta,malta,Malta
+MLT-5943,Santa Venera,Malta,malta,Malta,malta,Malta
+MLT-5944,Ħamrun,Malta,malta,Malta,malta,Malta
+MLT-5945,Qormi,Malta,malta,Malta,malta,Malta
+MLT-5946,Żebbuġ,Malta,malta,Malta,malta,Malta
+MLT-5947,Dingli,Malta,malta,Malta,malta,Malta
+MLT-5948,Siġġiewi,Malta,malta,Malta,malta,Malta
+MLT-5949,Valletta,Malta,malta,Malta,malta,Malta
+MLT-5950,Kalkara,Malta,malta,Malta,malta,Malta
+MLT-5951,Birgu,Malta,malta,Malta,malta,Malta
+MLT-5952,Xgħajra,Malta,malta,Malta,malta,Malta
+MLT-5953,Isla,Malta,malta,Malta,malta,Malta
+MLT-5954,Floriana,Malta,malta,Malta,malta,Malta
+MLT-5955,Cospicua,Malta,malta,Malta,malta,Malta
+MLT-5956,Żabbar,Malta,malta,Malta,malta,Malta
+MLT-5957,Marsa,Malta,malta,Malta,malta,Malta
+MLT-5958,Paola,Malta,malta,Malta,malta,Malta
+MLT-5959,Fgura,Malta,malta,Malta,malta,Malta
+MLT-5960,Tarxien,Malta,malta,Malta,malta,Malta
+MLT-5961,Żejtun,Malta,malta,Malta,malta,Malta
+MLT-5962,Marsaskala,Malta,malta,Malta,malta,Malta
+MLT-5963,Marsaxlokk,Malta,malta,Malta,malta,Malta
+MLT-5964,Luqa,Malta,malta,Malta,malta,Malta
+MLT-5965,Santa Luċija,Malta,malta,Malta,malta,Malta
+MLT-5966,Gudja,Malta,malta,Malta,malta,Malta
+MLT-5967,Għaxaq,Malta,malta,Malta,malta,Malta
+MLT-5968,Birżebbuġa,Malta,malta,Malta,malta,Malta
+MLT-5969,Mqabba,Malta,malta,Malta,malta,Malta
+MLT-5970,Kirkop,Malta,malta,Malta,malta,Malta
+MLT-5971,Safi,Malta,malta,Malta,malta,Malta
+MLT-5972,Qrendi,Malta,malta,Malta,malta,Malta
+MLT-5973,Żurrieq,Malta,malta,Malta,malta,Malta
+MLT-5974,San Lawrenz,Malta,malta,Malta,malta,Malta
+MLT-5975,Għarb,Malta,malta,Malta,malta,Malta
+MLT-5976,Għasri,Malta,malta,Malta,malta,Malta
+MLT-5977,Żebbuġ,Malta,malta,Malta,malta,Malta
+MLT-5978,Xagħra,Malta,malta,Malta,malta,Malta
+MLT-5979,Nadur,Malta,malta,Malta,malta,Malta
+MLT-5980,Qala,Malta,malta,Malta,malta,Malta
+MLT-5981,Kerċem,Malta,malta,Malta,malta,Malta
+MLT-5982,Victoria,Malta,malta,Malta,malta,Malta
+MLT-5983,"Fontana, Gozo",Malta,malta,Malta,malta,Malta
+MLT-5984,Munxar,Malta,malta,Malta,malta,Malta
+MLT-5985,Sannat,Malta,malta,Malta,malta,Malta
+MLT-5986,Xewkija,Malta,malta,Malta,malta,Malta
+MLT-5987,Għajnsielem,Malta,malta,Malta,malta,Malta
+MDA-1613,Briceni,Moldova,bessarabia,Bessarabia,balti,Bălți
+MDA-1614,Donduseni,Moldova,bessarabia,Bessarabia,balti,Bălți
+MDA-1615,Edineţ,Moldova,bessarabia,Bessarabia,balti,Bălți
+MDA-1616,Ocniţa,Moldova,bessarabia,Bessarabia,balti,Bălți
+MDA-1617,Rîşcani,Moldova,bessarabia,Bessarabia,balti,Bălți
+MDA-1618,Bălţi,Moldova,bessarabia,Bessarabia,balti,Bălți
+MDA-1619,Drochia,Moldova,bessarabia,Bessarabia,balti,Bălți
+MDA-1620,Făleşti,Moldova,bessarabia,Bessarabia,balti,Bălți
+MDA-1621,Glodeni,Moldova,bessarabia,Bessarabia,balti,Bălți
+MDA-1622,Sîngerei,Moldova,bessarabia,Bessarabia,balti,Bălți
+MDA-1623,Ungheni,Moldova,bessarabia,Bessarabia,codru,Codru
+MDA-1624,Cahul,Moldova,bessarabia,Bessarabia,bugeac,Bugeac
+MDA-1625,Taraclia,Moldova,bessarabia,Bessarabia,bugeac,Bugeac
+MDA-1626,Comrat,Moldova,bessarabia,Bessarabia,bugeac,Bugeac
+MDA-1627,Chişinău,Moldova,bessarabia,Bessarabia,chisinau,Chișinău
+MDA-1629,Anenii Noi,Moldova,bessarabia,Bessarabia,tighina,Tighina
+MDA-1630,Basarabeasca,Moldova,bessarabia,Bessarabia,bugeac,Bugeac
+MDA-1631,Cantemir,Moldova,bessarabia,Bessarabia,bugeac,Bugeac
+MDA-1632,Călărași,Moldova,bessarabia,Bessarabia,codru,Codru
+MDA-1633,Cimişlia,Moldova,bessarabia,Bessarabia,bugeac,Bugeac
+MDA-1634,Criuleni,Moldova,bessarabia,Bessarabia,chisinau,Chișinău
+MDA-1635,Floreşti,Moldova,bessarabia,Bessarabia,soroca,Soroca
+MDA-1639,Hîncesti,Moldova,bessarabia,Bessarabia,codru,Codru
+MDA-1640,Ialoveni,Moldova,bessarabia,Bessarabia,chisinau,Chișinău
+MDA-1641,Leova,Moldova,bessarabia,Bessarabia,bugeac,Bugeac
+MDA-1642,Nisporeni,Moldova,bessarabia,Bessarabia,codru,Codru
+MDA-1643,Orhei,Moldova,bessarabia,Bessarabia,chisinau,Chișinău
+MDA-1644,Rezina,Moldova,bessarabia,Bessarabia,soroca,Soroca
+MDA-1646,Şoldăneşti,Moldova,bessarabia,Bessarabia,soroca,Soroca
+MDA-1647,Străşeni,Moldova,bessarabia,Bessarabia,codru,Codru
+MDA-1648,Teleneşti,Moldova,bessarabia,Bessarabia,soroca,Soroca
+MDA-1649,Causeni,Moldova,bessarabia,Bessarabia,tighina,Tighina
+MDA-1650,Bender,Moldova,bessarabia,Bessarabia,tighina,Tighina
+MDA-1651,Ștefan Vodă,Moldova,bessarabia,Bessarabia,tighina,Tighina
+MDA-1653,Soroca,Moldova,bessarabia,Bessarabia,soroca,Soroca
+MDA-1628,Stîngă Nistrului,Moldova,bratslav,Bratslav,transnistria,Transnistria
+MDA-1637,Grigoriopol,Moldova,bratslav,Bratslav,transnistria,Transnistria
+MDA-1638,Transnistria,Moldova,bratslav,Bratslav,transnistria,Transnistria
+MDA-1645,Rezina,Moldova,bratslav,Bratslav,transnistria,Transnistria
+MDA-1652,Camenca,Moldova,bratslav,Bratslav,transnistria,Transnistria
+MCO+00?,Monaco,Monaco,nice,County of Nice,nice,Nice
+MNE-1506,Herceg Novi,Montenegro,herzegovina,Herzegovina,trebinje,Trebinje
+MNE-1500,Cetinje,Montenegro,montenegro,Montenegro,cetinje,Cetinje
+MNE-1501,Rožaje,Montenegro,montenegro,Montenegro,berane,Berane
+MNE-1503,Plav,Montenegro,montenegro,Montenegro,berane,Berane
+MNE-1508,Andrijevica,Montenegro,montenegro,Montenegro,berane,Berane
+MNE-1509,Berane,Montenegro,montenegro,Montenegro,berane,Berane
+MNE-1510,Bijelo Polje,Montenegro,montenegro,Montenegro,kolasin,Kolašin
+MNE-1511,Danilovgrad,Montenegro,montenegro,Montenegro,podgorica,Podgorica
+MNE-1512,Kolašin,Montenegro,montenegro,Montenegro,kolasin,Kolašin
+MNE-1513,Mojkovac,Montenegro,montenegro,Montenegro,kolasin,Kolašin
+MNE-1514,Nikšic,Montenegro,montenegro,Montenegro,niksic,Nikšić
+MNE-1515,Plužine,Montenegro,montenegro,Montenegro,pljevlja,Pljevlja
+MNE-1516,Pljevlja,Montenegro,montenegro,Montenegro,pljevlja,Pljevlja
+MNE-1517,Podgorica,Montenegro,montenegro,Montenegro,podgorica,Podgorica
+MNE-1519,Šavnik,Montenegro,montenegro,Montenegro,pljevlja,Pljevlja
+MNE-1520,Žabljak,Montenegro,montenegro,Montenegro,pljevlja,Pljevlja
+MNE-1496,Bar,Montenegro,venetian-albania,Venetian Albania,bar,Bar
+MNE-1497,Ulcinj,Montenegro,venetian-albania,Venetian Albania,bar,Bar
+MNE-1499,Budva,Montenegro,venetian-albania,Venetian Albania,kotor,Kotor
+MNE-1507,Kotor,Montenegro,venetian-albania,Venetian Albania,kotor,Kotor
+MNE-1518,Tivat,Montenegro,venetian-albania,Venetian Albania,kotor,Kotor
+NLD-3483,Noord-Brabant,Netherlands,brabant,Brabant,split,split
+NLD-895,Friesland,Netherlands,frisia,Frisian Freedom,split,split
+NLD-897,Groningen,Netherlands,frisia,Frisian Freedom,groningen,Groningen
+NLD-896,Gelderland,Netherlands,guelders,Guelders and Limburg,split,split
+NLD-898,Limburg,Netherlands,guelders,Guelders and Limburg,split,split
+NLD-3485,Zuid-Holland,Netherlands,holland,Holland,split,split
+NLD-3486,Noord-Holland,Netherlands,holland,Holland,split,split
+NLD-903,Zeeland,Netherlands,holland,Holland,zeeland,Zeeland
+NLD-3484,Utrecht,Netherlands,utrecht,Utrecht and Overijssel,utrecht,Utrecht
+NLD-894,Drenthe,Netherlands,utrecht,Utrecht and Overijssel,drenthe,Drenthe
+NLD-899,Overijssel,Netherlands,utrecht,Utrecht and Overijssel,split,split
+NLD-902,Flevoland,Netherlands,utrecht,Utrecht and Overijssel,zwolle,Zwolle
+NOR-1062,Finnmark,Norway,halogaland,Hålogaland,split,split
+NOR-75,Nordland,Norway,halogaland,Hålogaland,split,split
+NOR-900,Troms,Norway,halogaland,Hålogaland,troms,Troms
+NOR-919,Hedmark,Norway,opplandene,Opplandene,split,split
+NOR-920,Oppland,Norway,opplandene,Opplandene,oppland,Oppland
+NOR-901,Svalbard,Norway,svalbard,Svalbard,svalbard,Svalbard
+NOR-912,Aust-Agder,Norway,telemark-agder,Telemark and Agder,aust-agder,Aust-Agder
+NOR-916,Vest-Agder,Norway,telemark-agder,Telemark and Agder,vest-agder,Vest-Agder
+NOR-922,Telemark,Norway,telemark-agder,Telemark and Agder,telemark,Telemark
+NOR-911,Sør-Trøndelag,Norway,trondelag,Trøndelag,trondheim,Trondheim
+NOR-925,Nord-Trøndelag,Norway,trondelag,Trøndelag,split,split
+NOR-910,Møre og Romsdal,Norway,vestlandet,Vestlandet,split,split
+NOR-913,Hordaland,Norway,vestlandet,Vestlandet,hordaland,Hordaland
+NOR-914,Rogaland,Norway,vestlandet,Vestlandet,rogaland,Rogaland
+NOR-915,Sogn og Fjordane,Norway,vestlandet,Vestlandet,sogn-og-fjordane,Sogn og Fjordane
+NOR-917,Akershus,Norway,viken,Viken,akershus,Akershus
+NOR-918,Buskerud,Norway,viken,Viken,buskerud,Buskerud
+NOR-921,Oslo,Norway,viken,Viken,akershus,Akershus
+NOR-923,Vestfold,Norway,viken,Viken,vestfold,Vestfold
+NOR-924,Østfold,Norway,viken,Viken,ostfold,Østfold
+POL-3143,Lubusz,Poland,glogow-lusatia,Głogów and Lusatia,split,split
+POL-3144,Greater Poland,Poland,greater-poland,Greater Poland,split,split
+POL-3145,Kuyavian-Pomeranian,Poland,kuyavia,Kuyavia and Chełmno Land,split,split
+POL-3149,Świętokrzyskie,Poland,lesser-poland,Lesser Poland,split,split
+POL-3170,Lesser Poland,Poland,lesser-poland,Lesser Poland,split,split
+POL-3151,Lublin,Poland,lublin,Lublin Land,split,split
+POL-3148,Masovian,Poland,masovia,Masovia,split,split
+POL-3139,Warmian-Masurian,Poland,masuria,Masuria and Oberland,split,split
+POL-3150,Podlachian,Poland,podlasie,Podlasie,split,split
+POL-3142,West Pomeranian,Poland,pomerania,Pomerania,split,split
+POL-3152,Subcarpathian,Poland,przemysl-land,Przemyśl Land,split,split
+POL-3140,Pomeranian,Poland,royal-prussia,Royal Prussia,split,split
+POL-3147,Łódź,Poland,sieradz-leczyca,Sieradz and Łęczyca,split,split
+POL-3141,Lower Silesian,Poland,silesia,Silesia,split,split
+POL-3146,Silesian,Poland,silesia,Silesia,split,split
+POL-3167,Opole,Poland,silesia,Silesia,split,split
+PRT-743,Beja,Portugal,alentejo,Alentejo,split,split
+PRT-744,Évora,Portugal,alentejo,Alentejo,evora,Évora
+PRT-747,Portalegre,Portugal,alentejo,Alentejo,portalegre,Portalegre
+PRT-745,Faro,Portugal,algarve,Algarve,split,split
+PRT-739,Aveiro,Portugal,beira,Beira,aveiro,Aveiro
+PRT-751,Castelo Branco,Portugal,beira,Beira,castelo-branco,Castelo Branco
+PRT-752,Coimbra,Portugal,beira,Beira,coimbra,Coimbra
+PRT-753,Guarda,Portugal,beira,Beira,guarda,Guarda
+PRT-755,Viseu,Portugal,beira,Beira,viseu,Viseu
+PRT-741,Viana do Castelo,Portugal,entre-douro-e-minho,Entre-Douro-e-Minho,viana-do-castelo,Viana do Castelo
+PRT-749,Braga,Portugal,entre-douro-e-minho,Entre-Douro-e-Minho,braga,Braga
+PRT-754,Porto,Portugal,entre-douro-e-minho,Entre-Douro-e-Minho,porto,Porto
+PRT-735,Azores,Portugal,portuguese-atlantic,Atlantic Islands,azores,Azores
+PRT-736,Madeira,Portugal,portuguese-atlantic,Atlantic Islands,madeira,Madeira
+PRT-5498,Setúbal,Portugal,portuguese-estremadura,Estremadura,setubal,Setúbal
+PRT-740,Leiria,Portugal,portuguese-estremadura,Estremadura,leiria,Leiria
+PRT-746,Lisboa,Portugal,portuguese-estremadura,Estremadura,lisbon,Lisbon
+PRT-748,Santarém,Portugal,portuguese-estremadura,Estremadura,santarem,Santarém
+PRT-750,Bragança,Portugal,tras-os-montes,Trás-os-Montes,braganca,Bragança
+PRT-756,Vila Real,Portugal,tras-os-montes,Trás-os-Montes,vila-real,Vila Real
+SRB-1059,Južno-Backi,Republic of Serbia,backa,Bács,novi-sad,Novi Sad
+SRB-273,Zapadno-Backi,Republic of Serbia,backa,Bács,subotica,Subotica
+SRB-274,Severno-Backi,Republic of Serbia,backa,Bács,subotica,Subotica
+SRB-1060,Južno-Banatski,Republic of Serbia,banat,Banat of Temes,pancevo,Pančevo
+SRB-1061,Srednje-Banatski,Republic of Serbia,banat,Banat of Temes,zrenjanin,Zrenjanin
+SRB-275,Severno-Banatski,Republic of Serbia,banat,Banat of Temes,kikinda,Kikinda
+SRB-1505,Zlatiborski,Republic of Serbia,raska,Raška,zlatibor,Zlatibor
+SRB-834,Raški,Republic of Serbia,raska,Raška,raska-land,Raška
+SRB-121,Pirotski,Republic of Serbia,serbia,Serbia,nis,Niš
+SRB-125,Borski,Republic of Serbia,serbia,Serbia,bor,Bor
+SRB-279,Branicevski,Republic of Serbia,serbia,Serbia,branicevo,Braničevo
+SRB-829,Moravicki,Republic of Serbia,serbia,Serbia,cacak,Čačak
+SRB-830,Nišavski,Republic of Serbia,serbia,Serbia,nis,Niš
+SRB-831,Podunavski,Republic of Serbia,serbia,Serbia,smederevo,Smederevo
+SRB-832,Pomoravski,Republic of Serbia,serbia,Serbia,pomoravlje,Pomoravlje
+SRB-833,Pomoravski,Republic of Serbia,serbia,Serbia,pomoravlje,Pomoravlje
+SRB-835,Toplicki,Republic of Serbia,serbia,Serbia,toplica,Toplica
+SRB-836,Grad Beograd,Republic of Serbia,serbia,Serbia,split,split
+SRB-837,Kolubarski,Republic of Serbia,serbia,Serbia,valjevo,Valjevo
+SRB-839,Šumadijski,Republic of Serbia,serbia,Serbia,kragujevac,Kragujevac
+SRB-841,Pcinjski,Republic of Serbia,serbia,Serbia,vranje,Vranje
+SRB-843,Jablanicki,Republic of Serbia,serbia,Serbia,leskovac,Leskovac
+SRB-844,Zajecarski,Republic of Serbia,serbia,Serbia,zajecar,Zaječar
+SRB-281,Sremski,Republic of Serbia,srem,Syrmia,srem,Srem
+SRB-838,Macvanski,Republic of Serbia,srem,Syrmia,macva,Mačva
+ROU-278,Caras-Severin,Romania,banat,Banat of Temes,caras-severin,Caraș-Severin
+ROU-280,Timis,Romania,banat,Banat of Temes,timis,Timiș
+ROU-133,Constanta,Romania,dobruja,Dobruja,constanta,Constanța
+ROU-4847,Tulcea,Romania,dobruja,Dobruja,tulcea,Tulcea
+ROU-312,Bacau,Romania,lower-moldavia,Lower Moldavia,split,split
+ROU-315,Galati,Romania,lower-moldavia,Lower Moldavia,split,split
+ROU-316,Vaslui,Romania,lower-moldavia,Lower Moldavia,vaslui,Vaslui
+ROU-317,Vrancea,Romania,lower-moldavia,Lower Moldavia,split,split
+ROU-127,Teleorman,Romania,muntenia,Muntenia,teleorman,Teleorman
+ROU-128,Bucharest,Romania,muntenia,Muntenia,bucharest,Bucharest
+ROU-129,Calarasi,Romania,muntenia,Muntenia,split,split
+ROU-130,Dâmbovita,Romania,muntenia,Muntenia,targoviste,Târgoviște
+ROU-131,Giurgiu,Romania,muntenia,Muntenia,giurgiu,Giurgiu
+ROU-132,Ialomita,Romania,muntenia,Muntenia,split,split
+ROU-302,Arges,Romania,muntenia,Muntenia,arges,Argeș
+ROU-310,Prahova,Romania,muntenia,Muntenia,prahova,Prahova
+ROU-313,Braila,Romania,muntenia,Muntenia,split,split
+ROU-314,Buzau,Romania,muntenia,Muntenia,buzau,Buzău
+ROU-4844,Ilfov,Romania,muntenia,Muntenia,bucharest,Bucharest
+ROU-122,Dolj,Romania,oltenia,Oltenia,craiova,Craiova
+ROU-123,Gorj,Romania,oltenia,Oltenia,gorj,Gorj
+ROU-124,Mehedinti,Romania,oltenia,Oltenia,split,split
+ROU-126,Olt,Romania,oltenia,Oltenia,olt,Olt
+ROU-304,Vâlcea,Romania,oltenia,Oltenia,split,split
+ROU-276,Arad,Romania,partium,Partium,arad,Arad
+ROU-277,Bihor,Romania,partium,Partium,bihor,Bihor
+ROU-298,Maramures,Romania,partium,Partium,maramures,Maramureș
+ROU-301,Satu Mare,Romania,partium,Partium,satu-mare,Satu Mare
+ROU-303,Sibiu,Romania,saxon-lands,Saxon Lands,sibiu,Sibiu
+ROU-305,Brasov,Romania,saxon-lands,Saxon Lands,split,split
+ROU-306,Covasna,Romania,szekely-land,Székely Land,split,split
+ROU-307,Harghita,Romania,szekely-land,Székely Land,harghita,Harghita
+ROU-294,Alba,Romania,transylvania,Transylvania,alba-iulia,Alba Iulia
+ROU-295,Bistrita-Nasaud,Romania,transylvania,Transylvania,bistrita-nasaud,Bistrița-Năsăud
+ROU-296,Cluj,Romania,transylvania,Transylvania,cluj,Cluj
+ROU-297,Hunedoara,Romania,transylvania,Transylvania,split,split
+ROU-299,Mures,Romania,transylvania,Transylvania,mures,Mureș
+ROU-300,Salaj,Romania,transylvania,Transylvania,salaj,Sălaj
+ROU-287,Botosani,Romania,upper-moldavia,Upper Moldavia,botosani,Botoșani
+ROU-308,Iasi,Romania,upper-moldavia,Upper Moldavia,iasi,Iași
+ROU-309,Neamt,Romania,upper-moldavia,Upper Moldavia,split,split
+ROU-311,Suceava,Romania,upper-moldavia,Upper Moldavia,split,split
+RUS-2369,Volgograd,Russia,astrakhan,Astrakhan,split,split
+RUS-2388,Astrakhan',Russia,astrakhan,Astrakhan,split,split
+RUS-2390,Kalmyk,Russia,astrakhan,Astrakhan,split,split
+RUS-2367,Rostov,Russia,azov,Azov Steppe,split,split
+RUS-2378,Bashkortostan,Russia,bashkiria,Bashkiria,split,split
+RUS-2379,Chelyabinsk,Russia,bashkiria,Bashkiria,chelyabinsk,Chelyabinsk
+RUS-2391,Orenburg,Russia,bashkiria,Bashkiria,orenburg,Orenburg
+RUS-2359,Vologda,Russia,beloozero,Beloozero and Vologda,split,split
+RUS-5482,Sevastopol,Russia,caffa,Caffa,theodoro,Theodoro
+RUS-283,Crimea,Russia,crimea,Crimean Khanate,split,split
+RUS-2417,Dagestan,Russia,dagestan,Dagestan,split,split
+RUS-2336,Leningrad,Russia,ingria,Ingria,split,split
+RUS-2337,City of St. Petersburg,Russia,ingria,Ingria,saint-petersburg,Saint Petersburg
+RUS-3200,Perm',Russia,kama,Great Perm,split,split
+RUS-2353,Karelia,Russia,karelia,Karelia,split,split
+RUS-2385,Mariy-El,Russia,kazan,Kazan,split,split
+RUS-2389,Chuvash,Russia,kazan,Kazan,split,split
+RUS-2394,Tatarstan,Russia,kazan,Kazan,split,split
+RUS-2395,Ul'yanovsk,Russia,kazan,Kazan,split,split
+RUS-2333,Murmansk,Russia,kola,Kola and Northern Karelia,split,split
+RUS-2383,Komi,Russia,komi,Komi,split,split
+RUS-2279,Adygey,Russia,kuban,Kuban,adygea,Adygea
+RUS-2371,Krasnodar,Russia,kuban,Kuban,split,split
+RUS-2372,Mordovia,Russia,mordovia,Mordovia,split,split
+RUS-2364,Moskovskaya,Russia,muscovy,Moscow,split,split
+RUS-2365,Moskva,Russia,muscovy,Moscow,moscow,Moscow
+RUS+99?,,Russia,nenets,Nenets,naryan-mar,Naryan-Mar
+RUS-2381,Nenets,Russia,nenets,Nenets,naryan-mar,Naryan-Mar
+RUS-2357,Nizhegorod,Russia,nizhny-novgorod,Nizhny Novgorod,split,split
+RUS-2280,Karachay-Cherkess,Russia,north-caucasus,North Caucasus,karachay-cherkessia,Karachay-Cherkessia
+RUS-2303,Ingush,Russia,north-caucasus,North Caucasus,ingushetia,Ingushetia
+RUS-2304,Kabardin-Balkar,Russia,north-caucasus,North Caucasus,kabardino-balkaria,Kabardino-Balkaria
+RUS-2305,North Ossetia,Russia,north-caucasus,North Caucasus,north-ossetia,North Ossetia
+RUS-2306,Stavropol',Russia,north-caucasus,North Caucasus,split,split
+RUS-2416,Chechnya,Russia,north-caucasus,North Caucasus,split,split
+RUS-2334,Novgorod,Russia,novgorod,Novgorod Land,split,split
+RUS-2358,Tver',Russia,novgorod,Novgorod Land,split,split
+RUS-2361,Kaluga,Russia,novosil,Novosil and Odoev,split,split
+RUS-2366,Orel,Russia,novosil,Novosil and Odoev,split,split
+RUS-2354,Arkhangel'sk,Russia,pomorye,Pomorye,split,split
+RUS-2324,Kaliningrad,Russia,prussia,Prussia,split,split
+RUS-2335,Pskov,Russia,pskov,Pskov,split,split
+RUS-2356,Kostroma,Russia,rostov-yaroslavl,Rostov and Yaroslavl,split,split
+RUS-2360,Yaroslavl',Russia,rostov-yaroslavl,Rostov and Yaroslavl,split,split
+RUS-2363,Lipetsk,Russia,ryazan,Ryazan,split,split
+RUS-2374,Ryazan',Russia,ryazan,Ryazan,split,split
+RUS-2342,Bryansk,Russia,seversk,Siveria,split,split
+RUS-2362,Kursk,Russia,seversk,Siveria,split,split
+RUS-2343,Smolensk,Russia,smolensk,Smolensk,split,split
+RUS-2373,Penza,Russia,tambov-steppe,Tambov Steppe,split,split
+RUS-2375,Tambov,Russia,tambov-steppe,Tambov Steppe,split,split
+RUS-2377,Voronezh,Russia,tambov-steppe,Tambov Steppe,split,split
+RUS-2387,Udmurt,Russia,udmurt,Udmurtia,izhevsk,Izhevsk
+RUS-2368,Tula,Russia,upper-oka,Upper Oka,split,split
+RUS-2355,Ivanovo,Russia,vladimir-suzdal,Vladimir-Suzdal,ivanovo,Ivanovo
+RUS-2376,Vladimir,Russia,vladimir-suzdal,Vladimir-Suzdal,split,split
+RUS-2392,Samara,Russia,volga-steppe,Volga Steppe,split,split
+RUS-2393,Saratov,Russia,volga-steppe,Volga Steppe,split,split
+RUS-2370,Belgorod,Russia,voronezh-steppe,Voronezh Steppe,split,split
+RUS-2384,Kirov,Russia,vyatka,Vyatka Land,split,split
+SMR-4883,Borgo Maggiore,San Marino,san-marino,San Marino,san-marino,San Marino
+SMR-4884,San Marino,San Marino,san-marino,San Marino,san-marino,San Marino
+SMR-4885,Acquaviva,San Marino,san-marino,San Marino,san-marino,San Marino
+SMR-4886,Serravalle,San Marino,san-marino,San Marino,san-marino,San Marino
+SMR-4887,Domagnano,San Marino,san-marino,San Marino,san-marino,San Marino
+SMR-4888,Faetano,San Marino,san-marino,San Marino,san-marino,San Marino
+SMR-4889,Montegiardino,San Marino,san-marino,San Marino,san-marino,San Marino
+SMR-4890,Fiorentino,San Marino,san-marino,San Marino,san-marino,San Marino
+SMR-4891,Chiesanuova,San Marino,san-marino,San Marino,san-marino,San Marino
+SVK-1051,Bratislavský,Slovakia,slovakia,Upper Hungary,bratislava,Bratislava
+SVK-1052,Banskobystrický,Slovakia,slovakia,Upper Hungary,split,split
+SVK-1053,Žilinský,Slovakia,slovakia,Upper Hungary,zilina,Žilina
+SVK-1054,Nitriansky,Slovakia,slovakia,Upper Hungary,nitra,Nitra
+SVK-1055,Trenciansky,Slovakia,slovakia,Upper Hungary,trencin,Trenčín
+SVK-1056,Trnavský,Slovakia,slovakia,Upper Hungary,bratislava,Bratislava
+SVK-1057,Košický,Slovakia,slovakia,Upper Hungary,kosice,Košice
+SVK-1058,Prešov,Slovakia,slovakia,Upper Hungary,split,split
+SVN-1001,Velenje,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-1005,Vuzenica,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-214,Podvelka,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-217,Ravne na Koroškem,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-233,Prevalje,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-235,Lovrenc na Pohorju,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-257,Ribnica na Pohorju,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-944,Črna na Koroškem,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-947,Dravograd,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-970,Mežica,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-971,Mislinja,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-974,Muta,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-981,Radlje ob Dravi,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-991,Slovenj Gradec,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-994,Šmartno ob Paki,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-995,Šoštanj,Slovenia,carinthia,Carinthia,koroska,Carinthian Slovenia
+SVN-1000,Velike Lašče,Slovenia,carniola,Carniola,kocevje,Kočevje
+SVN-1003,Vodice,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-1004,Vrhnika,Slovenia,carniola,Carniola,notranjska,Inner Carniola
+SVN-1008,Bled,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-1009,Bohinj,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-1011,Gorenja vas-Poljane,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-1013,Kranj,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-1014,Kranjska Gora,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-1015,Naklo,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-1016,Radovljica,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-1017,Škofja Loka,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-1019,Tržič,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-1020,Železniki,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-204,Dobrova-Polhov Gradec,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-205,Domžale,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-206,Kamnik,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-207,Kocevje,Slovenia,carniola,Carniola,kocevje,Kočevje
+SVN-209,Loška dolina,Slovenia,carniola,Carniola,notranjska,Inner Carniola
+SVN-212,Novo Mesto,Slovenia,carniola,Carniola,novo-mesto,Novo Mesto
+SVN-215,Preddvor,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-218,Ribnica,Slovenia,carniola,Carniola,kocevje,Kočevje
+SVN-225,Komenda,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-236,Trzin,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-237,Jezersko,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-238,Žužemberk,Slovenia,carniola,Carniola,novo-mesto,Novo Mesto
+SVN-242,Mirna Pec,Slovenia,carniola,Carniola,novo-mesto,Novo Mesto
+SVN-245,Kostel,Slovenia,carniola,Carniola,kocevje,Kočevje
+SVN-248,Sodražica,Slovenia,carniola,Carniola,kocevje,Kočevje
+SVN-249,Dolenjske Toplice,Slovenia,carniola,Carniola,novo-mesto,Novo Mesto
+SVN-250,Horjul,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-253,Dobrepolje,Slovenia,carniola,Carniola,kocevje,Kočevje
+SVN-254,Bloke,Slovenia,carniola,Carniola,notranjska,Inner Carniola
+SVN-258,Jesenice,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-259,Žirovnica,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-5885,Šmartno in Litiji,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-937,Borovnica,Slovenia,carniola,Carniola,notranjska,Inner Carniola
+SVN-940,Brezovica,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-942,Cerklje na Gorenjskem,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-943,Cerknica,Slovenia,carniola,Carniola,notranjska,Inner Carniola
+SVN-945,Crnomelj,Slovenia,carniola,Carniola,bela-krajina,Bela Krajina
+SVN-946,Dol pri Ljubljani,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-950,Grosuplje,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-953,Ig,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-954,Ilirska Bistrica,Slovenia,carniola,Carniola,notranjska,Inner Carniola
+SVN-955,Ivancna Gorica,Slovenia,carniola,Carniola,kocevje,Kočevje
+SVN-962,Ljubljana,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-964,Logatec,Slovenia,carniola,Carniola,notranjska,Inner Carniola
+SVN-965,Loški Potok,Slovenia,carniola,Carniola,kocevje,Kočevje
+SVN-966,Lukovica,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-967,Medvode,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-968,Mengeš,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-969,Metlika,Slovenia,carniola,Carniola,bela-krajina,Bela Krajina
+SVN-972,Moravce,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-977,Pivka,Slovenia,carniola,Carniola,notranjska,Inner Carniola
+SVN-978,Postojna,Slovenia,carniola,Carniola,notranjska,Inner Carniola
+SVN-984,Semic,Slovenia,carniola,Carniola,bela-krajina,Bela Krajina
+SVN-985,Šenčur,Slovenia,carniola,Carniola,kranj,Kranj
+SVN-987,Šentjernej,Slovenia,carniola,Carniola,novo-mesto,Novo Mesto
+SVN-990,Škofljica,Slovenia,carniola,Carniola,ljubljana,Ljubljana
+SVN-999,Trebnje,Slovenia,carniola,Carniola,novo-mesto,Novo Mesto
+SVN-1010,Cerkno,Slovenia,gorizia-county,County of Gorizia,vipava,Vipava
+SVN-1012,Idrija,Slovenia,gorizia-county,County of Gorizia,vipava,Vipava
+SVN-1021,Žiri,Slovenia,gorizia-county,County of Gorizia,vipava,Vipava
+SVN-1022,Ajdovščina,Slovenia,gorizia-county,County of Gorizia,vipava,Vipava
+SVN-1024,Brda,Slovenia,gorizia-county,County of Gorizia,nova-gorica,Nova Gorica
+SVN-1025,Divaca,Slovenia,gorizia-county,County of Gorizia,karst,Karst
+SVN-1026,Hrpelje-Kozina,Slovenia,gorizia-county,County of Gorizia,karst,Karst
+SVN-1028,Kanal,Slovenia,gorizia-county,County of Gorizia,nova-gorica,Nova Gorica
+SVN-1030,Komen,Slovenia,gorizia-county,County of Gorizia,karst,Karst
+SVN-1032,Miren-Kostanjevica,Slovenia,gorizia-county,County of Gorizia,nova-gorica,Nova Gorica
+SVN-1034,Sežana,Slovenia,gorizia-county,County of Gorizia,karst,Karst
+SVN-1035,Vipava,Slovenia,gorizia-county,County of Gorizia,vipava,Vipava
+SVN-260,Nova Goriška,Slovenia,gorizia-county,County of Gorizia,nova-gorica,Nova Gorica
+SVN-261,Šempeter-Vrtojba,Slovenia,gorizia-county,County of Gorizia,nova-gorica,Nova Gorica
+SVN-1002,Vitanje,Slovenia,styria,Styria,celje,Celje
+SVN-1006,Zasavska,Slovenia,styria,Styria,celje,Celje
+SVN-1007,Zrece,Slovenia,styria,Styria,celje,Celje
+SVN-1040,Dornava,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-1041,Gorišnica,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-1042,Juršinci,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-1047,Ormož,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-1050,Zavrc,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-198,Cerkvenjak,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-199,Benedikt,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-200,Sveta Ana,Slovenia,styria,Styria,maribor,Maribor
+SVN-203,Destrnik,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-208,Lenart,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-210,Luce,Slovenia,styria,Styria,celje,Celje
+SVN-211,Majšperk,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-213,Bistrica ob Sotli,Slovenia,styria,Styria,krsko,Krško
+SVN-216,Ptuj,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-219,Ruše,Slovenia,styria,Styria,maribor,Maribor
+SVN-220,Šentjur pri Celju,Slovenia,styria,Styria,celje,Celje
+SVN-221,Slovenska Bistrica,Slovenia,styria,Styria,maribor,Maribor
+SVN-222,Videm,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-223,Vojnik,Slovenia,styria,Styria,celje,Celje
+SVN-224,Žalec,Slovenia,styria,Styria,celje,Celje
+SVN-226,Oplotnica,Slovenia,styria,Styria,maribor,Maribor
+SVN-227,Hajdina,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-228,Miklavž na Dravskem polju,Slovenia,styria,Styria,maribor,Maribor
+SVN-229,Hoce-Slivnica,Slovenia,styria,Styria,maribor,Maribor
+SVN-230,Trnovska vas,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-231,Žetale,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-232,Podlehnik,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-234,Selnica ob Dravi,Slovenia,styria,Styria,maribor,Maribor
+SVN-239,Dobrna,Slovenia,styria,Styria,celje,Celje
+SVN-240,Tabor,Slovenia,styria,Styria,celje,Celje
+SVN-241,Vransko,Slovenia,styria,Styria,celje,Celje
+SVN-243,Prebold,Slovenia,styria,Styria,celje,Celje
+SVN-244,Polzela,Slovenia,styria,Styria,celje,Celje
+SVN-247,Braslovce,Slovenia,styria,Styria,celje,Celje
+SVN-251,Solcava,Slovenia,styria,Styria,celje,Celje
+SVN-252,Dobje,Slovenia,styria,Styria,celje,Celje
+SVN-255,Podcetrtek,Slovenia,styria,Styria,celje,Celje
+SVN-256,Maribor,Slovenia,styria,Styria,maribor,Maribor
+SVN-265,Ljutomer,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-267,Veržej,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-268,Sveti Andraž v Slovenskih Goricah,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-269,Razkrižje,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-272,Markovci,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-5884,Apace,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-927,Gornja Radgona,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-930,Radenci,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-938,Brežice,Slovenia,styria,Styria,krsko,Krško
+SVN-939,Krsko,Slovenia,styria,Styria,krsko,Krško
+SVN-941,Celje,Slovenia,styria,Styria,celje,Celje
+SVN-948,Duplek,Slovenia,styria,Styria,maribor,Maribor
+SVN-949,Gornji Grad,Slovenia,styria,Styria,celje,Celje
+SVN-951,Hrastnik,Slovenia,styria,Styria,celje,Celje
+SVN-952,Trbovlje,Slovenia,styria,Styria,celje,Celje
+SVN-956,Kidricevo,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-957,Kozje,Slovenia,styria,Styria,celje,Celje
+SVN-958,Krško,Slovenia,styria,Styria,krsko,Krško
+SVN-959,Kungota,Slovenia,styria,Styria,maribor,Maribor
+SVN-960,Laško,Slovenia,styria,Styria,celje,Celje
+SVN-961,Litija,Slovenia,styria,Styria,celje,Celje
+SVN-963,Ljubno,Slovenia,styria,Styria,celje,Celje
+SVN-973,Mozirje,Slovenia,styria,Styria,celje,Celje
+SVN-975,Nazarje,Slovenia,styria,Styria,celje,Celje
+SVN-976,Pesnica,Slovenia,styria,Styria,maribor,Maribor
+SVN-979,Race-Fram,Slovenia,styria,Styria,maribor,Maribor
+SVN-980,Radece,Slovenia,styria,Styria,krsko,Krško
+SVN-982,Rogaška Slatina,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-983,Rogatec,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-986,Šentilj,Slovenia,styria,Styria,maribor,Maribor
+SVN-988,Sevnica,Slovenia,styria,Styria,krsko,Krško
+SVN-989,Škocjan,Slovenia,styria,Styria,krsko,Krško
+SVN-992,Slovenske Konjice,Slovenia,styria,Styria,celje,Celje
+SVN-993,Šmarje pri Jelšah,Slovenia,styria,Styria,celje,Celje
+SVN-996,Starše,Slovenia,styria,Styria,ptuj,Ptuj
+SVN-997,Štore,Slovenia,styria,Styria,celje,Celje
+SVN-1018,Tolmin,Slovenia,venetian-istria,Venetian Istria and the Isonzo,tolmin,Tolmin
+SVN-1023,Bovec,Slovenia,venetian-istria,Venetian Istria and the Isonzo,tolmin,Tolmin
+SVN-1027,Izola,Slovenia,venetian-istria,Venetian Istria and the Isonzo,koper,Koper
+SVN-1029,Kobarid,Slovenia,venetian-istria,Venetian Istria and the Isonzo,tolmin,Tolmin
+SVN-1031,Koper,Slovenia,venetian-istria,Venetian Istria and the Isonzo,koper,Koper
+SVN-1033,Piran,Slovenia,venetian-istria,Venetian Istria and the Isonzo,koper,Koper
+SVN-1039,Beltinci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-1043,Kobilje,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-1044,Moravske Toplice,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-1045,Murska Sobota,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-1046,Odranci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-1048,Sveti Jurij,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-1049,Turnišče,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-196,Šalovci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-197,Kuzma,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-201,Hodoš,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-202,Grad,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-263,Črenšovci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-264,Lendava,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-266,Križevci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-270,Velika Polana,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-271,Dobrovnik,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-926,Cankova,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-928,Gornji Petrovci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-929,Puconci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-931,Rogašovci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+ESP-5818,Cuenca,Spain,alcarria,Cuenca and Alcarria,split,split
+ESP-5822,Guadalajara,Spain,alcarria,Cuenca and Alcarria,split,split
+ESP-5804,Almería,Spain,almeria,Almería,split,split
+ESP-5825,Huesca,Spain,aragon,Aragon,split,split
+ESP-5847,Teruel,Spain,aragon,Aragon,split,split
+ESP-5853,Zaragoza,Spain,aragon,Aragon,split,split
+ESP-5805,Asturias,Spain,asturias,Asturias,split,split
+ESP-5801,Álava,Spain,basque-lands,Basque Lands,alava,Álava
+ESP-5823,Gipuzkoa,Spain,basque-lands,Basque Lands,gipuzkoa,Gipuzkoa
+ESP-5851,Bizkaia,Spain,basque-lands,Basque Lands,bizkaia,Bizkaia
+ESP-5829,Las Palmas,Spain,canary-islands,Canary Islands,split,split
+ESP-5813,Cantabria,Spain,cantabria,Cantabria,split,split
+ESP-5809,Barcelona,Spain,catalonia,Catalonia,split,split
+ESP-5820,Gerona,Spain,catalonia,Catalonia,girona,Girona
+ESP-5831,Lérida,Spain,catalonia,Catalonia,split,split
+ESP-5846,Tarragona,Spain,catalonia,Catalonia,split,split
+ESP-5817,Córdoba,Spain,cordoba-kingdom,Kingdom of Córdoba,split,split
+ESP-5807,Badajoz,Spain,extremadura,Extremadura,split,split
+ESP-5811,Cáceres,Spain,extremadura,Extremadura,split,split
+ESP-5827,La Coruña,Spain,galicia,Galicia,split,split
+ESP-5832,Lugo,Spain,galicia,Galicia,split,split
+ESP-5838,Orense,Spain,galicia,Galicia,ourense,Ourense
+ESP-5840,Pontevedra,Spain,galicia,Galicia,pontevedra,Pontevedra
+ESP-5821,Granada,Spain,granada,Granada,split,split
+ESP-5842,Santa Cruz de Tenerife,Spain,guanche-canaries,Guanche Canaries,split,split
+ESP-5826,Jaén,Spain,jaen-kingdom,Kingdom of Jaén,split,split
+ESP-5816,Ciudad Real,Spain,la-mancha,La Mancha,split,split
+ESP-5830,León,Spain,leon,León,split,split
+ESP-5841,Salamanca,Spain,leon,León,split,split
+ESP-5852,Zamora,Spain,leon,León,split,split
+ESP-5808,Baleares,Spain,majorca,Kingdom of Majorca,split,split
+ESP-5834,Málaga,Spain,malaga,Málaga,split,split
+ESP-5802,Albacete,Spain,murcia,Kingdom of Murcia,split,split
+ESP-5836,Murcia,Spain,murcia,Kingdom of Murcia,split,split
+ESP-5837,Navarra,Spain,navarre,Navarre,split,split
+ESP-5833,Madrid,Spain,new-castile,New Castile,split,split
+ESP-5848,Toledo,Spain,new-castile,New Castile,split,split
+ESP-5806,Ávila,Spain,old-castile,Old Castile,avila,Ávila
+ESP-5810,Burgos,Spain,old-castile,Old Castile,split,split
+ESP-5828,La Rioja,Spain,old-castile,Old Castile,la-rioja,La Rioja
+ESP-5839,Palencia,Spain,old-castile,Old Castile,palencia,Palencia
+ESP-5843,Segovia,Spain,old-castile,Old Castile,segovia,Segovia
+ESP-5845,Soria,Spain,old-castile,Old Castile,split,split
+ESP-5850,Valladolid,Spain,old-castile,Old Castile,valladolid,Valladolid
+ESP-5812,Cádiz,Spain,seville-kingdom,Kingdom of Seville,split,split
+ESP-5824,Huelva,Spain,seville-kingdom,Kingdom of Seville,split,split
+ESP-5844,Sevilla,Spain,seville-kingdom,Kingdom of Seville,split,split
+ESP-5803,Alicante,Spain,valencia,Kingdom of Valencia,split,split
+ESP-5814,Castellón,Spain,valencia,Kingdom of Valencia,split,split
+ESP-5849,Valencia,Spain,valencia,Kingdom of Valencia,split,split
+SWE-181,Dalarna,Sweden,dalarna-varmland,Dalarna and Värmland,split,split
+SWE-188,Värmland,Sweden,dalarna-varmland,Dalarna and Värmland,varmland,Värmland
+SWE-193,Gotland,Sweden,gotland,Gotland,gotland,Gotland
+SWE-183,Orebro,Sweden,malardalen,Mälardalen,narke,Närke
+SWE-185,Södermanland,Sweden,malardalen,Mälardalen,sodermanland,Södermanland
+SWE-186,Västmanland,Sweden,malardalen,Mälardalen,vastmanland,Västmanland
+SWE-178,Gävleborg,Sweden,norrland,Norrland,gastrikland-and-halsingland,Gästrikland and Hälsingland
+SWE-189,Jämtland,Sweden,norrland,Norrland,split,split
+SWE-190,Norrbotten,Sweden,norrland,Norrland,split,split
+SWE-191,Västernorrland,Sweden,norrland,Norrland,vasternorrland,Västernorrland
+SWE-192,Västerbotten,Sweden,norrland,Norrland,split,split
+SWE-179,Jönköping,Sweden,ostergotland-smaland,Östergötland and Småland,jonkoping,Jönköping
+SWE-180,Kalmar,Sweden,ostergotland-smaland,Östergötland and Småland,kalmar,Kalmar
+SWE-182,Kronoberg,Sweden,ostergotland-smaland,Östergötland and Småland,kronoberg,Kronoberg
+SWE-184,Östergötland,Sweden,ostergotland-smaland,Östergötland and Småland,ostergotland,Östergötland
+SWE-187,Halland,Sweden,skaneland,Skåneland,halland,Halland
+SWE-262,Blekinge,Sweden,skaneland,Skåneland,blekinge,Blekinge
+SWE-3429,Skåne,Sweden,skaneland,Skåneland,split,split
+SWE-194,Stockholm,Sweden,uppland,Uppland,stockholm,Stockholm
+SWE-195,Uppsala,Sweden,uppland,Uppland,uppsala,Uppsala
+SWE-3428,Västra Götaland,Sweden,vastergotland,Västergötland,split,split
+CHE-160,Jura,Switzerland,basel-jura,"Basel, Jura and Neuchâtel",split,split
+CHE-161,Neuchâtel,Switzerland,basel-jura,"Basel, Jura and Neuchâtel",neuchatel,Neuchâtel
+CHE-3423,Basel-Landschaft,Switzerland,basel-jura,"Basel, Jura and Neuchâtel",basel-city,Basel
+CHE-3425,Basel-Stadt,Switzerland,basel-jura,"Basel, Jura and Neuchâtel",basel-city,Basel
+CHE-170,Graubünden,Switzerland,graubunden,Graubünden,split,split
+CHE-3424,Bern,Switzerland,swiss-bernese,Bernese lands,split,split
+CHE-163,Lucerne,Switzerland,swiss-central,Central Switzerland,lucerne,Lucerne
+CHE-164,Nidwalden,Switzerland,swiss-central,Central Switzerland,unterwalden,Unterwalden
+CHE-169,Glarus,Switzerland,swiss-central,Central Switzerland,glarus,Glarus
+CHE-173,Schwyz,Switzerland,swiss-central,Central Switzerland,schwyz,Schwyz
+CHE-175,Uri,Switzerland,swiss-central,Central Switzerland,uri,Uri
+CHE-177,Zug,Switzerland,swiss-central,Central Switzerland,schwyz,Schwyz
+CHE-3427,Obwalden,Switzerland,swiss-central,Central Switzerland,unterwalden,Unterwalden
+CHE-167,Sankt Gallen,Switzerland,swiss-east,Eastern Switzerland,st-gallen,St. Gallen
+CHE-174,Thurgau,Switzerland,swiss-east,Eastern Switzerland,thurgau,Thurgau
+CHE-176,Zürich,Switzerland,swiss-east,Eastern Switzerland,zurich,Zürich
+CHE-162,Aargau,Switzerland,swiss-north,Aargau and Solothurn,split,split
+CHE-3426,Solothurn,Switzerland,swiss-north,Aargau and Solothurn,solothurn,Solothurn
+CHE-165,Valais,Switzerland,swiss-west,Fribourg and Valais,split,split
+CHE-3421,Fribourg,Switzerland,swiss-west,Fribourg and Valais,fribourg,Fribourg
+CHE-168,Ticino,Switzerland,ticino,Ticino,split,split
+CHE-166,Appenzell Ausserrhoden,Switzerland,upper-swabia,Upper Swabia and Lake Constance,appenzell,Appenzell
+CHE-171,Schaffhausen,Switzerland,upper-swabia,Upper Swabia and Lake Constance,schaffhausen,Schaffhausen
+CHE-3473,Appenzell Innerrhoden,Switzerland,upper-swabia,Upper Swabia and Lake Constance,appenzell,Appenzell
+CHE-159,Genève,Switzerland,vaud,Pays de Vaud,geneva,Geneva
+CHE-3422,Vaud,Switzerland,vaud,Pays de Vaud,split,split
+UKR-323,Vinnytsya,Ukraine,bratslav,Bratslav,split,split
+UKR-326,Dnipropetrovs'k,Ukraine,dnieper-steppe,Dnieper Steppe,split,split
+UKR-331,Zaporizhzhya,Ukraine,dnieper-steppe,Dnieper Steppe,split,split
+UKR-4827,Kherson,Ukraine,dnieper-steppe,Dnieper Steppe,split,split
+UKR-321,Kiev,Ukraine,kiev,Kiev,split,split
+UKR-324,Zhytomyr,Ukraine,kiev,Kiev,split,split
+UKR-4826,Kiev City,Ukraine,kiev,Kiev,kyiv,Kyiv
+UKR-319,Cherkasy,Ukraine,middle-dnieper,Middle Dnieper,split,split
+UKR-320,Kirovohrad,Ukraine,middle-dnieper,Middle Dnieper,split,split
+UKR-330,Poltava,Ukraine,middle-dnieper,Middle Dnieper,split,split
+UKR-290,Khmel'nyts'kyy,Ukraine,podolia,Podolia,split,split
+UKR-289,Ivano-Frankivs'k,Ukraine,red-ruthenia,Red Ruthenia,split,split
+UKR-291,L'viv,Ukraine,red-ruthenia,Red Ruthenia,split,split
+UKR-292,Ternopil',Ukraine,red-ruthenia,Red Ruthenia,split,split
+UKR-325,Sumy,Ukraine,severia,Severia,split,split
+UKR-285,Chernihiv,Ukraine,seversk,Siveria,split,split
+UKR-293,Transcarpathia,Ukraine,subcarpathia,Subcarpathia,split,split
+UKR-288,Chernivtsi,Ukraine,upper-moldavia,Upper Moldavia,chernivtsi,Chernivtsi
+UKR-286,Rivne,Ukraine,volhynia,Volhynia,split,split
+UKR-318,Volyn,Ukraine,volhynia,Volhynia,split,split
+UKR-327,Donets'k,Ukraine,wild-field,Wild Field,donetsk,Donetsk
+UKR-328,Kharkiv,Ukraine,wild-field,Wild Field,kharkiv,Kharkiv
+UKR-329,Luhans'k,Ukraine,wild-field,Wild Field,luhansk,Luhansk
+UKR-284,Mykolayiv,Ukraine,yedisan,Yedisan,split,split
+UKR-322,Odessa,Ukraine,yedisan,Yedisan,split,split
+GBR-2015,Falkirk,United Kingdom,alba,Alba,stirlingshire,Stirlingshire
+GBR-2016,Stirling,United Kingdom,alba,Alba,stirlingshire,Stirlingshire
+GBR-2017,Clackmannanshire,United Kingdom,alba,Alba,fife,Fife
+GBR-2018,Perthshire and Kinross,United Kingdom,alba,Alba,perthshire,Perthshire
+GBR-2019,Angus,United Kingdom,alba,Alba,angus,Angus
+GBR-2020,Dundee,United Kingdom,alba,Alba,angus,Angus
+GBR-2021,Fife,United Kingdom,alba,Alba,fife,Fife
+GBR-2136,Fermanagh,United Kingdom,breifne,Oriel and Breifne,fermanagh,Fermanagh
+GBR-2082,Belfast,United Kingdom,clandeboye,Clandeboye and the Glens,antrim,Antrim
+GBR-2087,Banbridge,United Kingdom,clandeboye,Clandeboye and the Glens,down,Down
+GBR-2090,Lisburn,United Kingdom,clandeboye,Clandeboye and the Glens,antrim,Antrim
+GBR-2092,Antrim,United Kingdom,clandeboye,Clandeboye and the Glens,antrim,Antrim
+GBR-2094,Ballymena,United Kingdom,clandeboye,Clandeboye and the Glens,antrim,Antrim
+GBR-2095,Larne,United Kingdom,clandeboye,Clandeboye and the Glens,antrim,Antrim
+GBR-2096,Carrickfergus,United Kingdom,clandeboye,Clandeboye and the Glens,antrim,Antrim
+GBR-2097,Newtownabbey,United Kingdom,clandeboye,Clandeboye and the Glens,antrim,Antrim
+GBR-2098,North Down,United Kingdom,clandeboye,Clandeboye and the Glens,down,Down
+GBR-2099,Down,United Kingdom,clandeboye,Clandeboye and the Glens,down,Down
+GBR-2101,Ballymoney,United Kingdom,clandeboye,Clandeboye and the Glens,antrim,Antrim
+GBR-2103,Castlereagh,United Kingdom,clandeboye,Clandeboye and the Glens,down,Down
+GBR-2137,Ards,United Kingdom,clandeboye,Clandeboye and the Glens,down,Down
+GBR-2773,Moyle,United Kingdom,clandeboye,Clandeboye and the Glens,antrim,Antrim
+GBR-2053,Cambridgeshire,United Kingdom,east-anglia,East Anglia,cambridgeshire,Cambridgeshire
+GBR-2317,Essex,United Kingdom,east-anglia,East Anglia,essex,Essex
+GBR-2318,Suffolk,United Kingdom,east-anglia,East Anglia,suffolk,Suffolk
+GBR-2319,Norfolk,United Kingdom,east-anglia,East Anglia,norfolk,Norfolk
+GBR-2676,Thurrock,United Kingdom,east-anglia,East Anglia,essex,Essex
+GBR-2679,Southend-on-Sea,United Kingdom,east-anglia,East Anglia,essex,Essex
+GBR-2760,Peterborough,United Kingdom,east-anglia,East Anglia,cambridgeshire,Cambridgeshire
+GBR-2054,Leicestershire,United Kingdom,east-midlands,East Midlands,leicestershire,Leicestershire
+GBR-2056,North East Lincolnshire,United Kingdom,east-midlands,East Midlands,lindsey,Lindsey
+GBR-2057,North Lincolnshire,United Kingdom,east-midlands,East Midlands,lindsey,Lindsey
+GBR-2058,Derby,United Kingdom,east-midlands,East Midlands,derbyshire,Derbyshire
+GBR-2059,Derbyshire,United Kingdom,east-midlands,East Midlands,derbyshire,Derbyshire
+GBR-2081,Lincolnshire,United Kingdom,east-midlands,East Midlands,split,split
+GBR-2749,Northamptonshire,United Kingdom,east-midlands,East Midlands,northamptonshire,Northamptonshire
+GBR-2761,Leicester,United Kingdom,east-midlands,East Midlands,leicestershire,Leicestershire
+GBR-2762,Rutland,United Kingdom,east-midlands,East Midlands,leicestershire,Leicestershire
+GBR-2763,Nottingham,United Kingdom,east-midlands,East Midlands,nottinghamshire,Nottinghamshire
+GBR-2764,Nottinghamshire,United Kingdom,east-midlands,East Midlands,nottinghamshire,Nottinghamshire
+GBR-2138,Dumfries and Galloway,United Kingdom,galloway,Galloway and Nithsdale,split,split
+GBR-2745,Highland,United Kingdom,highlands,The Highlands,split,split
+GBR-2746,Argyll and Bute,United Kingdom,highlands,The Highlands,split,split
+GBR-2038,Milton Keynes,United Kingdom,home-counties,Home Counties,buckinghamshire,Buckinghamshire
+GBR-2040,Buckinghamshire,United Kingdom,home-counties,Home Counties,buckinghamshire,Buckinghamshire
+GBR-2042,Hertfordshire,United Kingdom,home-counties,Home Counties,hertfordshire,Hertfordshire
+GBR-2060,Barking and Dagenham,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2061,Bexley,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2062,Brent,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2063,Bromley,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2064,Camden,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2065,Croydon,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2066,Ealing,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2067,Enfield,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2068,Greenwich,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2069,Hammersmith and Fulham,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2070,Hounslow,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2071,Islington,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2072,Kensington and Chelsea,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2073,Merton,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2074,Redbridge,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2075,Richmond upon Thames,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2076,Sutton,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2077,Tower Hamlets,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2078,Waltham Forest,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2079,Wandsworth,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2080,Westminster,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2675,Havering,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2751,Oxfordshire,United Kingdom,home-counties,Home Counties,oxfordshire,Oxfordshire
+GBR-2752,Luton,United Kingdom,home-counties,Home Counties,bedfordshire,Bedfordshire
+GBR-2753,Hillingdon,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2754,Kingston upon Thames,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2755,Surrey,United Kingdom,home-counties,Home Counties,surrey,Surrey
+GBR-2765,Hackney,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2766,Haringey,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2767,Harrow,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2768,Lambeth,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2769,Lewisham,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2770,Newham,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2771,Southwark,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-4809,City,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-5697,Central Bedfordshire,United Kingdom,home-counties,Home Counties,bedfordshire,Bedfordshire
+GBR-5698,Bedford,United Kingdom,home-counties,Home Counties,bedfordshire,Bedfordshire
+GBR-5705,Barnet,United Kingdom,home-counties,Home Counties,middlesex,London
+GBR-2674,Brighton and Hove,United Kingdom,kent,Kent and Sussex,east-sussex,East Sussex
+GBR-2677,East Sussex,United Kingdom,kent,Kent and Sussex,east-sussex,East Sussex
+GBR-2678,Medway,United Kingdom,kent,Kent and Sussex,kent,Kent
+GBR-2748,West Sussex,United Kingdom,kent,Kent and Sussex,west-sussex,West Sussex
+GBR-3409,Kent,United Kingdom,kent,Kent and Sussex,kent,Kent
+GBR-2772,Eilean Siar,United Kingdom,lordship-of-the-isles,Lordship of the Isles,outer-hebrides,Outer Hebrides
+GBR-2022,East Lothian,United Kingdom,lothian,Lothian and the Borders,lothian,Lothian
+GBR-2023,Edinburgh,United Kingdom,lothian,Lothian and the Borders,lothian,Lothian
+GBR-2024,Midlothian,United Kingdom,lothian,Lothian and the Borders,lothian,Lothian
+GBR-2025,West Lothian,United Kingdom,lothian,Lothian and the Borders,lothian,Lothian
+GBR-2026,Scottish Borders,United Kingdom,lothian,Lothian and the Borders,borders,Borders
+GBR-2012,Aberdeen,United Kingdom,moray,Moray and Mar,aberdeenshire,Aberdeenshire
+GBR-2013,Aberdeenshire,United Kingdom,moray,Moray and Mar,aberdeenshire,Aberdeenshire
+GBR-2014,Moray,United Kingdom,moray,Moray and Mar,moray-highland,Moray
+GBR-2125,Denbighshire,United Kingdom,north-wales,North Wales,denbighshire,Denbighshire
+GBR-2126,Flintshire,United Kingdom,north-wales,North Wales,flintshire,Flintshire
+GBR-2127,Wrexham,United Kingdom,north-wales,North Wales,flintshire,Flintshire
+GBR-2128,Anglesey,United Kingdom,north-wales,North Wales,anglesey,Anglesey
+GBR-2129,Conwy,United Kingdom,north-wales,North Wales,denbighshire,Denbighshire
+GBR-2130,Gwynedd,United Kingdom,north-wales,North Wales,gwynedd,Gwynedd
+GBR-2122,Blackburn with Darwen,United Kingdom,north-west,North West,lancashire,Lancashire
+GBR-2123,Lancashire,United Kingdom,north-west,North West,lancashire,Lancashire
+GBR-2139,Cumbria,United Kingdom,north-west,North West,cumbria,Cumbria
+GBR-5666,Knowsley,United Kingdom,north-west,North West,liverpool,Liverpool
+GBR-5667,Sefton,United Kingdom,north-west,North West,liverpool,Liverpool
+GBR-5668,Liverpool,United Kingdom,north-west,North West,liverpool,Liverpool
+GBR-5669,Merseyside,United Kingdom,north-west,North West,liverpool,Liverpool
+GBR-5670,Blackpool,United Kingdom,north-west,North West,lancashire,Lancashire
+GBR-5676,Salford,United Kingdom,north-west,North West,manchester,Manchester
+GBR-5677,Wigan,United Kingdom,north-west,North West,manchester,Manchester
+GBR-5678,Bolton,United Kingdom,north-west,North West,manchester,Manchester
+GBR-5679,Bury,United Kingdom,north-west,North West,manchester,Manchester
+GBR-5680,Rochdale,United Kingdom,north-west,North West,manchester,Manchester
+GBR-5681,Oldham,United Kingdom,north-west,North West,manchester,Manchester
+GBR-5682,Tameside,United Kingdom,north-west,North West,manchester,Manchester
+GBR-5683,Stockport,United Kingdom,north-west,North West,manchester,Manchester
+GBR-5684,Manchester,United Kingdom,north-west,North West,manchester,Manchester
+GBR-5685,Trafford,United Kingdom,north-west,North West,manchester,Manchester
+GBR-2744,Orkney,United Kingdom,northern-isles,Northern Isles,orkney,Orkney
+GBR-2747,Shetland Islands,United Kingdom,northern-isles,Northern Isles,shetland,Shetland
+GBR-2028,Darlington,United Kingdom,northumbria,Northumberland and Durham,durham,Durham
+GBR-2029,Durham,United Kingdom,northumbria,Northumberland and Durham,durham,Durham
+GBR-2030,Hartlepool,United Kingdom,northumbria,Northumberland and Durham,durham,Durham
+GBR-2033,Stockton-on-Tees,United Kingdom,northumbria,Northumberland and Durham,durham,Durham
+GBR-2034,Northumberland,United Kingdom,northumbria,Northumberland and Durham,northumberland,Northumberland
+GBR-5661,Newcastle upon Tyne,United Kingdom,northumbria,Northumberland and Durham,tyneside,Tyneside
+GBR-5662,North Tyneside,United Kingdom,northumbria,Northumberland and Durham,tyneside,Tyneside
+GBR-5663,South Tyneside,United Kingdom,northumbria,Northumberland and Durham,tyneside,Tyneside
+GBR-5664,Sunderland,United Kingdom,northumbria,Northumberland and Durham,tyneside,Tyneside
+GBR-5665,Gateshead,United Kingdom,northumbria,Northumberland and Durham,tyneside,Tyneside
+GBR-2001,East Ayrshire,United Kingdom,strathclyde,Strathclyde,ayrshire,Ayrshire
+GBR-2002,East Dunbartonshire,United Kingdom,strathclyde,Strathclyde,glasgow,Glasgow
+GBR-2003,East Renfrewshire,United Kingdom,strathclyde,Strathclyde,glasgow,Glasgow
+GBR-2004,Glasgow,United Kingdom,strathclyde,Strathclyde,glasgow,Glasgow
+GBR-2005,Inverclyde,United Kingdom,strathclyde,Strathclyde,glasgow,Glasgow
+GBR-2006,North Ayshire,United Kingdom,strathclyde,Strathclyde,ayrshire,Ayrshire
+GBR-2007,North Lanarkshire,United Kingdom,strathclyde,Strathclyde,lanarkshire,Lanarkshire
+GBR-2008,Renfrewshire,United Kingdom,strathclyde,Strathclyde,glasgow,Glasgow
+GBR-2009,South Ayrshire,United Kingdom,strathclyde,Strathclyde,ayrshire,Ayrshire
+GBR-2010,South Lanarkshire,United Kingdom,strathclyde,Strathclyde,lanarkshire,Lanarkshire
+GBR-2011,West Dunbartonshire,United Kingdom,strathclyde,Strathclyde,glasgow,Glasgow
+GBR-2083,Derry,United Kingdom,tyrone,Tír Eoghain,londonderry,Londonderry
+GBR-2084,Omagh,United Kingdom,tyrone,Tír Eoghain,tyrone,Tyrone
+GBR-2085,Armagh,United Kingdom,tyrone,Tír Eoghain,armagh,Armagh
+GBR-2086,Newry and Mourne,United Kingdom,tyrone,Tír Eoghain,armagh,Armagh
+GBR-2088,Craigavon,United Kingdom,tyrone,Tír Eoghain,armagh,Armagh
+GBR-2089,Dungannon,United Kingdom,tyrone,Tír Eoghain,tyrone,Tyrone
+GBR-2091,Mid Ulster,United Kingdom,tyrone,Tír Eoghain,tyrone,Tyrone
+GBR-2093,Magherafelt,United Kingdom,tyrone,Tír Eoghain,londonderry,Londonderry
+GBR-2100,Coleraine,United Kingdom,tyrone,Tír Eoghain,londonderry,Londonderry
+GBR-2102,Limavady,United Kingdom,tyrone,Tír Eoghain,londonderry,Londonderry
+GBR-2135,Strabane,United Kingdom,tyrone,Tír Eoghain,tyrone,Tyrone
+GBR-2108,Halton,United Kingdom,welsh-marches,Welsh Marches,cheshire,Cheshire
+GBR-2111,Powys,United Kingdom,welsh-marches,Welsh Marches,powys,Powys
+GBR-2112,Bridgend,United Kingdom,welsh-marches,Welsh Marches,glamorgan,Glamorgan
+GBR-2113,Caerphilly,United Kingdom,welsh-marches,Welsh Marches,glamorgan,Glamorgan
+GBR-2114,Merthyr Tydfil,United Kingdom,welsh-marches,Welsh Marches,glamorgan,Glamorgan
+GBR-2115,"Rhondda, Cynon, Taff",United Kingdom,welsh-marches,Welsh Marches,glamorgan,Glamorgan
+GBR-2116,Cardiff,United Kingdom,welsh-marches,Welsh Marches,glamorgan,Glamorgan
+GBR-2117,Vale of Glamorgan,United Kingdom,welsh-marches,Welsh Marches,glamorgan,Glamorgan
+GBR-2118,Neath Port Talbot,United Kingdom,welsh-marches,Welsh Marches,swansea,Swansea
+GBR-2119,Swansea,United Kingdom,welsh-marches,Welsh Marches,swansea,Swansea
+GBR-2121,Telford and Wrekin,United Kingdom,welsh-marches,Welsh Marches,shropshire,Shropshire
+GBR-2131,Blaenau Gwent,United Kingdom,welsh-marches,Welsh Marches,gwent,Gwent
+GBR-2132,Monmouthshire,United Kingdom,welsh-marches,Welsh Marches,gwent,Gwent
+GBR-2133,Newport,United Kingdom,welsh-marches,Welsh Marches,gwent,Gwent
+GBR-2134,Torfaen,United Kingdom,welsh-marches,Welsh Marches,gwent,Gwent
+GBR-2774,Warrington,United Kingdom,welsh-marches,Welsh Marches,cheshire,Cheshire
+GBR-2775,Herefordshire,United Kingdom,welsh-marches,Welsh Marches,herefordshire,Herefordshire
+GBR-2779,Shropshire,United Kingdom,welsh-marches,Welsh Marches,shropshire,Shropshire
+GBR-5706,Cheshire East,United Kingdom,welsh-marches,Welsh Marches,cheshire,Cheshire
+GBR-5707,Cheshire West and Chester,United Kingdom,welsh-marches,Welsh Marches,cheshire,Cheshire
+GBR-5708,Halton,United Kingdom,welsh-marches,Welsh Marches,cheshire,Cheshire
+GBR-2035,Hampshire,United Kingdom,wessex,Wessex,hampshire,Hampshire
+GBR-2036,Southampton,United Kingdom,wessex,Wessex,hampshire,Hampshire
+GBR-2050,Bournemouth,United Kingdom,wessex,Wessex,dorset,Dorset
+GBR-2051,Dorset,United Kingdom,wessex,Wessex,dorset,Dorset
+GBR-2052,Poole,United Kingdom,wessex,Wessex,dorset,Dorset
+GBR-2756,Swindon,United Kingdom,wessex,Wessex,wiltshire,Wiltshire
+GBR-2757,Wiltshire,United Kingdom,wessex,Wessex,wiltshire,Wiltshire
+GBR-2758,Isle of Wight,United Kingdom,wessex,Wessex,isle-of-wight,Isle of Wight
+GBR-2759,Portsmouth,United Kingdom,wessex,Wessex,hampshire,Hampshire
+GBR-5699,Reading,United Kingdom,wessex,Wessex,berkshire,Berkshire
+GBR-5700,West Berkshire,United Kingdom,wessex,Wessex,berkshire,Berkshire
+GBR-5701,Wokingham,United Kingdom,wessex,Wessex,berkshire,Berkshire
+GBR-5702,Bracknell Forest,United Kingdom,wessex,Wessex,berkshire,Berkshire
+GBR-5703,Royal Borough of Windsor and Maidenhead,United Kingdom,wessex,Wessex,berkshire,Berkshire
+GBR-5704,Slough,United Kingdom,wessex,Wessex,berkshire,Berkshire
+GBR-2039,Gloucestershire,United Kingdom,west-country,West Country,gloucestershire,Gloucestershire
+GBR-2043,Bath and North East Somerset,United Kingdom,west-country,West Country,bristol,Bristol
+GBR-2044,Bristol,United Kingdom,west-country,West Country,bristol,Bristol
+GBR-2045,North Somerset,United Kingdom,west-country,West Country,bristol,Bristol
+GBR-2046,South Gloucestershire,United Kingdom,west-country,West Country,bristol,Bristol
+GBR-2047,Somerset,United Kingdom,west-country,West Country,somerset,Somerset
+GBR-2048,Devon,United Kingdom,west-country,West Country,devon,Devon
+GBR-2110,Cornwall,United Kingdom,west-country,West Country,cornwall,Cornwall
+GBR-2141,Plymouth,United Kingdom,west-country,West Country,devon,Devon
+GBR-2142,Torbay,United Kingdom,west-country,West Country,devon,Devon
+GBR-5988,Isles of Scilly,United Kingdom,west-country,West Country,cornwall,Cornwall
+GBR-2750,Warwickshire,United Kingdom,west-midlands,West Midlands,warwickshire,Warwickshire
+GBR-2776,Worcestershire,United Kingdom,west-midlands,West Midlands,worcestershire,Worcestershire
+GBR-2777,Staffordshire,United Kingdom,west-midlands,West Midlands,staffordshire,Staffordshire
+GBR-2778,Stoke-on-Trent,United Kingdom,west-midlands,West Midlands,staffordshire,Staffordshire
+GBR-5690,Birmingham,United Kingdom,west-midlands,West Midlands,warwickshire,Warwickshire
+GBR-5691,Sandwell,United Kingdom,west-midlands,West Midlands,staffordshire,Staffordshire
+GBR-5692,Dudley,United Kingdom,west-midlands,West Midlands,staffordshire,Staffordshire
+GBR-5693,Wolverhampton,United Kingdom,west-midlands,West Midlands,staffordshire,Staffordshire
+GBR-5694,Walsall,United Kingdom,west-midlands,West Midlands,staffordshire,Staffordshire
+GBR-5695,Solihull,United Kingdom,west-midlands,West Midlands,warwickshire,Warwickshire
+GBR-5696,Coventry,United Kingdom,west-midlands,West Midlands,warwickshire,Warwickshire
+GBR-2104,Carmarthenshire,United Kingdom,west-wales,West Wales,carmarthenshire,Carmarthenshire
+GBR-2105,Ceredigion,United Kingdom,west-wales,West Wales,ceredigion,Ceredigion
+GBR-2106,Pembrokeshire,United Kingdom,west-wales,West Wales,pembrokeshire,Pembrokeshire
+GBR-2031,Middlesbrough,United Kingdom,yorkshire,Yorkshire,north-riding,North Riding
+GBR-2032,Redcar and Cleveland,United Kingdom,yorkshire,Yorkshire,north-riding,North Riding
+GBR-2055,Kingston upon Hull,United Kingdom,yorkshire,Yorkshire,east-riding,East Riding
+GBR-2120,York,United Kingdom,yorkshire,Yorkshire,york,York
+GBR-2124,East Riding of Yorkshire,United Kingdom,yorkshire,Yorkshire,east-riding,East Riding
+GBR-2140,North Yorkshire,United Kingdom,yorkshire,Yorkshire,north-riding,North Riding
+GBR-5671,Kirklees,United Kingdom,yorkshire,Yorkshire,west-riding,West Riding
+GBR-5672,Calderdale,United Kingdom,yorkshire,Yorkshire,west-riding,West Riding
+GBR-5673,Bradford,United Kingdom,yorkshire,Yorkshire,west-riding,West Riding
+GBR-5674,Leeds,United Kingdom,yorkshire,Yorkshire,west-riding,West Riding
+GBR-5675,Wakefield,United Kingdom,yorkshire,Yorkshire,west-riding,West Riding
+GBR-5686,Rotherham,United Kingdom,yorkshire,Yorkshire,south-yorkshire,South Yorkshire
+GBR-5687,Sheffield,United Kingdom,yorkshire,Yorkshire,south-yorkshire,South Yorkshire
+GBR-5688,Barnsley,United Kingdom,yorkshire,Yorkshire,south-yorkshire,South Yorkshire
+GBR-5689,Doncaster,United Kingdom,yorkshire,Yorkshire,south-yorkshire,South Yorkshire
+VAT+00?,Vatican,Vatican,latium,Latium,rome,Rome

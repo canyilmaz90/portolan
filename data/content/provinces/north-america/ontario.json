@@ -1,0 +1,865 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ontario",
+  "name": "Ontario",
+  "holder": null,
+  "capital": "london-ontario",
+  "counties": [
+    {
+      "id": "eastern-ontario",
+      "name": "Eastern Ontario",
+      "terrain": "plains",
+      "capital": "ottawa-ontario",
+      "towns": [
+        {
+          "id": "ottawa-ontario",
+          "name": "Ottawa",
+          "lonLat": [
+            -75.7,
+            45.42
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Kitchi-zibi, the Algonquin trade route at the Chaudière Falls"
+        },
+        {
+          "id": "kingston-ontario",
+          "name": "Kingston",
+          "lonLat": [
+            -76.48,
+            44.23
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Cataraqui, east end of Lake Ontario"
+        },
+        {
+          "id": "cornwall-ontario",
+          "name": "Cornwall",
+          "lonLat": [
+            -74.73,
+            45.02
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "St. Lawrence Iroquoian farms"
+        },
+        {
+          "id": "belleville-ontario",
+          "name": "Belleville",
+          "lonLat": [
+            -77.38,
+            44.16
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Bay of Quinte Iroquoians"
+        },
+        {
+          "id": "brockville-ontario",
+          "name": "Brockville",
+          "lonLat": [
+            -75.68,
+            44.595
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "smiths-falls",
+          "name": "Smiths Falls",
+          "lonLat": [
+            -76,
+            44.9
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Rideau lakes"
+        },
+        {
+          "id": "bancroft-ontario",
+          "name": "Bancroft",
+          "lonLat": [
+            -77.85,
+            45.06
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "uranium",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Minerals of the Madawaska hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hudson-bay-lowlands",
+      "name": "Hudson Bay Lowlands",
+      "terrain": "plains",
+      "capital": "hudson-bay-lowlands-seat",
+      "towns": [
+        {
+          "id": "hudson-bay-lowlands-seat",
+          "name": "Hudson Bay Lowlands",
+          "lonLat": [
+            -84.91,
+            55.28
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "huronia",
+      "name": "Huronia",
+      "terrain": "forest",
+      "capital": "huntsville-ontario",
+      "towns": [
+        {
+          "id": "midland-ontario",
+          "name": "Midland",
+          "lonLat": [
+            -79.88,
+            44.75
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Huronia, where Wendat ancestors first planted"
+        },
+        {
+          "id": "kitchener-ontario",
+          "name": "Kitchener",
+          "lonLat": [
+            -80.49,
+            43.45
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Grand River Iroquoians"
+        },
+        {
+          "id": "peterborough-ontario",
+          "name": "Peterborough",
+          "lonLat": [
+            -78.32,
+            44.285
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Trent system with the Serpent Mounds"
+        },
+        {
+          "id": "orillia-ontario",
+          "name": "Orillia",
+          "lonLat": [
+            -79.42,
+            44.61
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient fish weirs at the narrows"
+        },
+        {
+          "id": "guelph-ontario",
+          "name": "Guelph",
+          "lonLat": [
+            -80.25,
+            43.55
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "huntsville-ontario",
+          "name": "Huntsville",
+          "lonLat": [
+            -79.22,
+            45.33
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Algonquian hunting lands"
+        },
+        {
+          "id": "haliburton-ontario",
+          "name": "Haliburton",
+          "lonLat": [
+            -78.51,
+            45.04
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "atherley-narrows",
+          "name": "Atherley Narrows Fish Weirs",
+          "kind": "built",
+          "lonLat": [
+            -79.38,
+            44.6
+          ],
+          "note": "Fishing weirs older than the pyramids"
+        }
+      ]
+    },
+    {
+      "id": "northern-ontario",
+      "name": "Northern Ontario",
+      "terrain": "forest",
+      "capital": "thunder-bay-ontario",
+      "towns": [
+        {
+          "id": "fort-frances-ontario",
+          "name": "Fort Frances",
+          "lonLat": [
+            -93.4,
+            48.61
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Rainy River, Laurel mound-builders and wild rice"
+        },
+        {
+          "id": "thunder-bay-ontario",
+          "name": "Thunder Bay",
+          "lonLat": [
+            -89.25,
+            48.38
+          ],
+          "pop": 5700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Gunflint chert and Anishinaabe villages on Superior"
+        },
+        {
+          "id": "kenora-ontario",
+          "name": "Kenora",
+          "lonLat": [
+            -94.49,
+            49.77
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 5
+            }
+          ],
+          "note": "Wild rice and sturgeon of the Lake of the Woods"
+        },
+        {
+          "id": "sault-ste-marie-ontario",
+          "name": "Sault Ste. Marie",
+          "lonLat": [
+            -84.345,
+            46.52
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Bawating, the rapids of the whitefish"
+        },
+        {
+          "id": "north-bay-ontario",
+          "name": "North Bay",
+          "lonLat": [
+            -79.46,
+            46.31
+          ],
+          "pop": 4100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 5
+            }
+          ],
+          "note": "Nipissing people, on the great trade route"
+        },
+        {
+          "id": "sudbury-ontario",
+          "name": "Sudbury",
+          "lonLat": [
+            -80.99,
+            46.49
+          ],
+          "pop": 8100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Anishinaabe land above the great meteor basin of copper and nickel"
+        },
+        {
+          "id": "parry-sound-ontario",
+          "name": "Parry Sound",
+          "lonLat": [
+            -80.04,
+            45.35
+          ],
+          "pop": 2800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Georgian Bay's rocky shore"
+        },
+        {
+          "id": "dryden-ontario",
+          "name": "Dryden",
+          "lonLat": [
+            -92.84,
+            49.78
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sioux-lookout-ontario",
+          "name": "Sioux Lookout",
+          "lonLat": [
+            -91.92,
+            50.1
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ojibwe canoe routes"
+        },
+        {
+          "id": "marathon-ontario",
+          "name": "Marathon",
+          "lonLat": [
+            -86.38,
+            48.72
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Pic River, with ancient pictographs"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "algonquin-highlands",
+          "name": "Algonquin Highlands",
+          "kind": "natural",
+          "lonLat": [
+            -78.35,
+            45.58
+          ],
+          "note": "Lakes and pine, source of five rivers"
+        },
+        {
+          "id": "manitou-mounds",
+          "name": "Manitou Mounds",
+          "kind": "built",
+          "lonLat": [
+            -94,
+            48.645
+          ],
+          "note": "Burial mounds of the Laurel and Blackduck peoples at Rainy River"
+        }
+      ]
+    },
+    {
+      "id": "southwestern-ontario",
+      "name": "Southwestern Ontario",
+      "terrain": "plains",
+      "capital": "london-ontario",
+      "towns": [
+        {
+          "id": "london-ontario",
+          "name": "London",
+          "lonLat": [
+            -81.25,
+            42.98
+          ],
+          "pop": 12600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            },
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Western Basin and Princess Point farmers"
+        },
+        {
+          "id": "windsor-ontario",
+          "name": "Windsor",
+          "lonLat": [
+            -83.03,
+            42.3
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Western Basin tradition at the strait"
+        },
+        {
+          "id": "hamilton-ontario",
+          "name": "Hamilton",
+          "lonLat": [
+            -79.87,
+            43.25
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Princess Point, where maize first came to Ontario"
+        },
+        {
+          "id": "toronto-ontario",
+          "name": "Toronto",
+          "lonLat": [
+            -79.38,
+            43.65
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Toronto's Carrying Place, Iroquoian maize farmers"
+        },
+        {
+          "id": "chatham-ontario",
+          "name": "Chatham",
+          "lonLat": [
+            -82.19,
+            42.4
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "niagara-falls-ontario",
+          "name": "Niagara Falls",
+          "lonLat": [
+            -79.07,
+            43.09
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "The Neutral lands of the great portage"
+        },
+        {
+          "id": "st-catharines-ontario",
+          "name": "St. Catharines",
+          "lonLat": [
+            -79.24,
+            43.16
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sarnia-ontario",
+          "name": "Sarnia",
+          "lonLat": [
+            -82.4,
+            42.97
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Oil seeps used by the Anishinaabe"
+        },
+        {
+          "id": "woodstock-ontario",
+          "name": "Woodstock",
+          "lonLat": [
+            -80.75,
+            43.13
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "oshawa-ontario",
+          "name": "Oshawa",
+          "lonLat": [
+            -78.86,
+            43.9
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "niagara-falls-gorge",
+          "name": "Niagara Falls Gorge",
+          "kind": "natural",
+          "lonLat": [
+            -79.07,
+            43.08
+          ],
+          "note": "Onguiaahra, the thunder of waters"
+        },
+        {
+          "id": "point-pelee",
+          "name": "Point Pelee",
+          "kind": "natural",
+          "lonLat": [
+            -82.51,
+            41.95
+          ],
+          "note": "A sand spit reaching south into Lake Erie, rich in birds"
+        }
+      ]
+    }
+  ]
+}

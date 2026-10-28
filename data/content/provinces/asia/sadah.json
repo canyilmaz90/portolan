@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sadah",
+  "name": "Sa'dah",
+  "holder": "zaydi-imamate",
+  "capital": "sa-da",
+  "counties": [
+    {
+      "id": "amran",
+      "name": "Amran",
+      "terrain": "mountains",
+      "capital": "amran",
+      "towns": [
+        {
+          "id": "amran",
+          "name": "Amran",
+          "lonLat": [
+            43.94,
+            15.66
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hilltop town in the northern highlands"
+        },
+        {
+          "id": "shibam-kawkaban",
+          "name": "Shibam Kawkaban",
+          "lonLat": [
+            43.91,
+            15.58
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress village above the plain"
+        },
+        {
+          "id": "thula",
+          "name": "Thula",
+          "lonLat": [
+            43.91,
+            15.58
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sadah",
+      "name": "Sa'dah",
+      "terrain": "mountains",
+      "capital": "sa-da",
+      "towns": [
+        {
+          "id": "sa-da",
+          "name": "Sa'dah",
+          "lonLat": [
+            43.76,
+            16.94
+          ],
+          "pop": 11000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Zaydi imam's seat in the mountains"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

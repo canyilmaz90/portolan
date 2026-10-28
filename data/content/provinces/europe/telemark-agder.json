@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "telemark-agder",
+  "name": "Telemark and Agder",
+  "holder": "denmark",
+  "capital": "skien",
+  "counties": [
+    {
+      "id": "aust-agder",
+      "name": "Aust-Agder",
+      "terrain": "forest",
+      "capital": "arendal",
+      "towns": [
+        {
+          "id": "arendal",
+          "name": "Arendal",
+          "lonLat": [
+            8.77,
+            58.46
+          ],
+          "pop": 4500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Iron of Aust-Agder"
+        },
+        {
+          "id": "grimstad",
+          "name": "Grimstad",
+          "lonLat": [
+            8.59,
+            58.34
+          ],
+          "pop": 3700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Skerries and small farms"
+        },
+        {
+          "id": "evje",
+          "name": "Evje",
+          "lonLat": [
+            7.8,
+            58.59
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Setesdal valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "telemark",
+      "name": "Telemark",
+      "terrain": "hills",
+      "capital": "skien",
+      "towns": [
+        {
+          "id": "skien",
+          "name": "Skien",
+          "lonLat": [
+            9.61,
+            59.21
+          ],
+          "pop": 7400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Telemark's river farms"
+        },
+        {
+          "id": "notodden",
+          "name": "Notodden",
+          "lonLat": [
+            9.26,
+            59.56
+          ],
+          "pop": 3700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Heddal's valley"
+        },
+        {
+          "id": "kragero",
+          "name": "Kragerø",
+          "lonLat": [
+            9.395,
+            58.875
+          ],
+          "pop": 3000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Skerry coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "heddal",
+          "name": "Heddal",
+          "kind": "built",
+          "lonLat": [
+            9.17,
+            59.6
+          ],
+          "note": "Region of Norway's greatest stave church, built later"
+        }
+      ]
+    },
+    {
+      "id": "vest-agder",
+      "name": "Vest-Agder",
+      "terrain": "forest",
+      "capital": "kristiansand",
+      "towns": [
+        {
+          "id": "kristiansand",
+          "name": "Kristiansand",
+          "lonLat": [
+            7.99,
+            58.15
+          ],
+          "pop": 5200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Southern coast, ahead of the town"
+        },
+        {
+          "id": "mandal-viken",
+          "name": "Mandal",
+          "lonLat": [
+            7.46,
+            58.03
+          ],
+          "pop": 3700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Norway's southernmost coast"
+        },
+        {
+          "id": "flekkefjord",
+          "name": "Flekkefjord",
+          "lonLat": [
+            6.66,
+            58.3
+          ],
+          "pop": 3000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Western Agder fjords"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

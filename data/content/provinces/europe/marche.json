@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "marche",
+  "name": "The Marches",
+  "holder": "papal-states",
+  "capital": "ancona",
+  "counties": [
+    {
+      "id": "ancona",
+      "name": "Ancona",
+      "terrain": "hills",
+      "capital": "ancona",
+      "towns": [
+        {
+          "id": "ancona",
+          "name": "Ancona",
+          "lonLat": [
+            13.51,
+            43.62
+          ],
+          "pop": 29400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Greek-founded Adriatic port"
+        },
+        {
+          "id": "senigallia",
+          "name": "Senigallia",
+          "lonLat": [
+            13.22,
+            43.72
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sena Gallica"
+        },
+        {
+          "id": "jesi",
+          "name": "Jesi",
+          "lonLat": [
+            13.24,
+            43.52
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Aesis, on the Esino"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ascoli",
+      "name": "Ascoli Piceno",
+      "terrain": "hills",
+      "capital": "ascoli-piceno",
+      "towns": [
+        {
+          "id": "ascoli-piceno",
+          "name": "Ascoli Piceno",
+          "lonLat": [
+            13.58,
+            42.85
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Capital of the Piceni, on the Tronto"
+        },
+        {
+          "id": "san-benedetto",
+          "name": "San Benedetto del Tronto",
+          "lonLat": [
+            13.88,
+            42.95
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing coast of the Piceno"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "camerino",
+      "name": "Camerino",
+      "terrain": "hills",
+      "capital": "camerino",
+      "towns": [
+        {
+          "id": "camerino",
+          "name": "Camerino",
+          "lonLat": [
+            13.07,
+            43.14
+          ],
+          "pop": 18600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lombard duchy in the Apennines"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "fermo",
+      "name": "Fermo",
+      "terrain": "hills",
+      "capital": "fermo",
+      "towns": [
+        {
+          "id": "fermo",
+          "name": "Fermo",
+          "lonLat": [
+            13.72,
+            43.16
+          ],
+          "pop": 22400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Firmum Picenum, a great hill city"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "macerata",
+      "name": "Macerata",
+      "terrain": "hills",
+      "capital": "macerata",
+      "towns": [
+        {
+          "id": "macerata",
+          "name": "Macerata",
+          "lonLat": [
+            13.45,
+            43.3
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Hill town of the March"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

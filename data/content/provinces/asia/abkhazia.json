@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "abkhazia",
+  "name": "Abkhazia",
+  "holder": "abkhazia",
+  "capital": "sukhumi",
+  "counties": [
+    {
+      "id": "abkhazia",
+      "name": "Abkhazia",
+      "terrain": "mountains",
+      "capital": "sukhumi",
+      "towns": [
+        {
+          "id": "sukhumi",
+          "name": "Sukhumi",
+          "lonLat": [
+            41.02,
+            43
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Tskhumi, the Abkhazian kings' Black Sea port"
+        },
+        {
+          "id": "gudauta",
+          "name": "Gudauta",
+          "lonLat": [
+            40.62,
+            43.1
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "pitsunda",
+          "name": "Pitsunda",
+          "lonLat": [
+            40.34,
+            43.16
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Bichvinta, seat of the catholicos of Abkhazia"
+        },
+        {
+          "id": "gagra",
+          "name": "Gagra",
+          "lonLat": [
+            40.27,
+            43.29
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "A coastal village under the mountains"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bichvinta-cathedral",
+          "name": "Pitsunda Cathedral",
+          "kind": "built",
+          "lonLat": [
+            40.34,
+            43.16
+          ],
+          "note": "Great domed church of the Abkhazian kingdom"
+        },
+        {
+          "id": "anacopia",
+          "name": "Anacopia Fortress",
+          "kind": "built",
+          "lonLat": [
+            40.82,
+            43.09
+          ],
+          "note": "Fortress above the Psyrtskha, an old capital of Abkhazia"
+        }
+      ]
+    }
+  ]
+}

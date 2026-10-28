@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mazandaran",
+  "name": "Mar'ashi Mazandaran",
+  "color": "#7a8f2a",
+  "capital": "sari",
+  "overlord": "aq-qoyunlu",
+  "playable": false,
+  "flag": {
+    "field": "#7a8f2a",
+    "parted": {
+      "kind": "pale",
+      "color": "#2f3f10"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#f4f1de"
+    }
+  }
+}

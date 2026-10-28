@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "navarre",
+  "name": "Kingdom of Navarre",
+  "color": "#a8455f",
+  "capital": "pamplona",
+  "playable": false,
+  "flag": {
+    "field": "#b8312f",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#e8c23a"
+    }
+  }
+}

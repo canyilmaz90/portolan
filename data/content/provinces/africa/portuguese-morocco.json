@@ -1,0 +1,99 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "portuguese-morocco",
+  "name": "Portuguese Morocco",
+  "holder": "portugal",
+  "capital": "tangier",
+  "counties": [
+    {
+      "id": "ceuta",
+      "name": "Ceuta",
+      "terrain": "plains",
+      "capital": "ceuta-seat",
+      "towns": [
+        {
+          "id": "ceuta-seat",
+          "name": "Ceuta",
+          "lonLat": [
+            -5.35,
+            35.89
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tangier",
+      "name": "Tangier",
+      "terrain": "hills",
+      "capital": "tangier",
+      "towns": [
+        {
+          "id": "tangier",
+          "name": "Tangier",
+          "lonLat": [
+            -5.8,
+            35.77
+          ],
+          "pop": 27300,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Tanja, on the Strait of Gibraltar"
+        },
+        {
+          "id": "asilah",
+          "name": "Asilah",
+          "lonLat": [
+            -6.03,
+            35.46
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "ksar-es-seghir",
+          "name": "Ksar es-Seghir",
+          "lonLat": [
+            -5.56,
+            35.84
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

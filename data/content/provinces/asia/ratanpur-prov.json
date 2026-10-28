@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ratanpur-prov",
+  "name": "Ratanpur",
+  "holder": "delhi",
+  "capital": "bilaspur",
+  "counties": [
+    {
+      "id": "bilaspur",
+      "name": "Bilaspur",
+      "terrain": "plains",
+      "capital": "bilaspur",
+      "towns": [
+        {
+          "id": "ratanpur",
+          "name": "Ratanpur",
+          "lonLat": [
+            82.17,
+            22.29
+          ],
+          "pop": 264000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Ratnapura, Kalachuri capital founded about 1000 AD"
+        },
+        {
+          "id": "bilaspur",
+          "name": "Bilaspur",
+          "lonLat": [
+            82.15,
+            22.08
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Plain of Chhattisgarh, Kalachuri land"
+        },
+        {
+          "id": "malhar",
+          "name": "Malhar",
+          "lonLat": [
+            82.33,
+            21.9
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Mallalapattana, Pali-era temple town"
+        },
+        {
+          "id": "korba",
+          "name": "Korba",
+          "lonLat": [
+            82.69,
+            22.35
+          ],
+          "pop": 70400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Forest over huge coal seams"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "deur-temple-malhar",
+          "name": "Deur Temple Malhar",
+          "kind": "built",
+          "lonLat": [
+            82.33,
+            21.9
+          ],
+          "note": "Early medieval temple of the Kalachuris"
+        }
+      ]
+    }
+  ]
+}

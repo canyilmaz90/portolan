@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "hsipaw",
+  "name": "Shan State of Hsipaw",
+  "color": "#8a9a2a",
+  "capital": "hsipaw",
+  "playable": false,
+  "flag": {
+    "field": "#8a9a2a",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#3d4710"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#ffffff"
+    }
+  }
+}

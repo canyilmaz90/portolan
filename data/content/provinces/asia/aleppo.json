@@ -1,0 +1,471 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "aleppo",
+  "name": "Aleppo",
+  "holder": "mamluks",
+  "capital": "aleppo",
+  "counties": [
+    {
+      "id": "aleppo",
+      "name": "Aleppo",
+      "terrain": "plateau",
+      "capital": "aleppo",
+      "towns": [
+        {
+          "id": "aleppo",
+          "name": "Aleppo",
+          "lonLat": [
+            37.16,
+            36.2
+          ],
+          "pop": 165600,
+          "slots": 8,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Halab, capital of the Mirdasids and Syria's northern market"
+        },
+        {
+          "id": "azaz",
+          "name": "Azaz",
+          "lonLat": [
+            37.05,
+            36.59
+          ],
+          "pop": 24800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "afrin",
+          "name": "Afrin",
+          "lonLat": [
+            36.87,
+            36.51
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jabbul",
+          "name": "Jabbul",
+          "lonLat": [
+            37.51,
+            36.06
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Salt flats of Sabkhat al-Jabbul"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "aleppo-citadel",
+          "name": "Citadel of Aleppo",
+          "kind": "built",
+          "lonLat": [
+            37.16,
+            36.2
+          ],
+          "note": "The great fortress hill at the city's heart"
+        },
+        {
+          "id": "st-simeon",
+          "name": "Church of St Simeon",
+          "kind": "built",
+          "lonLat": [
+            36.84,
+            36.34
+          ],
+          "note": "Qalaat Semaan, the pilgrimage basilica of the pillar-saint"
+        }
+      ]
+    },
+    {
+      "id": "idlib",
+      "name": "Idlib",
+      "terrain": "hills",
+      "capital": "idlib",
+      "towns": [
+        {
+          "id": "maarat-al-numan",
+          "name": "Maarat al-Numan",
+          "lonLat": [
+            36.67,
+            35.64
+          ],
+          "pop": 49700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Home of the poet al-Maarri"
+        },
+        {
+          "id": "idlib",
+          "name": "Idlib",
+          "lonLat": [
+            36.63,
+            35.93
+          ],
+          "pop": 41400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Idlib, olive-grove country"
+        },
+        {
+          "id": "jisr-al-shughur",
+          "name": "Jisr al-Shughur",
+          "lonLat": [
+            36.32,
+            35.81
+          ],
+          "pop": 27600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Orontes bridge town"
+        },
+        {
+          "id": "saraqib",
+          "name": "Saraqib",
+          "lonLat": [
+            36.81,
+            35.86
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ariha",
+          "name": "Ariha",
+          "lonLat": [
+            36.6,
+            35.82
+          ],
+          "pop": 19300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "harem",
+          "name": "Harem",
+          "lonLat": [
+            36.52,
+            36.2
+          ],
+          "pop": 19300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "serjilla",
+          "name": "Serjilla",
+          "kind": "built",
+          "lonLat": [
+            36.55,
+            35.69
+          ],
+          "note": "One of the Dead Cities, a Byzantine village of stone houses"
+        }
+      ]
+    },
+    {
+      "id": "manbij",
+      "name": "Manbij",
+      "terrain": "plateau",
+      "capital": "manbij",
+      "towns": [
+        {
+          "id": "manbij",
+          "name": "Manbij",
+          "lonLat": [
+            37.95,
+            36.53
+          ],
+          "pop": 41400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Hierapolis Bambyce, on the Euphrates road"
+        },
+        {
+          "id": "al-bab",
+          "name": "Al-Bab",
+          "lonLat": [
+            37.52,
+            36.37
+          ],
+          "pop": 24800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "jarabulus",
+          "name": "Jarabulus",
+          "lonLat": [
+            38.01,
+            36.82
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Carchemish by the Euphrates ford"
+        },
+        {
+          "id": "kobani",
+          "name": "Kobani",
+          "lonLat": [
+            38.35,
+            36.885
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "raqqa",
+      "name": "Raqqa",
+      "terrain": "plains",
+      "capital": "raqqa",
+      "towns": [
+        {
+          "id": "raqqa",
+          "name": "Raqqa",
+          "lonLat": [
+            39.01,
+            35.95
+          ],
+          "pop": 55200,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Ar-Raqqah, Harun al-Rashid's summer capital"
+        },
+        {
+          "id": "tabqa",
+          "name": "Tabqa",
+          "lonLat": [
+            38.55,
+            35.84
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Euphrates crossing"
+        },
+        {
+          "id": "rusafa",
+          "name": "Resafa",
+          "lonLat": [
+            38.76,
+            35.63
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Sergiopolis, a pilgrim city in the steppe"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "qalat-jabar",
+          "name": "Qal'at Ja'bar",
+          "kind": "built",
+          "lonLat": [
+            38.41,
+            35.91
+          ],
+          "note": "Fortress on a hill above the Euphrates"
+        }
+      ]
+    },
+    {
+      "id": "tell-abyad",
+      "name": "Tell Abyad",
+      "terrain": "plains",
+      "capital": "tell-abyad",
+      "towns": [
+        {
+          "id": "tell-abyad",
+          "name": "Tell Abyad",
+          "lonLat": [
+            38.97,
+            36.695
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

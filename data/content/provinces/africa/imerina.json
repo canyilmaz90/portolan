@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "imerina",
+  "name": "Imerina",
+  "holder": null,
+  "capital": "antananarivo",
+  "counties": [
+    {
+      "id": "imerina",
+      "name": "Imerina",
+      "terrain": "plateau",
+      "capital": "antananarivo",
+      "towns": [
+        {
+          "id": "antananarivo",
+          "name": "Antananarivo",
+          "lonLat": [
+            47.52,
+            -18.91
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Merina hilltop villages"
+        },
+        {
+          "id": "antsirabe",
+          "name": "Antsirabe",
+          "lonLat": [
+            47.03,
+            -19.87
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Vakinankaratra highlands"
+        },
+        {
+          "id": "ambohimanga",
+          "name": "Ambohimanga",
+          "lonLat": [
+            47.56,
+            -18.76
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hill-fort of the Merina"
+        },
+        {
+          "id": "miarinarivo",
+          "name": "Miarinarivo",
+          "lonLat": [
+            46.9,
+            -18.95
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Itasy lake farms"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ambohimanga-hill",
+          "name": "Ambohimanga Rova",
+          "kind": "built",
+          "lonLat": [
+            47.56,
+            -18.76
+          ],
+          "note": "A hill-top royal village"
+        }
+      ]
+    }
+  ]
+}

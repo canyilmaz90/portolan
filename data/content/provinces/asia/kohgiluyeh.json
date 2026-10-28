@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kohgiluyeh",
+  "name": "Kohgiluyeh",
+  "holder": "aq-qoyunlu",
+  "capital": "dehdasht",
+  "counties": [
+    {
+      "id": "gachsaran",
+      "name": "Gachsaran",
+      "terrain": "mountains",
+      "capital": "dehdasht",
+      "towns": [
+        {
+          "id": "dehdasht",
+          "name": "Dehdasht",
+          "lonLat": [
+            50.57,
+            30.79
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dogonbadan",
+          "name": "Dogonbadan",
+          "lonLat": [
+            50.8,
+            30.37
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis in the Zagros foothills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yasuj",
+      "name": "Yasuj",
+      "terrain": "mountains",
+      "capital": "yasuj",
+      "towns": [
+        {
+          "id": "yasuj",
+          "name": "Yasuj",
+          "lonLat": [
+            51.65,
+            30.67
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain pasture and oak forest"
+        },
+        {
+          "id": "sisakht",
+          "name": "Sisakht",
+          "lonLat": [
+            51.45,
+            30.87
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

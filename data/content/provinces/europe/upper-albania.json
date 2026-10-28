@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "upper-albania",
+  "name": "Upper Albania",
+  "holder": "ottomans",
+  "capital": "shkoder",
+  "counties": [
+    {
+      "id": "diber",
+      "name": "Dibër",
+      "terrain": "mountains",
+      "capital": "peshkopi",
+      "towns": [
+        {
+          "id": "peshkopi",
+          "name": "Peshkopi",
+          "lonLat": [
+            20.43,
+            41.69
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Black Drin uplands"
+        },
+        {
+          "id": "bulqize",
+          "name": "Bulqizë",
+          "lonLat": [
+            20.22,
+            41.49
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Chromite mountain"
+        },
+        {
+          "id": "burrel",
+          "name": "Burrel",
+          "lonLat": [
+            20.01,
+            41.61
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mat valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kukes",
+      "name": "Kukës",
+      "terrain": "mountains",
+      "capital": "kukes",
+      "towns": [
+        {
+          "id": "kukes",
+          "name": "Kukës",
+          "lonLat": [
+            20.42,
+            42.08
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Where the Drin forks"
+        },
+        {
+          "id": "bajram-curri",
+          "name": "Bajram Curri",
+          "lonLat": [
+            20.07,
+            42.36
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Alpine valleys"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lezhe",
+      "name": "Lezhë",
+      "terrain": "mountains",
+      "capital": "lezhe",
+      "towns": [
+        {
+          "id": "lezhe",
+          "name": "Lezhë",
+          "lonLat": [
+            19.64,
+            41.78
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lissus"
+        },
+        {
+          "id": "shengjin",
+          "name": "Shëngjin",
+          "lonLat": [
+            19.595,
+            41.815
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Port of Lezhë"
+        },
+        {
+          "id": "rreshen",
+          "name": "Rrëshen",
+          "lonLat": [
+            19.88,
+            41.77
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Mirdita ore"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shkoder",
+      "name": "Shkodër",
+      "terrain": "mountains",
+      "capital": "shkoder",
+      "towns": [
+        {
+          "id": "shkoder",
+          "name": "Shkodër",
+          "lonLat": [
+            19.51,
+            42.07
+          ],
+          "pop": 30400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Scodra, Rozafa castle, capital of Dioclea's western reach"
+        },
+        {
+          "id": "puke",
+          "name": "Pukë",
+          "lonLat": [
+            19.9,
+            42.05
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Northern highlands"
+        },
+        {
+          "id": "koplik",
+          "name": "Koplik",
+          "lonLat": [
+            19.44,
+            42.21
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Skadar shore"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "rozafa-castle",
+          "name": "Rozafa Castle",
+          "kind": "built",
+          "lonLat": [
+            19.49,
+            42.05
+          ],
+          "note": "Illyrian hilltop citadel above the lake"
+        }
+      ]
+    }
+  ]
+}

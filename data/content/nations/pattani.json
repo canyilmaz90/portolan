@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "pattani",
+  "name": "Sultanate of Pattani",
+  "color": "#2e8b57",
+  "capital": "pattani",
+  "playable": false,
+  "flag": {
+    "field": "#2e8b57",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#f7d23e"
+    }
+  }
+}

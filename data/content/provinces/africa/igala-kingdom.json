@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "igala-kingdom",
+  "name": "Igala",
+  "holder": "igala",
+  "capital": "nsukka",
+  "counties": [
+    {
+      "id": "nsukka",
+      "name": "Nsukka",
+      "terrain": "forest",
+      "capital": "nsukka",
+      "towns": [
+        {
+          "id": "nsukka",
+          "name": "Nsukka",
+          "lonLat": [
+            7.4,
+            6.86
+          ],
+          "pop": 63800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

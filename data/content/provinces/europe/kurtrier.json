@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kurtrier",
+  "name": "Electorate of Trier",
+  "holder": "hre",
+  "capital": "koblenz",
+  "counties": [
+    {
+      "id": "bernkastel",
+      "name": "Bernkastel",
+      "terrain": "hills",
+      "capital": "bernkastel",
+      "towns": [
+        {
+          "id": "bernkastel",
+          "name": "Bernkastel",
+          "lonLat": [
+            7.07,
+            49.92
+          ],
+          "pop": 28600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 5
+            }
+          ]
+        },
+        {
+          "id": "cochem",
+          "name": "Cochem",
+          "lonLat": [
+            7.17,
+            50.15
+          ],
+          "pop": 24800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bitburg",
+      "name": "Bitburg",
+      "terrain": "hills",
+      "capital": "prum",
+      "towns": [
+        {
+          "id": "prum",
+          "name": "Prüm",
+          "lonLat": [
+            6.42,
+            50.21
+          ],
+          "pop": 53300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Abbey"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "eifel",
+      "name": "Daun",
+      "terrain": "plains",
+      "capital": "eifel-seat",
+      "towns": [
+        {
+          "id": "eifel-seat",
+          "name": "Daun",
+          "lonLat": [
+            6.72,
+            50.23
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "koblenz",
+      "name": "Koblenz",
+      "terrain": "hills",
+      "capital": "koblenz",
+      "towns": [
+        {
+          "id": "koblenz",
+          "name": "Koblenz",
+          "lonLat": [
+            7.59,
+            50.36
+          ],
+          "pop": 107100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Confluentes"
+        },
+        {
+          "id": "andernach",
+          "name": "Andernach",
+          "lonLat": [
+            7.4,
+            50.44
+          ],
+          "pop": 53300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "mayen",
+          "name": "Mayen",
+          "lonLat": [
+            7.22,
+            50.33
+          ],
+          "pop": 28600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 5
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "trier",
+      "name": "Trier",
+      "terrain": "hills",
+      "capital": "trier",
+      "towns": [
+        {
+          "id": "trier",
+          "name": "Trier",
+          "lonLat": [
+            6.64,
+            49.76
+          ],
+          "pop": 34200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Roman Treveris, archbishopric"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "westerwald",
+      "name": "Westerwald",
+      "terrain": "plains",
+      "capital": "westerwald-seat",
+      "towns": [
+        {
+          "id": "westerwald-seat",
+          "name": "Westerwald",
+          "lonLat": [
+            7.87,
+            50.67
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

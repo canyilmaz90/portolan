@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "gujarat",
+  "name": "Gujarat Sultanate",
+  "color": "#e6b800",
+  "capital": "ahmedabad",
+  "playable": true,
+  "flag": {
+    "field": "#e6b800",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#7a4a00"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#7a4a00"
+    }
+  }
+}

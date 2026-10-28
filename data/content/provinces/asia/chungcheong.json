@@ -1,0 +1,172 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chungcheong",
+  "name": "Chungcheong",
+  "holder": "joseon",
+  "capital": "gongju",
+  "counties": [
+    {
+      "id": "cheongju",
+      "name": "Cheongju",
+      "terrain": "plains",
+      "capital": "cheongju",
+      "towns": [
+        {
+          "id": "cheongju",
+          "name": "Cheongju",
+          "lonLat": [
+            127.49,
+            36.64
+          ],
+          "pop": 261100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Seowon, in the Geum-Mihojong plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chungju",
+      "name": "Chungju",
+      "terrain": "plains",
+      "capital": "chungju",
+      "towns": [
+        {
+          "id": "chungju",
+          "name": "Chungju",
+          "lonLat": [
+            127.93,
+            36.99
+          ],
+          "pop": 174100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Hub on the Namhan"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gongju",
+      "name": "Gongju",
+      "terrain": "plains",
+      "capital": "gongju",
+      "towns": [
+        {
+          "id": "gongju",
+          "name": "Gongju",
+          "lonLat": [
+            127.12,
+            36.45
+          ],
+          "pop": 195800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Old Baekje capital, Ungjin"
+        },
+        {
+          "id": "buyeo",
+          "name": "Buyeo",
+          "lonLat": [
+            126.91,
+            36.28
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Baekje's last capital, Sabi"
+        },
+        {
+          "id": "daejeon",
+          "name": "Daejeon",
+          "lonLat": [
+            127.39,
+            36.35
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Hanbat plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hongju",
+      "name": "Hongju",
+      "terrain": "plains",
+      "capital": "seosan",
+      "towns": [
+        {
+          "id": "seosan",
+          "name": "Seosan",
+          "lonLat": [
+            126.45,
+            36.78
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Bays of the Yellow Sea"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

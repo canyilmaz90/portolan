@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mrauk-u",
+  "name": "Kingdom of Mrauk U (Arakan)",
+  "color": "#0e6e8c",
+  "capital": "mrauk-u",
+  "playable": false,
+  "flag": {
+    "field": "#0e6e8c",
+    "ordinary": {
+      "kind": "chevron",
+      "color": "#f2c94c"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f2c94c"
+    }
+  }
+}

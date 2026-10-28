@@ -1,0 +1,163 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "benin-kingdom",
+  "name": "Benin",
+  "holder": "benin",
+  "capital": "benin-city",
+  "counties": [
+    {
+      "id": "benin-city",
+      "name": "Benin City",
+      "terrain": "forest",
+      "capital": "benin-city",
+      "towns": [
+        {
+          "id": "benin-city",
+          "name": "Benin City",
+          "lonLat": [
+            5.63,
+            6.34
+          ],
+          "pop": 127600,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Igodomigodo, walled capital of the Edo"
+        },
+        {
+          "id": "auchi",
+          "name": "Auchi",
+          "lonLat": [
+            6.27,
+            7.07
+          ],
+          "pop": 63800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "ekpoma",
+          "name": "Ekpoma",
+          "lonLat": [
+            6.14,
+            6.74
+          ],
+          "pop": 53200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "benin-walls",
+          "name": "Walls of Benin",
+          "kind": "built",
+          "lonLat": [
+            5.63,
+            6.32
+          ],
+          "note": "Earthworks ringing the Edo kingdom's capital"
+        }
+      ]
+    },
+    {
+      "id": "delta",
+      "name": "Delta",
+      "terrain": "forest",
+      "capital": "agbor",
+      "towns": [
+        {
+          "id": "agbor",
+          "name": "Agbor",
+          "lonLat": [
+            6.19,
+            6.25
+          ],
+          "pop": 63800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "warri",
+          "name": "Warri",
+          "lonLat": [
+            5.75,
+            5.52
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sapele",
+          "name": "Sapele",
+          "lonLat": [
+            5.68,
+            5.89
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

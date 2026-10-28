@@ -1,0 +1,467 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "northern-territory",
+  "name": "Northern Territory",
+  "holder": null,
+  "capital": "darwin-australia",
+  "counties": [
+    {
+      "id": "barkly",
+      "name": "Barkly",
+      "terrain": "steppe",
+      "capital": "katherine-australia",
+      "towns": [
+        {
+          "id": "katherine-australia",
+          "name": "Katherine",
+          "lonLat": [
+            132.26,
+            -14.46
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Gorge country of the Jawoyn"
+        },
+        {
+          "id": "tennant-creek-australia",
+          "name": "Tennant Creek",
+          "lonLat": [
+            134.19,
+            -19.65
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Warumungu country"
+        },
+        {
+          "id": "elliott-australia",
+          "name": "Elliott",
+          "lonLat": [
+            133.54,
+            -17.56
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Mitchell grass plains"
+        },
+        {
+          "id": "timber-creek-australia",
+          "name": "Timber Creek",
+          "lonLat": [
+            130.48,
+            -15.65
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Victoria river"
+        },
+        {
+          "id": "pine-creek-australia",
+          "name": "Pine Creek",
+          "lonLat": [
+            131.83,
+            -13.82
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Gold under the quartz ridges"
+        },
+        {
+          "id": "avon-downs-australia",
+          "name": "Avon Downs",
+          "lonLat": [
+            137.5,
+            -20
+          ],
+          "pop": 1000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Open plains"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "central-australia",
+      "name": "Central Australia",
+      "terrain": "desert",
+      "capital": "alice-springs-australia",
+      "towns": [
+        {
+          "id": "alice-springs-australia",
+          "name": "Alice Springs",
+          "lonLat": [
+            133.88,
+            -23.7
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Arrernte people of the MacDonnell Ranges"
+        },
+        {
+          "id": "hermannsburg-australia",
+          "name": "Hermannsburg",
+          "lonLat": [
+            132.96,
+            -23.94
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Finke river"
+        },
+        {
+          "id": "papunya-australia",
+          "name": "Papunya",
+          "lonLat": [
+            131.9,
+            -23.25
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Western Desert people"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "uluru-australia",
+          "name": "Uluru",
+          "kind": "natural",
+          "lonLat": [
+            131.036,
+            -25.345
+          ],
+          "note": "Sacred rock of the Anangu"
+        }
+      ]
+    },
+    {
+      "id": "top-end",
+      "name": "Top End",
+      "terrain": "forest",
+      "capital": "darwin-australia",
+      "towns": [
+        {
+          "id": "darwin-australia",
+          "name": "Darwin",
+          "lonLat": [
+            130.84,
+            -12.455
+          ],
+          "pop": 3100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Larrakia people of the harbor"
+        },
+        {
+          "id": "nhulunbuy-australia",
+          "name": "Nhulunbuy",
+          "lonLat": [
+            136.78,
+            -12.18
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Yolngu coast, Macassan trepangers visit"
+        },
+        {
+          "id": "maningrida-australia",
+          "name": "Maningrida",
+          "lonLat": [
+            134.23,
+            -12.05
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Coastal people"
+        },
+        {
+          "id": "gunbalanya-australia",
+          "name": "Gunbalanya",
+          "lonLat": [
+            133.06,
+            -12.33
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "uranium",
+              "richness": 3
+            }
+          ],
+          "note": "Rock country of the East Alligator"
+        },
+        {
+          "id": "wadeye-australia",
+          "name": "Wadeye",
+          "lonLat": [
+            129.545,
+            -14.38
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Murrinh-Patha coast"
+        },
+        {
+          "id": "milikapiti-australia",
+          "name": "Milikapiti",
+          "lonLat": [
+            130.67,
+            -11.4
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Tiwi Islands"
+        },
+        {
+          "id": "ramingining-australia",
+          "name": "Ramingining",
+          "lonLat": [
+            134.9,
+            -12.35
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Wetlands of the Arafura"
+        },
+        {
+          "id": "borroloola-australia",
+          "name": "Borroloola",
+          "lonLat": [
+            136.3,
+            -16.07
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "McArthur river"
+        },
+        {
+          "id": "yulara-australia",
+          "name": "Yulara",
+          "lonLat": [
+            130.99,
+            -25.24
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Anangu around Uluru"
+        },
+        {
+          "id": "palmerston-australia",
+          "name": "Palmerston",
+          "lonLat": [
+            130.98,
+            -12.48
+          ],
+          "pop": 3100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Larrakia saltwater country"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ubirr-rock-art-australia",
+          "name": "Ubirr",
+          "kind": "built",
+          "lonLat": [
+            132.97,
+            -12.43
+          ],
+          "note": "Rock painting site of Kakadu"
+        },
+        {
+          "id": "kakadu-wetlands-australia",
+          "name": "Kakadu wetlands",
+          "kind": "natural",
+          "lonLat": [
+            132.5,
+            -12.8
+          ],
+          "note": "Floodplains and rock art of a long-inhabited land"
+        }
+      ]
+    }
+  ]
+}

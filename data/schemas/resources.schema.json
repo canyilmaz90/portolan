@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Array_of_Resource",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Resource"
+  },
+  "$defs": {
+    "Era": {
+      "type": "string",
+      "enum": [
+        "renaissance",
+        "early-modern",
+        "industrial",
+        "modern",
+        "information",
+        "future",
+        "stellar"
+      ]
+    },
+    "Resource": {
+      "type": "object",
+      "properties": {
+        "era": {
+          "description": "The first era it's of any use. Deposits are there from the start; nothing extracts them before.",
+          "$ref": "#/$defs/Era"
+        },
+        "food": {
+          "description": "A need that feeds people.",
+          "type": "boolean",
+          "default": false
+        },
+        "icon": {
+          "description": "Its symbol on the map and in panels: a game-icons.net name.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ResourceKind"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "description": "What a unit is worth.",
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "value",
+        "icon"
+      ]
+    },
+    "ResourceKind": {
+      "description": "need: people and construction use it up (food, timber, stone, iron); coin: minted straight into the treasury\n(gold, silver); trade: a regional good that's sold or traded (cotton, silk, spices...).",
+      "type": "string",
+      "enum": [
+        "need",
+        "coin",
+        "trade"
+      ]
+    }
+  }
+}

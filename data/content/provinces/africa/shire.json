@@ -1,0 +1,152 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "shire",
+  "name": "Shire",
+  "holder": null,
+  "capital": "blantyre",
+  "counties": [
+    {
+      "id": "blantyre",
+      "name": "Blantyre",
+      "terrain": "hills",
+      "capital": "blantyre",
+      "towns": [
+        {
+          "id": "blantyre",
+          "name": "Blantyre",
+          "lonLat": [
+            35,
+            -15.79
+          ],
+          "pop": 29800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mang'anja hill country"
+        },
+        {
+          "id": "thyolo",
+          "name": "Thyolo",
+          "lonLat": [
+            35.14,
+            -16.07
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Cholo mountain farmland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lower-shire",
+      "name": "Lower Shire",
+      "terrain": "hills",
+      "capital": "chikwawa",
+      "towns": [
+        {
+          "id": "chikwawa",
+          "name": "Chikwawa",
+          "lonLat": [
+            34.8,
+            -16.03
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lower Shire marshlands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zomba",
+      "name": "Zomba",
+      "terrain": "hills",
+      "capital": "zomba",
+      "towns": [
+        {
+          "id": "zomba",
+          "name": "Zomba",
+          "lonLat": [
+            35.32,
+            -15.39
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Plateau under the Zomba massif"
+        },
+        {
+          "id": "mulanje",
+          "name": "Mulanje",
+          "lonLat": [
+            35.5,
+            -16.03
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lomwe farmers under Mulanje"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mulanje-massif",
+          "name": "Mulanje Massif",
+          "kind": "natural",
+          "lonLat": [
+            35.64,
+            -16.02
+          ],
+          "note": "Granite massif rising from the plain"
+        }
+      ]
+    }
+  ]
+}

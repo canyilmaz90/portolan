@@ -1,0 +1,484 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "orinoco",
+  "name": "Orinoco",
+  "holder": null,
+  "capital": "ciudad-bolivar-venezuela",
+  "counties": [
+    {
+      "id": "ciudad-bolivar",
+      "name": "Ciudad Bolívar",
+      "terrain": "plains",
+      "capital": "ciudad-bolivar-venezuela",
+      "towns": [
+        {
+          "id": "ciudad-bolivar-venezuela",
+          "name": "Ciudad Bolívar",
+          "lonLat": [
+            -63.55,
+            8.12
+          ],
+          "pop": 12700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "The Angostura narrows of the Orinoco"
+        },
+        {
+          "id": "caicara",
+          "name": "Caicara del Orinoco",
+          "lonLat": [
+            -66.16,
+            7.63
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Orinoco villages of the Panare"
+        },
+        {
+          "id": "ciudad-guayana",
+          "name": "Ciudad Guayana",
+          "lonLat": [
+            -62.665,
+            8.355
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Orinoco and Caroní confluence"
+        },
+        {
+          "id": "upata-venezuela",
+          "name": "Upata",
+          "lonLat": [
+            -62.4,
+            8.01
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Savanna and farms at the edge of Guayana"
+        },
+        {
+          "id": "los-pijiguaos",
+          "name": "Los Pijiguaos",
+          "lonLat": [
+            -66.7,
+            6.55
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "bauxite",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Bauxite-capped plateau"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gran-sabana",
+      "name": "Gran Sabana",
+      "terrain": "plateau",
+      "capital": "el-callao",
+      "towns": [
+        {
+          "id": "el-callao",
+          "name": "El Callao",
+          "lonLat": [
+            -61.83,
+            7.35
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 5
+            }
+          ],
+          "note": "Greenstone hills rich in gold"
+        },
+        {
+          "id": "ciudad-piar",
+          "name": "Ciudad Piar",
+          "lonLat": [
+            -63.32,
+            7.45
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Hills of rich iron ore"
+        },
+        {
+          "id": "tumeremo",
+          "name": "Tumeremo",
+          "lonLat": [
+            -61.5,
+            7.3
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gold fields of the Cuyuní"
+        },
+        {
+          "id": "el-dorado-venezuela",
+          "name": "El Dorado",
+          "lonLat": [
+            -61.64,
+            6.72
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Forest and river gold"
+        },
+        {
+          "id": "santa-elena-de-uairen-venezuela",
+          "name": "Santa Elena de Uairén",
+          "lonLat": [
+            -61.11,
+            4.6
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 1
+            }
+          ],
+          "note": "Pemon lands near Roraima"
+        },
+        {
+          "id": "kavanayen",
+          "name": "Kavanayén",
+          "lonLat": [
+            -61.77,
+            5.63
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Savanna among tepuis"
+        },
+        {
+          "id": "kamarata",
+          "name": "Kamarata",
+          "lonLat": [
+            -62.2,
+            5.9
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Valley under Auyán-tepui"
+        },
+        {
+          "id": "canaima-venezuela",
+          "name": "Canaima",
+          "lonLat": [
+            -62.835,
+            5.94
+          ],
+          "pop": 3200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Lagoon below Angel Falls"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "angel-falls",
+          "name": "Angel Falls",
+          "kind": "natural",
+          "lonLat": [
+            -62.54,
+            5.97
+          ],
+          "note": "The world's highest waterfall, in Pemon lands"
+        },
+        {
+          "id": "mount-roraima",
+          "name": "Mount Roraima",
+          "kind": "natural",
+          "lonLat": [
+            -60.76,
+            5.14
+          ],
+          "note": "A great flat-topped tepui, sacred to the Pemon"
+        }
+      ]
+    },
+    {
+      "id": "puerto-ayacucho",
+      "name": "Puerto Ayacucho",
+      "terrain": "jungle",
+      "capital": "puerto-ayacucho",
+      "towns": [
+        {
+          "id": "puerto-ayacucho",
+          "name": "Puerto Ayacucho",
+          "lonLat": [
+            -67.62,
+            5.66
+          ],
+          "pop": 7900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Piaroa and Guahibo on the upper Orinoco"
+        },
+        {
+          "id": "samariapo",
+          "name": "Samariapo",
+          "lonLat": [
+            -67.7,
+            5.2
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Above the Atures rapids"
+        },
+        {
+          "id": "san-fernando-de-atabapo",
+          "name": "San Fernando de Atabapo",
+          "lonLat": [
+            -67.7,
+            4.05
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "rubber",
+              "richness": 1
+            }
+          ],
+          "note": "Forest river junction of Atabapo and Orinoco"
+        },
+        {
+          "id": "parguaza",
+          "name": "Parguaza",
+          "lonLat": [
+            -67.2,
+            6
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Piaroa lands on a granite massif"
+        },
+        {
+          "id": "la-esmeralda-venezuela",
+          "name": "La Esmeralda",
+          "lonLat": [
+            -65.54,
+            3.17
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Yanomami and Ye'kuana beneath Cerro Duida"
+        },
+        {
+          "id": "mavaca",
+          "name": "Mavaca",
+          "lonLat": [
+            -65.12,
+            2.05
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Yanomami forest on the upper Orinoco"
+        },
+        {
+          "id": "san-carlos-de-rio-negro",
+          "name": "San Carlos de Río Negro",
+          "lonLat": [
+            -67.06,
+            1.92
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 2
+            }
+          ],
+          "note": "Baniwa lands where the Casiquiare joins the Negro"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "atures-rapids",
+          "name": "Atures Rapids",
+          "kind": "natural",
+          "lonLat": [
+            -67.61,
+            5.62
+          ],
+          "note": "Orinoco rapids that long blocked river travel"
+        }
+      ]
+    }
+  ]
+}

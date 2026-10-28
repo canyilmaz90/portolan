@@ -1,0 +1,580 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "galicia",
+  "name": "Galicia",
+  "holder": "castile",
+  "capital": "ourense",
+  "counties": [
+    {
+      "id": "a-coruna",
+      "name": "A Coruña",
+      "terrain": "hills",
+      "capital": "a-coruna",
+      "towns": [
+        {
+          "id": "a-coruna",
+          "name": "A Coruña",
+          "lonLat": [
+            -8.41,
+            43.37
+          ],
+          "pop": 23500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Brigantium, with Rome's lighthouse"
+        },
+        {
+          "id": "betanzos",
+          "name": "Betanzos",
+          "lonLat": [
+            -8.21,
+            43.28
+          ],
+          "pop": 23500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Brigantium Flavium on its ria"
+        },
+        {
+          "id": "ferrol",
+          "name": "Ferrol",
+          "lonLat": [
+            -8.24,
+            43.48
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Fishing inlet"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tower-hercules",
+          "name": "Tower of Hercules",
+          "kind": "built",
+          "lonLat": [
+            -8.406,
+            43.381
+          ],
+          "note": "Roman lighthouse still standing at Brigantium"
+        }
+      ]
+    },
+    {
+      "id": "lugo",
+      "name": "Lugo",
+      "terrain": "hills",
+      "capital": "lugo",
+      "towns": [
+        {
+          "id": "lugo",
+          "name": "Lugo",
+          "lonLat": [
+            -7.56,
+            43.01
+          ],
+          "pop": 41900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lucus Augusti within its Roman walls"
+        },
+        {
+          "id": "monforte",
+          "name": "Monforte de Lemos",
+          "lonLat": [
+            -7.51,
+            42.52
+          ],
+          "pop": 23500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lemos valley"
+        },
+        {
+          "id": "sarria",
+          "name": "Sarria",
+          "lonLat": [
+            -7.41,
+            42.78
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "On the road to Santiago"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mondonedo",
+      "name": "Mondoñedo",
+      "terrain": "hills",
+      "capital": "mondonedo",
+      "towns": [
+        {
+          "id": "mondonedo",
+          "name": "Mondoñedo",
+          "lonLat": [
+            -7.36,
+            43.38
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Bishopric of the Britonia"
+        },
+        {
+          "id": "viveiro",
+          "name": "Viveiro",
+          "lonLat": [
+            -7.6,
+            43.66
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing port"
+        },
+        {
+          "id": "ribadeo",
+          "name": "Ribadeo",
+          "lonLat": [
+            -7.04,
+            43.53
+          ],
+          "pop": 14600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "At the Eo estuary"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ourense",
+      "name": "Ourense",
+      "terrain": "hills",
+      "capital": "ourense",
+      "towns": [
+        {
+          "id": "ourense",
+          "name": "Ourense",
+          "lonLat": [
+            -7.86,
+            42.34
+          ],
+          "pop": 41900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Auriense, with hot springs, on the Miño"
+        },
+        {
+          "id": "verin",
+          "name": "Verín",
+          "lonLat": [
+            -7.44,
+            41.94
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Border valley"
+        },
+        {
+          "id": "celanova",
+          "name": "Celanova",
+          "lonLat": [
+            -7.96,
+            42.15
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Monastery of St Rosendo, founded 936"
+        },
+        {
+          "id": "ribadavia",
+          "name": "Ribadavia",
+          "lonLat": [
+            -8.14,
+            42.29
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Ribeiro vineyards"
+        },
+        {
+          "id": "o-barco",
+          "name": "O Barco",
+          "lonLat": [
+            -6.98,
+            42.42
+          ],
+          "pop": 14600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Valdeorras, gold-bearing slate land"
+        },
+        {
+          "id": "allariz",
+          "name": "Allariz",
+          "lonLat": [
+            -7.8,
+            42.19
+          ],
+          "pop": 14600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "On the Arnoia"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pontevedra",
+      "name": "Pontevedra",
+      "terrain": "hills",
+      "capital": "pontevedra",
+      "towns": [
+        {
+          "id": "pontevedra",
+          "name": "Pontevedra",
+          "lonLat": [
+            -8.64,
+            42.43
+          ],
+          "pop": 23500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Pons Vetus at the Lérez ria"
+        },
+        {
+          "id": "vigo",
+          "name": "Vigo",
+          "lonLat": [
+            -8.72,
+            42.24
+          ],
+          "pop": 17800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Vicus Elvirius, fishing village on the ria"
+        },
+        {
+          "id": "tui",
+          "name": "Tui",
+          "lonLat": [
+            -8.65,
+            42.05
+          ],
+          "pop": 17800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Frontier city on the Miño"
+        },
+        {
+          "id": "cambados",
+          "name": "Cambados",
+          "lonLat": [
+            -8.81,
+            42.51
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Salnés vineyards and shellfish"
+        },
+        {
+          "id": "baiona",
+          "name": "Baiona",
+          "lonLat": [
+            -8.85,
+            42.12
+          ],
+          "pop": 14600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Sea-faring village"
+        },
+        {
+          "id": "lalin",
+          "name": "Lalín",
+          "lonLat": [
+            -8.11,
+            42.66
+          ],
+          "pop": 14600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Deza highlands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "santiago-de-compostela",
+      "name": "Santiago de Compostela",
+      "terrain": "hills",
+      "capital": "santiago-de-compostela",
+      "towns": [
+        {
+          "id": "santiago-de-compostela",
+          "name": "Santiago de Compostela",
+          "lonLat": [
+            -8.54,
+            42.88
+          ],
+          "pop": 40700,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pilgrim city of St James, sacked by Almanzor in 997"
+        },
+        {
+          "id": "muros",
+          "name": "Muros",
+          "lonLat": [
+            -9.06,
+            42.78
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing port of the Rías Altas"
+        },
+        {
+          "id": "noia",
+          "name": "Noia",
+          "lonLat": [
+            -8.89,
+            42.79
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Salt and fish at the ria's head"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "finisterre",
+          "name": "Cape Finisterre",
+          "kind": "natural",
+          "lonLat": [
+            -9.272,
+            42.908
+          ],
+          "note": "The end of the known world for pilgrims"
+        }
+      ]
+    }
+  ]
+}

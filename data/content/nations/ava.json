@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ava",
+  "name": "Kingdom of Ava",
+  "color": "#5b3e96",
+  "capital": "mandalay",
+  "playable": true,
+  "flag": {
+    "field": "#5b3e96",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#e8c547"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#f5e6b0"
+    }
+  }
+}

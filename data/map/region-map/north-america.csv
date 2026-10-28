@@ -1,0 +1,441 @@
+adm1_code,adm1_name,country,region_id,region_name,subregion_id,subregion_name
+AIA+99?,,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5114,Blowing Point,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5115,East End,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5116,George Hill,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5117,Island Harbour,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5118,North Hill,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5119,North Side,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5120,Sandy Ground,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5121,Sandy Hill,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5122,South Hill,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5123,Stoney Ground,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5124,The Farrington,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5125,The Quarter,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5126,The Valley,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+AIA-5127,West End,Anguilla,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+ATG-5091,Barbuda,Antigua and Barbuda,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+ATG-5092,Redonda,Antigua and Barbuda,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+ATG-5093,Saint George,Antigua and Barbuda,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+ATG-5094,Saint Peter,Antigua and Barbuda,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+ATG-5095,Saint Philip,Antigua and Barbuda,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+ATG-5096,Saint Paul,Antigua and Barbuda,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+ATG-5097,Saint Mary,Antigua and Barbuda,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+ATG-5098,Saint John,Antigua and Barbuda,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+BRB-1989,Christ Church,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BRB-1990,Saint Andrew,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BRB-1991,Saint George,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BRB-1992,Saint James,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BRB-1993,Saint John,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BRB-1994,Saint Joseph,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BRB-1995,Saint Lucy,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BRB-1996,Saint Michael,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BRB-1997,Saint Peter,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BRB-1998,Saint Philip,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BRB-1999,Saint Thomas,Barbados,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+BLZ-1323,Belize,Belize,chetumal,Chetumal,belize,Belize
+BLZ-1324,Cayo,Belize,chetumal,Chetumal,belize,Belize
+BLZ-1325,Corozal,Belize,chetumal,Chetumal,belize,Belize
+BLZ-1326,Orange Walk,Belize,chetumal,Chetumal,belize,Belize
+BLZ-1355,Stann Creek,Belize,chetumal,Chetumal,belize,Belize
+BLZ-1356,Toledo,Belize,chetumal,Chetumal,belize,Belize
+BMU-5134,City of Hamilton,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+BMU-5135,City of Saint George,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+BMU-5136,Devonshire,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+BMU-5137,Hamilton,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+BMU-5138,Paget,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+BMU-5139,Pembroke,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+BMU-5140,Saint George's,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+BMU-5141,Sandys,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+BMU-5142,Smith's,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+BMU-5143,Southampton,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+BMU-5144,Warwick,Bermuda,carolinas,Carolinas,carolina-coastal-plain,Coastal Plain
+VGB+00?,British Virgin Islands,British Virgin Islands,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+CAN-684,New Brunswick,Canada,acadia,Acadia,new-brunswick,New Brunswick
+CAN-685,Nova Scotia,Canada,acadia,Acadia,nova-scotia,Nova Scotia
+CAN-687,Prince Edward Island,Canada,acadia,Acadia,nova-scotia,Nova Scotia
+CAN-632,Alberta,Canada,alberta,Alberta,split,split
+CAN-633,British Columbia,Canada,british-columbia,British Columbia,split,split
+CAN-686,Newfoundland and Labrador,Canada,newfoundland,Newfoundland and Labrador,split,split
+CAN-634,Nunavut,Canada,nunavut,Nunavut,split,split
+CAN-682,Ontario,Canada,ontario,Ontario,split,split
+CAN-683,Québec,Canada,quebec,Quebec,split,split
+CAN-630,Manitoba,Canada,ruperts-land,Rupert's Land,split,split
+CAN-631,Saskatchewan,Canada,ruperts-land,Rupert's Land,split,split
+CAN-635,Northwest Territories,Canada,yukon-mackenzie,Yukon and Mackenzie,split,split
+CAN-636,Yukon,Canada,yukon-mackenzie,Yukon and Mackenzie,yukon,Yukon
+CYM+00?,Cayman Islands,Cayman Islands,jamaica,Jamaica,cornwall-jamaica,Cornwall
+CLP+00?,Clipperton Island,Clipperton Island,aztatlan,Aztatlán,colima,Colima
+COL-1342,San Andrés y Providencia,Colombia,nicaragua,Nicaragua,atlantico-sur,Atlántico Sur
+CRI-1327,Cartago,Costa Rica,chibcha-lands,Chibchan Lands,san-jose-costa-rica,San José
+CRI-1328,Heredia,Costa Rica,chibcha-lands,Chibchan Lands,san-jose-costa-rica,San José
+CRI-1329,Limón,Costa Rica,chibcha-lands,Chibchan Lands,san-jose-costa-rica,San José
+CRI-1330,Puntarenas,Costa Rica,chibcha-lands,Chibchan Lands,chiriqui,Chiriquí
+CRI-1331,San José,Costa Rica,chibcha-lands,Chibchan Lands,san-jose-costa-rica,San José
+CRI-1333,Alajuela,Costa Rica,chibcha-lands,Chibchan Lands,guanacaste,Guanacaste
+CRI-1334,Guanacaste,Costa Rica,chibcha-lands,Chibchan Lands,guanacaste,Guanacaste
+CUB-1319,Cienfuegos,Cuba,cuba,Cuba,central-cuba,Central Cuba
+CUB-1320,Isla de la Juventud,Cuba,cuba,Cuba,pinar-del-rio,Pinar del Río
+CUB-1321,Pinar del Río,Cuba,cuba,Cuba,pinar-del-rio,Pinar del Río
+CUB-1322,Sancti Spíritus,Cuba,cuba,Cuba,central-cuba,Central Cuba
+CUB-1363,Ciego de Ávila,Cuba,cuba,Cuba,central-cuba,Central Cuba
+CUB-1364,Camagüey,Cuba,cuba,Cuba,camaguey,Camagüey
+CUB-1365,Guantánamo,Cuba,cuba,Cuba,santiago-de-cuba,Santiago de Cuba
+CUB-1366,Granma,Cuba,cuba,Cuba,santiago-de-cuba,Santiago de Cuba
+CUB-1367,Holguín,Cuba,cuba,Cuba,santiago-de-cuba,Santiago de Cuba
+CUB-1368,Las Tunas,Cuba,cuba,Cuba,camaguey,Camagüey
+CUB-1369,Santiago de Cuba,Cuba,cuba,Cuba,santiago-de-cuba,Santiago de Cuba
+CUB-1428,Ciudad de la Habana,Cuba,cuba,Cuba,havana,Havana
+CUB-1429,Artemisa,Cuba,cuba,Cuba,pinar-del-rio,Pinar del Río
+CUB-1430,Matanzas,Cuba,cuba,Cuba,havana,Havana
+CUB-1431,Villa Clara,Cuba,cuba,Cuba,central-cuba,Central Cuba
+CUB-5489,Mayabeque,Cuba,cuba,Cuba,havana,Havana
+DMA-1432,Saint Andrew,Dominica,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+DMA-1433,Saint David,Dominica,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+DMA-1434,Saint George,Dominica,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+DMA-1435,Saint John,Dominica,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+DMA-1436,Saint Joseph,Dominica,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+DMA-1437,Saint Luke,Dominica,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+DMA-1438,Saint Mark,Dominica,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+DMA-1439,Saint Patrick,Dominica,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+DMA-1440,Saint Paul,Dominica,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+DMA-1441,Saint Peter,Dominica,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+DOM-1390,Santiago,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1391,Santiago Rodríguez,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1392,Valverde,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1393,San Juan,Dominican Republic,hispaniola,Hispaniola,enriquillo,Enriquillo
+DOM-1394,Santo Domingo,Dominican Republic,hispaniola,Hispaniola,santo-domingo,Santo Domingo
+DOM-1395,Sánchez Ramírez,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1396,San Pedro de Macorís,Dominican Republic,hispaniola,Hispaniola,higuey,Higüey
+DOM-1964,Monte Cristi,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1965,Puerto Plata,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1966,Dajabón,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1967,Espaillat,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1968,Hermanas,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1969,Bahoruco,Dominican Republic,hispaniola,Hispaniola,enriquillo,Enriquillo
+DOM-1970,Barahona,Dominican Republic,hispaniola,Hispaniola,enriquillo,Enriquillo
+DOM-1971,Independencia,Dominican Republic,hispaniola,Hispaniola,enriquillo,Enriquillo
+DOM-1972,La Estrelleta,Dominican Republic,hispaniola,Hispaniola,enriquillo,Enriquillo
+DOM-1973,Pedernales,Dominican Republic,hispaniola,Hispaniola,enriquillo,Enriquillo
+DOM-1974,Azua,Dominican Republic,hispaniola,Hispaniola,santo-domingo,Santo Domingo
+DOM-1975,La Vega,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1976,Monseñor Nouel,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1977,Peravia,Dominican Republic,hispaniola,Hispaniola,santo-domingo,Santo Domingo
+DOM-1978,San José de Ocoa,Dominican Republic,hispaniola,Hispaniola,santo-domingo,Santo Domingo
+DOM-1979,Duarte,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1980,Hato Mayor,Dominican Republic,hispaniola,Hispaniola,higuey,Higüey
+DOM-1981,Monte Plata,Dominican Republic,hispaniola,Hispaniola,higuey,Higüey
+DOM-1982,María Trinidad Sánchez,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1983,Samaná,Dominican Republic,hispaniola,Hispaniola,cibao,Cibao
+DOM-1984,San Cristóbal,Dominican Republic,hispaniola,Hispaniola,santo-domingo,Santo Domingo
+DOM-1985,Distrito Nacional,Dominican Republic,hispaniola,Hispaniola,santo-domingo,Santo Domingo
+DOM-1986,El Seybo,Dominican Republic,hispaniola,Hispaniola,higuey,Higüey
+DOM-1987,La Altagracia,Dominican Republic,hispaniola,Hispaniola,higuey,Higüey
+DOM-1988,La Romana,Dominican Republic,hispaniola,Hispaniola,higuey,Higüey
+SLV-1343,Ahuachapán,El Salvador,cuzcatlan,Cuzcatlán,izalcos,Izalcos
+SLV-1344,Cabañas,El Salvador,cuzcatlan,Cuzcatlán,cuzcatlan,Cuzcatlán
+SLV-1345,Cuscatlán,El Salvador,cuzcatlan,Cuzcatlán,cuzcatlan,Cuzcatlán
+SLV-1346,La Libertad,El Salvador,cuzcatlan,Cuzcatlán,cuzcatlan,Cuzcatlán
+SLV-1347,La Paz,El Salvador,cuzcatlan,Cuzcatlán,cuzcatlan,Cuzcatlán
+SLV-1348,Sonsonate,El Salvador,cuzcatlan,Cuzcatlán,izalcos,Izalcos
+SLV-1349,San Salvador,El Salvador,cuzcatlan,Cuzcatlán,cuzcatlan,Cuzcatlán
+SLV-1353,San Vicente,El Salvador,cuzcatlan,Cuzcatlán,cuzcatlan,Cuzcatlán
+SLV-1357,Chalatenango,El Salvador,cuzcatlan,Cuzcatlán,cuzcatlan,Cuzcatlán
+SLV-1358,Santa Ana,El Salvador,cuzcatlan,Cuzcatlán,izalcos,Izalcos
+SLV-1350,La Unión,El Salvador,lenca-lands,Lenca Lands,san-miguel,San Miguel
+SLV-1351,Morazán,El Salvador,lenca-lands,Lenca Lands,san-miguel,San Miguel
+SLV-1352,San Miguel,El Salvador,lenca-lands,Lenca Lands,san-miguel,San Miguel
+SLV-1354,Usulután,El Salvador,lenca-lands,Lenca Lands,san-miguel,San Miguel
+FRA-1442,Martinique,France,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+FRA-4603,Guadeloupe,France,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+GRL-2738,Pituffik,Greenland,greenland,Greenland,disko-bay,Disko Bay
+GRL-2739,Kommuneqarfik Sermersooq,Greenland,greenland,Greenland,split,split
+GRL-2740,Kommune Kujalleq,Greenland,greenland,Greenland,kujalleq,Kujalleq
+GRL-2741,Qeqqata Kommunia,Greenland,greenland,Greenland,disko-bay,Disko Bay
+GRL-2742,Nationalparken,Greenland,greenland,Greenland,northeast-greenland,Northeast Greenland
+GRL-2743,Qaasuitsup Kommunia,Greenland,greenland,Greenland,disko-bay,Disko Bay
+GRD-5069,Carriacou and Petite Martinique,Grenada,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+GRD-5070,Saint Andrew,Grenada,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+GRD-5071,Saint David,Grenada,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+GRD-5072,Saint George,Grenada,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+GRD-5073,Saint John,Grenada,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+GRD-5074,Saint Mark,Grenada,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+GRD-5075,Saint Patrick,Grenada,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+GTM-1943,Huehuetenango,Guatemala,guatemalan-highlands,Guatemalan Highlands,cuchumatanes,Cuchumatanes
+GTM-1948,Alta Verapaz,Guatemala,guatemalan-highlands,Guatemalan Highlands,verapaces,Verapaces
+GTM-1950,Escuintla,Guatemala,guatemalan-highlands,Guatemalan Highlands,escuintla,Escuintla
+GTM-1951,Guatemala,Guatemala,guatemalan-highlands,Guatemalan Highlands,guatemala-valley,Guatemala Valley
+GTM-1956,El Progreso,Guatemala,guatemalan-highlands,Guatemalan Highlands,guatemala-valley,Guatemala Valley
+GTM-1957,Santa Rosa,Guatemala,guatemalan-highlands,Guatemalan Highlands,jutiapa,Jutiapa
+GTM-1959,Izabal,Guatemala,guatemalan-highlands,Guatemalan Highlands,eastern-guatemala,Eastern Guatemala
+GTM-1960,Chiquimula,Guatemala,guatemalan-highlands,Guatemalan Highlands,eastern-guatemala,Eastern Guatemala
+GTM-1961,Jalapa,Guatemala,guatemalan-highlands,Guatemalan Highlands,guatemala-valley,Guatemala Valley
+GTM-1962,Jutiapa,Guatemala,guatemalan-highlands,Guatemalan Highlands,jutiapa,Jutiapa
+GTM-1963,Zacapa,Guatemala,guatemalan-highlands,Guatemalan Highlands,eastern-guatemala,Eastern Guatemala
+GTM-1944,Petén,Guatemala,itza,Itzá Petén,split,split
+GTM-1949,Chimaltenango,Guatemala,kaqchikel,Kaqchikel,kaqchikel,Kaqchikel
+GTM-1953,Sacatepéquez,Guatemala,kaqchikel,Kaqchikel,kaqchikel,Kaqchikel
+GTM-1954,Sololá,Guatemala,kaqchikel,Kaqchikel,kaqchikel,Kaqchikel
+GTM-1942,Baja Verapaz,Guatemala,quiche,K'iche' Kingdom,quiche,Quiché
+GTM-1945,Quezaltenango,Guatemala,quiche,K'iche' Kingdom,quetzaltenango,Quetzaltenango
+GTM-1946,Retalhuleu,Guatemala,quiche,K'iche' Kingdom,suchitepequez,Suchitepéquez
+GTM-1947,San Marcos,Guatemala,quiche,K'iche' Kingdom,quetzaltenango,Quetzaltenango
+GTM-1952,Suchitepéquez,Guatemala,quiche,K'iche' Kingdom,suchitepequez,Suchitepéquez
+GTM-1955,Totonicapán,Guatemala,quiche,K'iche' Kingdom,quetzaltenango,Quetzaltenango
+GTM-3467,Quiché,Guatemala,quiche,K'iche' Kingdom,quiche,Quiché
+HTI-1359,Grand'Anse,Haiti,hispaniola,Hispaniola,sud-haiti,Sud
+HTI-1360,Nippes,Haiti,hispaniola,Hispaniola,sud-haiti,Sud
+HTI-1361,Nord-Ouest,Haiti,hispaniola,Hispaniola,nord-haiti,Nord
+HTI-1362,Sud,Haiti,hispaniola,Hispaniola,sud-haiti,Sud
+HTI-1384,L'Artibonite,Haiti,hispaniola,Hispaniola,artibonite,Artibonite
+HTI-1385,Centre,Haiti,hispaniola,Hispaniola,artibonite,Artibonite
+HTI-1386,Nord-Est,Haiti,hispaniola,Hispaniola,nord-haiti,Nord
+HTI-1387,Nord,Haiti,hispaniola,Hispaniola,nord-haiti,Nord
+HTI-1388,Ouest,Haiti,hispaniola,Hispaniola,sud-haiti,Sud
+HTI-1389,Sud-Est,Haiti,hispaniola,Hispaniola,sud-haiti,Sud
+HND-637,Atlántida,Honduras,lenca-lands,Lenca Lands,north-coast-honduras,North Coast
+HND-638,Colón,Honduras,lenca-lands,Lenca Lands,la-mosquitia,La Mosquitia
+HND-639,Francisco Morazán,Honduras,lenca-lands,Lenca Lands,tegucigalpa,Tegucigalpa
+HND-640,Gracias a Dios,Honduras,lenca-lands,Lenca Lands,la-mosquitia,La Mosquitia
+HND-641,Islas de la Bahía,Honduras,lenca-lands,Lenca Lands,north-coast-honduras,North Coast
+HND-642,Olancho,Honduras,lenca-lands,Lenca Lands,olancho,Olancho
+HND-643,Yoro,Honduras,lenca-lands,Lenca Lands,north-coast-honduras,North Coast
+HND-645,Valle,Honduras,lenca-lands,Lenca Lands,tegucigalpa,Tegucigalpa
+HND-646,Comayagua,Honduras,lenca-lands,Lenca Lands,lempira,Lempira
+HND-647,Cortés,Honduras,lenca-lands,Lenca Lands,north-coast-honduras,North Coast
+HND-648,Intibucá,Honduras,lenca-lands,Lenca Lands,lempira,Lempira
+HND-649,La Paz,Honduras,lenca-lands,Lenca Lands,lempira,Lempira
+HND-650,Santa Bárbara,Honduras,lenca-lands,Lenca Lands,copan,Copán
+HND-651,Copán,Honduras,lenca-lands,Lenca Lands,copan,Copán
+HND-652,Lempira,Honduras,lenca-lands,Lenca Lands,lempira,Lempira
+HND-653,Ocotepeque,Honduras,lenca-lands,Lenca Lands,copan,Copán
+HND-661,Choluteca,Honduras,lenca-lands,Lenca Lands,tegucigalpa,Tegucigalpa
+HND-662,El Paraíso,Honduras,lenca-lands,Lenca Lands,tegucigalpa,Tegucigalpa
+JAM-1370,Clarendon,Jamaica,jamaica,Jamaica,middlesex-jamaica,Middlesex
+JAM-1371,Hanover,Jamaica,jamaica,Jamaica,cornwall-jamaica,Cornwall
+JAM-1372,Manchester,Jamaica,jamaica,Jamaica,middlesex-jamaica,Middlesex
+JAM-1373,Saint Elizabeth,Jamaica,jamaica,Jamaica,cornwall-jamaica,Cornwall
+JAM-1374,Saint James,Jamaica,jamaica,Jamaica,cornwall-jamaica,Cornwall
+JAM-1375,Trelawny,Jamaica,jamaica,Jamaica,cornwall-jamaica,Cornwall
+JAM-1376,Westmoreland,Jamaica,jamaica,Jamaica,cornwall-jamaica,Cornwall
+JAM-1377,Kingston,Jamaica,jamaica,Jamaica,surrey-jamaica,Surrey
+JAM-1378,Portland,Jamaica,jamaica,Jamaica,surrey-jamaica,Surrey
+JAM-1379,Saint Ann,Jamaica,jamaica,Jamaica,middlesex-jamaica,Middlesex
+JAM-1380,Saint Catherine,Jamaica,jamaica,Jamaica,middlesex-jamaica,Middlesex
+JAM-1381,Saint Mary,Jamaica,jamaica,Jamaica,middlesex-jamaica,Middlesex
+JAM-1382,Saint Andrew,Jamaica,jamaica,Jamaica,surrey-jamaica,Surrey
+JAM-1383,Saint Thomas,Jamaica,jamaica,Jamaica,surrey-jamaica,Surrey
+MEX-2718,Colima,Mexico,aztatlan,Aztatlán,colima,Colima
+MEX-2719,Jalisco,Mexico,aztatlan,Aztatlán,split,split
+MEX-2721,Nayarit,Mexico,aztatlan,Aztatlán,nayarit,Nayarit
+MEX-2706,Baja California,Mexico,baja-california,Baja California,baja-california,Baja California
+MEX-2707,Baja California Sur,Mexico,baja-california,Baja California,split,split
+MEX-2733,Querétaro,Mexico,bajio,Bajío,split,split
+MEX-2722,Campeche,Mexico,canpech,Canpech,split,split
+MEX+99?,,Mexico,ceh-pech,Ceh Pech,ceh-pech,Ceh Pech
+MEX-2737,Yucatán,Mexico,ceh-pech,Ceh Pech,split,split
+MEX-2735,Chiapas,Mexico,chiapas,Chiapas,split,split
+MEX-2708,Coahuila,Mexico,chihuahuan-desert,Chihuahuan Desert,coahuila,Coahuila
+MEX-2709,Chihuahua,Mexico,chihuahuan-desert,Chihuahuan Desert,split,split
+MEX-2710,Durango,Mexico,chihuahuan-desert,Chihuahuan Desert,durango,Durango
+MEX-2729,Guerrero,Mexico,cuauhnahuac,Cuauhnahuac and Tepecuacuilco,split,split
+MEX-2732,Morelos,Mexico,cuauhnahuac,Cuauhnahuac and Tepecuacuilco,morelos,Morelos
+MEX-2736,Quintana Roo,Mexico,cupul,Cupul,split,split
+MEX-2713,Zacatecas,Mexico,gran-chichimeca,Gran Chichimeca,zacatecas,Zacatecas
+MEX-2714,Nuevo León,Mexico,gran-chichimeca,Gran Chichimeca,nuevo-leon,Nuevo León
+MEX-2716,Tamaulipas,Mexico,gran-chichimeca,Gran Chichimeca,tamaulipas,Tamaulipas
+MEX-2717,Aguascalientes,Mexico,gran-chichimeca,Gran Chichimeca,zacatecas,Zacatecas
+MEX-2715,San Luis Potosí,Mexico,huasteca,Huasteca,split,split
+MEX-2734,Veracruz,Mexico,huasteca,Huasteca,split,split
+MEX-2720,Michoacán,Mexico,michoacan,Michoacán,split,split
+MEX-2728,Guanajuato,Mexico,michoacan,Michoacán,split,split
+MEX-2723,Oaxaca,Mexico,mixteca,Mixteca,split,split
+MEX-2725,Tabasco,Mexico,olmeca,Olmeca,tabasco,Tabasco
+MEX-2711,Sinaloa,Mexico,pimeria,Pimería,sinaloa,Sinaloa
+MEX-2712,Sonora,Mexico,pimeria,Pimería,split,split
+MEX-2724,Puebla,Mexico,tlaxcala,Tlaxcala,split,split
+MEX-2726,Tlaxcala,Mexico,tlaxcala,Tlaxcala,split,split
+MEX-2730,Hidalgo,Mexico,tollan,Tollan and Xilotepec,split,split
+MEX-2727,Distrito Federal,Mexico,valley-of-mexico,Valley of Mexico,tenochtitlan,Tenochtitlan
+MEX-2731,México,Mexico,valley-of-mexico,Valley of Mexico,split,split
+MSR-5087,Saint Anthony,Montserrat,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+MSR-5088,Saint Georges,Montserrat,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+MSR-5089,Saint Peter,Montserrat,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+NLD-5147,Saba,Netherlands,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+NLD-5148,St. Eustatius,Netherlands,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+NIC-24,Rivas,Nicaragua,nicaragua,Nicaragua,rivas,Rivas
+NIC-4800,Rio San Juan,Nicaragua,nicaragua,Nicaragua,rivas,Rivas
+NIC-644,Atlántico Sur,Nicaragua,nicaragua,Nicaragua,atlantico-sur,Atlántico Sur
+NIC-654,Carazo,Nicaragua,nicaragua,Nicaragua,managua,Managua
+NIC-655,Granada,Nicaragua,nicaragua,Nicaragua,managua,Managua
+NIC-656,Jinotega,Nicaragua,nicaragua,Nicaragua,segovias,Segovias
+NIC-657,Atlántico Norte,Nicaragua,nicaragua,Nicaragua,atlantico-norte,Atlántico Norte
+NIC-658,León,Nicaragua,nicaragua,Nicaragua,leon-nicaragua,León
+NIC-659,Managua,Nicaragua,nicaragua,Nicaragua,managua,Managua
+NIC-660,Masaya,Nicaragua,nicaragua,Nicaragua,managua,Managua
+NIC-663,Chinandega,Nicaragua,nicaragua,Nicaragua,leon-nicaragua,León
+NIC-664,Estelí,Nicaragua,nicaragua,Nicaragua,segovias,Segovias
+NIC-665,Madriz,Nicaragua,nicaragua,Nicaragua,segovias,Segovias
+NIC-666,Matagalpa,Nicaragua,nicaragua,Nicaragua,segovias,Segovias
+NIC-667,Nueva Segovia,Nicaragua,nicaragua,Nicaragua,segovias,Segovias
+NIC-668,Boaco,Nicaragua,nicaragua,Nicaragua,chontales,Chontales
+NIC-669,Chontales,Nicaragua,nicaragua,Nicaragua,chontales,Chontales
+PAN-1332,Chiriquí,Panama,chibcha-lands,Chibchan Lands,chiriqui,Chiriquí
+PAN-1336,Coclé,Panama,chibcha-lands,Chibchan Lands,cocle,Coclé
+PAN-1337,Colón,Panama,chibcha-lands,Chibchan Lands,panama-province,Panama
+PAN-1338,Herrera,Panama,chibcha-lands,Chibchan Lands,cocle,Coclé
+PAN-1339,Los Santos,Panama,chibcha-lands,Chibchan Lands,cocle,Coclé
+PAN-1340,Panama,Panama,chibcha-lands,Chibchan Lands,panama-province,Panama
+PAN-1341,Veraguas,Panama,chibcha-lands,Chibchan Lands,chiriqui,Chiriquí
+PAN-1418,Darién,Panama,chibcha-lands,Chibchan Lands,darien,Darién
+PAN-1419,Kuna Yala,Panama,chibcha-lands,Chibchan Lands,panama-province,Panama
+PAN-1958,Bocas del Toro,Panama,chibcha-lands,Chibchan Lands,chiriqui,Chiriquí
+PAN-3454,Ngöbe Buglé,Panama,chibcha-lands,Chibchan Lands,chiriqui,Chiriquí
+PAN-3455,Emberá,Panama,chibcha-lands,Chibchan Lands,darien,Darién
+PRI-5260,Puerto Rico,Puerto Rico,puerto-rico,Puerto Rico,split,split
+BLM-5113,Saint Barthélemy,Saint Barthelemy,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+KNA-5099,Christ Church Nichola Town,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5100,Saint Anne Sandy Point,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5101,Saint George Basseterre,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5102,Saint George Gingerland,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5103,Saint James Windward,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5104,Saint John Capesterre,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5105,Saint John Figtree,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5106,Saint Mary Cayon,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5107,Saint Paul Capesterre,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5108,Saint Paul Charlestown,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5109,Saint Peter Basseterre,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5110,Saint Thomas Lowland,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5111,Saint Thomas Middle Island,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+KNA-5112,Trinity Palmetto Point,Saint Kitts and Nevis,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
+LCA-5076,Anse-la-Raye,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+LCA-5077,Castries,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+LCA-5078,Choiseul,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+LCA-5079,Dauphin,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+LCA-5080,Dennery,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+LCA-5081,Gros Islet,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+LCA-5082,Laborie,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+LCA-5083,Micoud,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+LCA-5084,Praslin,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+LCA-5085,Soufrière,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+LCA-5086,Vieux Fort,Saint Lucia,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+MAF-5145,St. Martin,Saint Martin,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+SPM-4866,Saint-Pierre,Saint Pierre and Miquelon,newfoundland,Newfoundland and Labrador,newfoundland,Newfoundland
+SPM-4867,Miquelon-Langlade,Saint Pierre and Miquelon,newfoundland,Newfoundland and Labrador,newfoundland,Newfoundland
+VCT-5063,Charlotte,Saint Vincent and the Grenadines,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+VCT-5064,Grenadines,Saint Vincent and the Grenadines,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+VCT-5065,Saint Andrew,Saint Vincent and the Grenadines,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+VCT-5066,Saint David,Saint Vincent and the Grenadines,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+VCT-5067,Saint George,Saint Vincent and the Grenadines,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+VCT-5068,Saint Patrick,Saint Vincent and the Grenadines,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
+SXM-5146,Sint Maarten,Sint Maarten,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+BHS-5009,New Providence,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5010,City of Freeport,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5011,West Grand Bahama,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5012,East Grand Bahama,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5014,North Abaco,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5015,Central Abaco,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5016,South Abaco,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5017,Moore's Island,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5018,Berry Islands,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5019,North Andros,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5020,Central Andros,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5021,Mangrove Cay,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5022,South Andros,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5023,Black Point,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5024,Exuma,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5025,Spanish Wells,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5026,Harbour Island,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5027,North Eleuthera,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5028,Central Eleuthera,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5029,South Eleuthera,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5030,Cat Island,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5031,San Salvador,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5032,Rum Cay,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5033,Long Island,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5034,Ragged Island,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5035,Crooked Island and Long Cay,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5036,Acklins,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5037,Mayaguana,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5038,Inagua,The Bahamas,cuba,Cuba,bahamas,Bahamas
+BHS-5039,Bimini,The Bahamas,cuba,Cuba,bahamas,Bahamas
+TTO-50,Eastern Tobago,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-5090,Western Tobago,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-51,Diego Martin,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-52,Siparia,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-53,Arima,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-54,Sangre Grande,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-55,Rio Claro-Mayaro,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-56,San Juan-Laventille,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-57,Princes Town,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-58,Couva-Tabaquite-Talparo,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-59,Penal-Debe,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-60,Point Fortin,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-61,Tunapuna/Piarco,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-62,San Fernando,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-63,Chaguanas,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TTO-64,Port of Spain,Trinidad and Tobago,lesser-antilles,Lesser Antilles,trinidad-and-tobago,Trinidad and Tobago
+TCA-5003,Middle Caicos,Turks and Caicos Islands,cuba,Cuba,bahamas,Bahamas
+TCA-5004,North Caicos,Turks and Caicos Islands,cuba,Cuba,bahamas,Bahamas
+TCA-5005,Providenciales and West Caicos,Turks and Caicos Islands,cuba,Cuba,bahamas,Bahamas
+TCA-5006,South Caicos and East Caicos,Turks and Caicos Islands,cuba,Cuba,bahamas,Bahamas
+TCA-5007,Grand Turk,Turks and Caicos Islands,cuba,Cuba,bahamas,Bahamas
+TCA-5008,Salt Cay,Turks and Caicos Islands,cuba,Cuba,bahamas,Bahamas
+USG+00?,Guantanamo Bay USNB,US Naval Base Guantanamo Bay,cuba,Cuba,santiago-de-cuba,Santiago de Cuba
+UMI-5174,Johnston Atoll,United States Minor Outlying Islands,hawaii,Hawaii,oahu-and-kauai,Oahu and Kauai
+UMI-5176,Midway Islands,United States Minor Outlying Islands,hawaii,Hawaii,oahu-and-kauai,Oahu and Kauai
+UMI-5177,Navassa Island,United States Minor Outlying Islands,jamaica,Jamaica,cornwall-jamaica,Cornwall
+VIR-4868,Saint Thomas,United States Virgin Islands,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+VIR-4869,Saint John,United States Virgin Islands,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+VIR-4870,Saint Croix,United States Virgin Islands,puerto-rico,Puerto Rico,virgin-islands,Virgin Islands
+USA-3563,Alaska,United States of America,alaska,Alaska,split,split
+USA-3548,Kentucky,United States of America,appalachia,Appalachia,kentucky,Kentucky
+USA-3551,Tennessee,United States of America,appalachia,Appalachia,split,split
+USA-3554,West Virginia,United States of America,appalachia,Appalachia,west-virginia,West Virginia
+USA-3529,Iowa,United States of America,cahokia,Cahokia,iowa,Iowa
+USA-3531,Missouri,United States of America,cahokia,Cahokia,missouri,Missouri
+USA-3546,Illinois,United States of America,cahokia,Cahokia,split,split
+USA-3521,California,United States of America,california,California,split,split
+USA-3545,South Carolina,United States of America,carolinas,Carolinas,south-carolina,South Carolina
+USA-3549,North Carolina,United States of America,carolinas,Carolinas,split,split
+USA-3519,Washington,United States of America,cascadia,Cascadia,split,split
+USA-3525,Oregon,United States of America,cascadia,Cascadia,split,split
+USA-3552,Virginia,United States of America,chesapeake,Chesapeake,split,split
+USA-3555,Delaware,United States of America,chesapeake,Chesapeake,delaware,Delaware
+USA-3556,District of Columbia,United States of America,chesapeake,Chesapeake,maryland,Maryland
+USA-3557,Maryland,United States of America,chesapeake,Chesapeake,maryland,Maryland
+USA-3530,Kansas,United States of America,comancheria,Comanchería,kansas,Kansas
+USA-3533,Oklahoma,United States of America,comancheria,Comanchería,oklahoma,Oklahoma
+USA-3516,North Dakota,United States of America,dakota,Dakota,north-dakota,North Dakota
+USA-3532,Nebraska,United States of America,dakota,Dakota,nebraska,Nebraska
+USA-3534,South Dakota,United States of America,dakota,Dakota,split,split
+USA-3538,New Hampshire,United States of America,dawnland,Dawnland,new-hampshire,New Hampshire
+USA-3540,Vermont,United States of America,dawnland,Dawnland,vermont,Vermont
+USA-3561,Maine,United States of America,dawnland,Dawnland,split,split
+USA-3541,Alabama,United States of America,deep-south,Deep South,alabama,Alabama
+USA-3543,Georgia,United States of America,deep-south,Deep South,split,split
+USA-3558,New Jersey,United States of America,delaware-valley,Delaware Valley,new-jersey,New Jersey
+USA-3560,Pennsylvania,United States of America,delaware-valley,Delaware Valley,split,split
+USA-3542,Florida,United States of America,florida,Florida,split,split
+USA-3523,Nevada,United States of America,great-basin,Great Basin,split,split
+USA-3526,Utah,United States of America,great-basin,Great Basin,split,split
+USA-3514,Minnesota,United States of America,great-lakes,Great Lakes,split,split
+USA-3553,Wisconsin,United States of America,great-lakes,Great Lakes,wisconsin,Wisconsin
+USA-3562,Michigan,United States of America,great-lakes,Great Lakes,split,split
+USA-3517,Hawaii,United States of America,hawaii,Hawaii,split,split
+USA-3559,New York,United States of America,iroquoia,Iroquoia,split,split
+USA-3528,Arkansas,United States of America,lower-mississippi,Lower Mississippi,arkansas,Arkansas
+USA-3535,Louisiana,United States of America,lower-mississippi,Lower Mississippi,split,split
+USA-3544,Mississippi,United States of America,lower-mississippi,Lower Mississippi,split,split
+USA-3513,Massachusetts,United States of America,new-england,New England,split,split
+USA-3537,Connecticut,United States of America,new-england,New England,connecticut,Connecticut
+USA-3539,Rhode Island,United States of America,new-england,New England,rhode-island,Rhode Island
+USA-3547,Indiana,United States of America,ohio-country,Ohio Country,indiana,Indiana
+USA-3550,Ohio,United States of America,ohio-country,Ohio Country,split,split
+USA-3520,Arizona,United States of America,pueblo-lands,Pueblo Lands,split,split
+USA-3522,Colorado,United States of America,pueblo-lands,Pueblo Lands,colorado,Colorado
+USA-3524,New Mexico,United States of America,pueblo-lands,Pueblo Lands,split,split
+USA-3536,Texas,United States of America,texas,Texas,split,split
+USA-3515,Montana,United States of America,yellowstone,Yellowstone,split,split
+USA-3518,Idaho,United States of America,yellowstone,Yellowstone,idaho,Idaho
+USA-3527,Wyoming,United States of America,yellowstone,Yellowstone,wyoming,Wyoming

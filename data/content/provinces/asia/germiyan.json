@@ -1,0 +1,367 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "germiyan",
+  "name": "Germiyan",
+  "holder": "ottomans",
+  "capital": "afyon",
+  "counties": [
+    {
+      "id": "afyonkarahisar",
+      "name": "Afyonkarahisar",
+      "terrain": "plateau",
+      "capital": "afyon",
+      "towns": [
+        {
+          "id": "afyon",
+          "name": "Afyonkarahisar",
+          "lonLat": [
+            30.54,
+            38.76
+          ],
+          "pop": 20800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Akroinon, a fortress on a volcanic crag"
+        },
+        {
+          "id": "dinar",
+          "name": "Dinar",
+          "lonLat": [
+            30.17,
+            38.06
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Apamea Kelainai at the source of the Meander"
+        },
+        {
+          "id": "bolvadin",
+          "name": "Bolvadin",
+          "lonLat": [
+            31.05,
+            38.71
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "iscehisar",
+          "name": "İscehisar",
+          "lonLat": [
+            30.75,
+            38.86
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "marble",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Quarries of white marble"
+        },
+        {
+          "id": "sandikli",
+          "name": "Sandıklı",
+          "lonLat": [
+            30.27,
+            38.47
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hot springs"
+        },
+        {
+          "id": "emirdag",
+          "name": "Emirdağ",
+          "lonLat": [
+            31.15,
+            39.02
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "afyon-fortress",
+          "name": "Afyon fortress",
+          "kind": "built",
+          "lonLat": [
+            30.54,
+            38.75
+          ],
+          "note": "Walls and towers on a volcanic rock"
+        }
+      ]
+    },
+    {
+      "id": "kutahya",
+      "name": "Kütahya",
+      "terrain": "hills",
+      "capital": "kutahya",
+      "towns": [
+        {
+          "id": "kutahya",
+          "name": "Kütahya",
+          "lonLat": [
+            29.98,
+            39.42
+          ],
+          "pop": 26200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Kotyaion, a fortified provincial town"
+        },
+        {
+          "id": "tavsanli",
+          "name": "Tavşanlı",
+          "lonLat": [
+            29.5,
+            39.54
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Coal under the hills, of no use for centuries yet"
+        },
+        {
+          "id": "gediz",
+          "name": "Gediz",
+          "lonLat": [
+            29.4,
+            38.99
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Kadoi, on the upper Gediz"
+        },
+        {
+          "id": "simav",
+          "name": "Simav",
+          "lonLat": [
+            28.98,
+            39.09
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hot springs and pine forests"
+        },
+        {
+          "id": "emet",
+          "name": "Emet",
+          "lonLat": [
+            29.26,
+            39.34
+          ],
+          "pop": 8200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "domanic",
+          "name": "Domaniç",
+          "lonLat": [
+            29.6,
+            39.8
+          ],
+          "pop": 8200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "aizanoi",
+          "name": "Temple of Zeus at Aizanoi",
+          "kind": "built",
+          "lonLat": [
+            29.6,
+            39.19
+          ],
+          "note": "Roman temple on the Rhyndacus, in ruins"
+        }
+      ]
+    },
+    {
+      "id": "usak",
+      "name": "Uşak",
+      "terrain": "plateau",
+      "capital": "usak",
+      "towns": [
+        {
+          "id": "usak",
+          "name": "Uşak",
+          "lonLat": [
+            29.4,
+            38.68
+          ],
+          "pop": 25300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Temenothyrae, of wool and carpets"
+        },
+        {
+          "id": "esme",
+          "name": "Eşme",
+          "lonLat": [
+            28.97,
+            38.4
+          ],
+          "pop": 12600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "banaz",
+          "name": "Banaz",
+          "lonLat": [
+            29.75,
+            38.74
+          ],
+          "pop": 12600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

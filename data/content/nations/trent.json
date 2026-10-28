@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "trent",
+  "name": "Prince-Bishopric of Trent",
+  "color": "#006d77",
+  "capital": "trento",
+  "overlord": "hre",
+  "flag": {
+    "field": "#f5f0e6",
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#1a1a1a"
+    }
+  },
+  "playable": false
+}

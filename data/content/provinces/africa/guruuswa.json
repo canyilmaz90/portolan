@@ -1,0 +1,263 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "guruuswa",
+  "name": "Guruuswa",
+  "holder": "torwa",
+  "capital": "masvingo",
+  "counties": [
+    {
+      "id": "masvingo",
+      "name": "Masvingo",
+      "terrain": "plateau",
+      "capital": "masvingo",
+      "towns": [
+        {
+          "id": "great-zimbabwe",
+          "name": "Great Zimbabwe",
+          "lonLat": [
+            30.93,
+            -20.27
+          ],
+          "pop": 38300,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Stone city of the Shona kings, the Zimbabwe plateau"
+        },
+        {
+          "id": "masvingo",
+          "name": "Masvingo",
+          "lonLat": [
+            30.83,
+            -20.07
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Nearby villages"
+        },
+        {
+          "id": "chivi",
+          "name": "Chivi",
+          "lonLat": [
+            30.7,
+            -20.5
+          ],
+          "pop": 19100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Granite country herds"
+        },
+        {
+          "id": "zaka",
+          "name": "Zaka",
+          "lonLat": [
+            31.45,
+            -20.33
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Shona dry-lands"
+        },
+        {
+          "id": "triangle",
+          "name": "Triangle",
+          "lonLat": [
+            31.43,
+            -21.03
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lowveld plains"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hill-complex",
+          "name": "Hill Complex",
+          "kind": "built",
+          "lonLat": [
+            30.93,
+            -20.27
+          ],
+          "note": "Hilltop citadel above the Valley Enclosures"
+        }
+      ]
+    },
+    {
+      "id": "midlands",
+      "name": "Midlands",
+      "terrain": "plateau",
+      "capital": "gweru",
+      "towns": [
+        {
+          "id": "danangombe",
+          "name": "Danamombe",
+          "lonLat": [
+            29.32,
+            -19.17
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dhlo-Dhlo Rozwi stone capital"
+        },
+        {
+          "id": "gweru",
+          "name": "Gweru",
+          "lonLat": [
+            29.82,
+            -19.46
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Rozwi and Karanga heartland"
+        },
+        {
+          "id": "kwekwe",
+          "name": "Kwekwe",
+          "lonLat": [
+            29.82,
+            -18.93
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Gold belts of the Midlands"
+        },
+        {
+          "id": "zvishavane",
+          "name": "Zvishavane",
+          "lonLat": [
+            30.03,
+            -20.33
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Hills of iron and chrome"
+        },
+        {
+          "id": "shurugwi",
+          "name": "Shurugwi",
+          "lonLat": [
+            30,
+            -19.67
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Hill iron-workers"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dhlo-dhlo",
+          "name": "Danangombe Ruins",
+          "kind": "built",
+          "lonLat": [
+            29.32,
+            -19.17
+          ],
+          "note": "Granite-walled hillside city"
+        }
+      ]
+    }
+  ]
+}

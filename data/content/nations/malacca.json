@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "malacca",
+  "name": "Sultanate of Malacca",
+  "color": "#00897b",
+  "capital": "melaka",
+  "playable": true,
+  "flag": {
+    "field": "#00897b",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#fbc02d"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#fbc02d"
+    }
+  }
+}

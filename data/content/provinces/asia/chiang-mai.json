@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chiang-mai",
+  "name": "Chiang Mai",
+  "holder": "lan-na",
+  "capital": "chiang-mai",
+  "counties": [
+    {
+      "id": "chiang-mai",
+      "name": "Chiang Mai",
+      "terrain": "mountains",
+      "capital": "chiang-mai",
+      "towns": [
+        {
+          "id": "chiang-mai",
+          "name": "Chiang Mai",
+          "lonLat": [
+            98.99,
+            18.79
+          ],
+          "pop": 52200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 1
+            }
+          ],
+          "note": "Later Lan Na capital; Mon-Haripuñjaya lands now"
+        },
+        {
+          "id": "fang",
+          "name": "Fang",
+          "lonLat": [
+            99.21,
+            19.92
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "chiang-dao",
+          "name": "Chiang Dao",
+          "lonLat": [
+            98.97,
+            19.37
+          ],
+          "pop": 17400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "doi-suthep",
+          "name": "Doi Suthep",
+          "lonLat": [
+            98.92,
+            18.8
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lampang",
+      "name": "Lampang",
+      "terrain": "hills",
+      "capital": "lampang",
+      "towns": [
+        {
+          "id": "lampang",
+          "name": "Lampang",
+          "lonLat": [
+            99.5,
+            18.29
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Khelang Nakhon"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lamphun",
+      "name": "Lamphun",
+      "terrain": "mountains",
+      "capital": "lamphun",
+      "towns": [
+        {
+          "id": "lamphun",
+          "name": "Lamphun",
+          "lonLat": [
+            99.01,
+            18.58
+          ],
+          "pop": 60900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Haripuñjaya, the Mon kingdom's city"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wat-phra-that-haripunchai",
+          "name": "Wat Phra That Haripunchai",
+          "kind": "built",
+          "lonLat": [
+            99.01,
+            18.58
+          ],
+          "note": "Mon stupa and temple"
+        }
+      ]
+    },
+    {
+      "id": "mae-hong-son",
+      "name": "Mae Hong Son",
+      "terrain": "hills",
+      "capital": "mae-hong-son-seat",
+      "towns": [
+        {
+          "id": "mae-hong-son-seat",
+          "name": "Mae Hong Son",
+          "lonLat": [
+            98.21,
+            19.41
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

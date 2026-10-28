@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "pasai",
+  "name": "Samudera Pasai",
+  "color": "#9e9d24",
+  "capital": "pasai",
+  "playable": false,
+  "flag": {
+    "field": "#9e9d24",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#1b1b1b"
+    }
+  }
+}

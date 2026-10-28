@@ -1,0 +1,181 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "konkan",
+  "name": "Konkan",
+  "holder": "bahmanis",
+  "capital": "thane",
+  "counties": [
+    {
+      "id": "goa",
+      "name": "Goa",
+      "terrain": "plains",
+      "capital": "goa-seat",
+      "towns": [
+        {
+          "id": "goa-seat",
+          "name": "Goa",
+          "lonLat": [
+            74.07,
+            15.5
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ratnagiri",
+      "name": "Ratnagiri",
+      "terrain": "hills",
+      "capital": "chaul",
+      "towns": [
+        {
+          "id": "chaul",
+          "name": "Chaul",
+          "lonLat": [
+            72.93,
+            18.56
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient port, pepper trade"
+        },
+        {
+          "id": "ratnagiri",
+          "name": "Ratnagiri",
+          "lonLat": [
+            73.3,
+            16.99
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "vijaydurg",
+          "name": "Vijaydurg",
+          "lonLat": [
+            73.34,
+            16.565
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "thane",
+      "name": "Thane",
+      "terrain": "hills",
+      "capital": "thane",
+      "towns": [
+        {
+          "id": "thane",
+          "name": "Thane",
+          "lonLat": [
+            72.98,
+            19.2
+          ],
+          "pop": 396000,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Shilahara capital on the creek"
+        },
+        {
+          "id": "sopara",
+          "name": "Sopara",
+          "lonLat": [
+            72.79,
+            19.42
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Ancient Surparaka port"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kanheri-caves",
+          "name": "Kanheri Caves",
+          "kind": "built",
+          "lonLat": [
+            72.91,
+            19.21
+          ],
+          "note": "Buddhist cave monastery in use for a millennium"
+        },
+        {
+          "id": "elephanta-caves",
+          "name": "Elephanta Caves",
+          "kind": "built",
+          "lonLat": [
+            72.945,
+            18.95
+          ],
+          "note": "Rock-cut Shiva temples on the island"
+        }
+      ]
+    }
+  ]
+}

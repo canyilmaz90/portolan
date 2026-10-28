@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "zinder",
+  "name": "Zinder",
+  "holder": null,
+  "capital": "zinder",
+  "counties": [
+    {
+      "id": "zinder",
+      "name": "Zinder",
+      "terrain": "steppe",
+      "capital": "zinder",
+      "towns": [
+        {
+          "id": "zinder",
+          "name": "Zinder",
+          "lonLat": [
+            8.99,
+            13.8
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Damagaram, the Kanuri-Hausa borderland"
+        },
+        {
+          "id": "magaria",
+          "name": "Magaria",
+          "lonLat": [
+            8.9,
+            12.99
+          ],
+          "pop": 36100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "matameye",
+          "name": "Matameye",
+          "lonLat": [
+            8.47,
+            13.42
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "mirriah",
+          "name": "Mirriah",
+          "lonLat": [
+            9.15,
+            13.7
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tanout",
+          "name": "Tanout",
+          "lonLat": [
+            8.88,
+            14.97
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "goure",
+          "name": "Gouré",
+          "lonLat": [
+            10.3,
+            13.98
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

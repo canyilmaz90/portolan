@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "marca-trevigiana",
+  "name": "Marca Trevigiana",
+  "holder": "venice",
+  "capital": "treviso",
+  "counties": [
+    {
+      "id": "belluno",
+      "name": "Belluno",
+      "terrain": "mountains",
+      "capital": "belluno",
+      "towns": [
+        {
+          "id": "belluno",
+          "name": "Belluno",
+          "lonLat": [
+            12.22,
+            46.14
+          ],
+          "pop": 13200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Piave bishop's city"
+        },
+        {
+          "id": "feltre",
+          "name": "Feltre",
+          "lonLat": [
+            11.9,
+            46.02
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Roman Feltria"
+        },
+        {
+          "id": "agordo",
+          "name": "Agordo",
+          "lonLat": [
+            12.04,
+            46.28
+          ],
+          "pop": 5400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cordevole mining valley"
+        },
+        {
+          "id": "pieve-di-cadore",
+          "name": "Pieve di Cadore",
+          "lonLat": [
+            12.37,
+            46.43
+          ],
+          "pop": 5400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cadore timber for Venice"
+        },
+        {
+          "id": "cortina-dampezzo",
+          "name": "Cortina d'Ampezzo",
+          "lonLat": [
+            12.14,
+            46.54
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dolomite valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "treviso",
+      "name": "Treviso",
+      "terrain": "plains",
+      "capital": "treviso",
+      "towns": [
+        {
+          "id": "treviso",
+          "name": "Treviso",
+          "lonLat": [
+            12.24,
+            45.67
+          ],
+          "pop": 30200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Lombard-founded duchy town"
+        },
+        {
+          "id": "conegliano",
+          "name": "Conegliano",
+          "lonLat": [
+            12.3,
+            45.89
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Piave foothills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

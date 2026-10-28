@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kakheti",
+  "name": "Kingdom of Kakheti",
+  "color": "#e6a817",
+  "capital": "kakheti",
+  "playable": false,
+  "flag": {
+    "field": "#ffffff",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#e6a817"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#e6a817"
+    }
+  }
+}

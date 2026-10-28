@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "gowa",
+  "name": "Kingdom of Gowa",
+  "color": "#ff7043",
+  "capital": "makassar",
+  "playable": false,
+  "flag": {
+    "field": "#ff7043",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#1b1b1b"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#ffffff"
+    }
+  }
+}

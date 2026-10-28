@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "quhistan",
+  "name": "Quhistan",
+  "holder": "timurids",
+  "capital": "qaen",
+  "counties": [
+    {
+      "id": "birjand",
+      "name": "Birjand",
+      "terrain": "desert",
+      "capital": "birjand",
+      "towns": [
+        {
+          "id": "birjand",
+          "name": "Birjand",
+          "lonLat": [
+            59.22,
+            32.87
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Birjand, saffron and carpets in the high desert"
+        },
+        {
+          "id": "khusf",
+          "name": "Khusf",
+          "lonLat": [
+            58.88,
+            32.78
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "darmian",
+          "name": "Darmian",
+          "lonLat": [
+            60.15,
+            33.03
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nehbandan",
+      "name": "Nehbandan",
+      "terrain": "desert",
+      "capital": "nehbandan",
+      "towns": [
+        {
+          "id": "nehbandan",
+          "name": "Nehbandan",
+          "lonLat": [
+            60.04,
+            31.54
+          ],
+          "pop": 8400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Nehbandan, an oasis of the eastern Lut"
+        },
+        {
+          "id": "shusf",
+          "name": "Shusf",
+          "lonLat": [
+            60,
+            31.3
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mahyar",
+          "name": "Mahyar",
+          "lonLat": [
+            59.75,
+            31.62
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dasht-e-lut",
+          "name": "Dasht-e Lut",
+          "kind": "natural",
+          "lonLat": [
+            59.13,
+            31.09
+          ],
+          "note": "One of the hottest and driest deserts on earth, its mud ridges are kaluts"
+        }
+      ]
+    },
+    {
+      "id": "qaen",
+      "name": "Qaen",
+      "terrain": "desert",
+      "capital": "qaen",
+      "towns": [
+        {
+          "id": "qaen",
+          "name": "Qaen",
+          "lonLat": [
+            59.31,
+            33.73
+          ],
+          "pop": 21000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Qāʾin, capital of Quhistan, a fortress town"
+        },
+        {
+          "id": "sarayan",
+          "name": "Sarayan",
+          "lonLat": [
+            58.65,
+            33.85
+          ],
+          "pop": 8400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tabas",
+      "name": "Tabas",
+      "terrain": "desert",
+      "capital": "tabas",
+      "towns": [
+        {
+          "id": "tabas",
+          "name": "Tabas",
+          "lonLat": [
+            56.92,
+            33.6
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tabas, a palm oasis in the Lut"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tabas-golestan-garden",
+          "name": "Tabas Golestan Garden",
+          "kind": "natural",
+          "lonLat": [
+            56.92,
+            33.58
+          ],
+          "note": "A green oasis in the central desert"
+        }
+      ]
+    }
+  ]
+}

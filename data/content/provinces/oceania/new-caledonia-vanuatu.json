@@ -1,0 +1,690 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "new-caledonia-vanuatu",
+  "name": "New Caledonia and Vanuatu",
+  "holder": null,
+  "capital": "kone",
+  "counties": [
+    {
+      "id": "loyalty-islands",
+      "name": "Loyalty Islands",
+      "terrain": "plains",
+      "capital": "we",
+      "towns": [
+        {
+          "id": "we",
+          "name": "Wé",
+          "lonLat": [
+            167.23,
+            -20.91
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Lifou chiefdoms"
+        },
+        {
+          "id": "tadine",
+          "name": "Tadine",
+          "lonLat": [
+            167.89,
+            -21.555
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Maré island"
+        },
+        {
+          "id": "fayaoue",
+          "name": "Fayaoué",
+          "lonLat": [
+            166.545,
+            -20.65
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Ouvéa lagoon"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "malampa",
+      "name": "Malampa",
+      "terrain": "jungle",
+      "capital": "lakatoro",
+      "towns": [
+        {
+          "id": "lakatoro",
+          "name": "Lakatoro",
+          "lonLat": [
+            167.42,
+            -16.11
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Malekula, home of many small chiefdoms"
+        },
+        {
+          "id": "port-sandwich",
+          "name": "Port Sandwich",
+          "lonLat": [
+            167.805,
+            -16.43
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Southeastern Malekula"
+        },
+        {
+          "id": "craig-cove",
+          "name": "Craig Cove",
+          "lonLat": [
+            168.1,
+            -16.25
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ambrym, volcanic isle"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "northern-province",
+      "name": "Northern Province",
+      "terrain": "hills",
+      "capital": "kone",
+      "towns": [
+        {
+          "id": "poindimie",
+          "name": "Poindimié",
+          "lonLat": [
+            165.33,
+            -20.93
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Eastern coast terraces"
+        },
+        {
+          "id": "kone",
+          "name": "Koné",
+          "lonLat": [
+            164.86,
+            -21.06
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Kanak western plain"
+        },
+        {
+          "id": "hienghene",
+          "name": "Hienghène",
+          "lonLat": [
+            164.93,
+            -20.68
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Rock formations by the sea"
+        },
+        {
+          "id": "koumac",
+          "name": "Koumac",
+          "lonLat": [
+            164.28,
+            -20.57
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Northwest"
+        },
+        {
+          "id": "pouebo",
+          "name": "Pouébo",
+          "lonLat": [
+            164.595,
+            -20.405
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Northern tip"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sanma",
+      "name": "Sanma",
+      "terrain": "jungle",
+      "capital": "luganville",
+      "towns": [
+        {
+          "id": "luganville",
+          "name": "Luganville",
+          "lonLat": [
+            167.17,
+            -15.51
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Southeastern Espiritu Santo"
+        },
+        {
+          "id": "port-olry",
+          "name": "Port Olry",
+          "lonLat": [
+            167.065,
+            -15.07
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Northeast coast of Santo"
+        },
+        {
+          "id": "big-bay",
+          "name": "Big Bay",
+          "lonLat": [
+            166.9,
+            -15.17
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Northern bay"
+        },
+        {
+          "id": "avunatari",
+          "name": "Avunatari",
+          "lonLat": [
+            167.17,
+            -15.65
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Malo island"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shefa",
+      "name": "Shefa",
+      "terrain": "jungle",
+      "capital": "port-vila",
+      "towns": [
+        {
+          "id": "port-vila",
+          "name": "Port Vila",
+          "lonLat": [
+            168.32,
+            -17.73
+          ],
+          "pop": 5900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Efate harbor"
+        },
+        {
+          "id": "eton",
+          "name": "Eton",
+          "lonLat": [
+            168.495,
+            -17.62
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Efate east coast, later Roi Mata's domain"
+        },
+        {
+          "id": "tongoa",
+          "name": "Tongoa",
+          "lonLat": [
+            168.475,
+            -16.84
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Shepherd Islands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "southern-province",
+      "name": "Southern Province",
+      "terrain": "hills",
+      "capital": "noumea",
+      "towns": [
+        {
+          "id": "noumea",
+          "name": "Nouméa",
+          "lonLat": [
+            166.46,
+            -22.27
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Peninsula chiefdoms of the southwest"
+        },
+        {
+          "id": "paita",
+          "name": "Païta",
+          "lonLat": [
+            166.37,
+            -22.13
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Plain by Dumbéa"
+        },
+        {
+          "id": "la-foa",
+          "name": "La Foa",
+          "lonLat": [
+            165.83,
+            -21.71
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Western valleys"
+        },
+        {
+          "id": "bourail",
+          "name": "Bourail",
+          "lonLat": [
+            165.5,
+            -21.57
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Western coast"
+        },
+        {
+          "id": "yate",
+          "name": "Yaté",
+          "lonLat": [
+            166.94,
+            -22.15
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 1
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Southern lake country"
+        },
+        {
+          "id": "vao",
+          "name": "Vao",
+          "lonLat": [
+            167.5,
+            -22.62
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Isle of Pines"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tafea",
+      "name": "Tafea",
+      "terrain": "jungle",
+      "capital": "isangel",
+      "towns": [
+        {
+          "id": "isangel",
+          "name": "Isangel",
+          "lonLat": [
+            169.28,
+            -19.53
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Tanna island plain"
+        },
+        {
+          "id": "port-resolution",
+          "name": "Port Resolution",
+          "lonLat": [
+            169.5,
+            -19.53
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Tanna east coast, under the volcano"
+        },
+        {
+          "id": "anelghowhat",
+          "name": "Anelghowhat",
+          "lonLat": [
+            169.77,
+            -20.2
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Aneityum island"
+        },
+        {
+          "id": "dillons-bay",
+          "name": "Dillons Bay",
+          "lonLat": [
+            169,
+            -18.75
+          ],
+          "pop": 2500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Erromango, sandalwood forests"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-yasur",
+          "name": "Mount Yasur",
+          "kind": "natural",
+          "lonLat": [
+            169.44,
+            -19.53
+          ],
+          "note": "Constantly erupting volcano on Tanna"
+        }
+      ]
+    }
+  ]
+}

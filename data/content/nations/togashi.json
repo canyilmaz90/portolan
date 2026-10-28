@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "togashi",
+  "name": "Togashi",
+  "color": "#7a3fa5",
+  "capital": "kaga",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#27a547",
+    "ordinary": {
+      "kind": "chevron",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "daisy",
+      "color": "#1c1c28"
+    },
+    "parted": {
+      "kind": "pale",
+      "color": "#6b2459"
+    }
+  }
+}

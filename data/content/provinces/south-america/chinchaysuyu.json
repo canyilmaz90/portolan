@@ -1,0 +1,477 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chinchaysuyu",
+  "name": "Chinchaysuyu",
+  "holder": "inca",
+  "capital": "huanuco-peru",
+  "counties": [
+    {
+      "id": "ancash",
+      "name": "Áncash",
+      "terrain": "mountains",
+      "capital": "huaraz-peru",
+      "towns": [
+        {
+          "id": "huaraz-peru",
+          "name": "Huaraz",
+          "lonLat": [
+            -77.53,
+            -9.53
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Recuay highlands below Huascarán"
+        },
+        {
+          "id": "caraz",
+          "name": "Caraz",
+          "lonLat": [
+            -77.81,
+            -9.05
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Callejón de Huaylas"
+        },
+        {
+          "id": "casma-peru",
+          "name": "Casma",
+          "lonLat": [
+            -78.31,
+            -9.47
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Casma valley and Sechín"
+        },
+        {
+          "id": "chavin-de-huantar-peru",
+          "name": "Chavín de Huántar",
+          "lonLat": [
+            -77.18,
+            -9.59
+          ],
+          "pop": 15800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient temple site of the first Andean horizon"
+        },
+        {
+          "id": "chimbote",
+          "name": "Chimbote",
+          "lonLat": [
+            -78.59,
+            -9.07
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Bay of fishers"
+        },
+        {
+          "id": "huarmey",
+          "name": "Huarmey",
+          "lonLat": [
+            -78.16,
+            -10.07
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Valley and coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "huascaran",
+          "name": "Huascarán",
+          "kind": "natural",
+          "lonLat": [
+            -77.6,
+            -9.12
+          ],
+          "note": "Peru's highest mountain"
+        }
+      ]
+    },
+    {
+      "id": "huanuco",
+      "name": "Huánuco",
+      "terrain": "mountains",
+      "capital": "huanuco-peru",
+      "towns": [
+        {
+          "id": "huanuco-peru",
+          "name": "Huánuco",
+          "lonLat": [
+            -76.24,
+            -9.93
+          ],
+          "pop": 47500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Yacha and Chupachu highland lands"
+        },
+        {
+          "id": "ambo-peru",
+          "name": "Ambo",
+          "lonLat": [
+            -76.2,
+            -10.13
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Huallaga highlands"
+        },
+        {
+          "id": "la-union-peru",
+          "name": "La Unión",
+          "lonLat": [
+            -76.8,
+            -9.82
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Western Huánuco highlands"
+        },
+        {
+          "id": "kotosh",
+          "name": "Kotosh",
+          "lonLat": [
+            -76.27,
+            -9.9
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient Temple of the Crossed Hands, still a center"
+        },
+        {
+          "id": "huacrachuco",
+          "name": "Huacrachuco",
+          "lonLat": [
+            -77.1,
+            -8.62
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Marañón uplands"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "huanuco-pampa",
+          "name": "Huánuco Pampa",
+          "kind": "built",
+          "lonLat": [
+            -76.06,
+            -9.87
+          ],
+          "note": "A vast highland plaza and storage city, later an Inca administrative center"
+        }
+      ]
+    },
+    {
+      "id": "mantaro",
+      "name": "Mantaro",
+      "terrain": "mountains",
+      "capital": "huancayo",
+      "towns": [
+        {
+          "id": "jauja-peru",
+          "name": "Jauja",
+          "lonLat": [
+            -75.49,
+            -11.78
+          ],
+          "pop": 63300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Xauxa, the Wanka lords' capital"
+        },
+        {
+          "id": "huancayo",
+          "name": "Huancayo",
+          "lonLat": [
+            -75.21,
+            -12.07
+          ],
+          "pop": 55400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Wanka heartland in the Mantaro valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pasco",
+      "name": "Pasco",
+      "terrain": "mountains",
+      "capital": "cerro-de-pasco",
+      "towns": [
+        {
+          "id": "cerro-de-pasco",
+          "name": "Cerro de Pasco",
+          "lonLat": [
+            -76.26,
+            -10.69
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 5
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Famous silver mines of the high plateau"
+        },
+        {
+          "id": "yanahuanca",
+          "name": "Yanahuanca",
+          "lonLat": [
+            -76.5,
+            -10.49
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Highland basins"
+        },
+        {
+          "id": "huayllay",
+          "name": "Huayllay",
+          "lonLat": [
+            -76.37,
+            -10.99
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "High puna herders"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tarma",
+      "name": "Tarma",
+      "terrain": "mountains",
+      "capital": "tarma-peru",
+      "towns": [
+        {
+          "id": "tarma-peru",
+          "name": "Tarma",
+          "lonLat": [
+            -75.69,
+            -11.42
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tarma valley, a Wari road hub"
+        },
+        {
+          "id": "la-oroya",
+          "name": "La Oroya",
+          "lonLat": [
+            -75.9,
+            -11.52
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Mantaro highlands rich in ore"
+        },
+        {
+          "id": "la-merced-peru",
+          "name": "La Merced",
+          "lonLat": [
+            -75.33,
+            -11.05
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coffee",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Chanchamayo forest slope"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

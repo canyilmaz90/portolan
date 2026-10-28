@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tomsk-kuznetsk",
+  "name": "Tomsk and Kuznetsk",
+  "holder": null,
+  "capital": "tomsk",
+  "counties": [
+    {
+      "id": "kargasok",
+      "name": "Kargasok",
+      "terrain": "marsh",
+      "capital": "kargasok",
+      "towns": [
+        {
+          "id": "kargasok",
+          "name": "Kargasok",
+          "lonLat": [
+            80.87,
+            59.06
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Selkup trappers on the Ob"
+        },
+        {
+          "id": "parabel",
+          "name": "Parabel",
+          "lonLat": [
+            81.97,
+            58.7
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ob riverbank hunters"
+        },
+        {
+          "id": "kolpashevo",
+          "name": "Kolpashevo",
+          "lonLat": [
+            82.9,
+            58.31
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ob taiga"
+        },
+        {
+          "id": "aleksandrovskoye",
+          "name": "Aleksandrovskoye",
+          "lonLat": [
+            77.9,
+            60.4
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Ob oil marsh, unknown yet"
+        },
+        {
+          "id": "strezhevoy",
+          "name": "Strezhevoy",
+          "lonLat": [
+            77.6,
+            60.73
+          ],
+          "pop": 1600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Vasyugan marshes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tomsk",
+      "name": "Tomsk",
+      "terrain": "forest",
+      "capital": "tomsk",
+      "towns": [
+        {
+          "id": "tomsk",
+          "name": "Tomsk",
+          "lonLat": [
+            84.95,
+            56.5
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Toyan Tatars' hillfort on the Tom"
+        },
+        {
+          "id": "asino",
+          "name": "Asino",
+          "lonLat": [
+            86.18,
+            56.99
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Chulym taiga"
+        },
+        {
+          "id": "zyryanskoye",
+          "name": "Zyryanskoye",
+          "lonLat": [
+            86.5,
+            56.8
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Villages on the Chulym"
+        },
+        {
+          "id": "bakchar",
+          "name": "Bakchar",
+          "lonLat": [
+            82.07,
+            57.02
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Bakchar marshes"
+        },
+        {
+          "id": "mogochino",
+          "name": "Mogochino",
+          "lonLat": [
+            83.9,
+            57.7
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Ob lowland hunters"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kotte",
+  "name": "Kingdom of Kotte",
+  "color": "#c9a227",
+  "capital": "colombo",
+  "playable": false,
+  "flag": {
+    "field": "#c9a227",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#7a1f1f"
+    },
+    "charge": {
+      "icon": "lion",
+      "color": "#7a1f1f"
+    }
+  }
+}

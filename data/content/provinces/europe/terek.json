@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "terek",
+  "name": "Terek and Kuma",
+  "holder": "great-horde",
+  "capital": "budyonnovsk",
+  "counties": [
+    {
+      "id": "kizlyar",
+      "name": "Kizlyar",
+      "terrain": "mountains",
+      "capital": "kizlyar",
+      "towns": [
+        {
+          "id": "kizlyar",
+          "name": "Kizlyar",
+          "lonLat": [
+            46.72,
+            43.85
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Terek delta steppe"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "prikumye",
+      "name": "Prikumye",
+      "terrain": "steppe",
+      "capital": "budyonnovsk",
+      "towns": [
+        {
+          "id": "budyonnovsk",
+          "name": "Budyonnovsk",
+          "lonLat": [
+            44.17,
+            44.78
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Kuma steppe, Cuman pasture"
+        },
+        {
+          "id": "svetlograd",
+          "name": "Svetlograd",
+          "lonLat": [
+            43,
+            45.47
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Western steppe"
+        },
+        {
+          "id": "neftekumsk",
+          "name": "Neftekumsk",
+          "lonLat": [
+            44.98,
+            44.75
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 1
+            }
+          ],
+          "note": "Eastern Kuma steppe"
+        },
+        {
+          "id": "arzgir",
+          "name": "Arzgir",
+          "lonLat": [
+            44.2,
+            45.37
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Nogai steppe salt lakes"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

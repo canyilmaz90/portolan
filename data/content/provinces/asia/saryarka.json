@@ -1,0 +1,419 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "saryarka",
+  "name": "Saryarka",
+  "holder": "kazakh",
+  "capital": "karaganda",
+  "counties": [
+    {
+      "id": "akmola",
+      "name": "Akmola",
+      "terrain": "steppe",
+      "capital": "astana",
+      "towns": [
+        {
+          "id": "astana",
+          "name": "Astana",
+          "lonLat": [
+            71.43,
+            51.17
+          ],
+          "pop": 6600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ishim river pastures, later Akmolinsk"
+        },
+        {
+          "id": "stepnogorsk",
+          "name": "Stepnogorsk",
+          "lonLat": [
+            71.88,
+            52.35
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Steppe with gold in the quartz veins"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "balkhash",
+      "name": "Balkhash",
+      "terrain": "desert",
+      "capital": "balkhash",
+      "towns": [
+        {
+          "id": "balkhash",
+          "name": "Balkhash",
+          "lonLat": [
+            74.95,
+            46.85
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Western Balkhash shore, copper to be mined"
+        },
+        {
+          "id": "priozersk",
+          "name": "Priozersk",
+          "lonLat": [
+            73.7,
+            46.03
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Desert grazing and lake fish"
+        },
+        {
+          "id": "kounrad",
+          "name": "Kounrad",
+          "lonLat": [
+            74.6,
+            47.1
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Balkhash north shore, copper to be mined"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "betpak-dala",
+      "name": "Betpak-Dala",
+      "terrain": "plains",
+      "capital": "betpak-dala-seat",
+      "towns": [
+        {
+          "id": "betpak-dala-seat",
+          "name": "Betpak-Dala",
+          "lonLat": [
+            70.23,
+            46.82
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "karaganda",
+      "name": "Karaganda",
+      "terrain": "steppe",
+      "capital": "karaganda",
+      "towns": [
+        {
+          "id": "karaganda",
+          "name": "Karaganda",
+          "lonLat": [
+            73.1,
+            49.8
+          ],
+          "pop": 9400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 5
+            }
+          ],
+          "note": "Open steppe over a vast coalfield"
+        },
+        {
+          "id": "temirtau",
+          "name": "Temirtau",
+          "lonLat": [
+            72.97,
+            50.05
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Nura river pastures"
+        },
+        {
+          "id": "shakhtinsk",
+          "name": "Shakhtinsk",
+          "lonLat": [
+            72.6,
+            49.7
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Coal seams under the hills"
+        },
+        {
+          "id": "saran",
+          "name": "Saran",
+          "lonLat": [
+            73.5,
+            49.8
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "More coal under the grass"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kokshetau",
+      "name": "Kokshetau",
+      "terrain": "steppe",
+      "capital": "kokshetau",
+      "towns": [
+        {
+          "id": "kokshetau",
+          "name": "Kokshetau",
+          "lonLat": [
+            69.4,
+            53.28
+          ],
+          "pop": 6600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Birch hills and lakes"
+        },
+        {
+          "id": "shchuchinsk",
+          "name": "Shchuchinsk",
+          "lonLat": [
+            70.2,
+            52.93
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lake country of Burabay"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ulytau",
+      "name": "Ulytau",
+      "terrain": "steppe",
+      "capital": "ulytau",
+      "towns": [
+        {
+          "id": "ulytau",
+          "name": "Ulytau",
+          "lonLat": [
+            67,
+            48.65
+          ],
+          "pop": 6600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "The Kazakh steppe's heartland hills, old gathering place"
+        },
+        {
+          "id": "zhezkazgan",
+          "name": "Zhezkazgan",
+          "lonLat": [
+            67.71,
+            47.8
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Copper worked since the Bronze Age"
+        },
+        {
+          "id": "zhezdy",
+          "name": "Zhezdy",
+          "lonLat": [
+            67.3,
+            47.2
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Mining camp along the Zhezdy river"
+        },
+        {
+          "id": "kyzyl-zhar",
+          "name": "Kyzyl Zhar",
+          "lonLat": [
+            69.2,
+            48
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain pastures"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bronze-age-mines-of-zhezkazgan",
+          "name": "Bronze Age mines of Zhezkazgan",
+          "kind": "built",
+          "lonLat": [
+            67.7,
+            47.8
+          ],
+          "note": "Ancient copper workings"
+        },
+        {
+          "id": "alasha-khan-mausoleum",
+          "name": "Alasha Khan mausoleum",
+          "kind": "built",
+          "lonLat": [
+            67.37,
+            48.55
+          ],
+          "note": "Early steppe tomb on the Kengir river"
+        }
+      ]
+    }
+  ]
+}

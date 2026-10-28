@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kafiristan",
+  "name": "Kafiristan",
+  "holder": "timurids",
+  "capital": "parun",
+  "counties": [
+    {
+      "id": "nuristan",
+      "name": "Nuristan",
+      "terrain": "mountains",
+      "capital": "parun",
+      "towns": [
+        {
+          "id": "parun",
+          "name": "Parun",
+          "lonLat": [
+            70.95,
+            35.42
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Kafiristan, the land of unconverted mountaineers"
+        },
+        {
+          "id": "kamdesh",
+          "name": "Kamdesh",
+          "lonLat": [
+            71.35,
+            35.43
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "waygal",
+          "name": "Waygal",
+          "lonLat": [
+            70.97,
+            35.25
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "nurgram",
+          "name": "Nurgram",
+          "lonLat": [
+            70.765,
+            35.09
+          ],
+          "pop": 3500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

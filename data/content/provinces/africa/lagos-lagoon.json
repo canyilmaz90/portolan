@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lagos-lagoon",
+  "name": "Lagos Lagoon",
+  "holder": null,
+  "capital": "lagos",
+  "counties": [
+    {
+      "id": "lagos",
+      "name": "Lagos",
+      "terrain": "forest",
+      "capital": "lagos",
+      "towns": [
+        {
+          "id": "lagos",
+          "name": "Lagos",
+          "lonLat": [
+            3.39,
+            6.445
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Eko, a lagoon-island fishing and salt settlement"
+        },
+        {
+          "id": "badagry",
+          "name": "Badagry",
+          "lonLat": [
+            2.88,
+            6.43
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Gberefu"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

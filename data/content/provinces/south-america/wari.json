@@ -1,0 +1,335 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "wari",
+  "name": "Ayacucho",
+  "holder": "inca",
+  "capital": "ayacucho",
+  "counties": [
+    {
+      "id": "huamanga",
+      "name": "Huamanga",
+      "terrain": "mountains",
+      "capital": "ayacucho",
+      "towns": [
+        {
+          "id": "ayacucho",
+          "name": "Ayacucho",
+          "lonLat": [
+            -74.22,
+            -13.16
+          ],
+          "pop": 39500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Huamanga, below the Wari capital"
+        },
+        {
+          "id": "huari",
+          "name": "Wari",
+          "lonLat": [
+            -74.2,
+            -13.06
+          ],
+          "pop": 31600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "The Wari capital, a great walled city at its end"
+        },
+        {
+          "id": "huanta",
+          "name": "Huanta",
+          "lonLat": [
+            -74.25,
+            -12.94
+          ],
+          "pop": 19000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cangallo",
+          "name": "Cangallo",
+          "lonLat": [
+            -74.14,
+            -13.63
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "huancavelica",
+      "name": "Huancavelica",
+      "terrain": "mountains",
+      "capital": "huancavelica",
+      "towns": [
+        {
+          "id": "huancavelica",
+          "name": "Huancavelica",
+          "lonLat": [
+            -74.98,
+            -12.78
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Cinnabar and mercury in the hills"
+        },
+        {
+          "id": "lircay",
+          "name": "Lircay",
+          "lonLat": [
+            -74.72,
+            -12.98
+          ],
+          "pop": 11100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "churcampa",
+          "name": "Churcampa",
+          "lonLat": [
+            -74.38,
+            -12.73
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ica",
+      "name": "Ica",
+      "terrain": "desert",
+      "capital": "ica",
+      "towns": [
+        {
+          "id": "chincha",
+          "name": "Chincha",
+          "lonLat": [
+            -76.13,
+            -13.41
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Chincha traders and fishers"
+        },
+        {
+          "id": "ica",
+          "name": "Ica",
+          "lonLat": [
+            -75.73,
+            -14.07
+          ],
+          "pop": 28500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis valley of cotton and gourds"
+        },
+        {
+          "id": "nazca",
+          "name": "Nazca",
+          "lonLat": [
+            -74.94,
+            -14.83
+          ],
+          "pop": 19000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Nasca valleys below the desert lines"
+        },
+        {
+          "id": "pisco",
+          "name": "Pisco",
+          "lonLat": [
+            -76.21,
+            -13.71
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "paracas",
+          "name": "Paracas",
+          "lonLat": [
+            -76.25,
+            -13.83
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nazca-lines",
+          "name": "Nazca Lines",
+          "kind": "built",
+          "lonLat": [
+            -75.13,
+            -14.74
+          ],
+          "note": "Giant geoglyphs on the pampa"
+        },
+        {
+          "id": "paracas-peninsula",
+          "name": "Paracas Peninsula",
+          "kind": "natural",
+          "lonLat": [
+            -76.295,
+            -13.895
+          ],
+          "note": "Desert coast and seabird islands"
+        }
+      ]
+    },
+    {
+      "id": "lucanas",
+      "name": "Lucanas",
+      "terrain": "mountains",
+      "capital": "puquio",
+      "towns": [
+        {
+          "id": "puquio",
+          "name": "Puquio",
+          "lonLat": [
+            -74.13,
+            -14.7
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Puquio herds and aqueducts"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

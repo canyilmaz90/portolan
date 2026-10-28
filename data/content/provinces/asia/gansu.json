@@ -1,0 +1,1224 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gansu",
+  "name": "Gansu",
+  "holder": "ming",
+  "capital": "tianshui",
+  "counties": [
+    {
+      "id": "dingxi",
+      "name": "Dingxi",
+      "terrain": "hills",
+      "capital": "dingxi",
+      "towns": [
+        {
+          "id": "dingxi",
+          "name": "Dingxi",
+          "lonLat": [
+            104.6,
+            35.58
+          ],
+          "pop": 100900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Loess plateau"
+        },
+        {
+          "id": "longxi",
+          "name": "Longxi",
+          "lonLat": [
+            104.6,
+            35
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Loess uplands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gannan",
+      "name": "Gannan",
+      "terrain": "hills",
+      "capital": "hezuo",
+      "towns": [
+        {
+          "id": "hezuo",
+          "name": "Hezuo",
+          "lonLat": [
+            102.91,
+            34.99
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Tibetan pastures"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "guyuan",
+      "name": "Guyuan",
+      "terrain": "plateau",
+      "capital": "guyuan",
+      "towns": [
+        {
+          "id": "guyuan",
+          "name": "Guyuan",
+          "lonLat": [
+            106.28,
+            36
+          ],
+          "pop": 60500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Yuanzhou, fortress on the road to the Wei valley"
+        },
+        {
+          "id": "pengyang",
+          "name": "Pengyang",
+          "lonLat": [
+            106.64,
+            35.85
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fields along the Qingshui valley"
+        },
+        {
+          "id": "longde",
+          "name": "Longde",
+          "lonLat": [
+            106.12,
+            35.62
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Liupan Mountain foothills with its forests"
+        },
+        {
+          "id": "haiyuan",
+          "name": "Haiyuan",
+          "lonLat": [
+            105.65,
+            36.56
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Herders and salt lakes of the dry plateau"
+        },
+        {
+          "id": "tongxin",
+          "name": "Tongxin",
+          "lonLat": [
+            105.91,
+            36.98
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Sheep country on the loess steppe"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "xumi-grottoes",
+          "name": "Xumishan Grottoes",
+          "kind": "built",
+          "lonLat": [
+            106.08,
+            36.2
+          ],
+          "note": "Buddhist cave temples cut from the 5th century"
+        }
+      ]
+    },
+    {
+      "id": "jiuquan",
+      "name": "Jiuquan",
+      "terrain": "desert",
+      "capital": "jiuquan",
+      "towns": [
+        {
+          "id": "jiuquan",
+          "name": "Jiuquan",
+          "lonLat": [
+            98.36,
+            39.795
+          ],
+          "pop": 80700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Suzhou, Hexi Corridor oasis"
+        },
+        {
+          "id": "dunhuang",
+          "name": "Dunhuang",
+          "lonLat": [
+            94.66,
+            40.14
+          ],
+          "pop": 70600,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Shazhou, Guiyi Army's capital and Buddhist art centre"
+        },
+        {
+          "id": "yumen",
+          "name": "Yumen",
+          "lonLat": [
+            97.04,
+            40.29
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hexi oasis, oil seeps, unknown yet"
+        },
+        {
+          "id": "anxi",
+          "name": "Anxi",
+          "lonLat": [
+            95.77,
+            40.54
+          ],
+          "pop": 24200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Guazhou, old fortress oasis"
+        },
+        {
+          "id": "jiayuguan",
+          "name": "Jiayuguan",
+          "lonLat": [
+            98.29,
+            39.77
+          ],
+          "pop": 20200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "End of the Hexi Corridor"
+        },
+        {
+          "id": "aksai-gansu",
+          "name": "Aksai",
+          "lonLat": [
+            94.3,
+            39.5
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Kazakh foothill pastures"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mogao-caves",
+          "name": "Mogao Caves",
+          "kind": "built",
+          "lonLat": [
+            94.8,
+            40.04
+          ],
+          "note": "Buddhist grottoes with a hidden library"
+        },
+        {
+          "id": "crescent-lake",
+          "name": "Crescent Lake",
+          "kind": "natural",
+          "lonLat": [
+            94.67,
+            40.09
+          ],
+          "note": "Spring-fed oasis lake beneath the Singing Sand Dunes"
+        }
+      ]
+    },
+    {
+      "id": "lanzhou",
+      "name": "Lanzhou",
+      "terrain": "hills",
+      "capital": "lanzhou",
+      "towns": [
+        {
+          "id": "lanzhou",
+          "name": "Lanzhou",
+          "lonLat": [
+            103.83,
+            36.06
+          ],
+          "pop": 80700,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Jincheng, Yellow River crossing"
+        },
+        {
+          "id": "baiyin",
+          "name": "Baiyin",
+          "lonLat": [
+            104.14,
+            36.55
+          ],
+          "pop": 70600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Yellow River bend"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "linxia",
+      "name": "Linxia",
+      "terrain": "hills",
+      "capital": "linxia",
+      "towns": [
+        {
+          "id": "linxia",
+          "name": "Linxia",
+          "lonLat": [
+            103.21,
+            35.6
+          ],
+          "pop": 121000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Hezhou, Tibetan frontier market"
+        },
+        {
+          "id": "yongjing",
+          "name": "Yongjing",
+          "lonLat": [
+            103.32,
+            35.95
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Yellow River loess"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bingling-temple-caves",
+          "name": "Bingling Temple Caves",
+          "kind": "built",
+          "lonLat": [
+            103.3,
+            35.79
+          ],
+          "note": "Buddhist cliff grottoes on the Yellow River"
+        }
+      ]
+    },
+    {
+      "id": "qingyang",
+      "name": "Qingyang",
+      "terrain": "plateau",
+      "capital": "qingyang",
+      "towns": [
+        {
+          "id": "pingliang",
+          "name": "Pingliang",
+          "lonLat": [
+            106.67,
+            35.54
+          ],
+          "pop": 110900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Weizhou, military market on the Jing"
+        },
+        {
+          "id": "qingyang",
+          "name": "Qingyang",
+          "lonLat": [
+            107.64,
+            35.71
+          ],
+          "pop": 100900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Qingzhou, Song frontier garrison"
+        },
+        {
+          "id": "huan-county",
+          "name": "Huan County",
+          "lonLat": [
+            107.3,
+            36.57
+          ],
+          "pop": 80700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Huanzhou, Tangut frontier fort"
+        },
+        {
+          "id": "zhengning",
+          "name": "Zhengning",
+          "lonLat": [
+            108.37,
+            35.5
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Loess plateau"
+        },
+        {
+          "id": "zhenyuan",
+          "name": "Zhenyuan",
+          "lonLat": [
+            107.19,
+            35.68
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dongzhi loess"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kongtong-mountain",
+          "name": "Kongtong Mountain",
+          "kind": "natural",
+          "lonLat": [
+            106.5,
+            35.52
+          ],
+          "note": "Taoist peak where the Yellow Emperor sought the Way"
+        }
+      ]
+    },
+    {
+      "id": "tianshui",
+      "name": "Tianshui",
+      "terrain": "hills",
+      "capital": "tianshui",
+      "towns": [
+        {
+          "id": "tianshui",
+          "name": "Tianshui",
+          "lonLat": [
+            105.72,
+            34.58
+          ],
+          "pop": 161400,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Qinzhou, Wei river gateway to Shaanxi"
+        },
+        {
+          "id": "wudu",
+          "name": "Wudu",
+          "lonLat": [
+            104.93,
+            33.4
+          ],
+          "pop": 100900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Chengzhou, Bailong valley"
+        },
+        {
+          "id": "gangu",
+          "name": "Gangu",
+          "lonLat": [
+            105.33,
+            34.73
+          ],
+          "pop": 80700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Wei valley farmland"
+        },
+        {
+          "id": "wushan",
+          "name": "Wushan",
+          "lonLat": [
+            104.88,
+            34.72
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Wei river headwaters"
+        },
+        {
+          "id": "hui-county",
+          "name": "Hui County",
+          "lonLat": [
+            106.07,
+            33.77
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Jialing headwaters"
+        },
+        {
+          "id": "huating",
+          "name": "Huating",
+          "lonLat": [
+            106.65,
+            35.22
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Liupan foothills"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "maijishan-grottoes",
+          "name": "Maijishan Grottoes",
+          "kind": "built",
+          "lonLat": [
+            105.87,
+            34.35
+          ],
+          "note": "Cliff temples carved in the form of a haystack"
+        }
+      ]
+    },
+    {
+      "id": "wuwei",
+      "name": "Wuwei",
+      "terrain": "desert",
+      "capital": "wuwei",
+      "towns": [
+        {
+          "id": "wuwei",
+          "name": "Wuwei",
+          "lonLat": [
+            102.64,
+            37.93
+          ],
+          "pop": 121000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Liangzhou, Tibetan-ruled Hexi gateway"
+        },
+        {
+          "id": "jinchang",
+          "name": "Jinchang",
+          "lonLat": [
+            102.19,
+            38.52
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Yongchang, Hexi grassland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "xining",
+      "name": "Xining",
+      "terrain": "plateau",
+      "capital": "xining",
+      "towns": [
+        {
+          "id": "xining",
+          "name": "Xining",
+          "lonLat": [
+            101.78,
+            36.62
+          ],
+          "pop": 90800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Qingtang, seat of the Tibetan Gusiluo kingdom"
+        },
+        {
+          "id": "ledu",
+          "name": "Ledu",
+          "lonLat": [
+            102.4,
+            36.48
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Barley fields of the Huangshui valley"
+        },
+        {
+          "id": "huangyuan",
+          "name": "Huangyuan",
+          "lonLat": [
+            101.26,
+            36.68
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Gate on the old Tibetan horse road"
+        },
+        {
+          "id": "tongren-qinghai",
+          "name": "Tongren",
+          "lonLat": [
+            102.02,
+            35.52
+          ],
+          "pop": 36300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Rebkong, Tibetan farmers and herders"
+        },
+        {
+          "id": "gonghe",
+          "name": "Gonghe",
+          "lonLat": [
+            100.62,
+            36.28
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Grasslands south of the great lake"
+        },
+        {
+          "id": "haiyan",
+          "name": "Haiyan",
+          "lonLat": [
+            100.99,
+            36.9
+          ],
+          "pop": 24200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Pastures and fisheries on Qinghai Lake"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "qinghai-lake",
+          "name": "Qinghai Lake",
+          "kind": "natural",
+          "lonLat": [
+            100.2,
+            36.9
+          ],
+          "note": "China's largest lake, the Kokonor of the steppe"
+        }
+      ]
+    },
+    {
+      "id": "yinchuan",
+      "name": "Yinchuan",
+      "terrain": "plains",
+      "capital": "yinchuan",
+      "towns": [
+        {
+          "id": "yinchuan",
+          "name": "Yinchuan",
+          "lonLat": [
+            106.23,
+            38.49
+          ],
+          "pop": 60500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lingzhou, the irrigated granary of the Ordos frontier"
+        },
+        {
+          "id": "lingwu",
+          "name": "Lingwu",
+          "lonLat": [
+            106.34,
+            38.1
+          ],
+          "pop": 40300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Old Huaihuang garrison on the Yellow River"
+        },
+        {
+          "id": "zhongwei",
+          "name": "Zhongwei",
+          "lonLat": [
+            105.19,
+            37.5
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Yellow River oasis on the edge of the Tengger sands"
+        },
+        {
+          "id": "wuzhong",
+          "name": "Wuzhong",
+          "lonLat": [
+            106.2,
+            37.99
+          ],
+          "pop": 36300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Canal-fed rice and wheat fields"
+        },
+        {
+          "id": "pingluo",
+          "name": "Pingluo",
+          "lonLat": [
+            106.54,
+            38.9
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Coal outcrops below the Helan Mountains"
+        },
+        {
+          "id": "qingtongxia",
+          "name": "Qingtongxia",
+          "lonLat": [
+            106.07,
+            37.97
+          ],
+          "pop": 24200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Gorge where the canals leave the river"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "helan-rock-art",
+          "name": "Helan Mountain Rock Carvings",
+          "kind": "built",
+          "lonLat": [
+            106.03,
+            38.76
+          ],
+          "note": "Thousands of petroglyphs of herders and hunters"
+        },
+        {
+          "id": "western-xia-tombs",
+          "name": "Western Xia Imperial Tombs",
+          "kind": "built",
+          "lonLat": [
+            106.05,
+            38.4
+          ],
+          "note": "Pyramid-like tombs, built a generation after 1000"
+        }
+      ]
+    },
+    {
+      "id": "zhangye",
+      "name": "Zhangye",
+      "terrain": "desert",
+      "capital": "zhangye",
+      "towns": [
+        {
+          "id": "zhangye",
+          "name": "Zhangye",
+          "lonLat": [
+            100.45,
+            38.93
+          ],
+          "pop": 80700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ganzhou, Uyghur Kingdom of Ganzhou"
+        },
+        {
+          "id": "shandan",
+          "name": "Shandan",
+          "lonLat": [
+            101.1,
+            38.78
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Great horse pasture of the Han and Tang"
+        },
+        {
+          "id": "gaotai",
+          "name": "Gaotai",
+          "lonLat": [
+            99.8,
+            39.38
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hexi desert oasis"
+        },
+        {
+          "id": "minle",
+          "name": "Minle",
+          "lonLat": [
+            100.82,
+            38.44
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Heihe basin"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mati-temple-caves",
+          "name": "Mati Temple Caves",
+          "kind": "built",
+          "lonLat": [
+            101,
+            38.45
+          ],
+          "note": "Tiered Buddhist grottoes in the Qilian foothills"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,798 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "liaodong",
+  "name": "Liaodong",
+  "holder": "ming",
+  "capital": "anshan",
+  "counties": [
+    {
+      "id": "anshan",
+      "name": "Anshan",
+      "terrain": "plains",
+      "capital": "anshan",
+      "towns": [
+        {
+          "id": "liaoyang",
+          "name": "Liaoyang",
+          "lonLat": [
+            123.18,
+            41.27
+          ],
+          "pop": 522300,
+          "slots": 9,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Dongjing, Liao's Eastern Capital, centre of the former Bohai lands"
+        },
+        {
+          "id": "haicheng",
+          "name": "Haicheng",
+          "lonLat": [
+            122.7,
+            40.88
+          ],
+          "pop": 174100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Liao peninsula farm town"
+        },
+        {
+          "id": "anshan",
+          "name": "Anshan",
+          "lonLat": [
+            122.99,
+            41.11
+          ],
+          "pop": 130600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Iron hills, known for ironworking since Han times"
+        },
+        {
+          "id": "gaizhou",
+          "name": "Gaizhou",
+          "lonLat": [
+            122.35,
+            40.4
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Peninsula coast"
+        },
+        {
+          "id": "yingkou",
+          "name": "Yingkou",
+          "lonLat": [
+            122.23,
+            40.67
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Liao River mouth marshes"
+        },
+        {
+          "id": "panjin",
+          "name": "Panjin",
+          "lonLat": [
+            122.07,
+            41.12
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Reedy delta over oil"
+        },
+        {
+          "id": "zhuanghe",
+          "name": "Zhuanghe",
+          "lonLat": [
+            122.83,
+            39.615
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Yellow Sea coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chaoyang",
+      "name": "Chaoyang",
+      "terrain": "hills",
+      "capital": "chaoyang",
+      "towns": [
+        {
+          "id": "chaoyang",
+          "name": "Chaoyang",
+          "lonLat": [
+            120.45,
+            41.57
+          ],
+          "pop": 174100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Yingzhou, old Khitan and Tang city"
+        },
+        {
+          "id": "fuxin",
+          "name": "Fuxin",
+          "lonLat": [
+            121.65,
+            42.02
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Khitan-Chinese borderland"
+        },
+        {
+          "id": "beipiao",
+          "name": "Beipiao",
+          "lonLat": [
+            120.77,
+            41.8
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Daling river hills"
+        },
+        {
+          "id": "jianping",
+          "name": "Jianping",
+          "lonLat": [
+            119.64,
+            41.4
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Upper Liao River"
+        },
+        {
+          "id": "beizhen",
+          "name": "Beizhen",
+          "lonLat": [
+            121.71,
+            41.455
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Liao River plain"
+        },
+        {
+          "id": "lingyuan",
+          "name": "Lingyuan",
+          "lonLat": [
+            119.4,
+            41.24
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Hills at the old Hebei border"
+        },
+        {
+          "id": "zhangwu",
+          "name": "Zhangwu",
+          "lonLat": [
+            122.54,
+            42.4
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Khorchin sands edge"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chaoyang-north-pagoda",
+          "name": "Chaoyang North Pagoda",
+          "kind": "built",
+          "lonLat": [
+            120.46,
+            41.58
+          ],
+          "note": "A brick pagoda rising over the former Tang city"
+        }
+      ]
+    },
+    {
+      "id": "dalian",
+      "name": "Dalian",
+      "terrain": "hills",
+      "capital": "dalian",
+      "towns": [
+        {
+          "id": "lushun",
+          "name": "Lüshun",
+          "lonLat": [
+            121.25,
+            38.8
+          ],
+          "pop": 87000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lüshunkou, strategic harbor at the Bohai gate"
+        },
+        {
+          "id": "wafangdian",
+          "name": "Wafangdian",
+          "lonLat": [
+            121.99,
+            39.63
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Peninsula farms"
+        },
+        {
+          "id": "dalian",
+          "name": "Dalian",
+          "lonLat": [
+            121.62,
+            38.92
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Liaodong Peninsula tip fishing coast"
+        },
+        {
+          "id": "pulandian",
+          "name": "Pulandian",
+          "lonLat": [
+            122,
+            39.4
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Bohai coast salt pans"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dandong",
+      "name": "Dandong",
+      "terrain": "mountains",
+      "capital": "dandong",
+      "towns": [
+        {
+          "id": "benxi",
+          "name": "Benxi",
+          "lonLat": [
+            123.77,
+            41.3
+          ],
+          "pop": 87000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Iron and coal hills east of Liaoyang"
+        },
+        {
+          "id": "dandong",
+          "name": "Dandong",
+          "lonLat": [
+            124.38,
+            40.12
+          ],
+          "pop": 65300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Yalu border town, Liao-Goryeo frontier"
+        },
+        {
+          "id": "fengcheng",
+          "name": "Fengcheng",
+          "lonLat": [
+            124.07,
+            40.45
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Fenghuang mountain country"
+        },
+        {
+          "id": "huanren",
+          "name": "Huanren",
+          "lonLat": [
+            125.37,
+            41.27
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Hun river, near the Goguryeo mountain city"
+        },
+        {
+          "id": "donggang",
+          "name": "Donggang",
+          "lonLat": [
+            124.15,
+            39.87
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Yalu mouth fisheries"
+        },
+        {
+          "id": "kuandian",
+          "name": "Kuandian",
+          "lonLat": [
+            124.78,
+            40.73
+          ],
+          "pop": 34800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Yalu forests"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wunu-mountain-city",
+          "name": "Wunü Mountain City",
+          "kind": "built",
+          "lonLat": [
+            125.42,
+            41.315
+          ],
+          "note": "Goguryeo's first capital, a mountain fortress"
+        }
+      ]
+    },
+    {
+      "id": "jinzhou",
+      "name": "Jinzhou",
+      "terrain": "hills",
+      "capital": "jinzhou",
+      "towns": [
+        {
+          "id": "jinzhou",
+          "name": "Jinzhou",
+          "lonLat": [
+            121.13,
+            41.1
+          ],
+          "pop": 152300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Liao prefecture on the Liaoxi corridor"
+        },
+        {
+          "id": "yixian",
+          "name": "Yixian",
+          "lonLat": [
+            121.2,
+            41.5
+          ],
+          "pop": 108800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Yizhou, seat of Khitan imperial burials"
+        },
+        {
+          "id": "huludao",
+          "name": "Huludao",
+          "lonLat": [
+            120.84,
+            40.71
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Bohai coast"
+        },
+        {
+          "id": "xingcheng",
+          "name": "Xingcheng",
+          "lonLat": [
+            120.7,
+            40.62
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Bohai coast corridor"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "yiwulu-mountain",
+          "name": "Yiwulü Mountain",
+          "kind": "natural",
+          "lonLat": [
+            121.545,
+            41.51
+          ],
+          "note": "Sacred mountain with Liao imperial tombs"
+        }
+      ]
+    },
+    {
+      "id": "shenyang",
+      "name": "Shenyang",
+      "terrain": "plains",
+      "capital": "shenyang",
+      "towns": [
+        {
+          "id": "shenyang",
+          "name": "Shenyang",
+          "lonLat": [
+            123.43,
+            41.8
+          ],
+          "pop": 174100,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Liao's Shenzhou, a Khitan prefecture"
+        },
+        {
+          "id": "fushun",
+          "name": "Fushun",
+          "lonLat": [
+            123.95,
+            41.88
+          ],
+          "pop": 108800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Hun river, with coal outcrops"
+        },
+        {
+          "id": "tieling",
+          "name": "Tieling",
+          "lonLat": [
+            123.84,
+            42.29
+          ],
+          "pop": 108800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Liao river plain"
+        },
+        {
+          "id": "kaiyuan",
+          "name": "Kaiyuan",
+          "lonLat": [
+            124.04,
+            42.55
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Border of Jurchen country"
+        },
+        {
+          "id": "xinmin",
+          "name": "Xinmin",
+          "lonLat": [
+            122.83,
+            41.99
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Liao river farmland"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

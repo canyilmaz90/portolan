@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "karesi",
+  "name": "Karesi and Biga",
+  "holder": "ottomans",
+  "capital": "balikesir",
+  "counties": [
+    {
+      "id": "balikesir",
+      "name": "Balıkesir",
+      "terrain": "hills",
+      "capital": "balikesir",
+      "towns": [
+        {
+          "id": "balikesir",
+          "name": "Balıkesir",
+          "lonLat": [
+            27.88,
+            39.65
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "edremit",
+          "name": "Edremit",
+          "lonLat": [
+            27.02,
+            39.6
+          ],
+          "pop": 18900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Adramyttium, on its olive-lined gulf"
+        },
+        {
+          "id": "balya",
+          "name": "Balya",
+          "lonLat": [
+            27.58,
+            39.75
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Old lead and silver mines"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bandirma",
+      "name": "Bandırma",
+      "terrain": "hills",
+      "capital": "bandirma",
+      "towns": [
+        {
+          "id": "bandirma",
+          "name": "Bandırma",
+          "lonLat": [
+            27.97,
+            40.35
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "erdek",
+          "name": "Erdek",
+          "lonLat": [
+            27.79,
+            40.4
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "By the ruins of Cyzicus"
+        },
+        {
+          "id": "marmara-island",
+          "name": "Marmara Island",
+          "lonLat": [
+            27.56,
+            40.62
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "marble",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Proconnesus, the marble island"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "proconnesian-quarries",
+          "name": "Proconnesian marble quarries",
+          "kind": "built",
+          "lonLat": [
+            27.58,
+            40.61
+          ],
+          "note": "The island quarries that gave Constantinople its marble"
+        }
+      ]
+    },
+    {
+      "id": "biga",
+      "name": "Biga",
+      "terrain": "hills",
+      "capital": "ezine",
+      "towns": [
+        {
+          "id": "ezine",
+          "name": "Ezine",
+          "lonLat": [
+            26.33,
+            39.79
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "biga",
+          "name": "Biga",
+          "lonLat": [
+            27.23,
+            40.23
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

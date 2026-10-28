@@ -1,0 +1,482 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hawaii",
+  "name": "Hawaii",
+  "holder": null,
+  "capital": "hilo",
+  "counties": [
+    {
+      "id": "hawaii-island",
+      "name": "Hawaii Island",
+      "terrain": "mountains",
+      "capital": "hilo",
+      "towns": [
+        {
+          "id": "hilo",
+          "name": "Hilo",
+          "lonLat": [
+            -155.09,
+            19.72
+          ],
+          "pop": 22900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Windward valleys and a sheltered bay"
+        },
+        {
+          "id": "kailua-kona",
+          "name": "Kailua-Kona",
+          "lonLat": [
+            -155.99,
+            19.64
+          ],
+          "pop": 20700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Leeward coast with fishponds and dry fields"
+        },
+        {
+          "id": "hawi",
+          "name": "Hawi",
+          "lonLat": [
+            -155.83,
+            20.24
+          ],
+          "pop": 20700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kohala, the island's early farming district"
+        },
+        {
+          "id": "pahoa",
+          "name": "Pahoa",
+          "lonLat": [
+            -154.95,
+            19.49
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Puna's rainforest villages"
+        },
+        {
+          "id": "waimea-hawaii",
+          "name": "Waimea",
+          "lonLat": [
+            -155.67,
+            20.02
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Upland forests and dry-field plains"
+        },
+        {
+          "id": "punaluu",
+          "name": "Punalu'u",
+          "lonLat": [
+            -155.5,
+            19.14
+          ],
+          "pop": 11500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Southern coast with black sand"
+        },
+        {
+          "id": "kalae",
+          "name": "Ka Lae",
+          "lonLat": [
+            -155.68,
+            18.91
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "South Point, first Polynesian landing"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "puuhonua-honaunau",
+          "name": "Pu'uhonua o Hōnaunau",
+          "kind": "built",
+          "lonLat": [
+            -155.91,
+            19.42
+          ],
+          "note": "Sacred refuge on the Kona coast"
+        },
+        {
+          "id": "mauna-kea",
+          "name": "Mauna Kea",
+          "kind": "natural",
+          "lonLat": [
+            -155.47,
+            19.82
+          ],
+          "note": "Sacred summit with a famous adze quarry"
+        }
+      ]
+    },
+    {
+      "id": "maui",
+      "name": "Maui",
+      "terrain": "hills",
+      "capital": "wailuku",
+      "towns": [
+        {
+          "id": "wailuku",
+          "name": "Wailuku",
+          "lonLat": [
+            -156.51,
+            20.89
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "The 'Iao valley, seat of Maui's chiefs"
+        },
+        {
+          "id": "lahaina",
+          "name": "Lahaina",
+          "lonLat": [
+            -156.675,
+            20.875
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "A leeward roadstead among breadfruit groves"
+        },
+        {
+          "id": "hana",
+          "name": "Hāna",
+          "lonLat": [
+            -155.99,
+            20.76
+          ],
+          "pop": 11500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Remote eastern coast with lava-rock temples"
+        },
+        {
+          "id": "kula",
+          "name": "Kula",
+          "lonLat": [
+            -156.33,
+            20.79
+          ],
+          "pop": 9200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Upslope fields on Haleakalā"
+        },
+        {
+          "id": "kihei",
+          "name": "Kīhei",
+          "lonLat": [
+            -156.45,
+            20.75
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Fishponds along the dry shore"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "oahu-and-kauai",
+      "name": "Oahu and Kauai",
+      "terrain": "plains",
+      "capital": "honolulu",
+      "towns": [
+        {
+          "id": "honolulu",
+          "name": "Honolulu",
+          "lonLat": [
+            -157.86,
+            21.31
+          ],
+          "pop": 22900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Kou, sheltered harbor with fishponds"
+        },
+        {
+          "id": "lihue",
+          "name": "Līhuʻe",
+          "lonLat": [
+            -159.37,
+            21.98
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kauai's rich southeast plain"
+        },
+        {
+          "id": "kaneohe",
+          "name": "Kāneʻohe",
+          "lonLat": [
+            -157.8,
+            21.4
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Windward bay of great fishponds"
+        },
+        {
+          "id": "hanalei",
+          "name": "Hanalei",
+          "lonLat": [
+            -159.5,
+            22.2
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Taro valley on the north coast"
+        },
+        {
+          "id": "waialua",
+          "name": "Waialua",
+          "lonLat": [
+            -158.13,
+            21.58
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "North shore farmland"
+        },
+        {
+          "id": "ewa",
+          "name": "ʻEwa",
+          "lonLat": [
+            -158.04,
+            21.34
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Pearl Harbor's lagoons, once rich with oysters"
+        },
+        {
+          "id": "waimea-kauai",
+          "name": "Waimea",
+          "lonLat": [
+            -159.67,
+            21.96
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Kauai's western river mouth"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "waimea-canyon",
+          "name": "Waimea Canyon",
+          "kind": "natural",
+          "lonLat": [
+            -159.65,
+            22.07
+          ],
+          "note": "Pacific's red-walled canyon"
+        }
+      ]
+    }
+  ]
+}

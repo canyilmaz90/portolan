@@ -1,0 +1,195 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "venad-prov",
+  "name": "Venad",
+  "holder": "vijayanagara",
+  "capital": "kollam",
+  "counties": [
+    {
+      "id": "kollam",
+      "name": "Kollam",
+      "terrain": "hills",
+      "capital": "kollam",
+      "towns": [
+        {
+          "id": "kollam",
+          "name": "Kollam",
+          "lonLat": [
+            76.6,
+            8.89
+          ],
+          "pop": 528000,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Quilon, Chera trading port with Chinese merchants"
+        },
+        {
+          "id": "pathanamthitta",
+          "name": "Pathanamthitta",
+          "lonLat": [
+            76.78,
+            9.26
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sabarimala",
+          "name": "Sabarimala",
+          "kind": "natural",
+          "lonLat": [
+            77.08,
+            9.43
+          ],
+          "note": "Forest shrine on a hill"
+        }
+      ]
+    },
+    {
+      "id": "kottayam",
+      "name": "Kottayam",
+      "terrain": "hills",
+      "capital": "kottayam",
+      "towns": [
+        {
+          "id": "kottayam",
+          "name": "Kottayam",
+          "lonLat": [
+            76.55,
+            9.505
+          ],
+          "pop": 220000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "munnar",
+          "name": "Munnar",
+          "lonLat": [
+            77.06,
+            10.09
+          ],
+          "pop": 26400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "High Western Ghats hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "thiruvananthapuram",
+      "name": "Thiruvananthapuram",
+      "terrain": "hills",
+      "capital": "thiruvananthapuram",
+      "towns": [
+        {
+          "id": "thiruvananthapuram",
+          "name": "Thiruvananthapuram",
+          "lonLat": [
+            76.95,
+            8.52
+          ],
+          "pop": 308000,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Ay kingdom's southern capital, the Padmanabha shrine"
+        },
+        {
+          "id": "vizhinjam",
+          "name": "Vizhinjam",
+          "lonLat": [
+            76.99,
+            8.38
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Ay port and fortress"
+        },
+        {
+          "id": "kanyakumari",
+          "name": "Kanyakumari",
+          "lonLat": [
+            77.54,
+            8.08
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

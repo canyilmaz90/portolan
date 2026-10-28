@@ -1,0 +1,257 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kuban",
+  "name": "Kuban",
+  "holder": null,
+  "capital": "maykop",
+  "counties": [
+    {
+      "id": "adygea",
+      "name": "Adygea",
+      "terrain": "hills",
+      "capital": "maykop",
+      "towns": [
+        {
+          "id": "maykop",
+          "name": "Maykop",
+          "lonLat": [
+            40.1,
+            44.61
+          ],
+          "pop": 10900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Adyghe (Zikh and Kasog) foothills"
+        },
+        {
+          "id": "giaginskaya",
+          "name": "Giaginskaya",
+          "lonLat": [
+            40,
+            44.85
+          ],
+          "pop": 4900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Kuban plain"
+        },
+        {
+          "id": "belaya-river",
+          "name": "Belaya River",
+          "lonLat": [
+            40.21,
+            44.37
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Belaya valley"
+        },
+        {
+          "id": "khadzhokh",
+          "name": "Khadzhokh",
+          "lonLat": [
+            40.15,
+            44.2
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 1
+            }
+          ],
+          "note": "Forested slopes"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "maykop-kurgan",
+          "name": "Maykop Kurgan",
+          "kind": "built",
+          "lonLat": [
+            40.12,
+            44.62
+          ],
+          "note": "Bronze Age royal burial mound by Maykop"
+        }
+      ]
+    },
+    {
+      "id": "belorechensk",
+      "name": "Belorechensk",
+      "terrain": "plains",
+      "capital": "belorechensk",
+      "towns": [
+        {
+          "id": "belorechensk",
+          "name": "Belorechensk",
+          "lonLat": [
+            39.87,
+            44.77
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Foothills of the Caucasus"
+        },
+        {
+          "id": "ust-labinsk",
+          "name": "Ust-Labinsk",
+          "lonLat": [
+            39.805,
+            45.24
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "On the Kuban at the Laba"
+        },
+        {
+          "id": "goryachiy-klyuch",
+          "name": "Goryachiy Klyuch",
+          "lonLat": [
+            39.13,
+            44.63
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Forested hot-spring uplands"
+        },
+        {
+          "id": "abinsk",
+          "name": "Abinsk",
+          "lonLat": [
+            38.25,
+            44.87
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Abkhaz-Adyghe valleys"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "labinsk",
+      "name": "Labinsk",
+      "terrain": "steppe",
+      "capital": "armavir-kuban",
+      "towns": [
+        {
+          "id": "armavir-kuban",
+          "name": "Armavir",
+          "lonLat": [
+            41.13,
+            45
+          ],
+          "pop": 7300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Where the Kuban turns north"
+        },
+        {
+          "id": "kurganinsk",
+          "name": "Kurganinsk",
+          "lonLat": [
+            40.6,
+            44.88
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Foothill pasture"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

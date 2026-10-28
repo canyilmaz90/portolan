@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tidore",
+  "name": "Tidore",
+  "holder": "tidore",
+  "capital": "tidore",
+  "counties": [
+    {
+      "id": "tidore",
+      "name": "Tidore",
+      "terrain": "jungle",
+      "capital": "tidore",
+      "towns": [
+        {
+          "id": "tidore",
+          "name": "Tidore",
+          "lonLat": [
+            127.4,
+            0.69
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Clove island"
+        },
+        {
+          "id": "sofifi",
+          "name": "Sofifi",
+          "lonLat": [
+            127.63,
+            0.74
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Halmahera shore"
+        },
+        {
+          "id": "maba",
+          "name": "Maba",
+          "lonLat": [
+            128.28,
+            0.7
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Maba"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

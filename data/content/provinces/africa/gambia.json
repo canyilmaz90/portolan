@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gambia",
+  "name": "Gambia",
+  "holder": "mali",
+  "capital": "janjanbureh",
+  "counties": [
+    {
+      "id": "lower-gambia",
+      "name": "Lower Gambia",
+      "terrain": "marsh",
+      "capital": "brikama",
+      "towns": [
+        {
+          "id": "brikama",
+          "name": "Brikama",
+          "lonLat": [
+            -16.65,
+            13.27
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kerewan",
+          "name": "Kerewan",
+          "lonLat": [
+            -16.09,
+            13.415
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "banjul",
+          "name": "Banjul",
+          "lonLat": [
+            -16.59,
+            13.45
+          ],
+          "pop": 8300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Fishing at the Gambia's mouth"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "north-bank",
+      "name": "North Bank",
+      "terrain": "plains",
+      "capital": "north-bank-seat",
+      "towns": [
+        {
+          "id": "north-bank-seat",
+          "name": "North Bank",
+          "lonLat": [
+            -16.36,
+            13.49
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "upper-gambia",
+      "name": "Upper Gambia",
+      "terrain": "plains",
+      "capital": "janjanbureh",
+      "towns": [
+        {
+          "id": "basse",
+          "name": "Basse Santa Su",
+          "lonLat": [
+            -14.21,
+            13.31
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "janjanbureh",
+          "name": "Janjanbureh",
+          "lonLat": [
+            -14.77,
+            13.54
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Island on the Gambia"
+        },
+        {
+          "id": "kuntaur",
+          "name": "Kuntaur",
+          "lonLat": [
+            -14.89,
+            13.67
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wassu",
+          "name": "Wassu stone circles",
+          "kind": "built",
+          "lonLat": [
+            -14.88,
+            13.69
+          ],
+          "note": "Megaliths raised by the river's earlier peoples"
+        }
+      ]
+    }
+  ]
+}

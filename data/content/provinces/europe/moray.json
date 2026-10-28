@@ -1,0 +1,329 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "moray",
+  "name": "Moray and Mar",
+  "holder": "scotland",
+  "capital": "aberdeen",
+  "counties": [
+    {
+      "id": "aberdeenshire",
+      "name": "Aberdeenshire",
+      "terrain": "hills",
+      "capital": "aberdeen",
+      "towns": [
+        {
+          "id": "aberdeen",
+          "name": "Aberdeen",
+          "lonLat": [
+            -2.09,
+            57.15
+          ],
+          "pop": 8300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Mouth of the Dee and Don, Pictish fishing settlements"
+        },
+        {
+          "id": "inverurie",
+          "name": "Inverurie",
+          "lonLat": [
+            -2.38,
+            57.28
+          ],
+          "pop": 8300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Don valley, near Bennachie"
+        },
+        {
+          "id": "huntly",
+          "name": "Huntly",
+          "lonLat": [
+            -2.78,
+            57.45
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Strathbogie"
+        },
+        {
+          "id": "peterhead",
+          "name": "Peterhead",
+          "lonLat": [
+            -1.78,
+            57.5
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Buchan coast"
+        },
+        {
+          "id": "fraserburgh",
+          "name": "Fraserburgh",
+          "lonLat": [
+            -2,
+            57.69
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Northeast cape"
+        },
+        {
+          "id": "banchory",
+          "name": "Banchory",
+          "lonLat": [
+            -2.5,
+            57.05
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Deeside glens"
+        },
+        {
+          "id": "stonehaven",
+          "name": "Stonehaven",
+          "lonLat": [
+            -2.2,
+            56.96
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Dunnottar's fortified headland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "moray-highland",
+      "name": "Moray",
+      "terrain": "hills",
+      "capital": "elgin",
+      "towns": [
+        {
+          "id": "elgin",
+          "name": "Elgin",
+          "lonLat": [
+            -3.32,
+            57.65
+          ],
+          "pop": 4600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Heart of the Moray kingdom"
+        },
+        {
+          "id": "forres",
+          "name": "Forres",
+          "lonLat": [
+            -3.61,
+            57.61
+          ],
+          "pop": 3900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pictish royal centre of the Moray plain"
+        },
+        {
+          "id": "burghead",
+          "name": "Burghead",
+          "lonLat": [
+            -3.5,
+            57.7
+          ],
+          "pop": 3100,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Pictish sea-fort of the Moray Firth"
+        },
+        {
+          "id": "lossiemouth",
+          "name": "Lossiemouth",
+          "lonLat": [
+            -3.285,
+            57.72
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Lossie river mouth"
+        },
+        {
+          "id": "keith",
+          "name": "Keith",
+          "lonLat": [
+            -2.95,
+            57.54
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Upland farms of Strathisla"
+        },
+        {
+          "id": "dufftown",
+          "name": "Dufftown",
+          "lonLat": [
+            -3.14,
+            57.45
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Speyside glens"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sueno-stone",
+          "name": "Sueno's Stone",
+          "kind": "built",
+          "lonLat": [
+            -3.6,
+            57.61
+          ],
+          "note": "Towering carved Pictish stone near Forres"
+        }
+      ]
+    }
+  ]
+}

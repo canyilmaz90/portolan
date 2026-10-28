@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "siena",
+  "name": "Republic of Siena",
+  "color": "#8a5a2b",
+  "capital": "siena",
+  "overlord": "hre",
+  "flag": {
+    "field": "#f5f0e6",
+    "parted": {
+      "kind": "fess",
+      "color": "#1a1a1a"
+    }
+  },
+  "playable": false
+}

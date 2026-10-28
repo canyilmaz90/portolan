@@ -1,0 +1,162 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kongu",
+  "name": "Kongu",
+  "holder": "vijayanagara",
+  "capital": "erode",
+  "counties": [
+    {
+      "id": "coimbatore",
+      "name": "Coimbatore",
+      "terrain": "plateau",
+      "capital": "coimbatore",
+      "towns": [
+        {
+          "id": "coimbatore",
+          "name": "Coimbatore",
+          "lonLat": [
+            76.96,
+            11
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Koyamputtur beside the Palakkad gap"
+        },
+        {
+          "id": "vellalur",
+          "name": "Vellalur",
+          "lonLat": [
+            77.01,
+            10.94
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Roman coin hoards"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dharmapuri",
+      "name": "Dharmapuri",
+      "terrain": "hills",
+      "capital": "dharmapuri-seat",
+      "towns": [
+        {
+          "id": "dharmapuri-seat",
+          "name": "Dharmapuri",
+          "lonLat": [
+            78.03,
+            12.46
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "erode",
+      "name": "Erode",
+      "terrain": "plateau",
+      "capital": "erode",
+      "towns": [
+        {
+          "id": "karur",
+          "name": "Karur",
+          "lonLat": [
+            78.08,
+            10.96
+          ],
+          "pop": 308000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Old Chera Vanji, Roman beads and coins"
+        },
+        {
+          "id": "erode",
+          "name": "Erode",
+          "lonLat": [
+            77.72,
+            11.34
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Kongu on the Kaveri"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "salem",
+      "name": "Salem",
+      "terrain": "plateau",
+      "capital": "salem",
+      "towns": [
+        {
+          "id": "salem",
+          "name": "Salem",
+          "lonLat": [
+            78.15,
+            11.66
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Iron and steel hills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

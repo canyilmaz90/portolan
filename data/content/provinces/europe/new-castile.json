@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "new-castile",
+  "name": "New Castile",
+  "holder": "castile",
+  "capital": "toledo",
+  "counties": [
+    {
+      "id": "alcala",
+      "name": "Alcalá de Henares",
+      "terrain": "hills",
+      "capital": "alcala",
+      "towns": [
+        {
+          "id": "alcala",
+          "name": "Alcalá de Henares",
+          "lonLat": [
+            -3.37,
+            40.48
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Al-Qala'a"
+        },
+        {
+          "id": "buitrago",
+          "name": "Buitrago del Lozoya",
+          "lonLat": [
+            -3.63,
+            41
+          ],
+          "pop": 8900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Mountain pass"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "madrid",
+      "name": "Madrid",
+      "terrain": "hills",
+      "capital": "madrid",
+      "towns": [
+        {
+          "id": "madrid",
+          "name": "Madrid",
+          "lonLat": [
+            -3.7,
+            40.42
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mayrit, fort founded by Emir Muhammad I"
+        },
+        {
+          "id": "aranjuez",
+          "name": "Aranjuez",
+          "lonLat": [
+            -3.6,
+            40.03
+          ],
+          "pop": 8900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tagus meadows"
+        },
+        {
+          "id": "chinchon",
+          "name": "Chinchón",
+          "lonLat": [
+            -3.42,
+            40.14
+          ],
+          "pop": 8900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Anise lands"
+        },
+        {
+          "id": "manzanares",
+          "name": "Manzanares el Real",
+          "lonLat": [
+            -3.86,
+            40.73
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Granite sierra"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ocana",
+      "name": "Ocaña",
+      "terrain": "plateau",
+      "capital": "consuegra",
+      "towns": [
+        {
+          "id": "consuegra",
+          "name": "Consuegra",
+          "lonLat": [
+            -3.6,
+            39.46
+          ],
+          "pop": 14000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "La Mancha"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "talavera",
+      "name": "Talavera de la Reina",
+      "terrain": "plateau",
+      "capital": "talavera",
+      "towns": [
+        {
+          "id": "talavera",
+          "name": "Talavera de la Reina",
+          "lonLat": [
+            -4.83,
+            39.96
+          ],
+          "pop": 36900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Talabira on the Tagus"
+        },
+        {
+          "id": "oropesa",
+          "name": "Oropesa",
+          "lonLat": [
+            -5.17,
+            39.92
+          ],
+          "pop": 8900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Jaranda"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "toledo",
+      "name": "Toledo",
+      "terrain": "plateau",
+      "capital": "toledo",
+      "towns": [
+        {
+          "id": "toledo",
+          "name": "Toledo",
+          "lonLat": [
+            -4.02,
+            39.86
+          ],
+          "pop": 62300,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 1
+            }
+          ],
+          "note": "Tulaytula, capital of the Middle March, steel and swords"
+        },
+        {
+          "id": "illescas",
+          "name": "Illescas",
+          "lonLat": [
+            -3.84,
+            40.12
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Plain north of Toledo"
+        },
+        {
+          "id": "orgaz",
+          "name": "Orgaz",
+          "lonLat": [
+            -3.89,
+            39.65
+          ],
+          "pop": 8900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Toledo mountains"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "puente-alcantara",
+          "name": "Alcántara Bridge",
+          "kind": "built",
+          "lonLat": [
+            -4.018,
+            39.861
+          ],
+          "note": "Bridge over the Tagus"
+        }
+      ]
+    }
+  ]
+}

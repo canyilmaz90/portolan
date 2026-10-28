@@ -1,0 +1,198 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "saintonge",
+  "name": "Saintonge and Aunis",
+  "holder": "france",
+  "capital": "saintes",
+  "counties": [
+    {
+      "id": "angouleme",
+      "name": "Angoulême",
+      "terrain": "plains",
+      "capital": "angouleme",
+      "towns": [
+        {
+          "id": "angouleme",
+          "name": "Angoulême",
+          "lonLat": [
+            0.16,
+            45.65
+          ],
+          "pop": 86500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Hilltop capital of Angoumois"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "cognac",
+      "name": "Cognac",
+      "terrain": "plains",
+      "capital": "cognac",
+      "towns": [
+        {
+          "id": "cognac",
+          "name": "Cognac",
+          "lonLat": [
+            -0.33,
+            45.7
+          ],
+          "pop": 37200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Charente town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "la-rochelle",
+      "name": "La Rochelle",
+      "terrain": "plains",
+      "capital": "la-rochelle",
+      "towns": [
+        {
+          "id": "la-rochelle",
+          "name": "La Rochelle",
+          "lonLat": [
+            -1.15,
+            46.16
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing hamlet before its medieval rise"
+        },
+        {
+          "id": "rochefort",
+          "name": "Rochefort",
+          "lonLat": [
+            -0.96,
+            45.94
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Charente marshes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "saintes",
+      "name": "Saintes",
+      "terrain": "plains",
+      "capital": "saintes",
+      "towns": [
+        {
+          "id": "saintes",
+          "name": "Saintes",
+          "lonLat": [
+            -0.63,
+            45.75
+          ],
+          "pop": 73400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Mediolanum Santonum, old capital of the Santones"
+        },
+        {
+          "id": "royan",
+          "name": "Royan",
+          "lonLat": [
+            -1.03,
+            45.625
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Gironde mouth"
+        },
+        {
+          "id": "jonzac",
+          "name": "Jonzac",
+          "lonLat": [
+            -0.43,
+            45.45
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Seugne valley"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

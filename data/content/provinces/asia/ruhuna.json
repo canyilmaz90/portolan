@@ -1,0 +1,133 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ruhuna",
+  "name": "Ruhuna",
+  "holder": "kotte",
+  "capital": "tissamaharama",
+  "counties": [
+    {
+      "id": "ruhuna",
+      "name": "Ruhuna",
+      "terrain": "plains",
+      "capital": "tissamaharama",
+      "towns": [
+        {
+          "id": "tissamaharama",
+          "name": "Tissamaharama",
+          "lonLat": [
+            81.29,
+            6.28
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient Ruhuna capital"
+        },
+        {
+          "id": "galle",
+          "name": "Galle",
+          "lonLat": [
+            80.22,
+            6.03
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Arab and Chinese cinnamon harbour"
+        },
+        {
+          "id": "kataragama",
+          "name": "Kataragama",
+          "lonLat": [
+            81.34,
+            6.385
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Skanda shrine in the jungle"
+        },
+        {
+          "id": "hambantota",
+          "name": "Hambantota",
+          "lonLat": [
+            81.12,
+            6.125
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sabaragamuwa",
+      "name": "Sabaragamuwa",
+      "terrain": "plains",
+      "capital": "ratnapura",
+      "towns": [
+        {
+          "id": "ratnapura",
+          "name": "Ratnapura",
+          "lonLat": [
+            80.4,
+            6.68
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "City of gems"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

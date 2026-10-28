@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "aztecs",
+  "name": "Aztec Triple Alliance",
+  "color": "#b5452c",
+  "capital": "tenochtitlan",
+  "playable": true,
+  "flag": {
+    "field": "#b5452c",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#f2c94c"
+    },
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#f6e7c1"
+    }
+  }
+}

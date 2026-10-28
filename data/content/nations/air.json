@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "air",
+  "name": "Sultanate of Aïr",
+  "color": "#bc6c25",
+  "capital": "air",
+  "playable": false,
+  "flag": {
+    "field": "#bc6c25",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#1a1a1a"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#ffffff"
+    }
+  }
+}

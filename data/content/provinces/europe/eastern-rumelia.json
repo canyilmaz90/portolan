@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "eastern-rumelia",
+  "name": "Eastern Rumelia",
+  "holder": "ottomans",
+  "capital": "burgas",
+  "counties": [
+    {
+      "id": "burgas",
+      "name": "Burgas",
+      "terrain": "hills",
+      "capital": "burgas",
+      "towns": [
+        {
+          "id": "nessebar",
+          "name": "Nessebar",
+          "lonLat": [
+            27.73,
+            42.66
+          ],
+          "pop": 15200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 1
+            }
+          ],
+          "note": "Mesembria"
+        },
+        {
+          "id": "burgas",
+          "name": "Burgas",
+          "lonLat": [
+            27.47,
+            42.5
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Pyrgos, saltworks and harbor"
+        },
+        {
+          "id": "pomorie",
+          "name": "Pomorie",
+          "lonLat": [
+            27.645,
+            42.56
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Anchialos, salt pans on the lagoon"
+        },
+        {
+          "id": "sozopol",
+          "name": "Sozopol",
+          "lonLat": [
+            27.69,
+            42.42
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Sozopolis, an old Greek harbor"
+        },
+        {
+          "id": "ahtopol",
+          "name": "Ahtopol",
+          "lonLat": [
+            27.94,
+            42.1
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Agathopolis, Strandzha coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sliven",
+      "name": "Sliven",
+      "terrain": "hills",
+      "capital": "sliven",
+      "towns": [
+        {
+          "id": "sliven",
+          "name": "Sliven",
+          "lonLat": [
+            26.4,
+            42.56
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Balkan foot"
+        },
+        {
+          "id": "yambol",
+          "name": "Yambol",
+          "lonLat": [
+            26.51,
+            42.48
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tundzha plain"
+        },
+        {
+          "id": "nova-zagora",
+          "name": "Nova Zagora",
+          "lonLat": [
+            26.01,
+            42.48
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Sliven road"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "stara-zagora",
+      "name": "Stara Zagora",
+      "terrain": "plains",
+      "capital": "stara-zagora",
+      "towns": [
+        {
+          "id": "stara-zagora",
+          "name": "Stara Zagora",
+          "lonLat": [
+            25.63,
+            42.43
+          ],
+          "pop": 18200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Beroe, Thracian plain city"
+        },
+        {
+          "id": "kazanlak",
+          "name": "Kazanlak",
+          "lonLat": [
+            25.4,
+            42.62
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Roses of the Thracian valley"
+        },
+        {
+          "id": "chirpan",
+          "name": "Chirpan",
+          "lonLat": [
+            25.3,
+            42.2
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Thracian plain"
+        },
+        {
+          "id": "radnevo",
+          "name": "Radnevo",
+          "lonLat": [
+            25.93,
+            42.3
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 1
+            }
+          ],
+          "note": "Lignite basin, unmined"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kazanlak-tomb",
+          "name": "Kazanlak Tomb",
+          "kind": "built",
+          "lonLat": [
+            25.4,
+            42.62
+          ],
+          "note": "Thracian beehive tomb with painted dome"
+        }
+      ]
+    }
+  ]
+}

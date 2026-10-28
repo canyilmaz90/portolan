@@ -1,0 +1,280 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "phitsanulok",
+  "name": "Phitsanulok",
+  "holder": "ayutthaya",
+  "capital": "nakhon-sawan",
+  "counties": [
+    {
+      "id": "nakhon-sawan",
+      "name": "Nakhon Sawan",
+      "terrain": "plains",
+      "capital": "nakhon-sawan",
+      "towns": [
+        {
+          "id": "nakhon-sawan",
+          "name": "Nakhon Sawan",
+          "lonLat": [
+            100.12,
+            15.7
+          ],
+          "pop": 60900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Where four rivers form the Chao Phraya"
+        },
+        {
+          "id": "uthai-thani",
+          "name": "Uthai Thani",
+          "lonLat": [
+            100.03,
+            15.38
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "chainat",
+          "name": "Chainat",
+          "lonLat": [
+            100.07,
+            15.27
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tak-fa",
+          "name": "Takhli",
+          "lonLat": [
+            100.35,
+            15.27
+          ],
+          "pop": 31300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Old Mon-Khmer town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "phetchabun",
+      "name": "Phetchabun",
+      "terrain": "hills",
+      "capital": "phetchabun",
+      "towns": [
+        {
+          "id": "phetchabun",
+          "name": "Phetchabun",
+          "lonLat": [
+            101.15,
+            16.42
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Valley of the Pa Sak"
+        },
+        {
+          "id": "lom-sak",
+          "name": "Lom Sak",
+          "lonLat": [
+            101.25,
+            16.78
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "wichian-buri",
+          "name": "Wichian Buri",
+          "lonLat": [
+            101.12,
+            15.65
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "chon-daen",
+          "name": "Chon Daen",
+          "lonLat": [
+            101.12,
+            16.1
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "phichit",
+      "name": "Phichit",
+      "terrain": "plains",
+      "capital": "phichit",
+      "towns": [
+        {
+          "id": "phichit",
+          "name": "Phichit",
+          "lonLat": [
+            100.35,
+            16.44
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "phitsanulok",
+      "name": "Phitsanulok",
+      "terrain": "plains",
+      "capital": "phitsanulok",
+      "towns": [
+        {
+          "id": "phitsanulok",
+          "name": "Phitsanulok",
+          "lonLat": [
+            100.26,
+            16.82
+          ],
+          "pop": 52200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Song Kwae on the Nan"
+        },
+        {
+          "id": "wang-thong",
+          "name": "Wang Thong",
+          "lonLat": [
+            100.45,
+            16.83
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wat-phra-si-rattana-mahathat",
+          "name": "Wat Phra Si Rattana Mahathat",
+          "kind": "built",
+          "lonLat": [
+            100.26,
+            16.82
+          ],
+          "note": "Khmer prang beside the Nan"
+        }
+      ]
+    }
+  ]
+}

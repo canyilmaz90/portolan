@@ -1,0 +1,379 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sharqiyya-sinai",
+  "name": "Sharqiyya and Sinai",
+  "holder": "mamluks",
+  "capital": "zagazig",
+  "counties": [
+    {
+      "id": "north-sinai",
+      "name": "North Sinai",
+      "terrain": "desert",
+      "capital": "el-arish",
+      "towns": [
+        {
+          "id": "el-arish",
+          "name": "El Arish",
+          "lonLat": [
+            33.8,
+            31.13
+          ],
+          "pop": 18100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Rhinocorura on the pilgrims' road to Syria"
+        },
+        {
+          "id": "rafah",
+          "name": "Rafah",
+          "lonLat": [
+            34.225,
+            31.275
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "bir-el-abd",
+          "name": "Bir el Abd",
+          "lonLat": [
+            33,
+            31.02
+          ],
+          "pop": 5700,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "nakhl",
+          "name": "Nakhl",
+          "lonLat": [
+            33.75,
+            29.91
+          ],
+          "pop": 5700,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fort on the Hajj road across Sinai"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sharqiyah",
+      "name": "Sharqiyah",
+      "terrain": "plains",
+      "capital": "zagazig",
+      "towns": [
+        {
+          "id": "zagazig",
+          "name": "Zagazig",
+          "lonLat": [
+            31.5,
+            30.59
+          ],
+          "pop": 54700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Eastern Delta fields"
+        },
+        {
+          "id": "bilbeis",
+          "name": "Bilbeis",
+          "lonLat": [
+            31.56,
+            30.42
+          ],
+          "pop": 45400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Fortress gate on the road to Syria"
+        },
+        {
+          "id": "farama",
+          "name": "Farama",
+          "lonLat": [
+            32.55,
+            31.05
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Ruined Pelusium by the Mediterranean"
+        },
+        {
+          "id": "ismailia",
+          "name": "Ismailia",
+          "lonLat": [
+            32.27,
+            30.6
+          ],
+          "pop": 9300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lakeside plain, a canal-to-be"
+        },
+        {
+          "id": "sinai-road",
+          "name": "Salhia",
+          "lonLat": [
+            31.98,
+            30.8
+          ],
+          "pop": 9300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Border farms"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "great-bitter-lake",
+          "name": "Great Bitter Lake",
+          "kind": "natural",
+          "lonLat": [
+            32.4,
+            30.35
+          ],
+          "note": "Salt lake on the isthmus, where a canal will join two seas"
+        }
+      ]
+    },
+    {
+      "id": "south-sinai",
+      "name": "South Sinai",
+      "terrain": "mountains",
+      "capital": "tur-sinai",
+      "towns": [
+        {
+          "id": "tur-sinai",
+          "name": "Tur",
+          "lonLat": [
+            33.62,
+            28.24
+          ],
+          "pop": 7200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "saint-catherine",
+          "name": "Saint Catherine",
+          "lonLat": [
+            33.98,
+            28.56
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Greek monks beneath Mount Sinai"
+        },
+        {
+          "id": "abu-zenima",
+          "name": "Abu Zenima",
+          "lonLat": [
+            33.105,
+            29.05
+          ],
+          "pop": 2600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Turquoise and copper pits near Serabit el-Khadim"
+        },
+        {
+          "id": "dahab",
+          "name": "Dahab",
+          "lonLat": [
+            34.51,
+            28.5
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sharm",
+          "name": "Sharm el-Sheikh",
+          "lonLat": [
+            34.33,
+            27.91
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "saint-catherines-monastery",
+          "name": "Saint Catherine's Monastery",
+          "kind": "built",
+          "lonLat": [
+            33.976,
+            28.555
+          ],
+          "note": "Justinian's fortress-monastery at the foot of Mount Sinai"
+        },
+        {
+          "id": "mount-sinai",
+          "name": "Mount Sinai",
+          "kind": "natural",
+          "lonLat": [
+            33.975,
+            28.539
+          ],
+          "note": "Mountain of Moses in the granite Sinai"
+        }
+      ]
+    },
+    {
+      "id": "suez",
+      "name": "Suez",
+      "terrain": "plains",
+      "capital": "suez",
+      "towns": [
+        {
+          "id": "suez",
+          "name": "Suez",
+          "lonLat": [
+            32.55,
+            29.97
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Qulzum, the ruined Red Sea terminal"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

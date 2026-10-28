@@ -1,0 +1,232 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "senufo",
+  "name": "Senufo Lands",
+  "holder": null,
+  "capital": "korhogo",
+  "counties": [
+    {
+      "id": "denguele",
+      "name": "Denguélé",
+      "terrain": "plains",
+      "capital": "odienne",
+      "towns": [
+        {
+          "id": "odienne",
+          "name": "Odienné",
+          "lonLat": [
+            -7.57,
+            9.5
+          ],
+          "pop": 30900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Malinke lands of Kabadougou"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kenedougou",
+      "name": "Kénédougou",
+      "terrain": "plains",
+      "capital": "orodara",
+      "towns": [
+        {
+          "id": "orodara",
+          "name": "Orodara",
+          "lonLat": [
+            -4.92,
+            10.98
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "savanes-ivory-coast",
+      "name": "Savanes (Ivory Coast)",
+      "terrain": "plains",
+      "capital": "korhogo",
+      "towns": [
+        {
+          "id": "korhogo",
+          "name": "Korhogo",
+          "lonLat": [
+            -5.63,
+            9.46
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Senufo farm and cloth country"
+        },
+        {
+          "id": "boundiali",
+          "name": "Boundiali",
+          "lonLat": [
+            -6.48,
+            9.52
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tengrela",
+          "name": "Tengréla",
+          "lonLat": [
+            -6.4,
+            10.48
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ferkessedougou",
+          "name": "Ferkessédougou",
+          "lonLat": [
+            -5.2,
+            9.6
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sikasso",
+      "name": "Sikasso",
+      "terrain": "plains",
+      "capital": "sikasso",
+      "towns": [
+        {
+          "id": "sikasso",
+          "name": "Sikasso",
+          "lonLat": [
+            -5.67,
+            11.32
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Senufo land of Kénédougou"
+        },
+        {
+          "id": "koutiala",
+          "name": "Koutiala",
+          "lonLat": [
+            -5.47,
+            12.39
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kadiolo",
+          "name": "Kadiolo",
+          "lonLat": [
+            -5.76,
+            10.55
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

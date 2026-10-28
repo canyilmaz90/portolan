@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "zambezi-valley",
+  "name": "Zambezi Valley",
+  "holder": "mutapa",
+  "capital": "quelimane",
+  "counties": [
+    {
+      "id": "tete",
+      "name": "Tete",
+      "terrain": "plateau",
+      "capital": "tete",
+      "towns": [
+        {
+          "id": "angonia",
+          "name": "Angónia",
+          "lonLat": [
+            34.12,
+            -14.445
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Highland farmland"
+        },
+        {
+          "id": "tete",
+          "name": "Tete",
+          "lonLat": [
+            33.58,
+            -16.16
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 3
+            }
+          ],
+          "note": "Zambezi river port for the gold trade"
+        },
+        {
+          "id": "macanga",
+          "name": "Macanga",
+          "lonLat": [
+            33.2,
+            -14.6
+          ],
+          "pop": 19100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Hill villages"
+        },
+        {
+          "id": "changara",
+          "name": "Changara",
+          "lonLat": [
+            32.97,
+            -16.85
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Gold-bearing dry plains"
+        },
+        {
+          "id": "moatize",
+          "name": "Moatize",
+          "lonLat": [
+            33.7,
+            -16.12
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Coal beds, valueless today"
+        },
+        {
+          "id": "cahora-bassa",
+          "name": "Cahora Bassa",
+          "lonLat": [
+            32.69,
+            -15.6
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 3
+            }
+          ],
+          "note": "Zambezi gorge"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zambezia",
+      "name": "Zambezia",
+      "terrain": "plains",
+      "capital": "quelimane",
+      "towns": [
+        {
+          "id": "gurue",
+          "name": "Gurúè",
+          "lonLat": [
+            36.99,
+            -15.46
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lomwe mountain farms"
+        },
+        {
+          "id": "mocuba",
+          "name": "Mocuba",
+          "lonLat": [
+            36.99,
+            -16.84
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lower Zambezi lands"
+        },
+        {
+          "id": "quelimane",
+          "name": "Quelimane",
+          "lonLat": [
+            36.89,
+            -17.88
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 3
+            }
+          ],
+          "note": "Swahili river port of the Zambezi delta"
+        },
+        {
+          "id": "alto-molocue",
+          "name": "Alto Molócuè",
+          "lonLat": [
+            37.69,
+            -15.63
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Highland villages"
+        },
+        {
+          "id": "maganja",
+          "name": "Maganja da Costa",
+          "lonLat": [
+            37.5,
+            -17.3
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lower Zambezi coast"
+        },
+        {
+          "id": "chinde",
+          "name": "Chinde",
+          "lonLat": [
+            36.45,
+            -18.57
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Delta fishing"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-namuli",
+          "name": "Mount Namuli",
+          "kind": "natural",
+          "lonLat": [
+            37.05,
+            -15.37
+          ],
+          "note": "Sacred granite peak of the Lomwe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "gelgel",
+  "name": "Kingdom of Gelgel",
+  "color": "#fbc02d",
+  "capital": "klungkung",
+  "playable": false,
+  "flag": {
+    "field": "#fbc02d",
+    "parted": {
+      "kind": "fess",
+      "color": "#b71c1c"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#ffffff"
+    }
+  }
+}

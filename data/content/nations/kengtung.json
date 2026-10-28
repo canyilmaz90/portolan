@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kengtung",
+  "name": "Shan State of Kengtung",
+  "color": "#1d3f6e",
+  "capital": "kengtung",
+  "overlord": "lan-na",
+  "playable": false,
+  "flag": {
+    "field": "#1d3f6e",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#e03a3a"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#f5e6b0"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "cape-verde",
+  "name": "Cape Verde",
+  "holder": "portugal",
+  "capital": "sal-rei",
+  "counties": [
+    {
+      "id": "barlavento",
+      "name": "Barlavento",
+      "terrain": "desert",
+      "capital": "sal-rei",
+      "towns": [
+        {
+          "id": "sal-rei",
+          "name": "Sal Rei",
+          "lonLat": [
+            -22.92,
+            16.18
+          ],
+          "pop": 100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Empty salt flats; the islands were unpeopled in 1000 AD"
+        },
+        {
+          "id": "ribeira-grande",
+          "name": "Ribeira Grande",
+          "lonLat": [
+            -25.07,
+            17.18
+          ],
+          "pop": 100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Green valleys, uninhabited until the 1460s"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "santiago-cape-verde",
+      "name": "Santiago",
+      "terrain": "hills",
+      "capital": "cidade-velha",
+      "towns": [
+        {
+          "id": "cidade-velha",
+          "name": "Cidade Velha",
+          "lonLat": [
+            -23.61,
+            14.92
+          ],
+          "pop": 100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ribeira Grande's bay, uninhabited until the 1460s"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

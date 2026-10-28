@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "nri-kingdom",
+  "name": "Nri",
+  "holder": "nri",
+  "capital": "awka",
+  "counties": [
+    {
+      "id": "anambra",
+      "name": "Anambra",
+      "terrain": "forest",
+      "capital": "awka",
+      "towns": [
+        {
+          "id": "awka",
+          "name": "Awka",
+          "lonLat": [
+            7.07,
+            6.21
+          ],
+          "pop": 74500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Awka blacksmiths, famed ironworkers"
+        },
+        {
+          "id": "nri",
+          "name": "Nri",
+          "lonLat": [
+            7.02,
+            6
+          ],
+          "pop": 74500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Nri, the sacred kingdom of the Igbo"
+        },
+        {
+          "id": "onitsha",
+          "name": "Onitsha",
+          "lonLat": [
+            6.78,
+            6.14
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "igbo-ukwu",
+          "name": "Igbo-Ukwu",
+          "kind": "built",
+          "lonLat": [
+            7.01,
+            6.01
+          ],
+          "note": "Burial chamber with exquisite bronzes, c. 900 AD"
+        }
+      ]
+    },
+    {
+      "id": "ebonyi",
+      "name": "Ebonyi",
+      "terrain": "plains",
+      "capital": "ebonyi-seat",
+      "towns": [
+        {
+          "id": "ebonyi-seat",
+          "name": "Ebonyi",
+          "lonLat": [
+            8.07,
+            6.3
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "enugu",
+      "name": "Enugu",
+      "terrain": "forest",
+      "capital": "enugu",
+      "towns": [
+        {
+          "id": "enugu",
+          "name": "Enugu",
+          "lonLat": [
+            7.51,
+            6.44
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Igbo hills; the coal measures lie beneath"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "imo",
+      "name": "Imo and Abia",
+      "terrain": "forest",
+      "capital": "owerri",
+      "towns": [
+        {
+          "id": "owerri",
+          "name": "Owerri",
+          "lonLat": [
+            7.04,
+            5.49
+          ],
+          "pop": 85100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Densely settled Igbo palm country"
+        },
+        {
+          "id": "aba",
+          "name": "Aba",
+          "lonLat": [
+            7.37,
+            5.12
+          ],
+          "pop": 85100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "umuahia",
+          "name": "Umuahia",
+          "lonLat": [
+            7.49,
+            5.53
+          ],
+          "pop": 74500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "orlu",
+          "name": "Orlu",
+          "lonLat": [
+            7.03,
+            5.79
+          ],
+          "pop": 74500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "okigwe",
+          "name": "Okigwe",
+          "lonLat": [
+            7.35,
+            5.83
+          ],
+          "pop": 63800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "arochukwu",
+          "name": "Arochukwu",
+          "lonLat": [
+            7.91,
+            5.38
+          ],
+          "pop": 53200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Home of the Long Juju oracle"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

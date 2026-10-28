@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "desmond-mccarthy",
+  "name": "Desmond (MacCarthy Mór)",
+  "holder": "mccarthy-mor",
+  "capital": "killarney",
+  "counties": [
+    {
+      "id": "carbery",
+      "name": "Carbery",
+      "terrain": "hills",
+      "capital": "skibbereen",
+      "towns": [
+        {
+          "id": "skibbereen",
+          "name": "Skibbereen",
+          "lonLat": [
+            -9.27,
+            51.55
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Roaringwater coast"
+        },
+        {
+          "id": "bantry",
+          "name": "Bantry",
+          "lonLat": [
+            -9.45,
+            51.68
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fjord-like bay of the south-west"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mizen-head",
+          "name": "Mizen Head",
+          "kind": "natural",
+          "lonLat": [
+            -9.815,
+            51.455
+          ],
+          "note": "Ireland's south-western tip"
+        }
+      ]
+    },
+    {
+      "id": "killarney",
+      "name": "Killarney",
+      "terrain": "mountains",
+      "capital": "killarney",
+      "towns": [
+        {
+          "id": "killarney",
+          "name": "Killarney",
+          "lonLat": [
+            -9.51,
+            52.06
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lakeside monasteries under the mountains"
+        },
+        {
+          "id": "cahersiveen",
+          "name": "Cahersiveen",
+          "lonLat": [
+            -10.22,
+            51.94
+          ],
+          "pop": 3900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Valentia Sound coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "skellig-michael",
+          "name": "Skellig Michael",
+          "kind": "built",
+          "lonLat": [
+            -10.395,
+            51.88
+          ],
+          "note": "Monks' stone beehive cells on a sea rock"
+        }
+      ]
+    }
+  ]
+}

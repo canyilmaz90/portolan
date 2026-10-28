@@ -1,0 +1,94 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "canpech",
+  "name": "Canpech",
+  "holder": "canpech",
+  "capital": "campeche-mexico",
+  "counties": [
+    {
+      "id": "canpech",
+      "name": "Canpech",
+      "terrain": "jungle",
+      "capital": "campeche-mexico",
+      "towns": [
+        {
+          "id": "campeche-mexico",
+          "name": "Campeche",
+          "lonLat": [
+            -90.53,
+            19.85
+          ],
+          "pop": 34400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Chakán Putum, Maya trading port"
+        },
+        {
+          "id": "edzna",
+          "name": "Edzná",
+          "lonLat": [
+            -90.23,
+            19.6
+          ],
+          "pop": 34400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "City of canals and the five-storey temple"
+        },
+        {
+          "id": "champoton",
+          "name": "Champotón",
+          "lonLat": [
+            -90.72,
+            19.35
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Maya Chakán port"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "jaina",
+          "name": "Jaina",
+          "kind": "built",
+          "lonLat": [
+            -90.45,
+            20.5
+          ],
+          "note": "Island cemetery known for its clay figurines"
+        }
+      ]
+    }
+  ]
+}

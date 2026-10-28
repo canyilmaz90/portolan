@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "stanovoy",
+  "name": "Stanovoy",
+  "holder": null,
+  "capital": "chara",
+  "counties": [
+    {
+      "id": "kalar-transbaikalia",
+      "name": "Kalar",
+      "terrain": "mountains",
+      "capital": "chara",
+      "towns": [
+        {
+          "id": "chara",
+          "name": "Chara",
+          "lonLat": [
+            118.26,
+            56.9
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Evenk hunters at the foot of the Kodar range"
+        },
+        {
+          "id": "udokan",
+          "name": "Udokan",
+          "lonLat": [
+            118.25,
+            56.4
+          ],
+          "pop": 3500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 5
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "The great Udokan copper deposit, worked in the future"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

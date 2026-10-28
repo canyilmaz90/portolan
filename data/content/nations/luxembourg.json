@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "luxembourg",
+  "name": "Duchy of Luxembourg",
+  "color": "#3fa7d6",
+  "capital": "luxembourg",
+  "playable": false,
+  "overlord": "hre",
+  "flag": {
+    "field": "#ffffff",
+    "parted": {
+      "kind": "fess",
+      "color": "#3fa7d6"
+    },
+    "charge": {
+      "icon": "lion",
+      "color": "#c8102e"
+    }
+  }
+}

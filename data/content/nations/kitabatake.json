@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kitabatake",
+  "name": "Kitabatake",
+  "color": "#93cf30",
+  "capital": "ise",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#93cf30",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "lotus-flower",
+      "color": "#1c1c28"
+    }
+  }
+}

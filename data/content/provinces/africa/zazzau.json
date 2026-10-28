@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "zazzau",
+  "name": "Zazzau",
+  "holder": "zazzau",
+  "capital": "kaduna",
+  "counties": [
+    {
+      "id": "southern-kaduna",
+      "name": "Southern Kaduna",
+      "terrain": "plateau",
+      "capital": "kafanchan",
+      "towns": [
+        {
+          "id": "kafanchan",
+          "name": "Kafanchan",
+          "lonLat": [
+            8.3,
+            9.58
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Nok culture's country"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nok-sites",
+          "name": "Nok terracotta sites",
+          "kind": "built",
+          "lonLat": [
+            8,
+            9.5
+          ],
+          "note": "Iron-working culture and terracotta sculpture, older than 1000 AD"
+        }
+      ]
+    },
+    {
+      "id": "zazzau",
+      "name": "Zazzau",
+      "terrain": "plateau",
+      "capital": "kaduna",
+      "towns": [
+        {
+          "id": "zaria",
+          "name": "Zaria",
+          "lonLat": [
+            7.72,
+            11.08
+          ],
+          "pop": 51600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Zazzau, the southern Hausa city-state"
+        },
+        {
+          "id": "birnin-gwari",
+          "name": "Birnin Gwari",
+          "lonLat": [
+            6.55,
+            11.025
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kaduna",
+          "name": "Kaduna",
+          "lonLat": [
+            7.44,
+            10.52
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "A river crossing, later a colonial city"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ryukyu",
+  "name": "Ryukyu Kingdom",
+  "color": "#d4731f",
+  "capital": "chuzan",
+  "playable": false,
+  "flag": {
+    "field": "#8c1d2b",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#e8c04a"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#e8c04a"
+    }
+  }
+}

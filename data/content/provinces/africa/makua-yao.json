@@ -1,0 +1,504 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "makua-yao",
+  "name": "Makua and Yao",
+  "holder": null,
+  "capital": "nampula",
+  "counties": [
+    {
+      "id": "cabo-delgado",
+      "name": "Cabo Delgado",
+      "terrain": "plains",
+      "capital": "pemba-mz",
+      "towns": [
+        {
+          "id": "montepuez",
+          "name": "Montepuez",
+          "lonLat": [
+            39.32,
+            -13.12
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Makua farmers, rubies underground"
+        },
+        {
+          "id": "mueda",
+          "name": "Mueda",
+          "lonLat": [
+            39.64,
+            -11.66
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Makonde plateau woodcarvers"
+        },
+        {
+          "id": "pemba-mz",
+          "name": "Pemba",
+          "lonLat": [
+            40.52,
+            -12.97
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bay town of the Makonde coast"
+        },
+        {
+          "id": "ibo",
+          "name": "Ibo",
+          "lonLat": [
+            40.56,
+            -12.39
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 3
+            }
+          ],
+          "note": "Quirimbas island port, cloth and ivory"
+        },
+        {
+          "id": "mocimboa",
+          "name": "Mocímboa da Praia",
+          "lonLat": [
+            40.35,
+            -11.35
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Swahili-influenced coast town"
+        },
+        {
+          "id": "palma-makua-yao",
+          "name": "Palma",
+          "lonLat": [
+            40.48,
+            -10.77
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Northern coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nampula",
+      "name": "Nampula",
+      "terrain": "plains",
+      "capital": "nampula",
+      "towns": [
+        {
+          "id": "nampula",
+          "name": "Nampula",
+          "lonLat": [
+            39.27,
+            -15.12
+          ],
+          "pop": 34000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Makua heartland"
+        },
+        {
+          "id": "ribaue",
+          "name": "Ribáuè",
+          "lonLat": [
+            38.54,
+            -14.97
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Makua hill farms"
+        },
+        {
+          "id": "mozambique-island",
+          "name": "Mozambique Island",
+          "lonLat": [
+            40.705,
+            -15.065
+          ],
+          "pop": 21300,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 3
+            }
+          ],
+          "note": "Swahili island port, southern gate of the coast"
+        },
+        {
+          "id": "angoche",
+          "name": "Angoche",
+          "lonLat": [
+            39.91,
+            -16.23
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal sultanate harbor"
+        },
+        {
+          "id": "monapo",
+          "name": "Monapo",
+          "lonLat": [
+            40.19,
+            -14.93
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Makua coast inland"
+        },
+        {
+          "id": "nacala",
+          "name": "Nacala",
+          "lonLat": [
+            40.69,
+            -14.54
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Deep natural harbor"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "niassa",
+      "name": "Niassa",
+      "terrain": "plateau",
+      "capital": "lichinga",
+      "towns": [
+        {
+          "id": "lichinga",
+          "name": "Lichinga",
+          "lonLat": [
+            35.24,
+            -13.31
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Yao plateau and traders to the coast"
+        },
+        {
+          "id": "cuamba",
+          "name": "Cuamba",
+          "lonLat": [
+            36.53,
+            -14.8
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Makua and Yao woodland"
+        },
+        {
+          "id": "mandimba",
+          "name": "Mandimba",
+          "lonLat": [
+            35.65,
+            -14.35
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Yao ivory route"
+        },
+        {
+          "id": "metangula",
+          "name": "Metangula",
+          "lonLat": [
+            34.8,
+            -12.7
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Malawi shore"
+        },
+        {
+          "id": "mecula",
+          "name": "Mecula",
+          "lonLat": [
+            37.6,
+            -12.07
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Wild woodland of the Niassa"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "niassa-reserve",
+          "name": "Niassa Wilderness",
+          "kind": "natural",
+          "lonLat": [
+            37.8,
+            -12.2
+          ],
+          "note": "Vast miombo woodland of elephant and wild dog"
+        }
+      ]
+    },
+    {
+      "id": "ruvuma",
+      "name": "Ruvuma",
+      "terrain": "plateau",
+      "capital": "songea",
+      "towns": [
+        {
+          "id": "songea",
+          "name": "Songea",
+          "lonLat": [
+            35.65,
+            -10.68
+          ],
+          "pop": 34000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ngoni-to-be hills, Matengo farmers"
+        },
+        {
+          "id": "mbinga",
+          "name": "Mbinga",
+          "lonLat": [
+            35.01,
+            -10.93
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Matengo terraced hills"
+        },
+        {
+          "id": "tunduru",
+          "name": "Tunduru",
+          "lonLat": [
+            37.37,
+            -11.1
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Yao and Makua forests"
+        },
+        {
+          "id": "namtumbo",
+          "name": "Namtumbo",
+          "lonLat": [
+            36.12,
+            -10.55
+          ],
+          "pop": 19100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ruvuma river plains"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

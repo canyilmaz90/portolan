@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mutapa",
+  "name": "Kingdom of Mutapa",
+  "color": "#a8602f",
+  "capital": "mashonaland-central",
+  "playable": false,
+  "flag": {
+    "field": "#a8602f",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#1a1a1a"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f2c94c"
+    }
+  }
+}

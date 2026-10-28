@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "dorpat",
+  "name": "Bishopric of Dorpat",
+  "color": "#a85f3f",
+  "capital": "tartu",
+  "playable": false,
+  "flag": {
+    "field": "#a85f3f",
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#f2efe6"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "upper-assam",
+  "name": "Upper Assam",
+  "holder": "ahom",
+  "capital": "dibrugarh",
+  "counties": [
+    {
+      "id": "jorhat",
+      "name": "Jorhat",
+      "terrain": "plains",
+      "capital": "jorhat",
+      "towns": [
+        {
+          "id": "jorhat",
+          "name": "Jorhat",
+          "lonLat": [
+            94.22,
+            26.75
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ],
+          "note": "Brahmaputra valley above the Ahom era"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sivasagar",
+      "name": "Sivasagar",
+      "terrain": "plains",
+      "capital": "dibrugarh",
+      "towns": [
+        {
+          "id": "dibrugarh",
+          "name": "Dibrugarh",
+          "lonLat": [
+            94.91,
+            27.48
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Upper Brahmaputra plains, wild tea country"
+        },
+        {
+          "id": "sivasagar",
+          "name": "Sivasagar",
+          "lonLat": [
+            94.64,
+            26.98
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Future Ahom heartland"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

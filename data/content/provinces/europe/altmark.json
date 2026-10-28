@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "altmark",
+  "name": "Altmark",
+  "holder": "hre",
+  "capital": "stendal",
+  "counties": [
+    {
+      "id": "salzwedel",
+      "name": "Salzwedel",
+      "terrain": "plains",
+      "capital": "salzwedel",
+      "towns": [
+        {
+          "id": "salzwedel",
+          "name": "Salzwedel",
+          "lonLat": [
+            11.15,
+            52.85
+          ],
+          "pop": 38700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "gardelegen",
+          "name": "Gardelegen",
+          "lonLat": [
+            11.39,
+            52.53
+          ],
+          "pop": 18000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "stendal",
+      "name": "Stendal",
+      "terrain": "plains",
+      "capital": "stendal",
+      "towns": [
+        {
+          "id": "stendal",
+          "name": "Stendal",
+          "lonLat": [
+            11.86,
+            52.6
+          ],
+          "pop": 38700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Altmark"
+        },
+        {
+          "id": "tangermunde",
+          "name": "Tangermünde",
+          "lonLat": [
+            11.98,
+            52.54
+          ],
+          "pop": 31200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Elbe"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

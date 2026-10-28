@@ -1,0 +1,1200 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chibcha-lands",
+  "name": "Chibchan Lands",
+  "holder": null,
+  "capital": "david-panama",
+  "counties": [
+    {
+      "id": "chiriqui",
+      "name": "Chiriquí",
+      "terrain": "jungle",
+      "capital": "david-panama",
+      "towns": [
+        {
+          "id": "david-panama",
+          "name": "David",
+          "lonLat": [
+            -82.43,
+            8.43
+          ],
+          "pop": 55100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Chiriquí chiefdoms famed for gold"
+        },
+        {
+          "id": "santiago-veraguas",
+          "name": "Santiago",
+          "lonLat": [
+            -80.98,
+            8.1
+          ],
+          "pop": 45900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Veragua, Guaymí gold lands"
+        },
+        {
+          "id": "boquete",
+          "name": "Boquete",
+          "lonLat": [
+            -82.44,
+            8.78
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "coffee",
+              "richness": 3
+            }
+          ],
+          "note": "Cool highland valley"
+        },
+        {
+          "id": "volcan-panama",
+          "name": "Volcán",
+          "lonLat": [
+            -82.63,
+            8.77
+          ],
+          "pop": 39000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Barriles basalt statuary"
+        },
+        {
+          "id": "puntarenas",
+          "name": "Puntarenas",
+          "lonLat": [
+            -84.825,
+            9.98
+          ],
+          "pop": 48200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Huetar-Chorotega gulf"
+        },
+        {
+          "id": "palmar-sur",
+          "name": "Palmar Sur",
+          "lonLat": [
+            -83.47,
+            8.95
+          ],
+          "pop": 39000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Diquís chiefdoms"
+        },
+        {
+          "id": "buenos-aires-costa-rica",
+          "name": "Buenos Aires",
+          "lonLat": [
+            -83.33,
+            9.17
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Boruca villages"
+        },
+        {
+          "id": "bocas-del-toro",
+          "name": "Bocas del Toro",
+          "lonLat": [
+            -82.245,
+            9.34
+          ],
+          "pop": 26400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            },
+            {
+              "id": "cocoa",
+              "richness": 2
+            }
+          ],
+          "note": "Archipelago of the Guaymí"
+        },
+        {
+          "id": "puerto-armuelles",
+          "name": "Puerto Armuelles",
+          "lonLat": [
+            -82.87,
+            8.28
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Pacific bay"
+        },
+        {
+          "id": "quepos",
+          "name": "Quepos",
+          "lonLat": [
+            -84.16,
+            9.43
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cocoa",
+              "richness": 3
+            }
+          ],
+          "note": "Quepoa chiefdom"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "barriles",
+          "name": "Barriles",
+          "kind": "built",
+          "lonLat": [
+            -82.62,
+            8.78
+          ],
+          "note": "Ancient stone statues and ceremonial site"
+        },
+        {
+          "id": "volcan-baru",
+          "name": "Volcán Barú",
+          "kind": "natural",
+          "lonLat": [
+            -82.54,
+            8.81
+          ],
+          "note": "Panama's highest peak"
+        },
+        {
+          "id": "diquis-spheres",
+          "name": "Diquís Spheres",
+          "kind": "built",
+          "lonLat": [
+            -83.46,
+            8.96
+          ],
+          "note": "Precisely carved granite spheres"
+        }
+      ]
+    },
+    {
+      "id": "cocle",
+      "name": "Coclé",
+      "terrain": "plains",
+      "capital": "penonome",
+      "towns": [
+        {
+          "id": "penonome",
+          "name": "Penonomé",
+          "lonLat": [
+            -80.36,
+            8.52
+          ],
+          "pop": 55100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Coclé culture, famed for gold and polychrome pots"
+        },
+        {
+          "id": "nata-panama",
+          "name": "Natá",
+          "lonLat": [
+            -80.52,
+            8.33
+          ],
+          "pop": 55100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Cacique Natá's chiefdom"
+        },
+        {
+          "id": "chitre",
+          "name": "Chitré",
+          "lonLat": [
+            -80.43,
+            7.96
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Parita Bay"
+        },
+        {
+          "id": "aguadulce-panama",
+          "name": "Aguadulce",
+          "lonLat": [
+            -80.55,
+            8.25
+          ],
+          "pop": 27500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Salt coast"
+        },
+        {
+          "id": "las-tablas",
+          "name": "Las Tablas",
+          "lonLat": [
+            -80.28,
+            7.77
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Azuero cultures"
+        },
+        {
+          "id": "ocu",
+          "name": "Ocú",
+          "lonLat": [
+            -80.78,
+            7.94
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Azuero interior"
+        },
+        {
+          "id": "pedasi",
+          "name": "Pedasí",
+          "lonLat": [
+            -80.03,
+            7.53
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Azuero tip coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sitio-conte",
+          "name": "Sitio Conte",
+          "kind": "built",
+          "lonLat": [
+            -80.37,
+            8.62
+          ],
+          "note": "Burial site rich in gold artifacts"
+        },
+        {
+          "id": "el-cano-panama",
+          "name": "El Caño",
+          "kind": "built",
+          "lonLat": [
+            -80.28,
+            8.62
+          ],
+          "note": "Coclé ritual center"
+        }
+      ]
+    },
+    {
+      "id": "darien",
+      "name": "Darién",
+      "terrain": "jungle",
+      "capital": "la-palma-panama",
+      "towns": [
+        {
+          "id": "yaviza",
+          "name": "Yaviza",
+          "lonLat": [
+            -77.69,
+            8.16
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Darién jungle"
+        },
+        {
+          "id": "la-palma-panama",
+          "name": "La Palma",
+          "lonLat": [
+            -78.14,
+            8.4
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Gulf of San Miguel"
+        },
+        {
+          "id": "meteti",
+          "name": "Metetí",
+          "lonLat": [
+            -77.99,
+            8.5
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "River plain"
+        },
+        {
+          "id": "puerto-obaldia",
+          "name": "Puerto Obaldía",
+          "lonLat": [
+            -77.5,
+            8.57
+          ],
+          "pop": 9200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cocoa",
+              "richness": 2
+            }
+          ],
+          "note": "Caribbean coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "darien-gap",
+          "name": "Darién Gap",
+          "kind": "natural",
+          "lonLat": [
+            -77.85,
+            8
+          ],
+          "note": "Trackless rainforest and marsh"
+        }
+      ]
+    },
+    {
+      "id": "guanacaste",
+      "name": "Guanacaste",
+      "terrain": "plains",
+      "capital": "liberia-costa-rica",
+      "towns": [
+        {
+          "id": "nicoya",
+          "name": "Nicoya",
+          "lonLat": [
+            -85.45,
+            10.15
+          ],
+          "pop": 55100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Chorotega-Mangue chiefdom, famed for jade and pots"
+        },
+        {
+          "id": "liberia-costa-rica",
+          "name": "Liberia",
+          "lonLat": [
+            -85.44,
+            10.63
+          ],
+          "pop": 36700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Chorotega plains"
+        },
+        {
+          "id": "santa-cruz-costa-rica",
+          "name": "Santa Cruz",
+          "lonLat": [
+            -85.58,
+            10.26
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Nicoya peninsula"
+        },
+        {
+          "id": "alajuela",
+          "name": "Alajuela",
+          "lonLat": [
+            -84.21,
+            10.02
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Central valley edge"
+        },
+        {
+          "id": "canas-costa-rica",
+          "name": "Cañas",
+          "lonLat": [
+            -85.09,
+            10.43
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tempisque basin"
+        },
+        {
+          "id": "playa-del-coco",
+          "name": "Playa del Coco",
+          "lonLat": [
+            -85.7,
+            10.55
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Gulf coast"
+        },
+        {
+          "id": "la-cruz-costa-rica",
+          "name": "La Cruz",
+          "lonLat": [
+            -85.63,
+            11.07
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Salinas Bay"
+        },
+        {
+          "id": "tamarindo",
+          "name": "Tamarindo",
+          "lonLat": [
+            -85.84,
+            10.3
+          ],
+          "pop": 11500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Pacific beaches"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nicoya-peninsula",
+          "name": "Nicoya Peninsula",
+          "kind": "natural",
+          "lonLat": [
+            -85.35,
+            10
+          ],
+          "note": "Gulf peninsula of dry forest"
+        }
+      ]
+    },
+    {
+      "id": "panama-province",
+      "name": "Panama",
+      "terrain": "plains",
+      "capital": "panama-city",
+      "towns": [
+        {
+          "id": "panama-city",
+          "name": "Panama City",
+          "lonLat": [
+            -79.52,
+            8.98
+          ],
+          "pop": 45900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 3
+            }
+          ],
+          "note": "Pacific coast opposite the Caribbean"
+        },
+        {
+          "id": "la-chorrera",
+          "name": "La Chorrera",
+          "lonLat": [
+            -79.78,
+            8.88
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Pacific plains"
+        },
+        {
+          "id": "chepo",
+          "name": "Chepo",
+          "lonLat": [
+            -79.1,
+            9.17
+          ],
+          "pop": 21800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "River valleys east of Panama"
+        },
+        {
+          "id": "colon-panama",
+          "name": "Colón",
+          "lonLat": [
+            -79.895,
+            9.355
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Caribbean coast"
+        },
+        {
+          "id": "portobelo",
+          "name": "Portobelo",
+          "lonLat": [
+            -79.66,
+            9.55
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cuna and Chibcha coast"
+        },
+        {
+          "id": "arraijan",
+          "name": "Arraiján",
+          "lonLat": [
+            -79.66,
+            8.95
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Pacific plains west of the Panama chiefdoms"
+        },
+        {
+          "id": "nombre-de-dios-panama",
+          "name": "Nombre de Dios",
+          "lonLat": [
+            -79.485,
+            9.575
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Caribbean coast"
+        },
+        {
+          "id": "chame",
+          "name": "Chame",
+          "lonLat": [
+            -79.88,
+            8.59
+          ],
+          "pop": 11500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 3
+            }
+          ],
+          "note": "Pacific coast of the pearl divers"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chagres",
+          "name": "Chagres River",
+          "kind": "natural",
+          "lonLat": [
+            -79.76,
+            9.12
+          ],
+          "note": "River crossing the isthmus"
+        }
+      ]
+    },
+    {
+      "id": "san-jose-costa-rica",
+      "name": "San José",
+      "terrain": "plateau",
+      "capital": "san-jose-costa-rica",
+      "towns": [
+        {
+          "id": "cartago-costa-rica",
+          "name": "Cartago",
+          "lonLat": [
+            -83.92,
+            9.86
+          ],
+          "pop": 55100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Cacique Garabito's region"
+        },
+        {
+          "id": "san-jose-costa-rica",
+          "name": "San José",
+          "lonLat": [
+            -84.08,
+            9.93
+          ],
+          "pop": 36700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "coffee",
+              "richness": 2
+            }
+          ],
+          "note": "Huetar chiefdoms of the central valley"
+        },
+        {
+          "id": "heredia",
+          "name": "Heredia",
+          "lonLat": [
+            -84.12,
+            10
+          ],
+          "pop": 36700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Highland cloud forest"
+        },
+        {
+          "id": "turrialba",
+          "name": "Turrialba",
+          "lonLat": [
+            -83.68,
+            9.91
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Caribbean slope"
+        },
+        {
+          "id": "guayabo-costa-rica",
+          "name": "Guayabo",
+          "lonLat": [
+            -83.69,
+            9.97
+          ],
+          "pop": 27500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Ancient aqueduct and mound city"
+        },
+        {
+          "id": "san-isidro-costa-rica",
+          "name": "San Isidro de El General",
+          "lonLat": [
+            -83.7,
+            9.37
+          ],
+          "pop": 27500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Valley of Térraba"
+        },
+        {
+          "id": "paraiso-costa-rica",
+          "name": "Paraíso",
+          "lonLat": [
+            -83.86,
+            9.84
+          ],
+          "pop": 21800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Orosi valley"
+        },
+        {
+          "id": "puerto-limon",
+          "name": "Puerto Limón",
+          "lonLat": [
+            -83.03,
+            9.99
+          ],
+          "pop": 31000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Caribbean Huetar-Bribri coast"
+        },
+        {
+          "id": "siquirres",
+          "name": "Siquirres",
+          "lonLat": [
+            -83.5,
+            10.1
+          ],
+          "pop": 24100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Rainforest valley"
+        },
+        {
+          "id": "guapiles",
+          "name": "Guápiles",
+          "lonLat": [
+            -83.79,
+            10.21
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Forest plains"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "talamanca",
+          "name": "Talamanca",
+          "kind": "natural",
+          "lonLat": [
+            -83,
+            9.5
+          ],
+          "note": "Great rainforest range"
+        },
+        {
+          "id": "irazu",
+          "name": "Irazú",
+          "kind": "natural",
+          "lonLat": [
+            -83.85,
+            9.98
+          ],
+          "note": "Central valley's volcano"
+        }
+      ]
+    }
+  ]
+}

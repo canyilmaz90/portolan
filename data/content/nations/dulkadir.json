@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "dulkadir",
+  "name": "Dulkadirid Beylik",
+  "color": "#7b2d26",
+  "capital": "maras",
+  "overlord": "mamluks",
+  "playable": false,
+  "flag": {
+    "field": "#7b2d26",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#e8c34a"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#e8c34a"
+    }
+  }
+}

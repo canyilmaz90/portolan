@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "masovia",
+  "name": "Duchy of Masovia",
+  "color": "#e08a5f",
+  "capital": "warsaw",
+  "overlord": "poland",
+  "playable": false,
+  "flag": {
+    "field": "#a82a2a",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#f2efe6"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#e0c050"
+    }
+  }
+}

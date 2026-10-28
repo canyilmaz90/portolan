@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kazan",
+  "name": "Khanate of Kazan",
+  "color": "#5f8f5f",
+  "capital": "kazan",
+  "playable": true,
+  "flag": {
+    "field": "#2f6f3f",
+    "charge": {
+      "icon": "sun",
+      "color": "#e0c050"
+    }
+  }
+}

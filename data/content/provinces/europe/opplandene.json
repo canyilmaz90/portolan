@@ -1,0 +1,333 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "opplandene",
+  "name": "Opplandene",
+  "holder": "denmark",
+  "capital": "hamar",
+  "counties": [
+    {
+      "id": "hedmark",
+      "name": "Hedmark",
+      "terrain": "forest",
+      "capital": "hamar",
+      "towns": [
+        {
+          "id": "hamar",
+          "name": "Hamar",
+          "lonLat": [
+            11.07,
+            60.79
+          ],
+          "pop": 9000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Hamarkaupangen on Lake Mjøsa"
+        },
+        {
+          "id": "elverum",
+          "name": "Elverum",
+          "lonLat": [
+            11.56,
+            60.88
+          ],
+          "pop": 9000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Glomma valley"
+        },
+        {
+          "id": "kongsvinger",
+          "name": "Kongsvinger",
+          "lonLat": [
+            11.99,
+            60.19
+          ],
+          "pop": 7400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Vinger, on the Swedish road"
+        },
+        {
+          "id": "loten",
+          "name": "Løten",
+          "lonLat": [
+            11.35,
+            60.82
+          ],
+          "pop": 7400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hedemarken's richest farmland"
+        },
+        {
+          "id": "trysil",
+          "name": "Trysil",
+          "lonLat": [
+            12.28,
+            61.31
+          ],
+          "pop": 4500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Great forests"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "oppland",
+      "name": "Oppland",
+      "terrain": "mountains",
+      "capital": "lillehammer",
+      "towns": [
+        {
+          "id": "gjovik",
+          "name": "Gjøvik",
+          "lonLat": [
+            10.69,
+            60.8
+          ],
+          "pop": 6800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Mjøsa's western shore"
+        },
+        {
+          "id": "lillehammer",
+          "name": "Lillehammer",
+          "lonLat": [
+            10.47,
+            61.12
+          ],
+          "pop": 6000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Mjøsa's northern end"
+        },
+        {
+          "id": "fagernes",
+          "name": "Fagernes",
+          "lonLat": [
+            9.28,
+            60.99
+          ],
+          "pop": 5200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Valdres valley"
+        },
+        {
+          "id": "vaga",
+          "name": "Vågå",
+          "lonLat": [
+            9.1,
+            61.88
+          ],
+          "pop": 4500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Gudbrandsdalen's upper valley"
+        },
+        {
+          "id": "ringebu",
+          "name": "Ringebu",
+          "lonLat": [
+            10.17,
+            61.52
+          ],
+          "pop": 4500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Gudbrandsdalen farms"
+        },
+        {
+          "id": "lom-viken",
+          "name": "Lom",
+          "lonLat": [
+            8.56,
+            61.84
+          ],
+          "pop": 3700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ottadalen, with mountain trade"
+        },
+        {
+          "id": "dovre",
+          "name": "Dombås",
+          "lonLat": [
+            9.12,
+            62.07
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Dovre pass to Trøndelag"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "osterdalen",
+      "name": "Østerdalen",
+      "terrain": "forest",
+      "capital": "tynset",
+      "towns": [
+        {
+          "id": "tynset",
+          "name": "Tynset",
+          "lonLat": [
+            10.78,
+            62.28
+          ],
+          "pop": 4500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Østerdalen's north"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

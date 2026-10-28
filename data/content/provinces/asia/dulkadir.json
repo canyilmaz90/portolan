@@ -1,0 +1,272 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "dulkadir",
+  "name": "Dulkadir",
+  "holder": "dulkadir",
+  "capital": "kahramanmaras",
+  "counties": [
+    {
+      "id": "adiyaman",
+      "name": "Adıyaman",
+      "terrain": "hills",
+      "capital": "adiyaman",
+      "towns": [
+        {
+          "id": "adiyaman",
+          "name": "Adıyaman",
+          "lonLat": [
+            38.28,
+            37.76
+          ],
+          "pop": 18900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hısn Mansur, a fortress town"
+        },
+        {
+          "id": "kahta",
+          "name": "Kahta",
+          "lonLat": [
+            38.62,
+            37.78
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "besni",
+          "name": "Besni",
+          "lonLat": [
+            37.86,
+            37.69
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "samsat",
+          "name": "Samsat",
+          "lonLat": [
+            38.53,
+            37.53
+          ],
+          "pop": 11400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Samosata, a crossing of the Euphrates"
+        },
+        {
+          "id": "gerger",
+          "name": "Gerger",
+          "lonLat": [
+            39.03,
+            38.03
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nemrut-dagi-tumulus",
+          "name": "Nemrut Dağı tumulus",
+          "kind": "built",
+          "lonLat": [
+            38.74,
+            37.98
+          ],
+          "note": "Colossal statues on the tomb of Antiochus I of Commagene"
+        }
+      ]
+    },
+    {
+      "id": "elbistan",
+      "name": "Elbistan",
+      "terrain": "hills",
+      "capital": "elbistan",
+      "towns": [
+        {
+          "id": "elbistan",
+          "name": "Elbistan",
+          "lonLat": [
+            37.19,
+            38.2
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Plain of herds and wheat"
+        },
+        {
+          "id": "afsin",
+          "name": "Afşin",
+          "lonLat": [
+            36.92,
+            38.25
+          ],
+          "pop": 9800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "goksun",
+          "name": "Göksun",
+          "lonLat": [
+            36.49,
+            38.02
+          ],
+          "pop": 9800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "maras",
+      "name": "Maraş",
+      "terrain": "hills",
+      "capital": "kahramanmaras",
+      "towns": [
+        {
+          "id": "kahramanmaras",
+          "name": "Kahramanmaraş",
+          "lonLat": [
+            36.93,
+            37.58
+          ],
+          "pop": 24600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Germanicia, a frontier city of the Arab marches"
+        },
+        {
+          "id": "pazarcik",
+          "name": "Pazarcık",
+          "lonLat": [
+            37.29,
+            37.49
+          ],
+          "pop": 9800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "saimbeyli",
+      "name": "Saimbeyli",
+      "terrain": "plateau",
+      "capital": "saimbeyli-seat",
+      "towns": [
+        {
+          "id": "saimbeyli-seat",
+          "name": "Saimbeyli",
+          "lonLat": [
+            36.04,
+            37.94
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

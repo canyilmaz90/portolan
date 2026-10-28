@@ -1,0 +1,185 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "algarve",
+  "name": "Algarve",
+  "holder": "portugal",
+  "capital": "faro",
+  "counties": [
+    {
+      "id": "faro",
+      "name": "Faro",
+      "terrain": "hills",
+      "capital": "faro",
+      "towns": [
+        {
+          "id": "faro",
+          "name": "Faro",
+          "lonLat": [
+            -7.93,
+            37.02
+          ],
+          "pop": 19100,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Santa Maria, port with its lagoon"
+        },
+        {
+          "id": "tavira",
+          "name": "Tavira",
+          "lonLat": [
+            -7.65,
+            37.13
+          ],
+          "pop": 11400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Tunny fishery"
+        },
+        {
+          "id": "loule",
+          "name": "Loulé",
+          "lonLat": [
+            -8.02,
+            37.14
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Al-Ulya"
+        },
+        {
+          "id": "alcoutim",
+          "name": "Alcoutim",
+          "lonLat": [
+            -7.47,
+            37.47
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Guadiana"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lagos-portugal",
+      "name": "Lagos",
+      "terrain": "hills",
+      "capital": "silves",
+      "towns": [
+        {
+          "id": "silves",
+          "name": "Silves",
+          "lonLat": [
+            -8.44,
+            37.19
+          ],
+          "pop": 25400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Xelb, capital of the Algarve"
+        },
+        {
+          "id": "lagos-lusitania",
+          "name": "Lagos",
+          "lonLat": [
+            -8.67,
+            37.1
+          ],
+          "pop": 11400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lacobriga"
+        },
+        {
+          "id": "portimao",
+          "name": "Portimão",
+          "lonLat": [
+            -8.54,
+            37.14
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Arade estuary"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sagres",
+          "name": "Cape St Vincent",
+          "kind": "natural",
+          "lonLat": [
+            -8.994,
+            37.023
+          ],
+          "note": "Cape of the Saint's relics, the end of Europe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "courland-bishopric",
+  "name": "Bishopric of Courland",
+  "color": "#6f7a3f",
+  "capital": "piltene",
+  "playable": false,
+  "flag": {
+    "field": "#6f7a3f",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f2efe6"
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "north-island",
+  "name": "North Island",
+  "holder": null,
+  "capital": "auckland-new-zealand",
+  "counties": [
+    {
+      "id": "auckland",
+      "name": "Auckland",
+      "terrain": "hills",
+      "capital": "auckland-new-zealand",
+      "towns": [
+        {
+          "id": "auckland-new-zealand",
+          "name": "Auckland",
+          "lonLat": [
+            174.76,
+            -36.85
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Not yet settled; seabirds and fish only"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bay-of-plenty",
+      "name": "Bay of Plenty",
+      "terrain": "hills",
+      "capital": "tauranga-new-zealand",
+      "towns": [
+        {
+          "id": "tauranga-new-zealand",
+          "name": "Tauranga",
+          "lonLat": [
+            176.17,
+            -37.69
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "east-coast",
+      "name": "East Coast",
+      "terrain": "hills",
+      "capital": "gisborne-new-zealand",
+      "towns": [
+        {
+          "id": "gisborne-new-zealand",
+          "name": "Gisborne",
+          "lonLat": [
+            178.02,
+            -38.66
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "manawatu-whanganui",
+      "name": "Manawatū-Whanganui",
+      "terrain": "hills",
+      "capital": "palmerston-north-new-zealand",
+      "towns": [
+        {
+          "id": "palmerston-north-new-zealand",
+          "name": "Palmerston North",
+          "lonLat": [
+            175.61,
+            -40.36
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "northland",
+      "name": "Northland",
+      "terrain": "forest",
+      "capital": "whangarei-new-zealand",
+      "towns": [
+        {
+          "id": "whangarei-new-zealand",
+          "name": "Whangārei",
+          "lonLat": [
+            174.32,
+            -35.73
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "taranaki",
+      "name": "Taranaki",
+      "terrain": "hills",
+      "capital": "new-plymouth-new-zealand",
+      "towns": [
+        {
+          "id": "new-plymouth-new-zealand",
+          "name": "New Plymouth",
+          "lonLat": [
+            174.08,
+            -39.06
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "waikato",
+      "name": "Waikato",
+      "terrain": "hills",
+      "capital": "hamilton-new-zealand",
+      "towns": [
+        {
+          "id": "hamilton-new-zealand",
+          "name": "Hamilton",
+          "lonLat": [
+            175.28,
+            -37.78
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "wellington",
+      "name": "Wellington",
+      "terrain": "hills",
+      "capital": "wellington-new-zealand",
+      "towns": [
+        {
+          "id": "wellington-new-zealand",
+          "name": "Wellington",
+          "lonLat": [
+            174.78,
+            -41.29
+          ],
+          "pop": 100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Not yet settled"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

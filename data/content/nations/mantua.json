@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mantua",
+  "name": "Marquisate of Mantua",
+  "color": "#e63fa0",
+  "capital": "mantua",
+  "overlord": "hre",
+  "flag": {
+    "field": "#c4161c",
+    "parted": {
+      "kind": "quarterly",
+      "color": "#f5f0e6"
+    },
+    "ordinary": {
+      "kind": "cross",
+      "color": "#e8b923"
+    }
+  },
+  "playable": false
+}

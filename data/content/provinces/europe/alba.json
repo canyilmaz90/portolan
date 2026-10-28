@@ -1,0 +1,600 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "alba",
+  "name": "Alba",
+  "holder": "scotland",
+  "capital": "dunfermline",
+  "counties": [
+    {
+      "id": "angus",
+      "name": "Angus",
+      "terrain": "plains",
+      "capital": "dundee",
+      "towns": [
+        {
+          "id": "dundee",
+          "name": "Dundee",
+          "lonLat": [
+            -2.97,
+            56.46
+          ],
+          "pop": 8300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 1
+            }
+          ],
+          "note": "Tay estuary, Pictish forts nearby"
+        },
+        {
+          "id": "forfar",
+          "name": "Forfar",
+          "lonLat": [
+            -2.89,
+            56.64
+          ],
+          "pop": 8300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Strathmore's royal centre"
+        },
+        {
+          "id": "brechin",
+          "name": "Brechin",
+          "lonLat": [
+            -2.66,
+            56.73
+          ],
+          "pop": 8300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Round tower on the South Esk"
+        },
+        {
+          "id": "montrose",
+          "name": "Montrose",
+          "lonLat": [
+            -2.47,
+            56.71
+          ],
+          "pop": 6700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Basin and river South Esk"
+        },
+        {
+          "id": "arbroath",
+          "name": "Arbroath",
+          "lonLat": [
+            -2.585,
+            56.56
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Red cliffs coast"
+        },
+        {
+          "id": "kirriemuir",
+          "name": "Kirriemuir",
+          "lonLat": [
+            -3,
+            56.67
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Glen Prosen foothills"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pictish-stones-angus",
+          "name": "Aberlemno stones",
+          "kind": "built",
+          "lonLat": [
+            -2.78,
+            56.65
+          ],
+          "note": "Great Pictish symbol stones"
+        }
+      ]
+    },
+    {
+      "id": "fife",
+      "name": "Fife",
+      "terrain": "plains",
+      "capital": "dunfermline",
+      "towns": [
+        {
+          "id": "dunfermline",
+          "name": "Dunfermline",
+          "lonLat": [
+            -3.46,
+            56.07
+          ],
+          "pop": 9900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fife's royal burgh to be, with coal beneath"
+        },
+        {
+          "id": "st-andrews",
+          "name": "St Andrews",
+          "lonLat": [
+            -2.8,
+            56.34
+          ],
+          "pop": 9900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Cennrígmonaid, home of St Rule's relics"
+        },
+        {
+          "id": "kirkcaldy",
+          "name": "Kirkcaldy",
+          "lonLat": [
+            -3.16,
+            56.11
+          ],
+          "pop": 8300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Fife's southern coast"
+        },
+        {
+          "id": "cupar",
+          "name": "Cupar",
+          "lonLat": [
+            -3.01,
+            56.32
+          ],
+          "pop": 8300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Howe of Fife"
+        },
+        {
+          "id": "alloa",
+          "name": "Alloa",
+          "lonLat": [
+            -3.79,
+            56.12
+          ],
+          "pop": 6700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Forth upper estuary"
+        },
+        {
+          "id": "culross",
+          "name": "Culross",
+          "lonLat": [
+            -3.63,
+            56.055
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "St Serf's and St Kentigern's birthplace"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "perthshire",
+      "name": "Perthshire",
+      "terrain": "hills",
+      "capital": "perth",
+      "towns": [
+        {
+          "id": "scone",
+          "name": "Scone",
+          "lonLat": [
+            -3.41,
+            56.42
+          ],
+          "pop": 9900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Moot hill where kings are crowned on the Stone"
+        },
+        {
+          "id": "dunkeld",
+          "name": "Dunkeld",
+          "lonLat": [
+            -3.58,
+            56.57
+          ],
+          "pop": 8300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Columban monastery and seat of Atholl"
+        },
+        {
+          "id": "abernethy",
+          "name": "Abernethy",
+          "lonLat": [
+            -3.31,
+            56.33
+          ],
+          "pop": 6700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Pictish royal centre with a round tower"
+        },
+        {
+          "id": "crieff",
+          "name": "Crieff",
+          "lonLat": [
+            -3.84,
+            56.37
+          ],
+          "pop": 6700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Strathearn's farms"
+        },
+        {
+          "id": "perth",
+          "name": "Perth",
+          "lonLat": [
+            -3.43,
+            56.4
+          ],
+          "pop": 5000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "On the Tay beside Scone, the Alba kings' coronation place"
+        },
+        {
+          "id": "pitlochry",
+          "name": "Pitlochry",
+          "lonLat": [
+            -3.73,
+            56.7
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Highland Perthshire glens"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "stone-of-scone",
+          "name": "Stone of Scone",
+          "kind": "built",
+          "lonLat": [
+            -3.42,
+            56.42
+          ],
+          "note": "The coronation stone of the Scots kings"
+        }
+      ]
+    },
+    {
+      "id": "stirlingshire",
+      "name": "Stirlingshire",
+      "terrain": "plains",
+      "capital": "stirling",
+      "towns": [
+        {
+          "id": "stirling",
+          "name": "Stirling",
+          "lonLat": [
+            -3.94,
+            56.12
+          ],
+          "pop": 9900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Bridge over the Forth, the key to the north"
+        },
+        {
+          "id": "falkirk",
+          "name": "Falkirk",
+          "lonLat": [
+            -3.78,
+            56
+          ],
+          "pop": 6700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "The speckled church by the Antonine Wall"
+        },
+        {
+          "id": "dunblane",
+          "name": "Dunblane",
+          "lonLat": [
+            -3.97,
+            56.19
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Cathedral on the Allan Water"
+        },
+        {
+          "id": "bannockburn",
+          "name": "Bannockburn",
+          "lonLat": [
+            -3.9,
+            56.09
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fields below Stirling"
+        },
+        {
+          "id": "callander",
+          "name": "Callander",
+          "lonLat": [
+            -4.21,
+            56.24
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Trossachs door"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "antonine-wall",
+          "name": "Antonine Wall",
+          "kind": "built",
+          "lonLat": [
+            -3.85,
+            56
+          ],
+          "note": "Roman turf wall across the narrow waist of Scotland"
+        }
+      ]
+    }
+  ]
+}

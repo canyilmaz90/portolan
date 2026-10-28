@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ouchi",
+  "name": "Ōuchi",
+  "color": "#5ba527",
+  "capital": "suo",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#5ba527",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "pine-tree",
+      "color": "#1c1c28"
+    },
+    "parted": {
+      "kind": "fess",
+      "color": "#4d246b"
+    }
+  }
+}

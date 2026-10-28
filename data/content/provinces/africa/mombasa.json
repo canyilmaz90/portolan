@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mombasa",
+  "name": "Mombasa",
+  "holder": "mombasa",
+  "capital": "mombasa",
+  "counties": [
+    {
+      "id": "mombasa",
+      "name": "Mombasa",
+      "terrain": "plains",
+      "capital": "mombasa",
+      "towns": [
+        {
+          "id": "mombasa",
+          "name": "Mombasa",
+          "lonLat": [
+            39.68,
+            -4.04
+          ],
+          "pop": 34000,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Mvita, Swahili island port"
+        },
+        {
+          "id": "kwale",
+          "name": "Kwale",
+          "lonLat": [
+            39.45,
+            -4.17
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Hills inland from the coast"
+        },
+        {
+          "id": "diani",
+          "name": "Diani",
+          "lonLat": [
+            39.575,
+            -4.3
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Palm-fringed beach villages"
+        },
+        {
+          "id": "vanga",
+          "name": "Vanga",
+          "lonLat": [
+            39.22,
+            -4.65
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Southern harbor facing Pemba"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "macedonia",
+  "name": "Macedonia",
+  "holder": "ottomans",
+  "capital": "skopje",
+  "counties": [
+    {
+      "id": "blagoevgrad",
+      "name": "Blagoevgrad",
+      "terrain": "mountains",
+      "capital": "blagoevgrad",
+      "towns": [
+        {
+          "id": "blagoevgrad",
+          "name": "Blagoevgrad",
+          "lonLat": [
+            23.1,
+            42.01
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Struma valley"
+        },
+        {
+          "id": "sandanski",
+          "name": "Sandanski",
+          "lonLat": [
+            23.28,
+            41.57
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Struma valley with its hot springs"
+        },
+        {
+          "id": "petrich",
+          "name": "Petrich",
+          "lonLat": [
+            23.2,
+            41.4
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Petrich plain"
+        },
+        {
+          "id": "gotse-delchev",
+          "name": "Gotse Delchev",
+          "lonLat": [
+            23.72,
+            41.57
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Nevrokop, Mesta valley"
+        },
+        {
+          "id": "bansko",
+          "name": "Bansko",
+          "lonLat": [
+            23.49,
+            41.84
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Pirin foothills"
+        },
+        {
+          "id": "melnik",
+          "name": "Melnik",
+          "lonLat": [
+            23.4,
+            41.52
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Sand-pyramid town"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pirin-mountains",
+          "name": "Pirin Mountains",
+          "kind": "natural",
+          "lonLat": [
+            23.4,
+            41.77
+          ],
+          "note": "Jagged limestone range above Bansko"
+        }
+      ]
+    },
+    {
+      "id": "skopje",
+      "name": "Skopje",
+      "terrain": "plains",
+      "capital": "skopje",
+      "towns": [
+        {
+          "id": "skopje",
+          "name": "Skopje",
+          "lonLat": [
+            21.43,
+            42
+          ],
+          "pop": 29200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Skopje, Bulgarian and Byzantine city on the Vardar, near Roman Scupi"
+        },
+        {
+          "id": "kumanovo",
+          "name": "Kumanovo",
+          "lonLat": [
+            21.72,
+            42.13
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Northern plain"
+        },
+        {
+          "id": "saraj",
+          "name": "Saraj",
+          "lonLat": [
+            21.3,
+            41.98
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Vardar valley"
+        },
+        {
+          "id": "lipkovo",
+          "name": "Lipkovo",
+          "lonLat": [
+            21.65,
+            42.2
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Black Mountain slopes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "stip",
+      "name": "Štip",
+      "terrain": "hills",
+      "capital": "stip",
+      "towns": [
+        {
+          "id": "stip",
+          "name": "Štip",
+          "lonLat": [
+            22.19,
+            41.74
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Astibo on the Bregalnica"
+        },
+        {
+          "id": "kocani",
+          "name": "Kočani",
+          "lonLat": [
+            22.41,
+            41.92
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Rice fields of the Bregalnica plain"
+        },
+        {
+          "id": "kratovo",
+          "name": "Kratovo",
+          "lonLat": [
+            22.18,
+            42.08
+          ],
+          "pop": 7300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Mines in an old volcano crater"
+        },
+        {
+          "id": "radovis",
+          "name": "Radoviš",
+          "lonLat": [
+            22.37,
+            41.67
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Strumica valley"
+        },
+        {
+          "id": "kriva-palanka",
+          "name": "Kriva Palanka",
+          "lonLat": [
+            22.285,
+            42.12
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pass towards Serbia"
+        },
+        {
+          "id": "berovo",
+          "name": "Berovo",
+          "lonLat": [
+            22.86,
+            41.71
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Maleševo mountains"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "strumica",
+      "name": "Strumica",
+      "terrain": "hills",
+      "capital": "strumica",
+      "towns": [
+        {
+          "id": "strumica",
+          "name": "Strumica",
+          "lonLat": [
+            22.64,
+            41.44
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Strumitsa, a Bulgarian-Byzantine fort town"
+        },
+        {
+          "id": "gevgelija",
+          "name": "Gevgelija",
+          "lonLat": [
+            22.6,
+            41.2
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Vardar gateway to Thessaloniki"
+        },
+        {
+          "id": "valandovo",
+          "name": "Valandovo",
+          "lonLat": [
+            22.56,
+            41.32
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Lower Vardar border"
+        },
+        {
+          "id": "dojran",
+          "name": "Dojran",
+          "lonLat": [
+            22.72,
+            41.18
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Lake Dojran"
+        },
+        {
+          "id": "bosilovo",
+          "name": "Bosilovo",
+          "lonLat": [
+            22.74,
+            41.46
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Strumica plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vardar",
+      "name": "Vardar",
+      "terrain": "plains",
+      "capital": "veles",
+      "towns": [
+        {
+          "id": "veles",
+          "name": "Veles",
+          "lonLat": [
+            21.77,
+            41.72
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Velesa on the Vardar"
+        },
+        {
+          "id": "kavadarci",
+          "name": "Kavadarci",
+          "lonLat": [
+            22.01,
+            41.43
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tikveš vineyards"
+        },
+        {
+          "id": "negotino",
+          "name": "Negotino",
+          "lonLat": [
+            22.09,
+            41.48
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Lower Vardar"
+        },
+        {
+          "id": "gradsko",
+          "name": "Gradsko",
+          "lonLat": [
+            21.95,
+            41.58
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Stobi vicinity"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ardalan",
+  "name": "Ardalan",
+  "holder": "aq-qoyunlu",
+  "capital": "sanandaj",
+  "counties": [
+    {
+      "id": "bijar",
+      "name": "Bijar",
+      "terrain": "mountains",
+      "capital": "bijar",
+      "towns": [
+        {
+          "id": "bijar",
+          "name": "Bijar",
+          "lonLat": [
+            47.61,
+            35.87
+          ],
+          "pop": 35300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Bijar, carpet country"
+        },
+        {
+          "id": "divandarreh",
+          "name": "Divandarreh",
+          "lonLat": [
+            46.96,
+            35.94
+          ],
+          "pop": 22100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "karaftu-caves",
+          "name": "Karaftu Caves",
+          "kind": "natural",
+          "lonLat": [
+            46.9,
+            36.2
+          ],
+          "note": "Karst caves with Greek and Aramaic inscriptions"
+        }
+      ]
+    },
+    {
+      "id": "marivan",
+      "name": "Marivan",
+      "terrain": "mountains",
+      "capital": "marivan",
+      "towns": [
+        {
+          "id": "marivan",
+          "name": "Marivan",
+          "lonLat": [
+            46.18,
+            35.52
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Zarivar Lake and the forested border hills"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "zarivar-lake",
+          "name": "Zarivar Lake",
+          "kind": "natural",
+          "lonLat": [
+            46.155,
+            35.53
+          ],
+          "note": "A freshwater lake in the Zagros"
+        }
+      ]
+    },
+    {
+      "id": "sanandaj",
+      "name": "Sanandaj",
+      "terrain": "mountains",
+      "capital": "sanandaj",
+      "towns": [
+        {
+          "id": "sanandaj",
+          "name": "Sanandaj",
+          "lonLat": [
+            47,
+            35.31
+          ],
+          "pop": 44200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sinna, lands of the Ardalan Kurds"
+        },
+        {
+          "id": "qorveh",
+          "name": "Qorveh",
+          "lonLat": [
+            47.8,
+            35.17
+          ],
+          "pop": 35300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kamyaran",
+          "name": "Kamyaran",
+          "lonLat": [
+            46.93,
+            35.52
+          ],
+          "pop": 35300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "dehgolan",
+          "name": "Dehgolan",
+          "lonLat": [
+            47.42,
+            35.28
+          ],
+          "pop": 26500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "saqqez",
+      "name": "Saqqez",
+      "terrain": "mountains",
+      "capital": "saqqez",
+      "towns": [
+        {
+          "id": "saqqez",
+          "name": "Saqqez",
+          "lonLat": [
+            46.27,
+            36.25
+          ],
+          "pop": 39800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Saqqez, a Scythian-era highland town"
+        },
+        {
+          "id": "baneh",
+          "name": "Baneh",
+          "lonLat": [
+            45.89,
+            35.99
+          ],
+          "pop": 35300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "bukan",
+          "name": "Bukan",
+          "lonLat": [
+            46.2,
+            36.43
+          ],
+          "pop": 35300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sardasht",
+          "name": "Sardasht",
+          "lonLat": [
+            45.595,
+            36.09
+          ],
+          "pop": 26500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

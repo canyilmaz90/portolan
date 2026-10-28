@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "upper-swabia",
+  "name": "Upper Swabia and Lake Constance",
+  "holder": "hre",
+  "capital": "konstanz",
+  "counties": [
+    {
+      "id": "appenzell",
+      "name": "Appenzell",
+      "terrain": "hills",
+      "capital": "appenzell-seat",
+      "towns": [
+        {
+          "id": "appenzell-seat",
+          "name": "Appenzell",
+          "lonLat": [
+            9.37,
+            47.33
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "biberach",
+      "name": "Biberach",
+      "terrain": "hills",
+      "capital": "biberach",
+      "towns": [
+        {
+          "id": "biberach",
+          "name": "Biberach",
+          "lonLat": [
+            9.79,
+            48.1
+          ],
+          "pop": 41300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Riss valley"
+        },
+        {
+          "id": "sigmaringen",
+          "name": "Sigmaringen",
+          "lonLat": [
+            9.22,
+            48.09
+          ],
+          "pop": 33800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Danube castle"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hegau",
+      "name": "Hegau",
+      "terrain": "hills",
+      "capital": "konstanz",
+      "towns": [
+        {
+          "id": "konstanz",
+          "name": "Konstanz",
+          "lonLat": [
+            9.185,
+            47.67
+          ],
+          "pop": 99600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bishop's city on the lake"
+        },
+        {
+          "id": "uberlingen",
+          "name": "Überlingen",
+          "lonLat": [
+            9.17,
+            47.77
+          ],
+          "pop": 41300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lakeshore vineyards"
+        },
+        {
+          "id": "reichenau",
+          "name": "Reichenau",
+          "lonLat": [
+            9.06,
+            47.7
+          ],
+          "pop": 33800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Island monastery, a centre of manuscripts"
+        },
+        {
+          "id": "friedrichshafen",
+          "name": "Friedrichshafen",
+          "lonLat": [
+            9.48,
+            47.65
+          ],
+          "pop": 24400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Buchhorn, a lakeside village"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "reichenau-abbey",
+          "name": "Reichenau Abbey",
+          "kind": "built",
+          "lonLat": [
+            9.06,
+            47.7
+          ],
+          "note": "Monastic island and UNESCO-worthy scriptorium"
+        }
+      ]
+    },
+    {
+      "id": "ravensburg",
+      "name": "Ravensburg",
+      "terrain": "hills",
+      "capital": "ravensburg",
+      "towns": [
+        {
+          "id": "ravensburg",
+          "name": "Ravensburg",
+          "lonLat": [
+            9.61,
+            47.78
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Welf lands above the lake"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "schaffhausen",
+      "name": "Schaffhausen",
+      "terrain": "hills",
+      "capital": "schaffhausen",
+      "towns": [
+        {
+          "id": "schaffhausen",
+          "name": "Schaffhausen",
+          "lonLat": [
+            8.64,
+            47.7
+          ],
+          "pop": 28200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Rhine falls portage"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ulm",
+      "name": "Ulm",
+      "terrain": "hills",
+      "capital": "ulm",
+      "towns": [
+        {
+          "id": "ulm",
+          "name": "Ulm",
+          "lonLat": [
+            9.99,
+            48.4
+          ],
+          "pop": 82600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Danube royal palace and market"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vaduz",
+      "name": "Vaduz",
+      "terrain": "mountains",
+      "capital": "vaduz-seat",
+      "towns": [
+        {
+          "id": "vaduz-seat",
+          "name": "Vaduz",
+          "lonLat": [
+            9.55,
+            47.1
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

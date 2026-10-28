@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gowa",
+  "name": "Gowa",
+  "holder": "gowa",
+  "capital": "makassar",
+  "counties": [
+    {
+      "id": "makassar",
+      "name": "Makassar",
+      "terrain": "plains",
+      "capital": "makassar",
+      "towns": [
+        {
+          "id": "makassar",
+          "name": "Makassar",
+          "lonLat": [
+            119.41,
+            -5.15
+          ],
+          "pop": 25500,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Gowa"
+        },
+        {
+          "id": "sungguminasa",
+          "name": "Sungguminasa",
+          "lonLat": [
+            119.45,
+            -5.21
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Gowa"
+        },
+        {
+          "id": "maros",
+          "name": "Maros",
+          "lonLat": [
+            119.57,
+            -5
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Maros"
+        },
+        {
+          "id": "bulukumba",
+          "name": "Bulukumba",
+          "lonLat": [
+            120.19,
+            -5.55
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Shipbuilders"
+        },
+        {
+          "id": "takalar",
+          "name": "Takalar",
+          "lonLat": [
+            119.47,
+            -5.42
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "pangkajene",
+          "name": "Pangkajene",
+          "lonLat": [
+            119.55,
+            -4.83
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Pangkep"
+        },
+        {
+          "id": "jeneponto",
+          "name": "Jeneponto",
+          "lonLat": [
+            119.73,
+            -5.68
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "benteng",
+          "name": "Selayar",
+          "lonLat": [
+            120.46,
+            -6.12
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Island"
+        },
+        {
+          "id": "bantaeng",
+          "name": "Bantaeng",
+          "lonLat": [
+            119.95,
+            -5.54
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "leang-leang",
+          "name": "Leang Leang",
+          "kind": "natural",
+          "lonLat": [
+            119.67,
+            -4.98
+          ],
+          "note": "Cave paintings"
+        }
+      ]
+    }
+  ]
+}

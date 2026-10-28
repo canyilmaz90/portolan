@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "pate",
+  "name": "Sultanate of Pate",
+  "color": "#3fb78a",
+  "capital": "lamu",
+  "playable": false,
+  "flag": {
+    "field": "#3fb78a",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#1d6e4f"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#f2e6c8"
+    }
+  }
+}

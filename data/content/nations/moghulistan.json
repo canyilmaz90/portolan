@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "moghulistan",
+  "name": "Moghulistan",
+  "color": "#7a45b0",
+  "capital": "almaty",
+  "playable": false,
+  "flag": {
+    "field": "#7a45b0",
+    "charge": {
+      "icon": "crescent-blade",
+      "color": "#f2d44a"
+    }
+  }
+}

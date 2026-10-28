@@ -1,0 +1,161 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hamadan",
+  "name": "Hamadan",
+  "holder": "aq-qoyunlu",
+  "capital": "hamadan",
+  "counties": [
+    {
+      "id": "hamadan",
+      "name": "Hamadan",
+      "terrain": "mountains",
+      "capital": "hamadan",
+      "towns": [
+        {
+          "id": "hamadan",
+          "name": "Hamadan",
+          "lonLat": [
+            48.51,
+            34.8
+          ],
+          "pop": 49700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Hamadan, ancient Ecbatana, summer seat of kings"
+        },
+        {
+          "id": "bahar",
+          "name": "Bahar",
+          "lonLat": [
+            48.44,
+            34.91
+          ],
+          "pop": 16600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Orchard villages north of Hamadan"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ecbatana",
+          "name": "Ecbatana ruins",
+          "kind": "built",
+          "lonLat": [
+            48.51,
+            34.8
+          ],
+          "note": "The Median capital under the mound of Hegmataneh"
+        },
+        {
+          "id": "alvand",
+          "name": "Mount Alvand",
+          "kind": "natural",
+          "lonLat": [
+            48.5,
+            34.68
+          ],
+          "note": "Granite peak above Hamadan"
+        }
+      ]
+    },
+    {
+      "id": "malayer",
+      "name": "Malayer",
+      "terrain": "mountains",
+      "capital": "malayer",
+      "towns": [
+        {
+          "id": "malayer",
+          "name": "Malayer",
+          "lonLat": [
+            48.82,
+            34.3
+          ],
+          "pop": 27600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Farmland south of Alvand"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nahavand",
+      "name": "Nahavand",
+      "terrain": "mountains",
+      "capital": "nahavand",
+      "towns": [
+        {
+          "id": "nahavand",
+          "name": "Nahavand",
+          "lonLat": [
+            48.37,
+            34.19
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Where the Arabs broke Persia's last army"
+        },
+        {
+          "id": "tuyserkan",
+          "name": "Tuyserkan",
+          "lonLat": [
+            48.45,
+            34.52
+          ],
+          "pop": 13300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

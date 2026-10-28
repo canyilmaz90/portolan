@@ -1,0 +1,796 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "dakota",
+  "name": "Dakota",
+  "holder": null,
+  "capital": "bismarck-north-dakota",
+  "counties": [
+    {
+      "id": "black-hills",
+      "name": "Black Hills and West River",
+      "terrain": "mountains",
+      "capital": "rapid-city-south-dakota",
+      "towns": [
+        {
+          "id": "rapid-city-south-dakota",
+          "name": "Rapid City",
+          "lonLat": [
+            -103.23,
+            44.08
+          ],
+          "pop": 5700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Foothills of the Paha Sapa"
+        },
+        {
+          "id": "spearfish-south-dakota",
+          "name": "Spearfish",
+          "lonLat": [
+            -103.86,
+            44.49
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Northern Black Hills"
+        },
+        {
+          "id": "custer-south-dakota",
+          "name": "Custer",
+          "lonLat": [
+            -103.6,
+            43.77
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Hills of the Lakota's holy mountain"
+        },
+        {
+          "id": "belle-fourche-south-dakota",
+          "name": "Belle Fourche",
+          "lonLat": [
+            -103.85,
+            44.67
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "River bison range"
+        },
+        {
+          "id": "wall-south-dakota",
+          "name": "Wall",
+          "lonLat": [
+            -102.22,
+            43.99
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Badlands edge"
+        },
+        {
+          "id": "hot-springs-south-dakota",
+          "name": "Hot Springs",
+          "lonLat": [
+            -103.48,
+            43.43
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Warm springs sacred to many nations"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bear-butte",
+          "name": "Bear Butte",
+          "kind": "natural",
+          "lonLat": [
+            -103.43,
+            44.47
+          ],
+          "note": "Mato Paha, a holy mountain"
+        },
+        {
+          "id": "badlands-south-dakota",
+          "name": "Badlands",
+          "kind": "natural",
+          "lonLat": [
+            -102.34,
+            43.75
+          ],
+          "note": "Eroded buttes and fossil beds"
+        }
+      ]
+    },
+    {
+      "id": "james-river-valley",
+      "name": "James River Valley",
+      "terrain": "plains",
+      "capital": "aberdeen-south-dakota",
+      "towns": [
+        {
+          "id": "pierre-south-dakota",
+          "name": "Pierre",
+          "lonLat": [
+            -100.245,
+            44.37
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Arikara villages on the Missouri"
+        },
+        {
+          "id": "mitchell-south-dakota",
+          "name": "Mitchell",
+          "lonLat": [
+            -98.03,
+            43.71
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Village on Firesteel Creek, a Mitchell Culture town"
+        },
+        {
+          "id": "mobridge-south-dakota",
+          "name": "Mobridge",
+          "lonLat": [
+            -100.35,
+            45.545
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Mandan and Arikara farming villages"
+        },
+        {
+          "id": "aberdeen-south-dakota",
+          "name": "Aberdeen",
+          "lonLat": [
+            -98.49,
+            45.46
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "James River prairie"
+        },
+        {
+          "id": "sioux-falls-south-dakota",
+          "name": "Sioux Falls",
+          "lonLat": [
+            -96.73,
+            43.55
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sacred quarry and falls on the Big Sioux"
+        },
+        {
+          "id": "watertown-south-dakota",
+          "name": "Watertown",
+          "lonLat": [
+            -97.11,
+            44.9
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lakes and bison of the Coteau"
+        },
+        {
+          "id": "huron-south-dakota",
+          "name": "Huron",
+          "lonLat": [
+            -98.21,
+            44.36
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "James River plains"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pipestone-sioux-quartzite",
+          "name": "Pipestone Quarry",
+          "kind": "natural",
+          "lonLat": [
+            -96.455,
+            43.84
+          ],
+          "note": "Red catlinite quarry, the sacred pipestone source"
+        }
+      ]
+    },
+    {
+      "id": "nebraska",
+      "name": "Nebraska",
+      "terrain": "plains",
+      "capital": "omaha-nebraska",
+      "towns": [
+        {
+          "id": "omaha-nebraska",
+          "name": "Omaha",
+          "lonLat": [
+            -95.94,
+            41.26
+          ],
+          "pop": 13800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Central Plains tradition villages by the Missouri"
+        },
+        {
+          "id": "lincoln-nebraska",
+          "name": "Lincoln",
+          "lonLat": [
+            -96.7,
+            40.81
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Salt basin and Oneota-era villages"
+        },
+        {
+          "id": "grand-island-nebraska",
+          "name": "Grand Island",
+          "lonLat": [
+            -98.34,
+            40.92
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Platte River bottoms"
+        },
+        {
+          "id": "hastings-nebraska",
+          "name": "Hastings",
+          "lonLat": [
+            -98.39,
+            40.59
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Republican and Little Blue villages"
+        },
+        {
+          "id": "kearney-nebraska",
+          "name": "Kearney",
+          "lonLat": [
+            -99.08,
+            40.7
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Platte bottomlands"
+        },
+        {
+          "id": "norfolk-nebraska",
+          "name": "Norfolk",
+          "lonLat": [
+            -97.42,
+            42.03
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Elkhorn River villages"
+        },
+        {
+          "id": "north-platte-nebraska",
+          "name": "North Platte",
+          "lonLat": [
+            -100.77,
+            41.12
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Plains hunters at the Platte forks"
+        },
+        {
+          "id": "scottsbluff-nebraska",
+          "name": "Scottsbluff",
+          "lonLat": [
+            -103.67,
+            41.87
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Bluffs on the North Platte"
+        },
+        {
+          "id": "valentine-nebraska",
+          "name": "Valentine",
+          "lonLat": [
+            -100.55,
+            42.87
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Niobrara country"
+        },
+        {
+          "id": "chadron-nebraska",
+          "name": "Chadron",
+          "lonLat": [
+            -102.99,
+            42.83
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Pine Ridge bison range"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "scotts-bluff",
+          "name": "Scotts Bluff",
+          "kind": "natural",
+          "lonLat": [
+            -103.7,
+            41.83
+          ],
+          "note": "A great landmark of the Platte plain"
+        },
+        {
+          "id": "ash-hollow",
+          "name": "Ash Hollow",
+          "kind": "natural",
+          "lonLat": [
+            -102.13,
+            41.31
+          ],
+          "note": "Sheltered valley by the Platte"
+        }
+      ]
+    },
+    {
+      "id": "north-dakota",
+      "name": "North Dakota",
+      "terrain": "steppe",
+      "capital": "bismarck-north-dakota",
+      "towns": [
+        {
+          "id": "knife-river",
+          "name": "Stanton",
+          "lonLat": [
+            -101.38,
+            47.34
+          ],
+          "pop": 18400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Hidatsa earth-lodge villages at the Knife River"
+        },
+        {
+          "id": "bismarck-north-dakota",
+          "name": "Bismarck",
+          "lonLat": [
+            -100.78,
+            46.81
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Villages along the Missouri"
+        },
+        {
+          "id": "minot-north-dakota",
+          "name": "Minot",
+          "lonLat": [
+            -101.29,
+            48.23
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Hunters of the Souris"
+        },
+        {
+          "id": "fargo-north-dakota",
+          "name": "Fargo",
+          "lonLat": [
+            -96.79,
+            46.88
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Prairie hunters of the Red River"
+        },
+        {
+          "id": "grand-forks-north-dakota",
+          "name": "Grand Forks",
+          "lonLat": [
+            -97.03,
+            47.93
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Bison hunting on the Red"
+        },
+        {
+          "id": "williston-north-dakota",
+          "name": "Williston",
+          "lonLat": [
+            -103.62,
+            48.15
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Hunting camps at the Missouri and Yellowstone"
+        },
+        {
+          "id": "devils-lake-north-dakota",
+          "name": "Devils Lake",
+          "lonLat": [
+            -98.87,
+            48.11
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lake of the spirits"
+        },
+        {
+          "id": "jamestown-north-dakota",
+          "name": "Jamestown",
+          "lonLat": [
+            -98.71,
+            46.91
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "James River bison range"
+        },
+        {
+          "id": "wahpeton-north-dakota",
+          "name": "Wahpeton",
+          "lonLat": [
+            -96.61,
+            46.27
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dakota hunters near the headwaters"
+        },
+        {
+          "id": "dickinson-north-dakota",
+          "name": "Dickinson",
+          "lonLat": [
+            -102.79,
+            46.88
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Bison range of the Little Missouri"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "knife-river-villages",
+          "name": "Knife River Indian Villages",
+          "kind": "built",
+          "lonLat": [
+            -101.39,
+            47.34
+          ],
+          "note": "Earth-lodge villages with deep house pits"
+        },
+        {
+          "id": "devils-lake-petroglyphs",
+          "name": "Devils Lake Sacred Sites",
+          "kind": "natural",
+          "lonLat": [
+            -98.9,
+            48.05
+          ],
+          "note": "Spirit Lake, a place of power"
+        }
+      ]
+    }
+  ]
+}

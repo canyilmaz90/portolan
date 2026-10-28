@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "lan-na",
+  "name": "Kingdom of Lan Na",
+  "color": "#1f9e8f",
+  "capital": "chiang-mai",
+  "playable": false,
+  "flag": {
+    "field": "#1f9e8f",
+    "parted": {
+      "kind": "fess",
+      "color": "#f2f2e8"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#0f4f47"
+    }
+  }
+}

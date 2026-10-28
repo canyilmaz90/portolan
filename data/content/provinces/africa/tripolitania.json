@@ -1,0 +1,380 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tripolitania",
+  "name": "Tripolitania",
+  "holder": "hafsids",
+  "capital": "tripoli-libya",
+  "counties": [
+    {
+      "id": "misrata",
+      "name": "Misrata",
+      "terrain": "plains",
+      "capital": "misrata",
+      "towns": [
+        {
+          "id": "misrata",
+          "name": "Misrata",
+          "lonLat": [
+            15.09,
+            32.38
+          ],
+          "pop": 29400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Coastal oasis"
+        },
+        {
+          "id": "bani-walid",
+          "name": "Bani Walid",
+          "lonLat": [
+            14.01,
+            31.76
+          ],
+          "pop": 19600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Wadi Merdum oasis"
+        },
+        {
+          "id": "tawergha",
+          "name": "Tawergha",
+          "lonLat": [
+            15.06,
+            32.01
+          ],
+          "pop": 16000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sirte",
+      "name": "Sirte",
+      "terrain": "steppe",
+      "capital": "sirte",
+      "towns": [
+        {
+          "id": "sirte",
+          "name": "Sirte",
+          "lonLat": [
+            16.59,
+            31.21
+          ],
+          "pop": 16000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Surt, caravan and coastal town"
+        },
+        {
+          "id": "nawfaliyah",
+          "name": "Nawfaliyah",
+          "lonLat": [
+            17.81,
+            30.75
+          ],
+          "pop": 9800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "harawa",
+          "name": "Harawa",
+          "lonLat": [
+            16.93,
+            31.17
+          ],
+          "pop": 5700,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ras-lanuf",
+          "name": "Ras Lanuf",
+          "lonLat": [
+            18.565,
+            30.5
+          ],
+          "pop": 4100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Oil lies under the gulf, of no use for centuries"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tripoli",
+      "name": "Tripoli",
+      "terrain": "plains",
+      "capital": "tripoli-libya",
+      "towns": [
+        {
+          "id": "tripoli-libya",
+          "name": "Tripoli",
+          "lonLat": [
+            13.19,
+            32.89
+          ],
+          "pop": 49000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Oea, an Ibadi-Zenata port"
+        },
+        {
+          "id": "zliten",
+          "name": "Zliten",
+          "lonLat": [
+            14.57,
+            32.47
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "tarhuna",
+          "name": "Tarhuna",
+          "lonLat": [
+            13.63,
+            32.43
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Hills south of the coast"
+        },
+        {
+          "id": "gharyan",
+          "name": "Gharyan",
+          "lonLat": [
+            13.02,
+            32.28
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Jabal Gharyan plateau"
+        },
+        {
+          "id": "khoms",
+          "name": "Khoms",
+          "lonLat": [
+            14.26,
+            32.65
+          ],
+          "pop": 19600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Near ruined Leptis Magna"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "leptis-magna",
+          "name": "Leptis Magna",
+          "kind": "built",
+          "lonLat": [
+            14.29,
+            32.64
+          ],
+          "note": "Roman Septimius Severus's birthplace, in ruins"
+        }
+      ]
+    },
+    {
+      "id": "zawiya",
+      "name": "Zawiya",
+      "terrain": "plains",
+      "capital": "zawiya",
+      "towns": [
+        {
+          "id": "zawiya",
+          "name": "Zawiya",
+          "lonLat": [
+            12.73,
+            32.76
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "zuwara",
+          "name": "Zuwara",
+          "lonLat": [
+            12.08,
+            32.93
+          ],
+          "pop": 19600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "sabratha",
+          "name": "Sabratha",
+          "lonLat": [
+            12.48,
+            32.8
+          ],
+          "pop": 16000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Roman ruins on the sea"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sabratha-theatre",
+          "name": "Roman theatre of Sabratha",
+          "kind": "built",
+          "lonLat": [
+            12.48,
+            32.8
+          ],
+          "note": "Roman theatre by the sea"
+        }
+      ]
+    }
+  ]
+}

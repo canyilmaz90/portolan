@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mahra",
+  "name": "Mahra Sultanate",
+  "color": "#4a6fb0",
+  "capital": "al-mahrah",
+  "overlord": "tahirids",
+  "playable": false,
+  "flag": {
+    "field": "#4a6fb0",
+    "ordinary": {
+      "kind": "chevron",
+      "color": "#f4f1de"
+    },
+    "charge": {
+      "icon": "camel",
+      "color": "#f4f1de"
+    }
+  }
+}

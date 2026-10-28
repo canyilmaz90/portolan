@@ -1,0 +1,151 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "western-transdanubia",
+  "name": "Western Transdanubia",
+  "holder": "hungary",
+  "capital": "gyor",
+  "counties": [
+    {
+      "id": "gyor-moson-sopron",
+      "name": "Győr-Moson-Sopron",
+      "terrain": "plains",
+      "capital": "gyor",
+      "towns": [
+        {
+          "id": "gyor",
+          "name": "Győr",
+          "lonLat": [
+            17.64,
+            47.69
+          ],
+          "pop": 51000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Arrabona, Danube-Rába city and bishopric"
+        },
+        {
+          "id": "sopron",
+          "name": "Sopron",
+          "lonLat": [
+            16.59,
+            47.68
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Scarbantia, border fortress"
+        },
+        {
+          "id": "pannonhalma",
+          "name": "Pannonhalma",
+          "lonLat": [
+            17.76,
+            47.55
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Benedictine abbey founded 996"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pannonhalma-abbey",
+          "name": "Pannonhalma Archabbey",
+          "kind": "built",
+          "lonLat": [
+            17.77,
+            47.55
+          ],
+          "note": "Benedictine abbey on the Holy Mount, founded 996"
+        }
+      ]
+    },
+    {
+      "id": "vas",
+      "name": "Vas",
+      "terrain": "plains",
+      "capital": "szombathely",
+      "towns": [
+        {
+          "id": "szombathely",
+          "name": "Szombathely",
+          "lonLat": [
+            16.62,
+            47.23
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Savaria, Roman city"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zala",
+      "name": "Zala",
+      "terrain": "plains",
+      "capital": "zalaegerszeg",
+      "towns": [
+        {
+          "id": "zalaegerszeg",
+          "name": "Zalaegerszeg",
+          "lonLat": [
+            16.84,
+            46.84
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

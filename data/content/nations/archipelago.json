@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "archipelago",
+  "name": "Duchy of the Archipelago",
+  "color": "#7fb5d6",
+  "capital": "naxos",
+  "overlord": "venice",
+  "playable": false,
+  "flag": {
+    "field": "#7fb5d6",
+    "charge": {
+      "icon": "castle",
+      "color": "#f1ece0"
+    }
+  }
+}

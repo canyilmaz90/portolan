@@ -1,0 +1,975 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "inner-mongolia",
+  "name": "Inner Mongolia",
+  "holder": "northern-yuan",
+  "capital": "chifeng",
+  "counties": [
+    {
+      "id": "alxa",
+      "name": "Alxa",
+      "terrain": "desert",
+      "capital": "bayanhot",
+      "towns": [
+        {
+          "id": "wuhai",
+          "name": "Wuhai",
+          "lonLat": [
+            106.81,
+            39.675
+          ],
+          "pop": 21800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Yellow River bend"
+        },
+        {
+          "id": "bayanhot",
+          "name": "Bayanhot",
+          "lonLat": [
+            105.67,
+            38.85
+          ],
+          "pop": 13100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis in the Tengger desert margin"
+        },
+        {
+          "id": "ejin",
+          "name": "Ejin",
+          "lonLat": [
+            101.06,
+            41.95
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "The Edsin Gol oasis, ancient Juyan"
+        },
+        {
+          "id": "alxa-right",
+          "name": "Alxa Right Banner",
+          "lonLat": [
+            101.7,
+            39.2
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Badain Jaran edge"
+        },
+        {
+          "id": "jilantai",
+          "name": "Jilantai",
+          "lonLat": [
+            105.7,
+            39.7
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Salt lake of the Alxa desert"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "badain-jaran",
+          "name": "Badain Jaran Desert",
+          "kind": "natural",
+          "lonLat": [
+            102.5,
+            39.8
+          ],
+          "note": "Tallest stationary dunes on Earth with hidden lakes"
+        }
+      ]
+    },
+    {
+      "id": "baotou",
+      "name": "Baotou",
+      "terrain": "steppe",
+      "capital": "baotou",
+      "towns": [
+        {
+          "id": "hanggin",
+          "name": "Hanggin Banner",
+          "lonLat": [
+            108.86,
+            39.84
+          ],
+          "pop": 65300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Yellow River bend farms and salt"
+        },
+        {
+          "id": "baotou",
+          "name": "Baotou",
+          "lonLat": [
+            109.84,
+            40.66
+          ],
+          "pop": 52200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Hetao plains on the Yellow River"
+        },
+        {
+          "id": "linhe",
+          "name": "Linhe",
+          "lonLat": [
+            107.4,
+            40.75
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hetao irrigation canals"
+        },
+        {
+          "id": "guyang",
+          "name": "Guyang",
+          "lonLat": [
+            110.05,
+            41.03
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Yinshan northern slopes"
+        },
+        {
+          "id": "wuyuan",
+          "name": "Wuyuan",
+          "lonLat": [
+            108.27,
+            41.1
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Irrigated Hetao farmland"
+        },
+        {
+          "id": "etuoke",
+          "name": "Etuoke Banner",
+          "lonLat": [
+            107.98,
+            39.1
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Western Ordos pastures"
+        },
+        {
+          "id": "bayan-obo",
+          "name": "Bayan Obo",
+          "lonLat": [
+            109.97,
+            41.8
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Iron outcrops in the Yinshan hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chifeng",
+      "name": "Chifeng",
+      "terrain": "hills",
+      "capital": "chifeng",
+      "towns": [
+        {
+          "id": "shangjing",
+          "name": "Shangjing",
+          "lonLat": [
+            119.37,
+            43.97
+          ],
+          "pop": 304600,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ],
+          "note": "Linhuang, the Liao Supreme Capital"
+        },
+        {
+          "id": "chifeng",
+          "name": "Chifeng",
+          "lonLat": [
+            118.96,
+            42.26
+          ],
+          "pop": 108800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Red Mountain town in Khitan country"
+        },
+        {
+          "id": "ningcheng",
+          "name": "Ningcheng",
+          "lonLat": [
+            119.33,
+            41.6
+          ],
+          "pop": 108800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Khitan farm and pasture"
+        },
+        {
+          "id": "aohan",
+          "name": "Aohan",
+          "lonLat": [
+            119.9,
+            42.29
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Khitan farms"
+        },
+        {
+          "id": "ongniud",
+          "name": "Ongniud",
+          "lonLat": [
+            119,
+            42.95
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Horse-herding country of the Khitan"
+        },
+        {
+          "id": "duolun",
+          "name": "Duolun",
+          "lonLat": [
+            116.465,
+            42.185
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Southern steppe on the Khitan border"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hohhot",
+      "name": "Hohhot",
+      "terrain": "steppe",
+      "capital": "hohhot",
+      "towns": [
+        {
+          "id": "hohhot",
+          "name": "Hohhot",
+          "lonLat": [
+            111.67,
+            40.82
+          ],
+          "pop": 130600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Frontier Liao prefectures on the Tumed plain"
+        },
+        {
+          "id": "jining",
+          "name": "Jining",
+          "lonLat": [
+            113.07,
+            41.03
+          ],
+          "pop": 65300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau crossroads"
+        },
+        {
+          "id": "qingshuihe",
+          "name": "Qingshuihe",
+          "lonLat": [
+            111.7,
+            39.9
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Shengle, the ancient Tang prefecture"
+        },
+        {
+          "id": "togtoh",
+          "name": "Togtoh",
+          "lonLat": [
+            111.17,
+            40.27
+          ],
+          "pop": 52200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Yellow River bend farms"
+        },
+        {
+          "id": "siziwang",
+          "name": "Siziwang Banner",
+          "lonLat": [
+            111.7,
+            41.5
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Yinshan steppe"
+        },
+        {
+          "id": "taibus",
+          "name": "Taibus Banner",
+          "lonLat": [
+            115.41,
+            42.015
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Border farms"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hulunbuir",
+      "name": "Hulunbuir",
+      "terrain": "steppe",
+      "capital": "hailar",
+      "towns": [
+        {
+          "id": "hailar",
+          "name": "Hailar",
+          "lonLat": [
+            119.77,
+            49.2
+          ],
+          "pop": 21800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 5
+            },
+            {
+              "id": "horses",
+              "richness": 4
+            }
+          ],
+          "note": "Shiwei and Mongolic herds on the Hulunbuir grassland"
+        },
+        {
+          "id": "manzhouli",
+          "name": "Manzhouli",
+          "lonLat": [
+            117.4,
+            49.6
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Border steppe"
+        },
+        {
+          "id": "ergun",
+          "name": "Ergun",
+          "lonLat": [
+            120.18,
+            50.24
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Argun river"
+        },
+        {
+          "id": "yakeshi",
+          "name": "Yakeshi",
+          "lonLat": [
+            120.73,
+            49.28
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Khingan forests"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hulun-lake",
+          "name": "Hulun Lake",
+          "kind": "natural",
+          "lonLat": [
+            117.4,
+            48.95
+          ],
+          "note": "A great steppe lake"
+        }
+      ]
+    },
+    {
+      "id": "ordos",
+      "name": "Ordos",
+      "terrain": "steppe",
+      "capital": "ordos",
+      "towns": [
+        {
+          "id": "ordos",
+          "name": "Ordos",
+          "lonLat": [
+            109.98,
+            39.82
+          ],
+          "pop": 52200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "coal",
+              "richness": 5
+            }
+          ],
+          "note": "Ordos plateau under Tangut sway"
+        },
+        {
+          "id": "jungar",
+          "name": "Jungar Banner",
+          "lonLat": [
+            111.165,
+            39.85
+          ],
+          "pop": 52200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Hills of the eastern Ordos"
+        },
+        {
+          "id": "uxin",
+          "name": "Uxin Banner",
+          "lonLat": [
+            108.84,
+            38.6
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Salt lakes and sand"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tongliao",
+      "name": "Tongliao",
+      "terrain": "steppe",
+      "capital": "tongliao",
+      "towns": [
+        {
+          "id": "tongliao",
+          "name": "Tongliao",
+          "lonLat": [
+            122.27,
+            43.62
+          ],
+          "pop": 65300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "horses",
+              "richness": 4
+            }
+          ],
+          "note": "Khitan homeland on the Xiliao river"
+        },
+        {
+          "id": "kailu",
+          "name": "Kailu",
+          "lonLat": [
+            121.3,
+            43.6
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Xiliao plain pastures"
+        },
+        {
+          "id": "naiman",
+          "name": "Naiman",
+          "lonLat": [
+            120.65,
+            42.87
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Khitan borderland"
+        },
+        {
+          "id": "horqin",
+          "name": "Horqin Left Rear Banner",
+          "lonLat": [
+            122.35,
+            43
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Horqin sands and grassland"
+        },
+        {
+          "id": "jarud",
+          "name": "Jarud",
+          "lonLat": [
+            120.9,
+            44.55
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Northern steppe"
+        },
+        {
+          "id": "zalantun",
+          "name": "Zalantun",
+          "lonLat": [
+            122.73,
+            48
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Nen river farmland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "xilingol",
+      "name": "Xilingol",
+      "terrain": "steppe",
+      "capital": "xilinhot",
+      "towns": [
+        {
+          "id": "hexigten",
+          "name": "Hexigten",
+          "lonLat": [
+            117.57,
+            43.215
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Highland steppe"
+        },
+        {
+          "id": "xilinhot",
+          "name": "Xilinhot",
+          "lonLat": [
+            116.08,
+            43.93
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 5
+            },
+            {
+              "id": "horses",
+              "richness": 4
+            }
+          ],
+          "note": "Grasslands of the Mongolic Tatars"
+        },
+        {
+          "id": "zhenglan",
+          "name": "Zhenglan Banner",
+          "lonLat": [
+            116,
+            42.25
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ],
+          "note": "Sandy grassland"
+        },
+        {
+          "id": "abag",
+          "name": "Abag Banner",
+          "lonLat": [
+            114.95,
+            44.02
+          ],
+          "pop": 21800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ],
+          "note": "Salt lakes of the Gobi margin"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dalai-nur",
+          "name": "Dalai Nur",
+          "kind": "natural",
+          "lonLat": [
+            116.7,
+            43.3
+          ],
+          "note": "A large lake on the steppe"
+        }
+      ]
+    }
+  ]
+}

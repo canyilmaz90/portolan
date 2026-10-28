@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chittagong-prov",
+  "name": "Chittagong",
+  "holder": "mrauk-u",
+  "capital": "chittagong",
+  "counties": [
+    {
+      "id": "chittagong",
+      "name": "Chittagong",
+      "terrain": "hills",
+      "capital": "chittagong",
+      "towns": [
+        {
+          "id": "chittagong",
+          "name": "Chittagong",
+          "lonLat": [
+            91.83,
+            22.34
+          ],
+          "pop": 220000,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Chattala, Arab traders' Samandar port"
+        },
+        {
+          "id": "cox-bazar",
+          "name": "Cox's Bazar",
+          "lonLat": [
+            91.98,
+            21.45
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Long beach and fisheries"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

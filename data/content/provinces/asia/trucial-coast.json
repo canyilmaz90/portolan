@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "trucial-coast",
+  "name": "Julfar and the Shamal",
+  "holder": "hormuz",
+  "capital": "julfar",
+  "counties": [
+    {
+      "id": "dubai",
+      "name": "Dubai and Sharjah",
+      "terrain": "desert",
+      "capital": "dubai",
+      "towns": [
+        {
+          "id": "sharjah",
+          "name": "Sharjah",
+          "lonLat": [
+            55.39,
+            25.35
+          ],
+          "pop": 1400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing village and port"
+        },
+        {
+          "id": "dubai",
+          "name": "Dubai",
+          "lonLat": [
+            55.31,
+            25.27
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "A creek mouth on the Gulf"
+        },
+        {
+          "id": "ajman",
+          "name": "Ajman",
+          "lonLat": [
+            55.51,
+            25.41
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 1
+            }
+          ],
+          "note": "A fishing village on the creek"
+        },
+        {
+          "id": "umm-al-quwain",
+          "name": "Umm al-Quwain",
+          "lonLat": [
+            55.55,
+            25.56
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 1
+            }
+          ],
+          "note": "A lagoon of the pearl banks"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "jumeirah",
+          "name": "Jumeirah",
+          "kind": "built",
+          "lonLat": [
+            55.24,
+            25.14
+          ],
+          "note": "Abbasid trading post on the Gulf shore"
+        }
+      ]
+    },
+    {
+      "id": "fujairah",
+      "name": "Fujairah",
+      "terrain": "hills",
+      "capital": "fujairah",
+      "towns": [
+        {
+          "id": "fujairah",
+          "name": "Fujairah",
+          "lonLat": [
+            56.33,
+            25.12
+          ],
+          "pop": 1000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "East-coast anchorage under the Hajar"
+        },
+        {
+          "id": "dibba",
+          "name": "Dibba",
+          "lonLat": [
+            56.26,
+            25.62
+          ],
+          "pop": 1000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Dibba, site of the Ridda battle"
+        },
+        {
+          "id": "khor-fakkan",
+          "name": "Khor Fakkan",
+          "lonLat": [
+            56.375,
+            25.315
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "A sheltered cove"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ras-al-khaimah",
+      "name": "Ras Al Khaimah",
+      "terrain": "hills",
+      "capital": "julfar",
+      "towns": [
+        {
+          "id": "julfar",
+          "name": "Julfar",
+          "lonLat": [
+            55.98,
+            25.79
+          ],
+          "pop": 17500,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Julfar, a great Gulf port of shipbuilders and pearl traders"
+        },
+        {
+          "id": "shimal",
+          "name": "Shimal",
+          "lonLat": [
+            55.995,
+            25.86
+          ],
+          "pop": 2100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Cliffs and tombs"
+        },
+        {
+          "id": "jazirat-al-hamra",
+          "name": "Jazirat al-Hamra",
+          "lonLat": [
+            55.82,
+            25.7
+          ],
+          "pop": 2100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing village"
+        },
+        {
+          "id": "digdaga",
+          "name": "Digdaga",
+          "lonLat": [
+            56,
+            25.65
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "wadi-bih",
+          "name": "Wadi Bih",
+          "lonLat": [
+            56.1,
+            25.75
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "julfar-ruins",
+          "name": "Julfar Ruins",
+          "kind": "built",
+          "lonLat": [
+            55.98,
+            25.81
+          ],
+          "note": "Walls and tombs of medieval Julfar"
+        }
+      ]
+    }
+  ]
+}

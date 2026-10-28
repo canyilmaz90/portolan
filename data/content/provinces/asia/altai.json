@@ -1,0 +1,446 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "altai",
+  "name": "Altai",
+  "holder": "northern-yuan",
+  "capital": "barnaul",
+  "counties": [
+    {
+      "id": "altai-krai",
+      "name": "Altai Krai",
+      "terrain": "steppe",
+      "capital": "barnaul",
+      "towns": [
+        {
+          "id": "barnaul",
+          "name": "Barnaul",
+          "lonLat": [
+            83.77,
+            53.35
+          ],
+          "pop": 8100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ob river steppe"
+        },
+        {
+          "id": "biysk",
+          "name": "Biysk",
+          "lonLat": [
+            85.2,
+            52.54
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Biya valley Turkic herders"
+        },
+        {
+          "id": "rubtsovsk",
+          "name": "Rubtsovsk",
+          "lonLat": [
+            81.2,
+            51.5
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Steppe on the Alei"
+        },
+        {
+          "id": "kamen-na-obi",
+          "name": "Kamen-na-Obi",
+          "lonLat": [
+            81.3,
+            53.8
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ob valley"
+        },
+        {
+          "id": "zmeinogorsk",
+          "name": "Zmeinogorsk",
+          "lonLat": [
+            82.18,
+            51.16
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Rich ore of the Altai, mined by the Chud"
+        },
+        {
+          "id": "slavgorod",
+          "name": "Slavgorod",
+          "lonLat": [
+            78.65,
+            53
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Kulunda steppe lakes"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "denisova-cave",
+          "name": "Denisova Cave",
+          "kind": "natural",
+          "lonLat": [
+            84.68,
+            51.4
+          ],
+          "note": "Cave where the Denisovans lived"
+        }
+      ]
+    },
+    {
+      "id": "gorno-altai",
+      "name": "Gorno-Altai",
+      "terrain": "mountains",
+      "capital": "gorno-altaysk",
+      "towns": [
+        {
+          "id": "gorno-altaysk",
+          "name": "Gorno-Altaysk",
+          "lonLat": [
+            85.96,
+            51.96
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Altai valley Turkic herders"
+        },
+        {
+          "id": "ongudai",
+          "name": "Ongudai",
+          "lonLat": [
+            86.15,
+            50.75
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Chuya road"
+        },
+        {
+          "id": "ust-koksa",
+          "name": "Ust-Koksa",
+          "lonLat": [
+            85.6,
+            50.28
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Southern forests"
+        },
+        {
+          "id": "kosh-agach",
+          "name": "Kosh-Agach",
+          "lonLat": [
+            88.4,
+            50
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "High steppe, Chuya basin"
+        },
+        {
+          "id": "chemal",
+          "name": "Chemal",
+          "lonLat": [
+            86,
+            51.4
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Katun gorge"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-belukha",
+          "name": "Mount Belukha",
+          "kind": "natural",
+          "lonLat": [
+            86.6,
+            49.8
+          ],
+          "note": "Altai's sacred twin-peaked mountain"
+        },
+        {
+          "id": "pazyryk-kurgans",
+          "name": "Pazyryk Kurgans",
+          "kind": "built",
+          "lonLat": [
+            89.65,
+            50.39
+          ],
+          "note": "Scythian burial mounds frozen in ice"
+        }
+      ]
+    },
+    {
+      "id": "kuzbass",
+      "name": "Kuzbass",
+      "terrain": "hills",
+      "capital": "kemerovo",
+      "towns": [
+        {
+          "id": "kemerovo",
+          "name": "Kemerovo",
+          "lonLat": [
+            86.09,
+            55.36
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 4
+            }
+          ],
+          "note": "Tom river valley"
+        },
+        {
+          "id": "novokuznetsk",
+          "name": "Novokuznetsk",
+          "lonLat": [
+            87.1,
+            53.76
+          ],
+          "pop": 7100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "coal",
+              "richness": 5
+            }
+          ],
+          "note": "Kuznetsk, Kuznetsk Tatars' smiths, unknown coal"
+        },
+        {
+          "id": "leninsk-kuznetsky",
+          "name": "Leninsk-Kuznetsky",
+          "lonLat": [
+            86.17,
+            54.66
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Kolchugino coal fields"
+        },
+        {
+          "id": "prokopyevsk",
+          "name": "Prokopyevsk",
+          "lonLat": [
+            86.74,
+            53.9
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 5
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Coal under the hills"
+        },
+        {
+          "id": "mariinsk",
+          "name": "Mariinsk",
+          "lonLat": [
+            87.74,
+            56.2
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Chulym taiga"
+        },
+        {
+          "id": "yurga",
+          "name": "Yurga",
+          "lonLat": [
+            84.9,
+            55.7
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Tom meadows"
+        },
+        {
+          "id": "tashtagol",
+          "name": "Tashtagol",
+          "lonLat": [
+            87.9,
+            52.76
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Gornaya Shoria ironstone"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

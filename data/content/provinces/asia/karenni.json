@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "karenni",
+  "name": "Karenni",
+  "holder": null,
+  "capital": "loikaw",
+  "counties": [
+    {
+      "id": "kayah",
+      "name": "Kayah",
+      "terrain": "mountains",
+      "capital": "loikaw",
+      "towns": [
+        {
+          "id": "loikaw",
+          "name": "Loikaw",
+          "lonLat": [
+            97.21,
+            19.68
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Karenni highland capital"
+        },
+        {
+          "id": "mawchi",
+          "name": "Mawchi",
+          "lonLat": [
+            97.07,
+            19.12
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Hills with tin and tungsten"
+        },
+        {
+          "id": "demoso",
+          "name": "Demoso",
+          "lonLat": [
+            97.03,
+            19.53
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Karenni hill villages"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

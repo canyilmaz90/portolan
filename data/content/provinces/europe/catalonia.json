@@ -1,0 +1,634 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "catalonia",
+  "name": "Catalonia",
+  "holder": "aragon",
+  "capital": "girona",
+  "counties": [
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "terrain": "hills",
+      "capital": "barcelona",
+      "towns": [
+        {
+          "id": "barcelona",
+          "name": "Barcelona",
+          "lonLat": [
+            2.17,
+            41.39
+          ],
+          "pop": 31800,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Count Borrell II's city, burned by Almanzor in 985"
+        },
+        {
+          "id": "mataro",
+          "name": "Mataró",
+          "lonLat": [
+            2.44,
+            41.54
+          ],
+          "pop": 19100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Iluro"
+        },
+        {
+          "id": "sant-cugat",
+          "name": "Sant Cugat",
+          "lonLat": [
+            2.08,
+            41.47
+          ],
+          "pop": 15900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Fortified monastery of Sant Cugat"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "girona",
+      "name": "Girona",
+      "terrain": "hills",
+      "capital": "girona",
+      "towns": [
+        {
+          "id": "girona",
+          "name": "Girona",
+          "lonLat": [
+            2.82,
+            41.98
+          ],
+          "pop": 37500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress city of the Counts"
+        },
+        {
+          "id": "castello-d-empuries",
+          "name": "Castelló d'Empúries",
+          "lonLat": [
+            3.07,
+            42.26
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Empúries county seat"
+        },
+        {
+          "id": "ripoll",
+          "name": "Ripoll",
+          "lonLat": [
+            2.19,
+            42.2
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Monastery of Santa Maria, Abbot Oliba's scriptorium"
+        },
+        {
+          "id": "besalu",
+          "name": "Besalú",
+          "lonLat": [
+            2.7,
+            42.2
+          ],
+          "pop": 19100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Counts of Besalú"
+        },
+        {
+          "id": "figueres",
+          "name": "Figueres",
+          "lonLat": [
+            2.96,
+            42.27
+          ],
+          "pop": 12700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Empordà plain"
+        },
+        {
+          "id": "palamos",
+          "name": "Palamós",
+          "lonLat": [
+            3.13,
+            41.85
+          ],
+          "pop": 12700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing port"
+        },
+        {
+          "id": "blanes",
+          "name": "Blanes",
+          "lonLat": [
+            2.79,
+            41.67
+          ],
+          "pop": 12700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing port"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sant-pere-rodes",
+          "name": "Sant Pere de Rodes",
+          "kind": "built",
+          "lonLat": [
+            3.11,
+            42.32
+          ],
+          "note": "Benedictine abbey above the sea"
+        }
+      ]
+    },
+    {
+      "id": "lleida",
+      "name": "Lleida",
+      "terrain": "mountains",
+      "capital": "lleida",
+      "towns": [
+        {
+          "id": "lleida",
+          "name": "Lleida",
+          "lonLat": [
+            0.63,
+            41.62
+          ],
+          "pop": 62900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Muslim Larida, in the Upper March"
+        },
+        {
+          "id": "balaguer",
+          "name": "Balaguer",
+          "lonLat": [
+            0.81,
+            41.79
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "On the Segre"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "manresa",
+      "name": "Manresa",
+      "terrain": "hills",
+      "capital": "vic",
+      "towns": [
+        {
+          "id": "vic",
+          "name": "Vic",
+          "lonLat": [
+            2.25,
+            41.93
+          ],
+          "pop": 31100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Vicus Ausonae, bishopric"
+        },
+        {
+          "id": "manresa",
+          "name": "Manresa",
+          "lonLat": [
+            1.83,
+            41.73
+          ],
+          "pop": 24800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "On the Cardener"
+        },
+        {
+          "id": "cardona",
+          "name": "Cardona",
+          "lonLat": [
+            1.68,
+            41.91
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            }
+          ],
+          "note": "Salt mountain"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "montserrat",
+          "name": "Montserrat",
+          "kind": "natural",
+          "lonLat": [
+            1.81,
+            41.59
+          ],
+          "note": "Serrated mountain, with its hermitage"
+        }
+      ]
+    },
+    {
+      "id": "pallars",
+      "name": "Pallars",
+      "terrain": "mountains",
+      "capital": "tremp",
+      "towns": [
+        {
+          "id": "tremp",
+          "name": "Tremp",
+          "lonLat": [
+            0.89,
+            42.17
+          ],
+          "pop": 12700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pallars"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "vall-de-boi",
+          "name": "Vall de Boí",
+          "kind": "built",
+          "lonLat": [
+            0.83,
+            42.51
+          ],
+          "note": "Pyrenean Romanesque valley"
+        }
+      ]
+    },
+    {
+      "id": "tarragona",
+      "name": "Tarragona",
+      "terrain": "hills",
+      "capital": "tarragona",
+      "towns": [
+        {
+          "id": "tarragona",
+          "name": "Tarragona",
+          "lonLat": [
+            1.25,
+            41.12
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Tarraco, ruinous, to be resettled c. 1090"
+        },
+        {
+          "id": "reus",
+          "name": "Reus",
+          "lonLat": [
+            1.11,
+            41.15
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Camp de Tarragona"
+        },
+        {
+          "id": "valls",
+          "name": "Valls",
+          "lonLat": [
+            1.25,
+            41.29
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Camp de Tarragona"
+        },
+        {
+          "id": "montblanc",
+          "name": "Montblanc",
+          "lonLat": [
+            1.16,
+            41.38
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Conca de Barberà"
+        },
+        {
+          "id": "cambrils",
+          "name": "Cambrils",
+          "lonLat": [
+            1.06,
+            41.07
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tortosa",
+      "name": "Tortosa",
+      "terrain": "hills",
+      "capital": "tortosa",
+      "towns": [
+        {
+          "id": "tortosa",
+          "name": "Tortosa",
+          "lonLat": [
+            0.52,
+            40.81
+          ],
+          "pop": 50200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 1
+            }
+          ],
+          "note": "Dertosa, Muslim river port on the Ebro"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "urgell",
+      "name": "Urgell",
+      "terrain": "mountains",
+      "capital": "seu-d-urgell",
+      "towns": [
+        {
+          "id": "seu-d-urgell",
+          "name": "La Seu d'Urgell",
+          "lonLat": [
+            1.46,
+            42.36
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Bishopric of Urgell"
+        },
+        {
+          "id": "solsona",
+          "name": "Solsona",
+          "lonLat": [
+            1.52,
+            41.99
+          ],
+          "pop": 12700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pre-Pyrenean town"
+        },
+        {
+          "id": "andorra-la-vella",
+          "name": "Andorra la Vella",
+          "lonLat": [
+            1.52,
+            42.51
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Valleys of Andorra"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

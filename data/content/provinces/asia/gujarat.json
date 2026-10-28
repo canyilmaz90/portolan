@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gujarat",
+  "name": "Gujarat",
+  "holder": "gujarat",
+  "capital": "ahmedabad",
+  "counties": [
+    {
+      "id": "ahmedabad",
+      "name": "Ahmedabad",
+      "terrain": "plains",
+      "capital": "ahmedabad",
+      "towns": [
+        {
+          "id": "ahmedabad",
+          "name": "Ahmedabad",
+          "lonLat": [
+            72.58,
+            23.02
+          ],
+          "pop": 308000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ashaval, Bhil town beside the Sabarmati"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lothal",
+          "name": "Lothal",
+          "kind": "built",
+          "lonLat": [
+            72.25,
+            22.52
+          ],
+          "note": "Port of the Indus civilization, 4,000 years ruined"
+        }
+      ]
+    },
+    {
+      "id": "champaner",
+      "name": "Champaner",
+      "terrain": "plains",
+      "capital": "champaner",
+      "towns": [
+        {
+          "id": "champaner",
+          "name": "Champaner",
+          "lonLat": [
+            73.53,
+            22.49
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Fort town under Pavagadh hill"
+        },
+        {
+          "id": "godhra",
+          "name": "Godhra",
+          "lonLat": [
+            73.62,
+            22.78
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Panchmahal forest edge"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jalor",
+      "name": "Jalor",
+      "terrain": "desert",
+      "capital": "bhinmal",
+      "towns": [
+        {
+          "id": "bhinmal",
+          "name": "Bhinmal",
+          "lonLat": [
+            72.235,
+            25.085
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Srimal, Gurjara capital in the 7th century"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kheda",
+      "name": "Kheda",
+      "terrain": "plains",
+      "capital": "khambhat",
+      "towns": [
+        {
+          "id": "khambhat",
+          "name": "Khambhat",
+          "lonLat": [
+            72.62,
+            22.31
+          ],
+          "pop": 440000,
+          "slots": 7,
+          "port": true,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Cambay, the great trading port of the Gulf of Khambhat"
+        },
+        {
+          "id": "kheda",
+          "name": "Kheda",
+          "lonLat": [
+            72.75,
+            22.75
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Heart of the fertile Charotar plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "patan",
+      "name": "Patan",
+      "terrain": "plains",
+      "capital": "patan-gujarat",
+      "towns": [
+        {
+          "id": "patan-gujarat",
+          "name": "Patan",
+          "lonLat": [
+            72.12,
+            23.85
+          ],
+          "pop": 880000,
+          "slots": 10,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Anahilapataka, Chaulukya capital and richest city of western India"
+        },
+        {
+          "id": "vadnagar",
+          "name": "Vadnagar",
+          "lonLat": [
+            72.64,
+            23.79
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Anandapura, learned Nagar Brahmin town"
+        },
+        {
+          "id": "siddhpur",
+          "name": "Siddhpur",
+          "lonLat": [
+            72.38,
+            23.92
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Pilgrim town beside the Saraswati"
+        },
+        {
+          "id": "modhera",
+          "name": "Modhera",
+          "lonLat": [
+            72.13,
+            23.59
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Site of the Sun Temple, raised 1026"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "modhera-sun-temple",
+          "name": "Modhera Sun Temple",
+          "kind": "built",
+          "lonLat": [
+            72.13,
+            23.58
+          ],
+          "note": "Chaulukya temple dedicated to Surya, completed 1026"
+        }
+      ]
+    },
+    {
+      "id": "sabarkantha",
+      "name": "Sabarkantha",
+      "terrain": "plains",
+      "capital": "palanpur",
+      "towns": [
+        {
+          "id": "palanpur",
+          "name": "Palanpur",
+          "lonLat": [
+            72.43,
+            24.17
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Edge of the Aravalli foothills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

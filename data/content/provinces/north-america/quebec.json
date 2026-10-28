@@ -1,0 +1,916 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "quebec",
+  "name": "Quebec",
+  "holder": null,
+  "capital": "montreal-quebec",
+  "counties": [
+    {
+      "id": "abitibi-james-bay",
+      "name": "Abitibi and James Bay",
+      "terrain": "forest",
+      "capital": "amos-quebec",
+      "towns": [
+        {
+          "id": "amos-quebec",
+          "name": "Amos",
+          "lonLat": [
+            -78.12,
+            48.57
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Algonquin hunters of the Abitibi"
+        },
+        {
+          "id": "temiscaming",
+          "name": "Témiscaming",
+          "lonLat": [
+            -79.1,
+            46.72
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Narrows of Lake Timiskaming"
+        },
+        {
+          "id": "rouyn-noranda",
+          "name": "Rouyn-Noranda",
+          "lonLat": [
+            -79.02,
+            48.24
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Copper and gold of the Canadian Shield"
+        },
+        {
+          "id": "val-d-or",
+          "name": "Val-d'Or",
+          "lonLat": [
+            -77.78,
+            48.1
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 5
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Gold beneath the Cadillac break"
+        },
+        {
+          "id": "la-sarre",
+          "name": "La Sarre",
+          "lonLat": [
+            -79.2,
+            48.8
+          ],
+          "pop": 900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gaspesie",
+      "name": "Gaspésie",
+      "terrain": "hills",
+      "capital": "gaspe",
+      "towns": [
+        {
+          "id": "gaspe",
+          "name": "Gaspé",
+          "lonLat": [
+            -64.475,
+            48.825
+          ],
+          "pop": 2300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Mi'kmaq Gespeg"
+        },
+        {
+          "id": "perce-quebec",
+          "name": "Percé",
+          "lonLat": [
+            -64.21,
+            48.52
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Mi'kmaq fishing beside the great rock"
+        },
+        {
+          "id": "carleton-sur-mer",
+          "name": "Carleton-sur-Mer",
+          "lonLat": [
+            -66.13,
+            48.105
+          ],
+          "pop": 1600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Mi'kmaq Baie des Chaleurs"
+        },
+        {
+          "id": "cap-aux-meules",
+          "name": "Cap-aux-Meules",
+          "lonLat": [
+            -61.86,
+            47.38
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Walrus on the Magdalen Islands"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "perce-rock",
+          "name": "Percé Rock",
+          "kind": "natural",
+          "lonLat": [
+            -64.215,
+            48.505
+          ],
+          "note": "A limestone arch in the sea"
+        }
+      ]
+    },
+    {
+      "id": "north-shore",
+      "name": "Saguenay and Côte-Nord",
+      "terrain": "forest",
+      "capital": "saguenay",
+      "towns": [
+        {
+          "id": "trois-rivieres",
+          "name": "Trois-Rivières",
+          "lonLat": [
+            -72.55,
+            46.35
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "At the St. Maurice's mouth, a gathering place of the Algonquin"
+        },
+        {
+          "id": "saguenay",
+          "name": "Saguenay",
+          "lonLat": [
+            -71.07,
+            48.43
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Chicoutimi, Innu trade centre at the end of the fjord"
+        },
+        {
+          "id": "tadoussac",
+          "name": "Tadoussac",
+          "lonLat": [
+            -69.71,
+            48.145
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Innu trading post where the Saguenay meets the St. Lawrence"
+        },
+        {
+          "id": "sept-iles",
+          "name": "Sept-Îles",
+          "lonLat": [
+            -66.38,
+            50.21
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Innu coast, with iron in the hills"
+        },
+        {
+          "id": "rimouski-quebec",
+          "name": "Rimouski",
+          "lonLat": [
+            -68.52,
+            48.45
+          ],
+          "pop": 3900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "riviere-du-loup",
+          "name": "Rivière-du-Loup",
+          "lonLat": [
+            -69.53,
+            47.84
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Wolastoqiyik portage towards the Saint John"
+        },
+        {
+          "id": "alma-quebec",
+          "name": "Alma",
+          "lonLat": [
+            -71.65,
+            48.55
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lac Saint-Jean's Innu shores"
+        },
+        {
+          "id": "roberval-quebec",
+          "name": "Roberval",
+          "lonLat": [
+            -72.23,
+            48.52
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Piekouagami, 'flat lake'"
+        },
+        {
+          "id": "baie-comeau",
+          "name": "Baie-Comeau",
+          "lonLat": [
+            -68.155,
+            49.22
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "havre-saint-pierre",
+          "name": "Havre-Saint-Pierre",
+          "lonLat": [
+            -63.6,
+            50.255
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nunavik",
+      "name": "Nunavik",
+      "terrain": "forest",
+      "capital": "chisasibi",
+      "towns": [
+        {
+          "id": "chisasibi",
+          "name": "Chisasibi",
+          "lonLat": [
+            -78.9,
+            53.79
+          ],
+          "pop": 3200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Cree of the La Grande River"
+        },
+        {
+          "id": "mistissini",
+          "name": "Mistissini",
+          "lonLat": [
+            -73.87,
+            50.42
+          ],
+          "pop": 1600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Cree on Quebec's largest lake"
+        },
+        {
+          "id": "waskaganish",
+          "name": "Waskaganish",
+          "lonLat": [
+            -78.755,
+            51.485
+          ],
+          "pop": 1600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Cree on the Rupert's mouth"
+        },
+        {
+          "id": "inukjuak",
+          "name": "Inukjuak",
+          "lonLat": [
+            -78.08,
+            58.46
+          ],
+          "pop": 1000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Dorset walrus hunters of the Hudson Bay coast"
+        },
+        {
+          "id": "chibougamau",
+          "name": "Chibougamau",
+          "lonLat": [
+            -74.37,
+            49.92
+          ],
+          "pop": 900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Cree land with copper and gold"
+        },
+        {
+          "id": "eastmain-quebec",
+          "name": "Eastmain",
+          "lonLat": [
+            -78.52,
+            52.23
+          ],
+          "pop": 900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kuujjuaq",
+          "name": "Kuujjuaq",
+          "lonLat": [
+            -68.4,
+            58.1
+          ],
+          "pop": 900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dorset and Innu caribou hunters on the Koksoak"
+        },
+        {
+          "id": "puvirnituq",
+          "name": "Puvirnituq",
+          "lonLat": [
+            -77.29,
+            60.04
+          ],
+          "pop": 900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "salluit",
+          "name": "Salluit",
+          "lonLat": [
+            -75.64,
+            62.2
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Dorset camps"
+        },
+        {
+          "id": "matagami-quebec",
+          "name": "Matagami",
+          "lonLat": [
+            -77.63,
+            49.75
+          ],
+          "pop": 700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pingualuit-crater",
+          "name": "Pingualuit Crater",
+          "kind": "natural",
+          "lonLat": [
+            -73.68,
+            61.28
+          ],
+          "note": "A meteorite crater lake of the clearest water"
+        }
+      ]
+    },
+    {
+      "id": "saint-lawrence-valley",
+      "name": "Saint Lawrence Valley",
+      "terrain": "plains",
+      "capital": "montreal-quebec",
+      "towns": [
+        {
+          "id": "montreal-quebec",
+          "name": "Montréal",
+          "lonLat": [
+            -73.57,
+            45.5
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Hochelaga country: Iroquoian maize villages on the island below the rapids"
+        },
+        {
+          "id": "saint-jean-sur-richelieu",
+          "name": "Saint-Jean-sur-Richelieu",
+          "lonLat": [
+            -73.26,
+            45.31
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Richelieu river farms"
+        },
+        {
+          "id": "quebec-city",
+          "name": "Québec City",
+          "lonLat": [
+            -71.225,
+            46.815
+          ],
+          "pop": 5700,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Stadacona, on the narrows of the great river"
+        },
+        {
+          "id": "gatineau-quebec",
+          "name": "Gatineau",
+          "lonLat": [
+            -75.65,
+            45.48
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Algonquin portage on the Ottawa River"
+        },
+        {
+          "id": "saint-hyacinthe",
+          "name": "Saint-Hyacinthe",
+          "lonLat": [
+            -72.96,
+            45.63
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "levis",
+          "name": "Lévis",
+          "lonLat": [
+            -71.18,
+            46.8
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Across the river"
+        },
+        {
+          "id": "sherbrooke-quebec",
+          "name": "Sherbrooke",
+          "lonLat": [
+            -71.9,
+            45.4
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Abenaki waters"
+        },
+        {
+          "id": "granby-quebec",
+          "name": "Granby",
+          "lonLat": [
+            -72.73,
+            45.4
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "saint-georges-quebec",
+          "name": "Saint-Georges",
+          "lonLat": [
+            -70.67,
+            46.12
+          ],
+          "pop": 3200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Chaudière valley"
+        },
+        {
+          "id": "mont-laurier",
+          "name": "Mont-Laurier",
+          "lonLat": [
+            -75.5,
+            46.55
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

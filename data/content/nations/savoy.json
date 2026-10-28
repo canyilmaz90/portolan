@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "savoy",
+  "name": "Duchy of Savoy",
+  "color": "#b9475b",
+  "capital": "chambery",
+  "overlord": "hre",
+  "playable": false,
+  "flag": {
+    "field": "#c0392b",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f4f1e8"
+    }
+  }
+}

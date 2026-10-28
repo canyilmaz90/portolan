@@ -1,0 +1,345 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "thessaly",
+  "name": "Thessaly",
+  "holder": "ottomans",
+  "capital": "larissa",
+  "counties": [
+    {
+      "id": "larissa",
+      "name": "Larissa",
+      "terrain": "plains",
+      "capital": "larissa",
+      "towns": [
+        {
+          "id": "larissa",
+          "name": "Larissa",
+          "lonLat": [
+            22.42,
+            39.64
+          ],
+          "pop": 18200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Thessaly's plain, seat of a Byzantine theme"
+        },
+        {
+          "id": "tyrnavos",
+          "name": "Tyrnavos",
+          "lonLat": [
+            22.3,
+            39.74
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Titarisios plain"
+        },
+        {
+          "id": "farsala",
+          "name": "Farsala",
+          "lonLat": [
+            22.38,
+            39.29
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pharsalus"
+        },
+        {
+          "id": "elassona",
+          "name": "Elassona",
+          "lonLat": [
+            22.19,
+            39.89
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Olympus foothills"
+        },
+        {
+          "id": "agia",
+          "name": "Agia",
+          "lonLat": [
+            22.73,
+            39.74
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ossa coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "magnesia",
+      "name": "Magnesia",
+      "terrain": "hills",
+      "capital": "volos",
+      "towns": [
+        {
+          "id": "volos",
+          "name": "Volos",
+          "lonLat": [
+            22.935,
+            39.36
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Golos, near ruined Demetrias"
+        },
+        {
+          "id": "almyros",
+          "name": "Almyros",
+          "lonLat": [
+            22.76,
+            39.19
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Halmyros, a Byzantine fortress-port"
+        },
+        {
+          "id": "makrinitsa",
+          "name": "Makrinitsa",
+          "lonLat": [
+            22.99,
+            39.4
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Pelion village"
+        },
+        {
+          "id": "skiathos",
+          "name": "Skiathos",
+          "lonLat": [
+            23.59,
+            39.205
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Island with its monasteries"
+        },
+        {
+          "id": "skopelos",
+          "name": "Skopelos",
+          "lonLat": [
+            23.73,
+            39.12
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Sporades island"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "trikala",
+      "name": "Trikala",
+      "terrain": "plains",
+      "capital": "trikala",
+      "towns": [
+        {
+          "id": "trikala",
+          "name": "Trikala",
+          "lonLat": [
+            21.77,
+            39.56
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Trikkala on the Lithaios"
+        },
+        {
+          "id": "karditsa",
+          "name": "Karditsa",
+          "lonLat": [
+            21.92,
+            39.36
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Thessalian plain"
+        },
+        {
+          "id": "kalambaka",
+          "name": "Kalambaka",
+          "lonLat": [
+            21.63,
+            39.71
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Stagoi below the sandstone pillars"
+        },
+        {
+          "id": "sofades",
+          "name": "Sofades",
+          "lonLat": [
+            22.1,
+            39.33
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plain of Karditsa"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "meteora",
+          "name": "Meteora",
+          "kind": "natural",
+          "lonLat": [
+            21.63,
+            39.72
+          ],
+          "note": "Towering sandstone pillars; hermits live in their caves"
+        }
+      ]
+    }
+  ]
+}

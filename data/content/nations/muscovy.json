@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "muscovy",
+  "name": "Grand Principality of Moscow",
+  "color": "#3b8ea5",
+  "capital": "moscow",
+  "playable": true,
+  "flag": {
+    "field": "#9c1b1b",
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#e0c050"
+    }
+  }
+}

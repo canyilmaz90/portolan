@@ -1,0 +1,111 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bresse-bugey",
+  "name": "Bresse and Bugey",
+  "holder": "savoy",
+  "capital": "belley",
+  "counties": [
+    {
+      "id": "bourg-en-bresse",
+      "name": "Bourg-en-Bresse",
+      "terrain": "plains",
+      "capital": "bourg-en-bresse",
+      "towns": [
+        {
+          "id": "bourg-en-bresse",
+          "name": "Bourg-en-Bresse",
+          "lonLat": [
+            5.23,
+            46.2
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bresse capital"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bugey",
+      "name": "Bugey",
+      "terrain": "plains",
+      "capital": "belley",
+      "towns": [
+        {
+          "id": "belley",
+          "name": "Belley",
+          "lonLat": [
+            5.69,
+            45.76
+          ],
+          "pop": 15300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Savoy-Bugey bishopric"
+        },
+        {
+          "id": "nantua",
+          "name": "Nantua",
+          "lonLat": [
+            5.6,
+            46.15
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cluniac priory"
+        },
+        {
+          "id": "gex",
+          "name": "Gex",
+          "lonLat": [
+            6.06,
+            46.33
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Jura slopes by Lake Geneva"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

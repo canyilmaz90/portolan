@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "quiche",
+  "name": "K'iche' Kingdom",
+  "holder": "quiche",
+  "capital": "chichicastenango",
+  "counties": [
+    {
+      "id": "quetzaltenango",
+      "name": "Quetzaltenango",
+      "terrain": "mountains",
+      "capital": "quetzaltenango",
+      "towns": [
+        {
+          "id": "quetzaltenango",
+          "name": "Quetzaltenango",
+          "lonLat": [
+            -91.52,
+            14.84
+          ],
+          "pop": 103300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Xelajú, K'iche' highlands"
+        },
+        {
+          "id": "totonicapan",
+          "name": "Totonicapán",
+          "lonLat": [
+            -91.36,
+            14.91
+          ],
+          "pop": 91800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "K'iche' towns"
+        },
+        {
+          "id": "san-marcos-guatemala",
+          "name": "San Marcos",
+          "lonLat": [
+            -91.8,
+            14.97
+          ],
+          "pop": 68800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Mam uplands"
+        },
+        {
+          "id": "coatepeque-guatemala",
+          "name": "Coatepeque",
+          "lonLat": [
+            -91.86,
+            14.7
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Piedmont toward the coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "quiche",
+      "name": "Quiché",
+      "terrain": "mountains",
+      "capital": "chichicastenango",
+      "towns": [
+        {
+          "id": "chichicastenango",
+          "name": "Chichicastenango",
+          "lonLat": [
+            -91.11,
+            14.94
+          ],
+          "pop": 68800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "K'iche' highlands"
+        },
+        {
+          "id": "quiche-guatemala",
+          "name": "Santa Cruz del Quiché",
+          "lonLat": [
+            -91.15,
+            15.03
+          ],
+          "pop": 68800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Q'umarkaj, K'iche' capital"
+        },
+        {
+          "id": "salama",
+          "name": "Salamá",
+          "lonLat": [
+            -90.32,
+            15.1
+          ],
+          "pop": 57400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Achi valley near jade and quetzal country"
+        },
+        {
+          "id": "rabinal",
+          "name": "Rabinal",
+          "lonLat": [
+            -90.49,
+            15.09
+          ],
+          "pop": 57400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cocoa",
+              "richness": 2
+            }
+          ],
+          "note": "Achi kingdom, home of the Rabinal Achí dance drama"
+        },
+        {
+          "id": "nebaj",
+          "name": "Nebaj",
+          "lonLat": [
+            -91.14,
+            15.41
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ixil highlands"
+        },
+        {
+          "id": "purulha",
+          "name": "Purulhá",
+          "lonLat": [
+            -90.22,
+            15.23
+          ],
+          "pop": 27500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Cloud forest, quetzal country"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "suchitepequez",
+      "name": "Suchitepéquez",
+      "terrain": "plains",
+      "capital": "mazatenango",
+      "towns": [
+        {
+          "id": "mazatenango",
+          "name": "Mazatenango",
+          "lonLat": [
+            -91.5,
+            14.53
+          ],
+          "pop": 68800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Suchitepéquez cacao plantations"
+        },
+        {
+          "id": "retalhuleu",
+          "name": "Retalhuleu",
+          "lonLat": [
+            -91.68,
+            14.54
+          ],
+          "pop": 68800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 3
+            }
+          ],
+          "note": "Pacific piedmont"
+        },
+        {
+          "id": "champerico",
+          "name": "Champerico",
+          "lonLat": [
+            -91.91,
+            14.3
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Western coast mangroves"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "takalik-abaj",
+          "name": "Takalik Abaj",
+          "kind": "built",
+          "lonLat": [
+            -91.74,
+            14.65
+          ],
+          "note": "Olmec-Maya city on the Pacific piedmont"
+        }
+      ]
+    }
+  ]
+}

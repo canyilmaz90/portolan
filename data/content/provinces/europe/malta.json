@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "malta",
+  "name": "Malta",
+  "holder": "aragon",
+  "capital": "mdina",
+  "counties": [
+    {
+      "id": "malta",
+      "name": "Malta",
+      "terrain": "plains",
+      "capital": "mdina",
+      "towns": [
+        {
+          "id": "mdina",
+          "name": "Mdina",
+          "lonLat": [
+            14.4,
+            35.89
+          ],
+          "pop": 35600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Muslim-built fortified Medina"
+        },
+        {
+          "id": "birgu",
+          "name": "Birgu",
+          "lonLat": [
+            14.52,
+            35.89
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ],
+          "note": "Port by the Grand Harbour"
+        },
+        {
+          "id": "victoria",
+          "name": "Victoria",
+          "lonLat": [
+            14.24,
+            36.04
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Gozo's citadel"
+        },
+        {
+          "id": "marsaxlokk",
+          "name": "Marsaxlokk",
+          "lonLat": [
+            14.54,
+            35.84
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing bay"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hagar-qim",
+          "name": "Ħaġar Qim",
+          "kind": "built",
+          "lonLat": [
+            14.442,
+            35.828
+          ],
+          "note": "Megalithic temple"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rules",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "cancelRefundPct": {
+      "description": "Share of the cost returned when a construction is cancelled, in percent.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "foodPerSlot": {
+      "description": "Food a town eats each month, per building slot (its size).",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "startingBuildings": {
+      "description": "Whether towns start with what such a place had built, or with nothing.",
+      "type": "boolean",
+      "default": false
+    },
+    "startingStock": {
+      "description": "Needs every nation starts with.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "uint32",
+        "minimum": 0
+      },
+      "default": {}
+    },
+    "startingTreasury": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "taxPer1000Pop": {
+      "description": "Monthly tax per 1000 people.",
+      "type": "integer",
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "startingTreasury",
+    "taxPer1000Pop",
+    "foodPerSlot",
+    "cancelRefundPct"
+  ]
+}

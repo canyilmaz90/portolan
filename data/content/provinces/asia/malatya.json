@@ -1,0 +1,151 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "malatya",
+  "name": "Malatya",
+  "holder": "mamluks",
+  "capital": "malatya",
+  "counties": [
+    {
+      "id": "malatya",
+      "name": "Malatya",
+      "terrain": "hills",
+      "capital": "malatya",
+      "towns": [
+        {
+          "id": "malatya",
+          "name": "Malatya",
+          "lonLat": [
+            38.31,
+            38.35
+          ],
+          "pop": 43600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Melitene, a Byzantine frontier city after its ruin and rebuilding"
+        },
+        {
+          "id": "hekimhan",
+          "name": "Hekimhan",
+          "lonLat": [
+            37.93,
+            38.8
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Iron from the Hekimhan hills"
+        },
+        {
+          "id": "darende",
+          "name": "Darende",
+          "lonLat": [
+            37.5,
+            38.55
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dogansehir",
+          "name": "Doğanşehir",
+          "lonLat": [
+            37.88,
+            38.09
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "puturge",
+          "name": "Pütürge",
+          "lonLat": [
+            38.87,
+            38.2
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "arguvan",
+          "name": "Arguvan",
+          "lonLat": [
+            38.25,
+            38.78
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "aslantepe",
+          "name": "Aslantepe",
+          "kind": "built",
+          "lonLat": [
+            38.36,
+            38.38
+          ],
+          "note": "A mound with a Hittite lion gate, no longer remembered"
+        }
+      ]
+    }
+  ]
+}

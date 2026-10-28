@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "san-marino",
+  "name": "San Marino",
+  "holder": "san-marino",
+  "capital": "san-marino-seat",
+  "counties": [
+    {
+      "id": "san-marino",
+      "name": "San Marino",
+      "terrain": "plains",
+      "capital": "san-marino-seat",
+      "towns": [
+        {
+          "id": "san-marino-seat",
+          "name": "San Marino",
+          "lonLat": [
+            12.44,
+            43.94
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

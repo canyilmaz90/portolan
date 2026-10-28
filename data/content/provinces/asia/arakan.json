@@ -1,0 +1,229 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "arakan",
+  "name": "Arakan",
+  "holder": "mrauk-u",
+  "capital": "sittwe",
+  "counties": [
+    {
+      "id": "kyaukpyu",
+      "name": "Kyaukpyu",
+      "terrain": "hills",
+      "capital": "kyaukpyu-seat",
+      "towns": [
+        {
+          "id": "kyaukpyu-seat",
+          "name": "Kyaukpyu",
+          "lonLat": [
+            94.1,
+            19.67
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mrauk-u",
+      "name": "Mrauk-U",
+      "terrain": "plains",
+      "capital": "sittwe",
+      "towns": [
+        {
+          "id": "wethali",
+          "name": "Wethali",
+          "lonLat": [
+            93.12,
+            20.64
+          ],
+          "pop": 43500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Vesali, Chandra dynasty capital with the great Mahamuni image"
+        },
+        {
+          "id": "dhanyawadi",
+          "name": "Dhanyawadi",
+          "lonLat": [
+            93.09,
+            20.69
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Older walled city on the Kaladan"
+        },
+        {
+          "id": "mrauk-u",
+          "name": "Mrauk-U",
+          "lonLat": [
+            93.2,
+            20.6
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Plain where the later capital will rise"
+        },
+        {
+          "id": "sittwe",
+          "name": "Sittwe",
+          "lonLat": [
+            92.9,
+            20.15
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Akyab, harbor at the mouth of the Kaladan"
+        },
+        {
+          "id": "maungdaw",
+          "name": "Maungdaw",
+          "lonLat": [
+            92.37,
+            20.82
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Naf river port on the Bengal border"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mahamuni-buddha",
+          "name": "Mahamuni Buddha Image",
+          "kind": "built",
+          "lonLat": [
+            93.07,
+            20.65
+          ],
+          "note": "Famous bronze Buddha image of Arakan"
+        }
+      ]
+    },
+    {
+      "id": "sandoway",
+      "name": "Sandoway",
+      "terrain": "jungle",
+      "capital": "thandwe",
+      "towns": [
+        {
+          "id": "thandwe",
+          "name": "Thandwe",
+          "lonLat": [
+            94.37,
+            18.47
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Sandoway, early Arakan frontier town"
+        },
+        {
+          "id": "taungup",
+          "name": "Taungup",
+          "lonLat": [
+            94.23,
+            18.85
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Valley at the foot of the Arakan Yoma"
+        },
+        {
+          "id": "gwa",
+          "name": "Gwa",
+          "lonLat": [
+            94.595,
+            17.6
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing harbor under the Yoma"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sulu",
+  "name": "Sulu",
+  "holder": "sulu",
+  "capital": "jolo",
+  "counties": [
+    {
+      "id": "sulu",
+      "name": "Sulu",
+      "terrain": "plains",
+      "capital": "jolo",
+      "towns": [
+        {
+          "id": "jolo",
+          "name": "Jolo",
+          "lonLat": [
+            121,
+            6.05
+          ],
+          "pop": 33900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Sulu, a pearl-trading port of Buranun"
+        },
+        {
+          "id": "lamitan",
+          "name": "Lamitan",
+          "lonLat": [
+            122.13,
+            6.65
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Basilan"
+        },
+        {
+          "id": "bongao",
+          "name": "Bongao",
+          "lonLat": [
+            119.82,
+            5.06
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Tawi-Tawi"
+        },
+        {
+          "id": "isabela-basilan",
+          "name": "Isabela",
+          "lonLat": [
+            121.92,
+            6.675
+          ],
+          "pop": 11900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Basilan's strait"
+        },
+        {
+          "id": "sitangkai",
+          "name": "Sitangkai",
+          "lonLat": [
+            119.46,
+            4.67
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Bajau sea nomads' venice"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "swiss-central",
+  "name": "Central Switzerland",
+  "holder": "swiss",
+  "capital": "zug",
+  "counties": [
+    {
+      "id": "glarus",
+      "name": "Glarus",
+      "terrain": "mountains",
+      "capital": "glarus-seat",
+      "towns": [
+        {
+          "id": "glarus-seat",
+          "name": "Glarus",
+          "lonLat": [
+            9.06,
+            46.98
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "leventina",
+      "name": "Leventina",
+      "terrain": "mountains",
+      "capital": "biasca",
+      "towns": [
+        {
+          "id": "biasca",
+          "name": "Biasca",
+          "lonLat": [
+            8.97,
+            46.36
+          ],
+          "pop": 13100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Gotthard approach, granite"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lucerne",
+      "name": "Lucerne",
+      "terrain": "mountains",
+      "capital": "lucerne",
+      "towns": [
+        {
+          "id": "lucerne",
+          "name": "Lucerne",
+          "lonLat": [
+            8.31,
+            47.05
+          ],
+          "pop": 28200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Abbey of Saint Leodegar on the lake"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "schwyz",
+      "name": "Schwyz",
+      "terrain": "mountains",
+      "capital": "zug",
+      "towns": [
+        {
+          "id": "zug",
+          "name": "Zug",
+          "lonLat": [
+            8.52,
+            47.17
+          ],
+          "pop": 20700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lake town"
+        },
+        {
+          "id": "schwyz",
+          "name": "Schwyz",
+          "lonLat": [
+            8.65,
+            47.02
+          ],
+          "pop": 13100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Alpine pasture villages"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "unterwalden",
+      "name": "Unterwalden",
+      "terrain": "mountains",
+      "capital": "stans",
+      "towns": [
+        {
+          "id": "stans",
+          "name": "Stans",
+          "lonLat": [
+            8.37,
+            46.96
+          ],
+          "pop": 11300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Nidwalden village"
+        },
+        {
+          "id": "engelberg",
+          "name": "Engelberg",
+          "lonLat": [
+            8.41,
+            46.82
+          ],
+          "pop": 9400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Benedictine abbey in the valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "uri",
+      "name": "Uri",
+      "terrain": "mountains",
+      "capital": "altdorf",
+      "towns": [
+        {
+          "id": "altdorf",
+          "name": "Altdorf",
+          "lonLat": [
+            8.64,
+            46.88
+          ],
+          "pop": 13100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Gotthard road in Uri"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gotthard-pass",
+          "name": "Gotthard Pass",
+          "kind": "natural",
+          "lonLat": [
+            8.58,
+            46.58
+          ],
+          "note": "Alpine crossing to Italy"
+        }
+      ]
+    }
+  ]
+}

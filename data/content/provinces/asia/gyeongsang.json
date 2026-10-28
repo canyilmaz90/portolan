@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gyeongsang",
+  "name": "Gyeongsang",
+  "holder": "joseon",
+  "capital": "gyeongju",
+  "counties": [
+    {
+      "id": "andong",
+      "name": "Andong",
+      "terrain": "hills",
+      "capital": "andong",
+      "towns": [
+        {
+          "id": "andong",
+          "name": "Andong",
+          "lonLat": [
+            128.73,
+            36.57
+          ],
+          "pop": 195800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "daegu",
+      "name": "Daegu",
+      "terrain": "hills",
+      "capital": "daegu",
+      "towns": [
+        {
+          "id": "daegu",
+          "name": "Daegu",
+          "lonLat": [
+            128.6,
+            35.87
+          ],
+          "pop": 174100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Dalgubeol basin"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dongnae",
+      "name": "Dongnae",
+      "terrain": "hills",
+      "capital": "gimhae",
+      "towns": [
+        {
+          "id": "gimhae",
+          "name": "Gimhae",
+          "lonLat": [
+            128.88,
+            35.23
+          ],
+          "pop": 174100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Gaya's old iron kingdom"
+        },
+        {
+          "id": "changwon",
+          "name": "Changwon",
+          "lonLat": [
+            128.68,
+            35.23
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "busan",
+          "name": "Busan",
+          "lonLat": [
+            129.04,
+            35.1
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Dongnae and Busanpo fisheries"
+        },
+        {
+          "id": "geoje",
+          "name": "Geoje",
+          "lonLat": [
+            128.62,
+            34.88
+          ],
+          "pop": 65300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Island on the Japan route"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gyeongju",
+      "name": "Gyeongju",
+      "terrain": "hills",
+      "capital": "gyeongju",
+      "towns": [
+        {
+          "id": "gyeongju",
+          "name": "Gyeongju",
+          "lonLat": [
+            129.21,
+            35.85
+          ],
+          "pop": 522300,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Donggyeong, Silla's old capital of gold"
+        },
+        {
+          "id": "pohang",
+          "name": "Pohang",
+          "lonLat": [
+            129.37,
+            36.02
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "East coast harbor"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bulguksa",
+          "name": "Bulguksa",
+          "kind": "built",
+          "lonLat": [
+            129.33,
+            35.79
+          ],
+          "note": "Temple of the Buddha land, Gyeongju"
+        },
+        {
+          "id": "seokguram",
+          "name": "Seokguram Grotto",
+          "kind": "built",
+          "lonLat": [
+            129.35,
+            35.79
+          ],
+          "note": "Stone Buddha facing the sunrise"
+        }
+      ]
+    },
+    {
+      "id": "jinju",
+      "name": "Jinju",
+      "terrain": "hills",
+      "capital": "jinju",
+      "towns": [
+        {
+          "id": "jinju",
+          "name": "Jinju",
+          "lonLat": [
+            128.11,
+            35.18
+          ],
+          "pop": 217600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Gangju, on the Nam river"
+        },
+        {
+          "id": "tongyeong",
+          "name": "Tongyeong",
+          "lonLat": [
+            128.43,
+            34.85
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sangju",
+      "name": "Sangju",
+      "terrain": "hills",
+      "capital": "sangju",
+      "towns": [
+        {
+          "id": "sangju",
+          "name": "Sangju",
+          "lonLat": [
+            128.16,
+            36.41
+          ],
+          "pop": 195800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 3
+            }
+          ],
+          "note": "Silla's grain stronghold"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

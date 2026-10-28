@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "timurids",
+  "name": "Timurid Empire",
+  "color": "#1f4f9e",
+  "capital": "herat",
+  "playable": true,
+  "flag": {
+    "field": "#1f4f9e",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#e8d9a0"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#e8d9a0"
+    }
+  }
+}

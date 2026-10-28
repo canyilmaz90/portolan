@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "udarata",
+  "name": "Udarata",
+  "holder": "kandy",
+  "capital": "kandy",
+  "counties": [
+    {
+      "id": "kandy",
+      "name": "Kandy",
+      "terrain": "mountains",
+      "capital": "kandy",
+      "towns": [
+        {
+          "id": "kandy",
+          "name": "Kandy",
+          "lonLat": [
+            80.63,
+            7.29
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Mahanuwara in the central highlands"
+        },
+        {
+          "id": "matale",
+          "name": "Matale",
+          "lonLat": [
+            80.62,
+            7.47
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gampola",
+          "name": "Gampola",
+          "lonLat": [
+            80.57,
+            7.16
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nuwara-eliya",
+          "name": "Nuwara Eliya",
+          "lonLat": [
+            80.77,
+            6.97
+          ],
+          "pop": 17600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sri-pada",
+          "name": "Sri Pada",
+          "kind": "natural",
+          "lonLat": [
+            80.505,
+            6.81
+          ],
+          "note": "Adam's Peak, sacred to four faiths"
+        }
+      ]
+    },
+    {
+      "id": "polonnaruwa",
+      "name": "Polonnaruwa",
+      "terrain": "plains",
+      "capital": "polonnaruwa",
+      "towns": [
+        {
+          "id": "polonnaruwa",
+          "name": "Polonnaruwa",
+          "lonLat": [
+            81,
+            7.94
+          ],
+          "pop": 352000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Jananathamangalam, Chola provincial capital, soon the Sinhalese royal seat"
+        },
+        {
+          "id": "trincomalee",
+          "name": "Trincomalee",
+          "lonLat": [
+            81.23,
+            8.57
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Deep natural harbour"
+        },
+        {
+          "id": "batticaloa",
+          "name": "Batticaloa",
+          "lonLat": [
+            81.7,
+            7.71
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "minneriya",
+          "name": "Minneriya Tank",
+          "kind": "built",
+          "lonLat": [
+            80.9,
+            8.03
+          ],
+          "note": "Great reservoir of the dry-zone irrigation"
+        }
+      ]
+    },
+    {
+      "id": "uva",
+      "name": "Uva",
+      "terrain": "hills",
+      "capital": "badulla",
+      "towns": [
+        {
+          "id": "badulla",
+          "name": "Badulla",
+          "lonLat": [
+            81.05,
+            6.99
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mahiyangana",
+          "name": "Mahiyangana",
+          "lonLat": [
+            80.995,
+            7.33
+          ],
+          "pop": 70400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "monaragala",
+          "name": "Monaragala",
+          "lonLat": [
+            81.35,
+            6.87
+          ],
+          "pop": 70400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bandarawela",
+          "name": "Bandarawela",
+          "lonLat": [
+            80.99,
+            6.83
+          ],
+          "pop": 52800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

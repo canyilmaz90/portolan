@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "upper-franconia",
+  "name": "Upper Franconia",
+  "holder": "hre",
+  "capital": "kulmbach",
+  "counties": [
+    {
+      "id": "bamberg",
+      "name": "Bamberg",
+      "terrain": "hills",
+      "capital": "bamberg",
+      "towns": [
+        {
+          "id": "bamberg",
+          "name": "Bamberg",
+          "lonLat": [
+            10.89,
+            49.89
+          ],
+          "pop": 34200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Henry II's bishopric"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bayreuth",
+      "name": "Bayreuth",
+      "terrain": "hills",
+      "capital": "kulmbach",
+      "towns": [
+        {
+          "id": "kulmbach",
+          "name": "Kulmbach",
+          "lonLat": [
+            11.45,
+            50.1
+          ],
+          "pop": 25900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "bayreuth",
+          "name": "Bayreuth",
+          "lonLat": [
+            11.58,
+            49.94
+          ],
+          "pop": 22900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "coburg",
+      "name": "Coburg",
+      "terrain": "hills",
+      "capital": "coburg",
+      "towns": [
+        {
+          "id": "coburg",
+          "name": "Coburg",
+          "lonLat": [
+            10.96,
+            50.26
+          ],
+          "pop": 32700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "forchheim",
+      "name": "Forchheim",
+      "terrain": "hills",
+      "capital": "lichtenfels",
+      "towns": [
+        {
+          "id": "lichtenfels",
+          "name": "Lichtenfels",
+          "lonLat": [
+            11.06,
+            50.14
+          ],
+          "pop": 22900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hof",
+      "name": "Hof",
+      "terrain": "hills",
+      "capital": "hof",
+      "towns": [
+        {
+          "id": "hof",
+          "name": "Hof",
+          "lonLat": [
+            11.92,
+            50.31
+          ],
+          "pop": 25900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kronach",
+      "name": "Kronach",
+      "terrain": "hills",
+      "capital": "kronach",
+      "towns": [
+        {
+          "id": "kronach",
+          "name": "Kronach",
+          "lonLat": [
+            11.32,
+            50.24
+          ],
+          "pop": 25900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

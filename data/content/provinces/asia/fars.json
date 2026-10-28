@@ -1,0 +1,559 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "fars",
+  "name": "Fars",
+  "holder": "aq-qoyunlu",
+  "capital": "shiraz",
+  "counties": [
+    {
+      "id": "abadeh",
+      "name": "Abadeh",
+      "terrain": "plateau",
+      "capital": "abadeh",
+      "towns": [
+        {
+          "id": "abadeh",
+          "name": "Abadeh",
+          "lonLat": [
+            52.65,
+            31.17
+          ],
+          "pop": 13300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Wheat and wool on the Isfahan road"
+        },
+        {
+          "id": "eqlid",
+          "name": "Eqlid",
+          "lonLat": [
+            52.69,
+            30.9
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "izadkhast",
+          "name": "Izadkhast",
+          "lonLat": [
+            52.14,
+            31.53
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "A cliff-top caravanserai town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "darab",
+      "name": "Darab",
+      "terrain": "hills",
+      "capital": "darab",
+      "towns": [
+        {
+          "id": "darab",
+          "name": "Darab",
+          "lonLat": [
+            54.55,
+            28.75
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Darabgird, Sasanian round city"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "fasa",
+      "name": "Fasa",
+      "terrain": "hills",
+      "capital": "fasa",
+      "towns": [
+        {
+          "id": "fasa",
+          "name": "Fasa",
+          "lonLat": [
+            53.65,
+            28.95
+          ],
+          "pop": 27600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Old Persian oasis town"
+        },
+        {
+          "id": "estahban",
+          "name": "Estahban",
+          "lonLat": [
+            54.04,
+            29.13
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Fig groves and vineyards"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "firuzabad",
+      "name": "Firuzabad",
+      "terrain": "plains",
+      "capital": "firuzabad",
+      "towns": [
+        {
+          "id": "firuzabad",
+          "name": "Firuzabad",
+          "lonLat": [
+            52.54,
+            28.84
+          ],
+          "pop": 27600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Gor, the Sasanian round city founded by Ardashir"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jahrom",
+      "name": "Jahrom",
+      "terrain": "hills",
+      "capital": "jahrom",
+      "towns": [
+        {
+          "id": "jahrom",
+          "name": "Jahrom",
+          "lonLat": [
+            53.56,
+            28.5
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Date and citrus groves"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kazerun",
+      "name": "Kazerun",
+      "terrain": "plains",
+      "capital": "kazerun",
+      "towns": [
+        {
+          "id": "kazerun",
+          "name": "Kazerun",
+          "lonLat": [
+            51.65,
+            29.62
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Citrus and dates on the old road to the Gulf"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lamerd",
+      "name": "Lamerd",
+      "terrain": "desert",
+      "capital": "lamerd",
+      "towns": [
+        {
+          "id": "lamerd",
+          "name": "Lamerd",
+          "lonLat": [
+            53.18,
+            27.34
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lar",
+      "name": "Lar",
+      "terrain": "desert",
+      "capital": "lar",
+      "towns": [
+        {
+          "id": "lar",
+          "name": "Lar",
+          "lonLat": [
+            54.34,
+            27.68
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Isolated caravan town of southern Fars"
+        },
+        {
+          "id": "gerash",
+          "name": "Gerash",
+          "lonLat": [
+            54.14,
+            27.67
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis lying among the Zagros folds"
+        },
+        {
+          "id": "evaz",
+          "name": "Evaz",
+          "lonLat": [
+            53.99,
+            27.77
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mamasani",
+      "name": "Mamasani",
+      "terrain": "mountains",
+      "capital": "mamasani-seat",
+      "towns": [
+        {
+          "id": "mamasani-seat",
+          "name": "Mamasani",
+          "lonLat": [
+            51.7,
+            30.23
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "marvdasht",
+      "name": "Marvdasht",
+      "terrain": "plains",
+      "capital": "marvdasht",
+      "towns": [
+        {
+          "id": "marvdasht",
+          "name": "Marvdasht",
+          "lonLat": [
+            52.8,
+            29.87
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Plain of the Kor River"
+        },
+        {
+          "id": "bavanat",
+          "name": "Bavanat",
+          "lonLat": [
+            53.4,
+            30.47
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "persepolis",
+          "name": "Persepolis",
+          "lonLat": [
+            52.89,
+            29.93
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Takht-e Jamshid, Persian royal ruins; the Buyids call it Hezar Sotun"
+        },
+        {
+          "id": "pasargadae",
+          "name": "Pasargadae",
+          "lonLat": [
+            53.17,
+            30.2
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tomb of Cyrus the Great, in ruins"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "persepolis-ruins",
+          "name": "Persepolis",
+          "kind": "built",
+          "lonLat": [
+            52.89,
+            29.93
+          ],
+          "note": "Darius's ceremonial capital burned by Alexander"
+        },
+        {
+          "id": "naqsh-e-rostam",
+          "name": "Naqsh-e Rostam",
+          "kind": "built",
+          "lonLat": [
+            52.91,
+            29.99
+          ],
+          "note": "Royal tombs carved into the cliff"
+        },
+        {
+          "id": "tomb-cyrus",
+          "name": "Tomb of Cyrus",
+          "kind": "built",
+          "lonLat": [
+            53.17,
+            30.2
+          ],
+          "note": "Stepped stone tomb of the Persian Empire's founder"
+        }
+      ]
+    },
+    {
+      "id": "neyriz",
+      "name": "Neyriz",
+      "terrain": "hills",
+      "capital": "neyriz",
+      "towns": [
+        {
+          "id": "neyriz",
+          "name": "Neyriz",
+          "lonLat": [
+            54.32,
+            29.2
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Mines of lead and silver"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shiraz",
+      "name": "Shiraz",
+      "terrain": "plains",
+      "capital": "shiraz",
+      "towns": [
+        {
+          "id": "shiraz",
+          "name": "Shiraz",
+          "lonLat": [
+            52.54,
+            29.61
+          ],
+          "pop": 66300,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Buyid capital of Fars, city of poets"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

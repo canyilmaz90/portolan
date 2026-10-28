@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "castile",
+  "name": "Crown of Castile",
+  "color": "#d9a520",
+  "capital": "valladolid",
+  "playable": true,
+  "flag": {
+    "field": "#d9a520",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#8e2a2a"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#8e2a2a"
+    }
+  }
+}

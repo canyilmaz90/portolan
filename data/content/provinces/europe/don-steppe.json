@@ -1,0 +1,271 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "don-steppe",
+  "name": "Don Steppe",
+  "holder": null,
+  "capital": "tsimlyansk",
+  "counties": [
+    {
+      "id": "gorodovikovsk",
+      "name": "Gorodovikovsk",
+      "terrain": "plains",
+      "capital": "gorodovikovsk-seat",
+      "towns": [
+        {
+          "id": "gorodovikovsk-seat",
+          "name": "Gorodovikovsk",
+          "lonLat": [
+            42.46,
+            46.27
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "serafimovich",
+      "name": "Serafimovich",
+      "terrain": "plains",
+      "capital": "serafimovich-seat",
+      "towns": [
+        {
+          "id": "serafimovich-seat",
+          "name": "Serafimovich",
+          "lonLat": [
+            42.8,
+            49.41
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tsimlyansk",
+      "name": "Tsimlyansk",
+      "terrain": "steppe",
+      "capital": "tsimlyansk",
+      "towns": [
+        {
+          "id": "sarkel",
+          "name": "Sarkel",
+          "lonLat": [
+            42.1,
+            47.69
+          ],
+          "pop": 7300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Khazar fortress of white brick"
+        },
+        {
+          "id": "tsimlyansk",
+          "name": "Tsimlyansk",
+          "lonLat": [
+            42.11,
+            47.65
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "salsk",
+          "name": "Salsk",
+          "lonLat": [
+            41.54,
+            46.48
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Manych steppe"
+        },
+        {
+          "id": "proletarsk",
+          "name": "Proletarsk",
+          "lonLat": [
+            41.7,
+            46.7
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "volgodonsk",
+          "name": "Volgodonsk",
+          "lonLat": [
+            42.15,
+            47.51
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sarkel-fortress",
+          "name": "Sarkel",
+          "kind": "built",
+          "lonLat": [
+            42.08,
+            47.68
+          ],
+          "note": "Khazar brick fortress on the Don, taken by Sviatoslav"
+        }
+      ]
+    },
+    {
+      "id": "upper-don",
+      "name": "Upper Don",
+      "terrain": "steppe",
+      "capital": "kashary",
+      "towns": [
+        {
+          "id": "kashary",
+          "name": "Kashary",
+          "lonLat": [
+            41,
+            49
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "veshenskaya",
+          "name": "Veshenskaya",
+          "lonLat": [
+            41.7,
+            49.63
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tarasovsky",
+          "name": "Tarasovsky",
+          "lonLat": [
+            41.9,
+            48.7
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "uryupinsk",
+      "name": "Uryupinsk",
+      "terrain": "steppe",
+      "capital": "mikhaylovka",
+      "towns": [
+        {
+          "id": "mikhaylovka",
+          "name": "Mikhaylovka",
+          "lonLat": [
+            43.65,
+            50.07
+          ],
+          "pop": 7300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

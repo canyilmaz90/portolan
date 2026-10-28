@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tarki",
+  "name": "Shamkhalate of Tarki",
+  "color": "#8a6aa0",
+  "capital": "tarki",
+  "playable": false,
+  "flag": {
+    "field": "#8a6aa0",
+    "charge": {
+      "icon": "sun",
+      "color": "#f1ece0"
+    }
+  }
+}

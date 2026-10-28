@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "calabria-ultra",
+  "name": "Calabria Ultra",
+  "holder": "naples",
+  "capital": "reggio",
+  "counties": [
+    {
+      "id": "catanzaro",
+      "name": "Catanzaro",
+      "terrain": "mountains",
+      "capital": "catanzaro",
+      "towns": [
+        {
+          "id": "catanzaro",
+          "name": "Catanzaro",
+          "lonLat": [
+            16.59,
+            38.91
+          ],
+          "pop": 56500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Byzantine hill city of silk"
+        },
+        {
+          "id": "squillace",
+          "name": "Squillace",
+          "lonLat": [
+            16.48,
+            38.78
+          ],
+          "pop": 35600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Scylletium, Cassiodorus's home"
+        },
+        {
+          "id": "nicastro",
+          "name": "Nicastro",
+          "lonLat": [
+            16.31,
+            38.97
+          ],
+          "pop": 20900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Lametia"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "crotone",
+      "name": "Crotone",
+      "terrain": "mountains",
+      "capital": "crotone",
+      "towns": [
+        {
+          "id": "crotone",
+          "name": "Crotone",
+          "lonLat": [
+            17.12,
+            39.08
+          ],
+          "pop": 27900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Greek Kroton, Byzantine"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "reggio-calabria",
+      "name": "Reggio Calabria",
+      "terrain": "mountains",
+      "capital": "reggio",
+      "towns": [
+        {
+          "id": "reggio",
+          "name": "Reggio Calabria",
+          "lonLat": [
+            15.65,
+            38.11
+          ],
+          "pop": 84300,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Byzantine Rhegion on the Strait"
+        },
+        {
+          "id": "gerace",
+          "name": "Gerace",
+          "lonLat": [
+            16.22,
+            38.27
+          ],
+          "pop": 35600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Refuge of Locri"
+        },
+        {
+          "id": "palmi",
+          "name": "Palmi",
+          "lonLat": [
+            15.85,
+            38.36
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Tauriana's survivors"
+        },
+        {
+          "id": "rosarno",
+          "name": "Rosarno",
+          "lonLat": [
+            15.98,
+            38.49
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Medma"
+        },
+        {
+          "id": "locri",
+          "name": "Locri",
+          "lonLat": [
+            16.26,
+            38.24
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ionian coast"
+        },
+        {
+          "id": "gioia",
+          "name": "Gioia Tauro",
+          "lonLat": [
+            15.9,
+            38.43
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Plain of Gioia"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vibo-valentia",
+      "name": "Vibo Valentia",
+      "terrain": "mountains",
+      "capital": "vibo",
+      "towns": [
+        {
+          "id": "vibo",
+          "name": "Vibo Valentia",
+          "lonLat": [
+            16.1,
+            38.68
+          ],
+          "pop": 27900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Hipponion, Monteleone"
+        },
+        {
+          "id": "tropea",
+          "name": "Tropea",
+          "lonLat": [
+            15.9,
+            38.675
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Cape Vaticano"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

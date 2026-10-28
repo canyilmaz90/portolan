@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "glogow-lusatia",
+  "name": "Głogów and Lusatia",
+  "holder": "bohemia",
+  "capital": "zielona-gora",
+  "counties": [
+    {
+      "id": "zagan",
+      "name": "Żagań",
+      "terrain": "plains",
+      "capital": "zagan-seat",
+      "towns": [
+        {
+          "id": "zagan-seat",
+          "name": "Żagań",
+          "lonLat": [
+            15.02,
+            51.61
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zgorzelec",
+      "name": "Zgorzelec",
+      "terrain": "plains",
+      "capital": "zgorzelec-seat",
+      "towns": [
+        {
+          "id": "zgorzelec-seat",
+          "name": "Zgorzelec",
+          "lonLat": [
+            15.12,
+            51.11
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zielona-gora",
+      "name": "Zielona Góra",
+      "terrain": "plains",
+      "capital": "zielona-gora",
+      "towns": [
+        {
+          "id": "zielona-gora",
+          "name": "Zielona Góra",
+          "lonLat": [
+            15.5,
+            51.94
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 1
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "samtskhe",
+  "name": "Samtskhe",
+  "holder": "samtskhe",
+  "capital": "akhaltsikhe",
+  "counties": [
+    {
+      "id": "adjara",
+      "name": "Adjara",
+      "terrain": "mountains",
+      "capital": "keda",
+      "towns": [
+        {
+          "id": "keda",
+          "name": "Keda",
+          "lonLat": [
+            41.93,
+            41.6
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "khulo",
+          "name": "Khulo",
+          "lonLat": [
+            42.31,
+            41.64
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Highland pastures of the Adjara range"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ardahan",
+      "name": "Ardahan",
+      "terrain": "mountains",
+      "capital": "ardahan",
+      "towns": [
+        {
+          "id": "ardahan",
+          "name": "Ardahan",
+          "lonLat": [
+            42.7,
+            41.11
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Georgian Tao-Klarjeti borderland, left to Byzantium by David of Tao in 1000"
+        },
+        {
+          "id": "gole",
+          "name": "Göle",
+          "lonLat": [
+            42.6,
+            40.79
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cildir",
+          "name": "Çıldır",
+          "lonLat": [
+            43.13,
+            41.13
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "On a high lake"
+        },
+        {
+          "id": "posof",
+          "name": "Posof",
+          "lonLat": [
+            42.73,
+            41.51
+          ],
+          "pop": 5400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "damal",
+          "name": "Damal",
+          "lonLat": [
+            42.84,
+            41.35
+          ],
+          "pop": 5400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-cildir",
+          "name": "Lake Çıldır",
+          "kind": "natural",
+          "lonLat": [
+            43.25,
+            41.05
+          ],
+          "note": "A shallow alpine lake that freezes each winter"
+        }
+      ]
+    },
+    {
+      "id": "artvin",
+      "name": "Artvin",
+      "terrain": "mountains",
+      "capital": "artvin",
+      "towns": [
+        {
+          "id": "yusufeli",
+          "name": "Yusufeli",
+          "lonLat": [
+            41.54,
+            40.82
+          ],
+          "pop": 11700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Georgian monasteries in the Çoruh gorge"
+        },
+        {
+          "id": "artvin",
+          "name": "Artvin",
+          "lonLat": [
+            41.82,
+            41.18
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Georgian Tao-Klarjeti, a valley of princes"
+        },
+        {
+          "id": "savsat",
+          "name": "Şavşat",
+          "lonLat": [
+            42.35,
+            41.25
+          ],
+          "pop": 9800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "hopa",
+          "name": "Hopa",
+          "lonLat": [
+            41.415,
+            41.395
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "A harbor of Colchis"
+        },
+        {
+          "id": "arhavi",
+          "name": "Arhavi",
+          "lonLat": [
+            41.3,
+            41.35
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ardanuc",
+          "name": "Ardanuç",
+          "lonLat": [
+            42.06,
+            41.13
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ardanuji, a Georgian royal fortress"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ardanuc-castle",
+          "name": "Ardanuç Castle",
+          "kind": "built",
+          "lonLat": [
+            42.06,
+            41.13
+          ],
+          "note": "A Georgian Bagratid mountain fortress"
+        }
+      ]
+    },
+    {
+      "id": "javakheti",
+      "name": "Javakheti",
+      "terrain": "plateau",
+      "capital": "akhalkalaki",
+      "towns": [
+        {
+          "id": "akhalkalaki",
+          "name": "Akhalkalaki",
+          "lonLat": [
+            43.49,
+            41.4
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "High plateau pastures"
+        },
+        {
+          "id": "ninotsminda",
+          "name": "Ninotsminda",
+          "lonLat": [
+            43.59,
+            41.27
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sapara",
+          "name": "Sapara Monastery",
+          "kind": "built",
+          "lonLat": [
+            43.36,
+            41.58
+          ],
+          "note": "10th-century monastery above the Kvabliani"
+        }
+      ]
+    },
+    {
+      "id": "oltu",
+      "name": "Oltu",
+      "terrain": "plateau",
+      "capital": "oltu",
+      "towns": [
+        {
+          "id": "oltu",
+          "name": "Oltu",
+          "lonLat": [
+            41.99,
+            40.54
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Georgian borderland valley"
+        },
+        {
+          "id": "tortum",
+          "name": "Tortum",
+          "lonLat": [
+            41.55,
+            40.31
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tortum-falls",
+          "name": "Tortum Falls",
+          "kind": "natural",
+          "lonLat": [
+            41.57,
+            40.35
+          ],
+          "note": "A cascade tumbling from the Tortum gorge"
+        }
+      ]
+    },
+    {
+      "id": "samtskhe",
+      "name": "Samtskhe",
+      "terrain": "plateau",
+      "capital": "akhaltsikhe",
+      "towns": [
+        {
+          "id": "akhaltsikhe",
+          "name": "Akhaltsikhe",
+          "lonLat": [
+            43,
+            41.64
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tmogvi lands on the Potskhovi river"
+        },
+        {
+          "id": "borjomi",
+          "name": "Borjomi",
+          "lonLat": [
+            43.4,
+            41.84
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Forest gorge of the Mtkvari"
+        },
+        {
+          "id": "aspindza",
+          "name": "Aspindza",
+          "lonLat": [
+            43.25,
+            41.57
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "adigeni",
+          "name": "Adigeni",
+          "lonLat": [
+            42.69,
+            41.68
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "khertvisi",
+          "name": "Khertvisi Fortress",
+          "kind": "built",
+          "lonLat": [
+            43.27,
+            41.43
+          ],
+          "note": "Fortress at the confluence of two rivers"
+        }
+      ]
+    }
+  ]
+}

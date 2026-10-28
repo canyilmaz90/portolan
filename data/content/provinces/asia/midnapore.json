@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "midnapore",
+  "name": "Midnapore",
+  "holder": "gajapatis",
+  "capital": "medinipur-seat",
+  "counties": [
+    {
+      "id": "medinipur",
+      "name": "Medinipur",
+      "terrain": "plains",
+      "capital": "medinipur-seat",
+      "towns": [
+        {
+          "id": "medinipur-seat",
+          "name": "Medinipur",
+          "lonLat": [
+            87.24,
+            22.4
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "brunei",
+  "name": "Sultanate of Brunei",
+  "color": "#1565c0",
+  "capital": "brunei",
+  "playable": false,
+  "flag": {
+    "field": "#1565c0",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#fbc02d"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#ffffff"
+    }
+  }
+}

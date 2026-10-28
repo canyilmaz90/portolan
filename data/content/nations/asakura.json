@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "asakura",
+  "name": "Asakura",
+  "color": "#30cfae",
+  "capital": "echizen",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#30cfae",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "crane",
+      "color": "#1c1c28"
+    }
+  }
+}

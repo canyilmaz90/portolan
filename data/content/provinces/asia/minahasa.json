@@ -1,0 +1,285 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "minahasa",
+  "name": "Minahasa",
+  "holder": null,
+  "capital": "manado",
+  "counties": [
+    {
+      "id": "gorontalo",
+      "name": "Gorontalo",
+      "terrain": "hills",
+      "capital": "gorontalo",
+      "towns": [
+        {
+          "id": "gorontalo",
+          "name": "Gorontalo",
+          "lonLat": [
+            123.06,
+            0.54
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Bay"
+        },
+        {
+          "id": "limboto",
+          "name": "Limboto",
+          "lonLat": [
+            122.99,
+            0.62
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lake"
+        },
+        {
+          "id": "kwandang",
+          "name": "Kwandang",
+          "lonLat": [
+            122.795,
+            0.85
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "North coast"
+        },
+        {
+          "id": "suwawa",
+          "name": "Suwawa",
+          "lonLat": [
+            123.14,
+            0.52
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Gold"
+        },
+        {
+          "id": "marisa",
+          "name": "Marisa",
+          "lonLat": [
+            121.93,
+            0.49
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Pohuwato"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "minahasa",
+      "name": "Minahasa",
+      "terrain": "mountains",
+      "capital": "manado",
+      "towns": [
+        {
+          "id": "manado",
+          "name": "Manado",
+          "lonLat": [
+            124.85,
+            1.485
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Wenang, a port of the Minahasa coast"
+        },
+        {
+          "id": "tomohon",
+          "name": "Tomohon",
+          "lonLat": [
+            124.84,
+            1.32
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Highland"
+        },
+        {
+          "id": "tondano",
+          "name": "Tondano",
+          "lonLat": [
+            124.91,
+            1.3
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lake"
+        },
+        {
+          "id": "kotamobagu",
+          "name": "Kotamobagu",
+          "lonLat": [
+            124.31,
+            0.73
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Bolaang Mongondow"
+        },
+        {
+          "id": "bitung",
+          "name": "Bitung",
+          "lonLat": [
+            125.185,
+            1.445
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "amurang",
+          "name": "Amurang",
+          "lonLat": [
+            124.58,
+            1.18
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Coast"
+        },
+        {
+          "id": "tahuna",
+          "name": "Tahuna",
+          "lonLat": [
+            125.5,
+            3.61
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Sangihe"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

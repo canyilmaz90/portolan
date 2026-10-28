@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "quiche",
+  "name": "K'iche' Kingdom",
+  "color": "#d4a017",
+  "capital": "quiche",
+  "playable": false,
+  "flag": {
+    "field": "#d4a017",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#7a1f1f"
+    },
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#7a1f1f"
+    }
+  }
+}

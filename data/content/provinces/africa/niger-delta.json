@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "niger-delta",
+  "name": "Niger Delta and Calabar",
+  "holder": null,
+  "capital": "calabar",
+  "counties": [
+    {
+      "id": "calabar",
+      "name": "Calabar",
+      "terrain": "jungle",
+      "capital": "calabar",
+      "towns": [
+        {
+          "id": "uyo",
+          "name": "Uyo",
+          "lonLat": [
+            7.93,
+            5.04
+          ],
+          "pop": 74500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "ikot-ekpene",
+          "name": "Ikot Ekpene",
+          "lonLat": [
+            7.71,
+            5.18
+          ],
+          "pop": 63800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ibibio raffia and palm country"
+        },
+        {
+          "id": "calabar",
+          "name": "Calabar",
+          "lonLat": [
+            8.32,
+            4.96
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Efik and Ibibio creek trade"
+        },
+        {
+          "id": "ikom",
+          "name": "Ikom",
+          "lonLat": [
+            8.71,
+            5.96
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ogoja",
+          "name": "Ogoja",
+          "lonLat": [
+            8.8,
+            6.65
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "eket",
+          "name": "Eket",
+          "lonLat": [
+            7.93,
+            4.64
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "akwanshi",
+          "name": "Ikom Monoliths",
+          "kind": "built",
+          "lonLat": [
+            8.72,
+            5.96
+          ],
+          "note": "Carved stone figures of the Ejagham"
+        },
+        {
+          "id": "obudu",
+          "name": "Obudu Plateau",
+          "kind": "natural",
+          "lonLat": [
+            9.17,
+            6.62
+          ],
+          "note": "Cool grassland plateau on the Cameroon border"
+        }
+      ]
+    },
+    {
+      "id": "niger-delta",
+      "name": "Niger Delta",
+      "terrain": "marsh",
+      "capital": "port-harcourt",
+      "towns": [
+        {
+          "id": "port-harcourt",
+          "name": "Port Harcourt",
+          "lonLat": [
+            7.01,
+            4.82
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Creeks of the Ogoni and Ikwerre"
+        },
+        {
+          "id": "bonny",
+          "name": "Bonny",
+          "lonLat": [
+            7.17,
+            4.43
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Ijaw island town"
+        },
+        {
+          "id": "yenagoa",
+          "name": "Yenagoa",
+          "lonLat": [
+            6.26,
+            4.92
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nembe",
+          "name": "Nembe",
+          "lonLat": [
+            6.4,
+            4.54
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ahoada",
+          "name": "Ahoada",
+          "lonLat": [
+            6.65,
+            5.08
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "brass",
+          "name": "Brass",
+          "lonLat": [
+            6.25,
+            4.32
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mong-nai",
+  "name": "Shan State of Mong Nai",
+  "color": "#c9a227",
+  "capital": "loilen",
+  "playable": false,
+  "flag": {
+    "field": "#c9a227",
+    "parted": {
+      "kind": "bend",
+      "color": "#5a3d10"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#ffffff"
+    }
+  }
+}

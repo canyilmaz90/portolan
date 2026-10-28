@@ -1,0 +1,238 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "vyatka",
+  "name": "Vyatka Land",
+  "holder": "vyatka",
+  "capital": "kirov",
+  "counties": [
+    {
+      "id": "kirov",
+      "name": "Kirov",
+      "terrain": "forest",
+      "capital": "kirov",
+      "towns": [
+        {
+          "id": "kirov",
+          "name": "Kirov",
+          "lonLat": [
+            49.67,
+            58.6
+          ],
+          "pop": 12900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Khlynov, later Vyatka; Udmurt and Vyatichi settlements on the river"
+        },
+        {
+          "id": "slobodskoy",
+          "name": "Slobodskoy",
+          "lonLat": [
+            50.17,
+            58.72
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Vyatka's upper river"
+        },
+        {
+          "id": "kotelnich",
+          "name": "Kotelnich",
+          "lonLat": [
+            48.34,
+            58.3
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Kotelnich, Permian-reptile fossil beds"
+        },
+        {
+          "id": "nolinsk",
+          "name": "Nolinsk",
+          "lonLat": [
+            49.93,
+            57.55
+          ],
+          "pop": 8600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "murashi",
+          "name": "Murashi",
+          "lonLat": [
+            48.95,
+            59.4
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yaransk",
+      "name": "Yaransk",
+      "terrain": "forest",
+      "capital": "yaransk",
+      "towns": [
+        {
+          "id": "yaransk",
+          "name": "Yaransk",
+          "lonLat": [
+            47.88,
+            57.31
+          ],
+          "pop": 12900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sovetsk-vyatka",
+          "name": "Sovetsk",
+          "lonLat": [
+            48.6,
+            57.58
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tuzha",
+          "name": "Tuzha",
+          "lonLat": [
+            48,
+            57.6
+          ],
+          "pop": 8600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kiknur",
+          "name": "Kiknur",
+          "lonLat": [
+            49,
+            57.3
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tonshayevo",
+          "name": "Tonshayevo",
+          "lonLat": [
+            47.6,
+            57.7
+          ],
+          "pop": 5300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

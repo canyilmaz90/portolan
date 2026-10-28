@@ -12,3 +12,6 @@ node_modules/
 
 # Reference pictures from other games, kept on the server only
 /docs/art/
+
+# Region regroupings waiting for npm run map:apply
+/data/map/staging/

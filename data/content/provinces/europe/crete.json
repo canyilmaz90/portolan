@@ -1,0 +1,209 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "crete",
+  "name": "Crete",
+  "holder": "venice",
+  "capital": "heraklion",
+  "counties": [
+    {
+      "id": "chania",
+      "name": "Chania",
+      "terrain": "mountains",
+      "capital": "chania",
+      "towns": [
+        {
+          "id": "chania",
+          "name": "Chania",
+          "lonLat": [
+            24.02,
+            35.51
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kydonia"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "heraklion",
+      "name": "Heraklion",
+      "terrain": "mountains",
+      "capital": "heraklion",
+      "towns": [
+        {
+          "id": "heraklion",
+          "name": "Heraklion",
+          "lonLat": [
+            25.14,
+            35.34
+          ],
+          "pop": 60800,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Chandax, the Saracens' emirate until 961"
+        },
+        {
+          "id": "gortyn",
+          "name": "Gortyn",
+          "lonLat": [
+            24.95,
+            35.06
+          ],
+          "pop": 15200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Messara plain"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "knossos",
+          "name": "Knossos",
+          "kind": "built",
+          "lonLat": [
+            25.16,
+            35.3
+          ],
+          "note": "Minoan palace ruins"
+        }
+      ]
+    },
+    {
+      "id": "lasithi",
+      "name": "Lasithi",
+      "terrain": "mountains",
+      "capital": "agios-nikolaos",
+      "towns": [
+        {
+          "id": "agios-nikolaos",
+          "name": "Agios Nikolaos",
+          "lonLat": [
+            25.72,
+            35.19
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Mirabello Gulf"
+        },
+        {
+          "id": "ierapetra",
+          "name": "Ierapetra",
+          "lonLat": [
+            25.74,
+            35.01
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Southern coast"
+        },
+        {
+          "id": "sitia",
+          "name": "Sitia",
+          "lonLat": [
+            26.1,
+            35.2
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Eastern harbor"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rethymno",
+      "name": "Rethymno",
+      "terrain": "mountains",
+      "capital": "rethymno",
+      "towns": [
+        {
+          "id": "rethymno",
+          "name": "Rethymno",
+          "lonLat": [
+            24.485,
+            35.37
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Rhithymna"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

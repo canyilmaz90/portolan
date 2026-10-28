@@ -1,0 +1,860 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lesser-sundas",
+  "name": "Lesser Sundas",
+  "holder": null,
+  "capital": "mataram",
+  "counties": [
+    {
+      "id": "baucau",
+      "name": "Baucau",
+      "terrain": "hills",
+      "capital": "baucau",
+      "towns": [
+        {
+          "id": "baucau",
+          "name": "Baucau",
+          "lonLat": [
+            126.45,
+            -8.47
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau town above the north coast"
+        },
+        {
+          "id": "lospalos",
+          "name": "Lospalos",
+          "lonLat": [
+            127,
+            -8.52
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fataluku highlands"
+        },
+        {
+          "id": "manatuto",
+          "name": "Manatuto",
+          "lonLat": [
+            126.01,
+            -8.51
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Dry coast of cattle"
+        },
+        {
+          "id": "viqueque",
+          "name": "Viqueque",
+          "lonLat": [
+            126.36,
+            -8.86
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Southern plain"
+        },
+        {
+          "id": "laga",
+          "name": "Laga",
+          "lonLat": [
+            126.6,
+            -8.47
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "North coast fishers"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dili",
+      "name": "Dili",
+      "terrain": "hills",
+      "capital": "dili",
+      "towns": [
+        {
+          "id": "dili",
+          "name": "Dili",
+          "lonLat": [
+            125.57,
+            -8.55
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Harbor of Timor's north coast"
+        },
+        {
+          "id": "maubisse",
+          "name": "Maubisse",
+          "lonLat": [
+            125.6,
+            -8.83
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "coffee",
+              "richness": 1
+            }
+          ],
+          "note": "Cool mountain farms"
+        },
+        {
+          "id": "maliana",
+          "name": "Maliana",
+          "lonLat": [
+            125.22,
+            -8.99
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bobonaro rice plain"
+        },
+        {
+          "id": "suai",
+          "name": "Suai",
+          "lonLat": [
+            125.26,
+            -9.31
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "South coast and sandalwood hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "eastern-flores",
+      "name": "Eastern Flores",
+      "terrain": "hills",
+      "capital": "maumere",
+      "towns": [
+        {
+          "id": "maumere",
+          "name": "Maumere",
+          "lonLat": [
+            122.21,
+            -8.62
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "North coast of Sikka"
+        },
+        {
+          "id": "ende",
+          "name": "Ende",
+          "lonLat": [
+            121.65,
+            -8.84
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "South coast harbor"
+        },
+        {
+          "id": "larantuka",
+          "name": "Larantuka",
+          "lonLat": [
+            122.98,
+            -8.34
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Port of the east tip"
+        },
+        {
+          "id": "moni",
+          "name": "Moni",
+          "lonLat": [
+            121.8,
+            -8.78
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coffee",
+              "richness": 1
+            }
+          ],
+          "note": "Highlanders under Kelimutu"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kelimutu",
+          "name": "Kelimutu",
+          "kind": "natural",
+          "lonLat": [
+            121.82,
+            -8.77
+          ],
+          "note": "Three crater lakes that change colour"
+        }
+      ]
+    },
+    {
+      "id": "lombok",
+      "name": "Lombok",
+      "terrain": "plains",
+      "capital": "mataram",
+      "towns": [
+        {
+          "id": "mataram",
+          "name": "Mataram",
+          "lonLat": [
+            116.1,
+            -8.58
+          ],
+          "pop": 42400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Sasak rice plain"
+        },
+        {
+          "id": "praya",
+          "name": "Praya",
+          "lonLat": [
+            116.27,
+            -8.71
+          ],
+          "pop": 33900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Central plain"
+        },
+        {
+          "id": "selong",
+          "name": "Selong",
+          "lonLat": [
+            116.53,
+            -8.65
+          ],
+          "pop": 33900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Eastern Lombok"
+        },
+        {
+          "id": "tanjung",
+          "name": "Tanjung",
+          "lonLat": [
+            116.15,
+            -8.36
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Northern coast below Rinjani"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-rinjani",
+          "name": "Mount Rinjani",
+          "kind": "natural",
+          "lonLat": [
+            116.457,
+            -8.411
+          ],
+          "note": "Volcano with a crater lake"
+        }
+      ]
+    },
+    {
+      "id": "manggarai",
+      "name": "Manggarai",
+      "terrain": "mountains",
+      "capital": "ruteng",
+      "towns": [
+        {
+          "id": "ruteng",
+          "name": "Ruteng",
+          "lonLat": [
+            120.46,
+            -8.61
+          ],
+          "pop": 20400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Highland rice basins"
+        },
+        {
+          "id": "borong",
+          "name": "Borong",
+          "lonLat": [
+            120.545,
+            -8.79
+          ],
+          "pop": 11900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Southern coast"
+        },
+        {
+          "id": "reo",
+          "name": "Reo",
+          "lonLat": [
+            120.5,
+            -8.3
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "North coast farmers"
+        },
+        {
+          "id": "labuan-bajo",
+          "name": "Labuan Bajo",
+          "lonLat": [
+            119.88,
+            -8.49
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "port": true,
+          "note": "Harbor beside the Komodo dragons' isles"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "komodo-island",
+          "name": "Komodo Island",
+          "kind": "natural",
+          "lonLat": [
+            119.49,
+            -8.55
+          ],
+          "note": "Home of the giant monitor lizard"
+        }
+      ]
+    },
+    {
+      "id": "sumba",
+      "name": "Sumba",
+      "terrain": "steppe",
+      "capital": "waingapu",
+      "towns": [
+        {
+          "id": "waingapu",
+          "name": "Waingapu",
+          "lonLat": [
+            120.26,
+            -9.65
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Sandalwood ponies of the east"
+        },
+        {
+          "id": "waikabubak",
+          "name": "Waikabubak",
+          "lonLat": [
+            119.42,
+            -9.65
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Megalithic villages"
+        },
+        {
+          "id": "tambolaka",
+          "name": "Tambolaka",
+          "lonLat": [
+            119.25,
+            -9.4
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Northwest plain"
+        },
+        {
+          "id": "baing",
+          "name": "Baing",
+          "lonLat": [
+            120.6,
+            -10.1
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "South coast pastures"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sumbawa",
+      "name": "Sumbawa",
+      "terrain": "hills",
+      "capital": "sumbawa-besar",
+      "towns": [
+        {
+          "id": "bima",
+          "name": "Bima",
+          "lonLat": [
+            118.725,
+            -8.46
+          ],
+          "pop": 33900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Eastern kingdom's port"
+        },
+        {
+          "id": "sumbawa-besar",
+          "name": "Sumbawa Besar",
+          "lonLat": [
+            117.42,
+            -8.5
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Western sultanate-to-be"
+        },
+        {
+          "id": "dompu",
+          "name": "Dompu",
+          "lonLat": [
+            118.46,
+            -8.54
+          ],
+          "pop": 20400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tambora kingdom's plain"
+        },
+        {
+          "id": "taliwang",
+          "name": "Taliwang",
+          "lonLat": [
+            116.955,
+            -8.74
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Western Sumbawa"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-tambora",
+          "name": "Mount Tambora",
+          "kind": "natural",
+          "lonLat": [
+            117.99,
+            -8.25
+          ],
+          "note": "Volcano that will explode in 1815"
+        }
+      ]
+    },
+    {
+      "id": "west-timor",
+      "name": "West Timor",
+      "terrain": "steppe",
+      "capital": "kupang",
+      "towns": [
+        {
+          "id": "kupang",
+          "name": "Kupang",
+          "lonLat": [
+            123.6,
+            -10.17
+          ],
+          "pop": 20400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Western tip of Timor"
+        },
+        {
+          "id": "soe",
+          "name": "Soe",
+          "lonLat": [
+            124.28,
+            -9.86
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Highland cattle country"
+        },
+        {
+          "id": "atambua",
+          "name": "Atambua",
+          "lonLat": [
+            124.89,
+            -9.11
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Belu plain"
+        },
+        {
+          "id": "kefamenanu",
+          "name": "Kefamenanu",
+          "lonLat": [
+            124.48,
+            -9.45
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sandalwood forests of the Insana"
+        },
+        {
+          "id": "baa",
+          "name": "Baa",
+          "lonLat": [
+            123.1,
+            -10.74
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Rote island, lontar palm groves"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

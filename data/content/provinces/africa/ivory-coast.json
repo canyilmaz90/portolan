@@ -1,0 +1,709 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ivory-coast",
+  "name": "Ivory Coast",
+  "holder": null,
+  "capital": "bouake",
+  "counties": [
+    {
+      "id": "baoule",
+      "name": "Baoulé",
+      "terrain": "plains",
+      "capital": "bouake",
+      "towns": [
+        {
+          "id": "bouake",
+          "name": "Bouaké",
+          "lonLat": [
+            -4.895,
+            7.54
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Mande and Voltaic savanna crossroads"
+        },
+        {
+          "id": "yamoussoukro",
+          "name": "Yamoussoukro",
+          "lonLat": [
+            -5.28,
+            6.82
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "katiola",
+          "name": "Katiola",
+          "lonLat": [
+            -5.1,
+            8.14
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Senufo and Mande cloth country"
+        },
+        {
+          "id": "dabakala",
+          "name": "Dabakala",
+          "lonLat": [
+            -4.43,
+            8.36
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "niakaramandougou",
+          "name": "Niakaramandougou",
+          "lonLat": [
+            -5.29,
+            8.66
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dimbokro",
+          "name": "Dimbokro",
+          "lonLat": [
+            -4.71,
+            6.65
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "toumodi",
+          "name": "Toumodi",
+          "lonLat": [
+            -5.02,
+            6.56
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sakassou",
+          "name": "Sakassou",
+          "lonLat": [
+            -5.185,
+            7.33
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "tortiya",
+          "name": "Tortiya",
+          "lonLat": [
+            -5.645,
+            8.62
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Alluvial diamonds, later worked"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bas-sassandra",
+      "name": "Bas-Sassandra",
+      "terrain": "forest",
+      "capital": "san-pedro",
+      "towns": [
+        {
+          "id": "soubre",
+          "name": "Soubré",
+          "lonLat": [
+            -6.59,
+            5.79
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "san-pedro",
+          "name": "San-Pédro",
+          "lonLat": [
+            -6.65,
+            4.75
+          ],
+          "pop": 10600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Fishers of the Krou coast"
+        },
+        {
+          "id": "sassandra",
+          "name": "Sassandra",
+          "lonLat": [
+            -6.08,
+            4.95
+          ],
+          "pop": 10600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tabou",
+          "name": "Tabou",
+          "lonLat": [
+            -7.36,
+            4.42
+          ],
+          "pop": 10600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "meagui",
+          "name": "Méagui",
+          "lonLat": [
+            -6.56,
+            5.4
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "haut-sassandra",
+      "name": "Haut-Sassandra",
+      "terrain": "forest",
+      "capital": "daloa",
+      "towns": [
+        {
+          "id": "daloa",
+          "name": "Daloa",
+          "lonLat": [
+            -6.45,
+            6.88
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Forest on the Sassandra"
+        },
+        {
+          "id": "issia",
+          "name": "Issia",
+          "lonLat": [
+            -6.59,
+            6.49
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "vavoua",
+          "name": "Vavoua",
+          "lonLat": [
+            -6.48,
+            7.38
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gagnoa",
+          "name": "Gagnoa",
+          "lonLat": [
+            -5.95,
+            6.13
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lagunes",
+      "name": "Lagunes",
+      "terrain": "jungle",
+      "capital": "abidjan",
+      "towns": [
+        {
+          "id": "abidjan",
+          "name": "Abidjan",
+          "lonLat": [
+            -4.02,
+            5.35
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Ebrié lagoon fishers"
+        },
+        {
+          "id": "agboville",
+          "name": "Agboville",
+          "lonLat": [
+            -4.21,
+            5.93
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "grand-bassam",
+          "name": "Grand-Bassam",
+          "lonLat": [
+            -3.745,
+            5.205
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dabou",
+          "name": "Dabou",
+          "lonLat": [
+            -4.38,
+            5.33
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "adzope",
+          "name": "Adzopé",
+          "lonLat": [
+            -3.86,
+            6.11
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "grand-lahou",
+          "name": "Grand-Lahou",
+          "lonLat": [
+            -5.02,
+            5.14
+          ],
+          "pop": 10600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "montagnes",
+      "name": "Montagnes",
+      "terrain": "mountains",
+      "capital": "man",
+      "towns": [
+        {
+          "id": "man",
+          "name": "Man",
+          "lonLat": [
+            -7.55,
+            7.41
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Dan and Yacouba mountain villages"
+        },
+        {
+          "id": "seguela",
+          "name": "Séguéla",
+          "lonLat": [
+            -6.67,
+            7.96
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Mande goldfield approaches"
+        },
+        {
+          "id": "danane",
+          "name": "Danané",
+          "lonLat": [
+            -8.15,
+            7.26
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "biankouma",
+          "name": "Biankouma",
+          "lonLat": [
+            -7.61,
+            7.74
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mankono",
+          "name": "Mankono",
+          "lonLat": [
+            -6.19,
+            8.06
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kani",
+          "name": "Kani",
+          "lonLat": [
+            -6.6,
+            8.48
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "touba",
+          "name": "Touba",
+          "lonLat": [
+            -5.85,
+            7.75
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "zouan-hounien",
+          "name": "Zouan-Hounien",
+          "lonLat": [
+            -8.22,
+            6.92
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

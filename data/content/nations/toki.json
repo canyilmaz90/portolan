@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "toki",
+  "name": "Toki",
+  "color": "#a56627",
+  "capital": "mino",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#a56627",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "shuriken",
+      "color": "#1c1c28"
+    },
+    "parted": {
+      "kind": "quarterly",
+      "color": "#24476b"
+    }
+  }
+}

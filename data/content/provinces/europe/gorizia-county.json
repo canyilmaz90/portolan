@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gorizia-county",
+  "name": "County of Gorizia",
+  "holder": "austria",
+  "capital": "nova-gorica",
+  "counties": [
+    {
+      "id": "karst",
+      "name": "Karst",
+      "terrain": "hills",
+      "capital": "karst-seat",
+      "towns": [
+        {
+          "id": "karst-seat",
+          "name": "Karst",
+          "lonLat": [
+            13.99,
+            45.64
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nova-gorica",
+      "name": "Nova Gorica",
+      "terrain": "hills",
+      "capital": "nova-gorica",
+      "towns": [
+        {
+          "id": "nova-gorica",
+          "name": "Nova Gorica",
+          "lonLat": [
+            13.65,
+            45.96
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Gorizia lands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vipava",
+      "name": "Vipava",
+      "terrain": "hills",
+      "capital": "vipava-seat",
+      "towns": [
+        {
+          "id": "vipava-seat",
+          "name": "Vipava",
+          "lonLat": [
+            13.97,
+            45.97
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

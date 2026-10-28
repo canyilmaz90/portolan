@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "eswatini",
+  "name": "Eswatini",
+  "holder": null,
+  "capital": "lobamba",
+  "counties": [
+    {
+      "id": "eswatini",
+      "name": "Eswatini",
+      "terrain": "hills",
+      "capital": "lobamba",
+      "towns": [
+        {
+          "id": "lobamba",
+          "name": "Lobamba",
+          "lonLat": [
+            31.2,
+            -26.45
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Swazi royal valley"
+        },
+        {
+          "id": "manzini",
+          "name": "Manzini",
+          "lonLat": [
+            31.38,
+            -26.5
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Middleveld farms"
+        },
+        {
+          "id": "mbabane",
+          "name": "Mbabane",
+          "lonLat": [
+            31.14,
+            -26.31
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Highveld iron hills"
+        },
+        {
+          "id": "siteki",
+          "name": "Siteki",
+          "lonLat": [
+            31.95,
+            -26.46
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lebombo plains"
+        },
+        {
+          "id": "ngwenya",
+          "name": "Ngwenya",
+          "lonLat": [
+            31.05,
+            -26.2
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Lion cave: 43,000-year-old iron mine"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lion-cavern",
+          "name": "Lion Cavern, Ngwenya",
+          "kind": "natural",
+          "lonLat": [
+            31.03,
+            -26.15
+          ],
+          "note": "One of the world's oldest mines, for red ochre"
+        }
+      ]
+    }
+  ]
+}

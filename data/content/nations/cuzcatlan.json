@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "cuzcatlan",
+  "name": "Cuzcatlán",
+  "color": "#6aa84f",
+  "capital": "cuzcatlan",
+  "playable": false,
+  "flag": {
+    "field": "#6aa84f",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#2a4a1a"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f6e7c1"
+    }
+  }
+}

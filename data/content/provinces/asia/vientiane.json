@@ -1,0 +1,179 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "vientiane",
+  "name": "Vientiane",
+  "holder": "lan-xang",
+  "capital": "vientiane",
+  "counties": [
+    {
+      "id": "loei",
+      "name": "Loei",
+      "terrain": "plateau",
+      "capital": "loei",
+      "towns": [
+        {
+          "id": "loei",
+          "name": "Loei",
+          "lonLat": [
+            101.73,
+            17.49
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nong-khai",
+      "name": "Nong Khai",
+      "terrain": "plateau",
+      "capital": "nong-khai",
+      "towns": [
+        {
+          "id": "nong-khai",
+          "name": "Nong Khai",
+          "lonLat": [
+            102.74,
+            17.88
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Mekong ferry town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "udon-thani",
+      "name": "Udon Thani",
+      "terrain": "plateau",
+      "capital": "udon-thani",
+      "towns": [
+        {
+          "id": "udon-thani",
+          "name": "Udon Thani",
+          "lonLat": [
+            102.79,
+            17.41
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ban-chiang",
+          "name": "Ban Chiang",
+          "lonLat": [
+            103.24,
+            17.56
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Bronze Age mounds"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ban-chiang-site",
+          "name": "Ban Chiang archaeological site",
+          "kind": "built",
+          "lonLat": [
+            103.24,
+            17.56
+          ],
+          "note": "Neolithic and Bronze Age settlement"
+        }
+      ]
+    },
+    {
+      "id": "vientiane",
+      "name": "Vientiane",
+      "terrain": "plains",
+      "capital": "vientiane",
+      "towns": [
+        {
+          "id": "vientiane",
+          "name": "Vientiane",
+          "lonLat": [
+            102.6,
+            17.97
+          ],
+          "pop": 60900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Chanthabuli on the Mekong"
+        },
+        {
+          "id": "sangkhom",
+          "name": "Sangkhom",
+          "lonLat": [
+            102.4,
+            18.12
+          ],
+          "pop": 17400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

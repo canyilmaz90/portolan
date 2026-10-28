@@ -1,0 +1,138 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "western-visayas",
+  "name": "Western Visayas",
+  "holder": null,
+  "capital": "iloilo",
+  "counties": [
+    {
+      "id": "panay",
+      "name": "Panay",
+      "terrain": "plains",
+      "capital": "iloilo",
+      "towns": [
+        {
+          "id": "iloilo",
+          "name": "Iloilo",
+          "lonLat": [
+            122.57,
+            10.7
+          ],
+          "pop": 50900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Irong-Irong, in Madja-as's rice country"
+        },
+        {
+          "id": "kalibo",
+          "name": "Kalibo",
+          "lonLat": [
+            122.37,
+            11.7
+          ],
+          "pop": 30600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Aklan, home of weavers"
+        },
+        {
+          "id": "roxas-capiz",
+          "name": "Roxas",
+          "lonLat": [
+            122.75,
+            11.58
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Capiz, the northern plain"
+        },
+        {
+          "id": "san-jose-antique",
+          "name": "San Jose",
+          "lonLat": [
+            121.945,
+            10.755
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Antique, home of Madja-as's legendary Hamtik"
+        },
+        {
+          "id": "passi",
+          "name": "Passi",
+          "lonLat": [
+            122.64,
+            11.1
+          ],
+          "pop": 20400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Capiz hills"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "madja-as",
+          "name": "Madja-as",
+          "kind": "built",
+          "lonLat": [
+            122.1,
+            10.9
+          ],
+          "note": "Legendary seat of Panay's confederation"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hunza",
+  "name": "Hunza",
+  "holder": "muisca",
+  "capital": "tunja-colombia",
+  "counties": [
+    {
+      "id": "sogamoso",
+      "name": "Sogamoso",
+      "terrain": "plateau",
+      "capital": "sogamoso",
+      "towns": [
+        {
+          "id": "sogamoso",
+          "name": "Sogamoso",
+          "lonLat": [
+            -72.93,
+            5.71
+          ],
+          "pop": 47500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Suamox, the Muisca \"Sun Temple\" city"
+        },
+        {
+          "id": "duitama",
+          "name": "Duitama",
+          "lonLat": [
+            -73.03,
+            5.83
+          ],
+          "pop": 47500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Highland basin town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tenza",
+      "name": "Tenza",
+      "terrain": "mountains",
+      "capital": "tenza-seat",
+      "towns": [
+        {
+          "id": "tenza-seat",
+          "name": "Tenza",
+          "lonLat": [
+            -73.25,
+            5.03
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tunja",
+      "name": "Tunja",
+      "terrain": "plateau",
+      "capital": "tunja-colombia",
+      "towns": [
+        {
+          "id": "tunja-colombia",
+          "name": "Tunja",
+          "lonLat": [
+            -73.37,
+            5.54
+          ],
+          "pop": 63300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Hunza, seat of the northern Zaque"
+        },
+        {
+          "id": "chiquinquira-colombia",
+          "name": "Chiquinquirá",
+          "lonLat": [
+            -73.82,
+            5.62
+          ],
+          "pop": 47500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Fertile valley of Muisca and Guane trade"
+        },
+        {
+          "id": "villa-de-leyva",
+          "name": "Villa de Leyva",
+          "lonLat": [
+            -73.52,
+            5.64
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Sub-páramo valley where cotton mantas were traded"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-iguaque",
+          "name": "Lake Iguaque",
+          "kind": "natural",
+          "lonLat": [
+            -73.46,
+            5.68
+          ],
+          "note": "Muisca mother-lake, the origin of the people in their myth"
+        }
+      ]
+    }
+  ]
+}

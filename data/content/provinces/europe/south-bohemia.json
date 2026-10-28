@@ -1,0 +1,170 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "south-bohemia",
+  "name": "South Bohemia",
+  "holder": "bohemia",
+  "capital": "pelhrimov",
+  "counties": [
+    {
+      "id": "budejovice",
+      "name": "České Budějovice",
+      "terrain": "hills",
+      "capital": "ceske-budejovice",
+      "towns": [
+        {
+          "id": "ceske-budejovice",
+          "name": "České Budějovice",
+          "lonLat": [
+            14.47,
+            48.98
+          ],
+          "pop": 7500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Founded much later"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jindrichuv-hradec",
+      "name": "Jindřichův Hradec",
+      "terrain": "hills",
+      "capital": "libusin",
+      "towns": [
+        {
+          "id": "libusin",
+          "name": "Vitorazsko",
+          "lonLat": [
+            14.9,
+            48.83
+          ],
+          "pop": 22500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Pond country"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "krumlov",
+      "name": "Český Krumlov",
+      "terrain": "hills",
+      "capital": "prachatice",
+      "towns": [
+        {
+          "id": "prachatice",
+          "name": "Prachatice",
+          "lonLat": [
+            13.99,
+            49.01
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Golden Path salt trade from Passau"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pisek",
+      "name": "Písek",
+      "terrain": "plains",
+      "capital": "pisek-seat",
+      "towns": [
+        {
+          "id": "pisek-seat",
+          "name": "Písek",
+          "lonLat": [
+            14.08,
+            49.33
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tabor",
+      "name": "Tábor",
+      "terrain": "hills",
+      "capital": "pelhrimov",
+      "towns": [
+        {
+          "id": "pelhrimov",
+          "name": "Pelhřimov",
+          "lonLat": [
+            15.22,
+            49.43
+          ],
+          "pop": 45100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tabor",
+          "name": "Sezimovo Ústí",
+          "lonLat": [
+            14.68,
+            49.39
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Settlement on the Lužnice"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

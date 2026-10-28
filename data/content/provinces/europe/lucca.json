@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lucca",
+  "name": "Lucca",
+  "holder": "lucca",
+  "capital": "lucca",
+  "counties": [
+    {
+      "id": "lucca",
+      "name": "Lucca",
+      "terrain": "mountains",
+      "capital": "lucca",
+      "towns": [
+        {
+          "id": "lucca",
+          "name": "Lucca",
+          "lonLat": [
+            10.5,
+            43.84
+          ],
+          "pop": 83600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Margrave's seat and Via Francigena"
+        },
+        {
+          "id": "pietrasanta",
+          "name": "Pietrasanta",
+          "lonLat": [
+            10.22,
+            43.96
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "marble",
+              "richness": 4
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Versilia foothills"
+        },
+        {
+          "id": "barga",
+          "name": "Barga",
+          "lonLat": [
+            10.48,
+            44.07
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Serchio valley"
+        },
+        {
+          "id": "viareggio",
+          "name": "Viareggio",
+          "lonLat": [
+            10.25,
+            43.87
+          ],
+          "pop": 5400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal marsh"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

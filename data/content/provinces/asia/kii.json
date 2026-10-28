@@ -1,0 +1,156 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kii",
+  "name": "Kii",
+  "holder": "hatakeyama",
+  "capital": "wakayama",
+  "counties": [
+    {
+      "id": "kii",
+      "name": "Kii",
+      "terrain": "mountains",
+      "capital": "wakayama",
+      "towns": [
+        {
+          "id": "wakayama",
+          "name": "Wakayama",
+          "lonLat": [
+            135.17,
+            34.23
+          ],
+          "pop": 152300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Kii's coast"
+        },
+        {
+          "id": "koyasan",
+          "name": "Kōyasan",
+          "lonLat": [
+            135.59,
+            34.21
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Kobo Daishi's mountain monastery"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kumano",
+      "name": "Kumano",
+      "terrain": "mountains",
+      "capital": "tanabe",
+      "towns": [
+        {
+          "id": "tanabe",
+          "name": "Tanabe",
+          "lonLat": [
+            135.38,
+            33.73
+          ],
+          "pop": 65300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kumano gateway"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kumano-kodo",
+          "name": "Kumano Hongu",
+          "kind": "built",
+          "lonLat": [
+            135.77,
+            33.84
+          ],
+          "note": "Pilgrimage destination of emperors"
+        }
+      ]
+    },
+    {
+      "id": "osaka",
+      "name": "Osaka",
+      "terrain": "plains",
+      "capital": "naniwa",
+      "towns": [
+        {
+          "id": "naniwa",
+          "name": "Naniwa",
+          "lonLat": [
+            135.5,
+            34.69
+          ],
+          "pop": 152300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Osaka's old harbor of Naniwa-zu"
+        },
+        {
+          "id": "sakai",
+          "name": "Sakai",
+          "lonLat": [
+            135.47,
+            34.57
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Port on Osaka Bay"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

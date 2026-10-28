@@ -1,0 +1,383 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "maravi",
+  "name": "Maravi",
+  "holder": null,
+  "capital": "lilongwe",
+  "counties": [
+    {
+      "id": "eastern-zambia",
+      "name": "Eastern Zambia",
+      "terrain": "plateau",
+      "capital": "chipata",
+      "towns": [
+        {
+          "id": "chipata",
+          "name": "Chipata",
+          "lonLat": [
+            32.64,
+            -13.64
+          ],
+          "pop": 34000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ngoni-to-be plateau, Chewa farms"
+        },
+        {
+          "id": "petauke",
+          "name": "Petauke",
+          "lonLat": [
+            31.33,
+            -14.25
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Luangwa headland"
+        },
+        {
+          "id": "lundazi",
+          "name": "Lundazi",
+          "lonLat": [
+            33.17,
+            -12.29
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tumbuka-Senga hills"
+        },
+        {
+          "id": "katete",
+          "name": "Katete",
+          "lonLat": [
+            32.04,
+            -14.07
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Chewa villages"
+        },
+        {
+          "id": "chadiza",
+          "name": "Chadiza",
+          "lonLat": [
+            32.45,
+            -14.07
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Chewa and Ngoni plateau"
+        },
+        {
+          "id": "nyimba",
+          "name": "Nyimba",
+          "lonLat": [
+            30.82,
+            -14.55
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Luangwa escarpment woodland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lilongwe",
+      "name": "Lilongwe",
+      "terrain": "plateau",
+      "capital": "lilongwe",
+      "towns": [
+        {
+          "id": "lilongwe",
+          "name": "Lilongwe",
+          "lonLat": [
+            33.79,
+            -13.97
+          ],
+          "pop": 38300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Chewa heartland, source of iron and salt"
+        },
+        {
+          "id": "kasungu",
+          "name": "Kasungu",
+          "lonLat": [
+            33.48,
+            -13.03
+          ],
+          "pop": 34000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Chewa royal land, elephant country"
+        },
+        {
+          "id": "dedza",
+          "name": "Dedza",
+          "lonLat": [
+            34.33,
+            -14.38
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Chewa highland forges"
+        },
+        {
+          "id": "salima",
+          "name": "Salima",
+          "lonLat": [
+            34.43,
+            -13.78
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Lake shore plains"
+        },
+        {
+          "id": "ntcheu",
+          "name": "Ntcheu",
+          "lonLat": [
+            34.63,
+            -14.82
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Highland villages"
+        },
+        {
+          "id": "mchinji",
+          "name": "Mchinji",
+          "lonLat": [
+            32.88,
+            -13.8
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Border plateau"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kapirimtiya",
+          "name": "Kapirimtiya Hill",
+          "kind": "built",
+          "lonLat": [
+            34,
+            -13
+          ],
+          "note": "Early Chewa-linked ceremonial hill"
+        }
+      ]
+    },
+    {
+      "id": "mangochi",
+      "name": "Mangochi",
+      "terrain": "plains",
+      "capital": "mangochi",
+      "towns": [
+        {
+          "id": "mangochi",
+          "name": "Mangochi",
+          "lonLat": [
+            35.26,
+            -14.48
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Yao traders at the lake outlet"
+        },
+        {
+          "id": "liwonde",
+          "name": "Liwonde",
+          "lonLat": [
+            35.22,
+            -15.07
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Upper Shire, market for ivory"
+        },
+        {
+          "id": "monkey-bay",
+          "name": "Monkey Bay",
+          "lonLat": [
+            35.07,
+            -14.08
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing bay on Lake Malawi"
+        },
+        {
+          "id": "nkopola",
+          "name": "Nkopola",
+          "lonLat": [
+            35.17,
+            -14.38
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Lakeshore hamlets"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

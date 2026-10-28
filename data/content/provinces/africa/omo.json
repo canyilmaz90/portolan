@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "omo",
+  "name": "Omo Valley",
+  "holder": null,
+  "capital": "arba-minch",
+  "counties": [
+    {
+      "id": "gamo",
+      "name": "Gamo",
+      "terrain": "mountains",
+      "capital": "arba-minch",
+      "towns": [
+        {
+          "id": "chencha",
+          "name": "Chencha",
+          "lonLat": [
+            37.57,
+            6.25
+          ],
+          "pop": 42500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Terraced Dorze highlands"
+        },
+        {
+          "id": "dilla",
+          "name": "Dilla",
+          "lonLat": [
+            38.31,
+            6.41
+          ],
+          "pop": 42500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coffee",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Gedeo coffee-and-enset gardens"
+        },
+        {
+          "id": "arba-minch",
+          "name": "Arba Minch",
+          "lonLat": [
+            37.55,
+            6.03
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lakes Abaya and Chamo"
+        },
+        {
+          "id": "sawla",
+          "name": "Sawla",
+          "lonLat": [
+            36.925,
+            6.32
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "omo",
+      "name": "Omo",
+      "terrain": "plains",
+      "capital": "jinka",
+      "towns": [
+        {
+          "id": "konso",
+          "name": "Konso",
+          "lonLat": [
+            36.96,
+            5.3
+          ],
+          "pop": 42500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Stone-terraced Konso villages"
+        },
+        {
+          "id": "mizan-teferi",
+          "name": "Mizan Teferi",
+          "lonLat": [
+            35.58,
+            6.99
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coffee",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "jinka",
+          "name": "Jinka",
+          "lonLat": [
+            36.65,
+            5.78
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Omo valley peoples"
+        },
+        {
+          "id": "maji",
+          "name": "Maji",
+          "lonLat": [
+            35.485,
+            6.31
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "turmi",
+          "name": "Turmi",
+          "lonLat": [
+            36.5,
+            4.97
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "omorate",
+          "name": "Omorate",
+          "lonLat": [
+            36.05,
+            4.8
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

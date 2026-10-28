@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tomebamba",
+  "name": "Tomebamba",
+  "holder": "inca",
+  "capital": "cuenca-ecuador",
+  "counties": [
+    {
+      "id": "cuenca-ecuador",
+      "name": "Cuenca",
+      "terrain": "mountains",
+      "capital": "cuenca-ecuador",
+      "towns": [
+        {
+          "id": "cuenca-ecuador",
+          "name": "Cuenca",
+          "lonLat": [
+            -79,
+            -2.9
+          ],
+          "pop": 55400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Tomebamba, a Cañari city in the Paute valley"
+        },
+        {
+          "id": "azogues-ecuador",
+          "name": "Azogues",
+          "lonLat": [
+            -78.85,
+            -2.74
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Cañari highlands"
+        },
+        {
+          "id": "gualaceo",
+          "name": "Gualaceo",
+          "lonLat": [
+            -78.78,
+            -2.89
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Santa Bárbara valley"
+        },
+        {
+          "id": "ingapirca",
+          "name": "Ingapirca",
+          "lonLat": [
+            -78.88,
+            -2.54
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Cañari ceremonial center"
+        },
+        {
+          "id": "sigsig",
+          "name": "Sígsig",
+          "lonLat": [
+            -78.79,
+            -3.05
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Southern Cañari lands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "loja",
+      "name": "Loja",
+      "terrain": "hills",
+      "capital": "loja-ecuador",
+      "towns": [
+        {
+          "id": "loja-ecuador",
+          "name": "Loja",
+          "lonLat": [
+            -79.2,
+            -3.99
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Palta lands of the southern Andes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "morona-santiago",
+      "name": "Morona-Santiago",
+      "terrain": "jungle",
+      "capital": "macas-ecuador",
+      "towns": [
+        {
+          "id": "macas-ecuador",
+          "name": "Macas",
+          "lonLat": [
+            -78.12,
+            -2.31
+          ],
+          "pop": 7900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Shuar foothills"
+        },
+        {
+          "id": "sucua",
+          "name": "Sucúa",
+          "lonLat": [
+            -78.17,
+            -2.46
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Shuar farms"
+        },
+        {
+          "id": "gualaquiza",
+          "name": "Gualaquiza",
+          "lonLat": [
+            -78.55,
+            -3.4
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Shuar lands in the southern cordillera"
+        },
+        {
+          "id": "mendez",
+          "name": "Méndez",
+          "lonLat": [
+            -78.31,
+            -2.73
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Upano river forest"
+        },
+        {
+          "id": "zamora-ecuador",
+          "name": "Zamora",
+          "lonLat": [
+            -78.95,
+            -4.07
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Shuar and Palta lands rich in gold"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

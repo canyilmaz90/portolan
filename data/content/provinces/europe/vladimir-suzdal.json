@@ -1,0 +1,448 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "vladimir-suzdal",
+  "name": "Vladimir-Suzdal",
+  "holder": "muscovy",
+  "capital": "vladimir",
+  "counties": [
+    {
+      "id": "gorokhovets",
+      "name": "Gorokhovets",
+      "terrain": "forest",
+      "capital": "vyazniki",
+      "towns": [
+        {
+          "id": "vyazniki",
+          "name": "Vyazniki",
+          "lonLat": [
+            42.17,
+            56.25
+          ],
+          "pop": 21600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "gorokhovets",
+          "name": "Gorokhovets",
+          "lonLat": [
+            42.65,
+            56.2
+          ],
+          "pop": 18000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ivanovo",
+      "name": "Ivanovo",
+      "terrain": "plains",
+      "capital": "ivanovo",
+      "towns": [
+        {
+          "id": "shuya",
+          "name": "Shuya",
+          "lonLat": [
+            41.38,
+            56.85
+          ],
+          "pop": 28700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Shuya on the Teza"
+        },
+        {
+          "id": "kineshma",
+          "name": "Kineshma",
+          "lonLat": [
+            42.13,
+            57.44
+          ],
+          "pop": 21600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Kineshma, Volga river Merya"
+        },
+        {
+          "id": "ivanovo",
+          "name": "Ivanovo",
+          "lonLat": [
+            40.97,
+            57
+          ],
+          "pop": 18000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Flax-growing Opolye, village of Ivanovo"
+        },
+        {
+          "id": "plyos",
+          "name": "Plyos",
+          "lonLat": [
+            41.5,
+            57.46
+          ],
+          "pop": 18000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Plyos on the Volga"
+        },
+        {
+          "id": "yuryevets",
+          "name": "Yuryevets",
+          "lonLat": [
+            43.11,
+            57.31
+          ],
+          "pop": 18000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kasimov",
+      "name": "Kasimov",
+      "terrain": "forest",
+      "capital": "kasimov",
+      "towns": [
+        {
+          "id": "kasimov",
+          "name": "Kasimov",
+          "lonLat": [
+            41.4,
+            54.93
+          ],
+          "pop": 28700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Gorodets on the Oka, a Meshchera frontier"
+        },
+        {
+          "id": "shilovo",
+          "name": "Shilovo",
+          "lonLat": [
+            40.78,
+            54.385
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "sasovo",
+          "name": "Sasovo",
+          "lonLat": [
+            41.92,
+            54.35
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "murom",
+      "name": "Murom",
+      "terrain": "forest",
+      "capital": "murom",
+      "towns": [
+        {
+          "id": "murom",
+          "name": "Murom",
+          "lonLat": [
+            42.04,
+            55.57
+          ],
+          "pop": 57500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Murom, Oka river city of Muroma tribe"
+        },
+        {
+          "id": "gus-khrustalny",
+          "name": "Gus-Khrustalny",
+          "lonLat": [
+            40.8,
+            55.49
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Meshchera forests, later glassmaking"
+        },
+        {
+          "id": "melenki",
+          "name": "Melenki",
+          "lonLat": [
+            41.63,
+            55.34
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vladimir",
+      "name": "Vladimir",
+      "terrain": "plains",
+      "capital": "vladimir",
+      "towns": [
+        {
+          "id": "suzdal",
+          "name": "Suzdal",
+          "lonLat": [
+            40.44,
+            56.42
+          ],
+          "pop": 86200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Suzdal, the Opolye's old capital; a rich farmland"
+        },
+        {
+          "id": "vladimir",
+          "name": "Vladimir",
+          "lonLat": [
+            40.41,
+            56.13
+          ],
+          "pop": 35900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Founded 990 by Vladimir I on the Klyazma"
+        },
+        {
+          "id": "yuryev-polsky",
+          "name": "Yuryev-Polsky",
+          "lonLat": [
+            39.67,
+            56.5
+          ],
+          "pop": 21600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Founded 1152, the Opolye grain land"
+        },
+        {
+          "id": "kideksha",
+          "name": "Kideksha",
+          "lonLat": [
+            40.5,
+            56.4
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kideksha, old village on the Nerl"
+        },
+        {
+          "id": "kovrov",
+          "name": "Kovrov",
+          "lonLat": [
+            41.32,
+            56.36
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "suzdal-kremlin",
+          "name": "Suzdal Kremlin",
+          "kind": "built",
+          "lonLat": [
+            40.44,
+            56.42
+          ],
+          "note": "Earthwork stronghold of the Opolye"
+        }
+      ]
+    }
+  ]
+}

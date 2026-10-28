@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "wollega",
+  "name": "Wollega",
+  "holder": null,
+  "capital": "gimbi",
+  "counties": [
+    {
+      "id": "wollega",
+      "name": "Wollega",
+      "terrain": "hills",
+      "capital": "gimbi",
+      "towns": [
+        {
+          "id": "gimbi",
+          "name": "Gimbi",
+          "lonLat": [
+            35.83,
+            9.17
+          ],
+          "pop": 63800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coffee",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "dembidolo",
+          "name": "Dembidolo",
+          "lonLat": [
+            34.8,
+            8.53
+          ],
+          "pop": 63800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "coffee",
+              "richness": 2
+            }
+          ],
+          "note": "Gold washed in the western rivers"
+        },
+        {
+          "id": "gidami",
+          "name": "Gidami",
+          "lonLat": [
+            35.5,
+            9.5
+          ],
+          "pop": 42500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

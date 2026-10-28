@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "cupul",
+  "name": "Cupul",
+  "color": "#8a6d1e",
+  "capital": "cupul",
+  "playable": false,
+  "flag": {
+    "field": "#8a6d1e",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f6e7c1"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#f6e7c1"
+    }
+  }
+}

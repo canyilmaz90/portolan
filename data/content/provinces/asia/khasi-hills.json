@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "khasi-hills",
+  "name": "Meghalaya Hills",
+  "holder": null,
+  "capital": "shillong",
+  "counties": [
+    {
+      "id": "meghalaya",
+      "name": "Meghalaya",
+      "terrain": "plateau",
+      "capital": "shillong",
+      "towns": [
+        {
+          "id": "shillong",
+          "name": "Shillong",
+          "lonLat": [
+            91.88,
+            25.57
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Khasi villages of the Ri Bhoi plateau"
+        },
+        {
+          "id": "cherrapunji",
+          "name": "Cherrapunji",
+          "lonLat": [
+            91.7,
+            25.3
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Sohra, rainiest hills with limestone and coal"
+        },
+        {
+          "id": "tura-garo",
+          "name": "Tura",
+          "lonLat": [
+            90.2,
+            25.52
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Garo hills towns"
+        },
+        {
+          "id": "jowai",
+          "name": "Jowai",
+          "lonLat": [
+            92.2,
+            25.43
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Jaintia hills market"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "living-root-bridges",
+          "name": "Living Root Bridges",
+          "kind": "natural",
+          "lonLat": [
+            91.69,
+            25.25
+          ],
+          "note": "Bridges woven from rubber fig roots"
+        }
+      ]
+    }
+  ]
+}

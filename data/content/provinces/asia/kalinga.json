@@ -1,0 +1,372 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kalinga",
+  "name": "Kalinga",
+  "holder": "gajapatis",
+  "capital": "berhampur",
+  "counties": [
+    {
+      "id": "ganjam",
+      "name": "Ganjam",
+      "terrain": "plains",
+      "capital": "berhampur",
+      "towns": [
+        {
+          "id": "berhampur",
+          "name": "Berhampur",
+          "lonLat": [
+            84.79,
+            19.31
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Brahmapur, silk weavers of the south"
+        },
+        {
+          "id": "chhatrapur",
+          "name": "Chhatrapur",
+          "lonLat": [
+            84.99,
+            19.36
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Rushikulya plains"
+        },
+        {
+          "id": "gopalpur",
+          "name": "Gopalpur",
+          "lonLat": [
+            84.9,
+            19.26
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Old Palur harbor to Southeast Asia"
+        },
+        {
+          "id": "bhanjanagar",
+          "name": "Bhanjanagar",
+          "lonLat": [
+            84.58,
+            19.93
+          ],
+          "pop": 52800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Khond hills"
+        },
+        {
+          "id": "rambha",
+          "name": "Rambha",
+          "lonLat": [
+            85.09,
+            19.52
+          ],
+          "pop": 52800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Chilika lagoon fishermen"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kandhamal",
+      "name": "Kandhamal",
+      "terrain": "hills",
+      "capital": "kandhamal-seat",
+      "towns": [
+        {
+          "id": "kandhamal-seat",
+          "name": "Kandhamal",
+          "lonLat": [
+            84.1,
+            20.45
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "koraput",
+      "name": "Koraput",
+      "terrain": "hills",
+      "capital": "koraput",
+      "towns": [
+        {
+          "id": "jeypore",
+          "name": "Jeypore",
+          "lonLat": [
+            82.57,
+            18.86
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Valley trading town"
+        },
+        {
+          "id": "koraput",
+          "name": "Koraput",
+          "lonLat": [
+            82.71,
+            18.81
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Highland plateau of the Gadaba and Paraja"
+        },
+        {
+          "id": "rayagada",
+          "name": "Rayagada",
+          "lonLat": [
+            83.41,
+            19.17
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "bauxite",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Eastern Ghats forest and bauxite"
+        },
+        {
+          "id": "malkangiri",
+          "name": "Malkangiri",
+          "lonLat": [
+            81.9,
+            18.35
+          ],
+          "pop": 44000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 1
+            }
+          ],
+          "note": "Godavari borderlands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "srikakulam",
+      "name": "Srikakulam",
+      "terrain": "hills",
+      "capital": "srikakulam",
+      "towns": [
+        {
+          "id": "srikakulam",
+          "name": "Srikakulam",
+          "lonLat": [
+            83.9,
+            18.3
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kalingapatnam",
+          "name": "Kalingapatnam",
+          "lonLat": [
+            84.12,
+            18.33
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Kalinga's old port"
+        },
+        {
+          "id": "vizianagaram",
+          "name": "Vizianagaram",
+          "lonLat": [
+            83.4,
+            18.11
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "salihundam",
+          "name": "Salihundam",
+          "kind": "built",
+          "lonLat": [
+            84.11,
+            18.3
+          ],
+          "note": "Buddhist monastery hill by the Vamsadhara"
+        }
+      ]
+    },
+    {
+      "id": "visakhapatnam",
+      "name": "Visakhapatnam",
+      "terrain": "hills",
+      "capital": "visakhapatnam",
+      "towns": [
+        {
+          "id": "visakhapatnam",
+          "name": "Visakhapatnam",
+          "lonLat": [
+            83.22,
+            17.69
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bheemunipatnam",
+          "name": "Bheemunipatnam",
+          "lonLat": [
+            83.45,
+            17.89
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

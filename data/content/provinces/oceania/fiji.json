@@ -1,0 +1,444 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "fiji",
+  "name": "Fiji",
+  "holder": null,
+  "capital": "nadi",
+  "counties": [
+    {
+      "id": "central-fiji",
+      "name": "Central Fiji",
+      "terrain": "jungle",
+      "capital": "suva",
+      "towns": [
+        {
+          "id": "nausori",
+          "name": "Nausori",
+          "lonLat": [
+            178.54,
+            -17.98
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Rewa delta towns"
+        },
+        {
+          "id": "suva",
+          "name": "Suva",
+          "lonLat": [
+            178.44,
+            -18.14
+          ],
+          "pop": 10200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Peninsula chiefdoms of Rewa"
+        },
+        {
+          "id": "navua",
+          "name": "Navua",
+          "lonLat": [
+            178.17,
+            -18.22
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Navua river delta"
+        },
+        {
+          "id": "korovou",
+          "name": "Korovou",
+          "lonLat": [
+            178.53,
+            -17.77
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Tailevu chiefdoms"
+        },
+        {
+          "id": "pacific-harbour",
+          "name": "Pacific Harbour",
+          "lonLat": [
+            178.065,
+            -18.255
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Serua coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lau-islands",
+      "name": "Lau Islands",
+      "terrain": "jungle",
+      "capital": "lakeba",
+      "towns": [
+        {
+          "id": "lakeba",
+          "name": "Lakeba",
+          "lonLat": [
+            -178.8,
+            -18.23
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Eastern island, link to Tonga"
+        },
+        {
+          "id": "lomaloma",
+          "name": "Lomaloma",
+          "lonLat": [
+            -178.97,
+            -17.27
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Vanua Balavu"
+        },
+        {
+          "id": "moala",
+          "name": "Moala",
+          "lonLat": [
+            179.9,
+            -18.6
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Southern island"
+        },
+        {
+          "id": "kabara-fiji",
+          "name": "Kabara",
+          "lonLat": [
+            -178.915,
+            -18.84
+          ],
+          "pop": 2500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Island of canoe builders"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "northern-fiji",
+      "name": "Northern Fiji",
+      "terrain": "jungle",
+      "capital": "labasa",
+      "towns": [
+        {
+          "id": "labasa",
+          "name": "Labasa",
+          "lonLat": [
+            179.38,
+            -16.43
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 1
+            }
+          ],
+          "note": "Vanua Levu river plain"
+        },
+        {
+          "id": "savusavu",
+          "name": "Savusavu",
+          "lonLat": [
+            179.34,
+            -16.78
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "port": true,
+          "note": "Hot springs harbor"
+        },
+        {
+          "id": "waiyevo",
+          "name": "Waiyevo",
+          "lonLat": [
+            -179.98,
+            -16.83
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Taveuni, the garden island"
+        },
+        {
+          "id": "nabouwalu",
+          "name": "Nabouwalu",
+          "lonLat": [
+            178.7,
+            -16.98
+          ],
+          "pop": 5100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Western Vanua Levu"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "western-fiji",
+      "name": "Western Fiji",
+      "terrain": "plains",
+      "capital": "nadi",
+      "towns": [
+        {
+          "id": "nadi",
+          "name": "Nadi",
+          "lonLat": [
+            177.42,
+            -17.8
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Western river delta"
+        },
+        {
+          "id": "lautoka",
+          "name": "Lautoka",
+          "lonLat": [
+            177.45,
+            -17.62
+          ],
+          "pop": 11900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Northwest coast"
+        },
+        {
+          "id": "ba",
+          "name": "Ba",
+          "lonLat": [
+            177.67,
+            -17.53
+          ],
+          "pop": 11900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ba river plain"
+        },
+        {
+          "id": "sigatoka",
+          "name": "Sigatoka",
+          "lonLat": [
+            177.5,
+            -18.14
+          ],
+          "pop": 11900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Sand dunes and pottery villages"
+        },
+        {
+          "id": "rakiraki",
+          "name": "Rakiraki",
+          "lonLat": [
+            178.18,
+            -17.37
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Northern coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sigatoka-dunes",
+          "name": "Sigatoka Sand Dunes",
+          "kind": "natural",
+          "lonLat": [
+            177.5,
+            -18.155
+          ],
+          "note": "Dunes holding the oldest Fijian burials"
+        }
+      ]
+    }
+  ]
+}

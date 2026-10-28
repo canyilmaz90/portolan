@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bougie",
+  "name": "Bougie and Sétif",
+  "holder": "hafsids",
+  "capital": "setif-algeria",
+  "counties": [
+    {
+      "id": "bejaia",
+      "name": "Béjaïa",
+      "terrain": "mountains",
+      "capital": "bejaia",
+      "towns": [
+        {
+          "id": "bejaia",
+          "name": "Béjaïa",
+          "lonLat": [
+            5.08,
+            36.75
+          ],
+          "pop": 30900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Bougie, rising Hammadid port"
+        },
+        {
+          "id": "beni-abbes",
+          "name": "Beni Abbès",
+          "lonLat": [
+            4.55,
+            36.35
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain stronghold of the Banu Abbas"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "setif",
+      "name": "Sétif",
+      "terrain": "plateau",
+      "capital": "setif-algeria",
+      "towns": [
+        {
+          "id": "setif-algeria",
+          "name": "Sétif",
+          "lonLat": [
+            5.41,
+            36.19
+          ],
+          "pop": 66500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sitifis, the high steppe's granary"
+        },
+        {
+          "id": "el-eulma",
+          "name": "El Eulma",
+          "lonLat": [
+            5.69,
+            36.15
+          ],
+          "pop": 26300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bougaa",
+          "name": "Bougaa",
+          "lonLat": [
+            5.08,
+            36.33
+          ],
+          "pop": 26300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Below the Babors"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

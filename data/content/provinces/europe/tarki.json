@@ -1,0 +1,82 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tarki",
+  "name": "Shamkhalate of Tarki",
+  "holder": "tarki",
+  "capital": "makhachkala",
+  "counties": [
+    {
+      "id": "tarki",
+      "name": "Tarki",
+      "terrain": "mountains",
+      "capital": "makhachkala",
+      "towns": [
+        {
+          "id": "makhachkala",
+          "name": "Makhachkala",
+          "lonLat": [
+            47.5,
+            42.98
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Caspian coast beside Tarki, the Khazar-era settlement"
+        },
+        {
+          "id": "buynaksk",
+          "name": "Buynaksk",
+          "lonLat": [
+            47.12,
+            42.82
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Gateway to the highlands"
+        },
+        {
+          "id": "khunzakh",
+          "name": "Khunzakh",
+          "lonLat": [
+            46.7,
+            42.55
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Avar highland khanate"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

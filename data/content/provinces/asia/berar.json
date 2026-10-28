@@ -1,0 +1,99 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "berar",
+  "name": "Berar",
+  "holder": "bahmanis",
+  "capital": "amravati",
+  "counties": [
+    {
+      "id": "akola",
+      "name": "Akola",
+      "terrain": "plains",
+      "capital": "akola-seat",
+      "towns": [
+        {
+          "id": "akola-seat",
+          "name": "Akola",
+          "lonLat": [
+            76.78,
+            20.46
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lonar-lake",
+          "name": "Lonar Crater Lake",
+          "kind": "natural",
+          "lonLat": [
+            76.51,
+            19.98
+          ],
+          "note": "Meteorite crater lake"
+        }
+      ]
+    },
+    {
+      "id": "amravati",
+      "name": "Amravati",
+      "terrain": "plains",
+      "capital": "amravati",
+      "towns": [
+        {
+          "id": "amravati",
+          "name": "Amravati",
+          "lonLat": [
+            77.75,
+            20.93
+          ],
+          "pop": 220000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yavatmal",
+      "name": "Yavatmal",
+      "terrain": "plains",
+      "capital": "yavatmal",
+      "towns": [
+        {
+          "id": "yavatmal",
+          "name": "Yavatmal",
+          "lonLat": [
+            78.12,
+            20.39
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

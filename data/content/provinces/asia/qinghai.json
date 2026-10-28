@@ -1,0 +1,445 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "qinghai",
+  "name": "Qinghai",
+  "holder": null,
+  "capital": "maqen",
+  "counties": [
+    {
+      "id": "golmud",
+      "name": "Golmud",
+      "terrain": "desert",
+      "capital": "golmud",
+      "towns": [
+        {
+          "id": "zhidoi",
+          "name": "Zhidoi",
+          "lonLat": [
+            95.62,
+            33.85
+          ],
+          "pop": 12100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Yangtze grasslands"
+        },
+        {
+          "id": "qumarleb",
+          "name": "Qumarlêb",
+          "lonLat": [
+            95.8,
+            34.13
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Pastures at the Yangtze's headwaters"
+        },
+        {
+          "id": "golmud",
+          "name": "Golmud",
+          "lonLat": [
+            94.9,
+            36.4
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Nomads' camps at the south edge of the Qaidam"
+        },
+        {
+          "id": "wudaoliang",
+          "name": "Wudaoliang",
+          "lonLat": [
+            93.08,
+            35.22
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "High grassland of wild yak and antelope"
+        },
+        {
+          "id": "tuotuohe",
+          "name": "Tuotuohe",
+          "lonLat": [
+            92.43,
+            34.22
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Headwaters of the Yangtze"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hoh-xil",
+          "name": "Hoh Xil",
+          "kind": "natural",
+          "lonLat": [
+            92.8,
+            35.5
+          ],
+          "note": "Vast high-plateau wilderness of lakes and wild yaks"
+        }
+      ]
+    },
+    {
+      "id": "guoluo",
+      "name": "Guoluo",
+      "terrain": "plateau",
+      "capital": "maqen",
+      "towns": [
+        {
+          "id": "maqen",
+          "name": "Maqên",
+          "lonLat": [
+            100.24,
+            34.48
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Pastures round the Amnye Machen peaks"
+        },
+        {
+          "id": "gade",
+          "name": "Gadê",
+          "lonLat": [
+            99.9,
+            33.97
+          ],
+          "pop": 14100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Upper Yellow River herders"
+        },
+        {
+          "id": "darlag",
+          "name": "Darlag",
+          "lonLat": [
+            99.65,
+            33.75
+          ],
+          "pop": 14100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Tibetan pastures on the great bend"
+        },
+        {
+          "id": "jigzhi",
+          "name": "Jigzhi",
+          "lonLat": [
+            101.48,
+            33.43
+          ],
+          "pop": 14100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Wide grasslands on the Amdo border"
+        },
+        {
+          "id": "banma",
+          "name": "Banma",
+          "lonLat": [
+            100.74,
+            32.93
+          ],
+          "pop": 12100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Spruce valleys of the upper Dadu"
+        },
+        {
+          "id": "madoi",
+          "name": "Madoi",
+          "lonLat": [
+            98.21,
+            34.92
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ngoring and Gyaring lakes, source of the Yellow River"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "amnye-machen",
+          "name": "Amnye Machen",
+          "kind": "natural",
+          "lonLat": [
+            99.43,
+            34.72
+          ],
+          "note": "Sacred glaciated peak the Yellow River loops round"
+        }
+      ]
+    },
+    {
+      "id": "qaidam",
+      "name": "Qaidam",
+      "terrain": "desert",
+      "capital": "delingha",
+      "towns": [
+        {
+          "id": "delingha",
+          "name": "Delingha",
+          "lonLat": [
+            97.37,
+            37.37
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Oasis town on the Qaidam basin's rim"
+        },
+        {
+          "id": "dulan",
+          "name": "Dulan",
+          "lonLat": [
+            98.09,
+            36.3
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Tuyuhun's old pastures, now Tibetan"
+        },
+        {
+          "id": "wulan",
+          "name": "Wulan",
+          "lonLat": [
+            99,
+            36.78
+          ],
+          "pop": 12100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Chaka salt lake, salt for the plateau"
+        },
+        {
+          "id": "daqaidam",
+          "name": "Da Qaidam",
+          "lonLat": [
+            95.37,
+            37.85
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Salt flats; oil seeps lie under the basin"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yushu",
+      "name": "Yushu",
+      "terrain": "plateau",
+      "capital": "yushu",
+      "towns": [
+        {
+          "id": "yushu",
+          "name": "Yushu",
+          "lonLat": [
+            97.01,
+            33
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Jyekundo, caravan crossing of the Tibetan east"
+        },
+        {
+          "id": "zadoi",
+          "name": "Zadoi",
+          "lonLat": [
+            95.3,
+            32.9
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Mekong source herders"
+        },
+        {
+          "id": "nangqen",
+          "name": "Nangqên",
+          "lonLat": [
+            96.48,
+            32.2
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Valleys with spruce on the Mekong"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

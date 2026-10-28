@@ -1,0 +1,159 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tyrconnell",
+  "name": "Tír Chonaill",
+  "holder": "tir-conaill",
+  "capital": "letterkenny",
+  "counties": [
+    {
+      "id": "donegal",
+      "name": "Donegal",
+      "terrain": "mountains",
+      "capital": "letterkenny",
+      "towns": [
+        {
+          "id": "letterkenny",
+          "name": "Letterkenny",
+          "lonLat": [
+            -7.73,
+            54.95
+          ],
+          "pop": 7700,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Swilly lough"
+        },
+        {
+          "id": "donegal",
+          "name": "Donegal",
+          "lonLat": [
+            -8.11,
+            54.65
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dún na nGall, \"fort of the foreigners\""
+        },
+        {
+          "id": "raphoe",
+          "name": "Raphoe",
+          "lonLat": [
+            -7.6,
+            54.87
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Early monastic see"
+        },
+        {
+          "id": "grianan",
+          "name": "Grianan of Aileach",
+          "lonLat": [
+            -7.42,
+            55.02
+          ],
+          "pop": 6400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Stone fort of the Northern Uí Néill"
+        },
+        {
+          "id": "ballyshannon",
+          "name": "Ballyshannon",
+          "lonLat": [
+            -8.19,
+            54.5
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Erne mouth"
+        },
+        {
+          "id": "glencolmcille",
+          "name": "Glencolmcille",
+          "lonLat": [
+            -8.7,
+            54.7
+          ],
+          "pop": 3100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pilgrim valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "grianan-aileach",
+          "name": "Grianan of Aileach",
+          "kind": "built",
+          "lonLat": [
+            -7.42,
+            55.025
+          ],
+          "note": "Royal stone ring fort of the Uí Néill"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "carinthia",
+  "name": "Carinthia",
+  "holder": "austria",
+  "capital": "slovenj-gradec",
+  "counties": [
+    {
+      "id": "klagenfurt",
+      "name": "Klagenfurt",
+      "terrain": "mountains",
+      "capital": "klagenfurt",
+      "towns": [
+        {
+          "id": "klagenfurt",
+          "name": "Klagenfurt",
+          "lonLat": [
+            14.31,
+            46.62
+          ],
+          "pop": 35700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Drau basin near the Wörthersee"
+        },
+        {
+          "id": "maria-saal",
+          "name": "Maria Saal",
+          "lonLat": [
+            14.34,
+            46.69
+          ],
+          "pop": 35700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Carantanian seat of the Slav dukes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "koroska",
+      "name": "Carinthian Slovenia",
+      "terrain": "mountains",
+      "capital": "slovenj-gradec",
+      "towns": [
+        {
+          "id": "slovenj-gradec",
+          "name": "Slovenj Gradec",
+          "lonLat": [
+            15.08,
+            46.51
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "velenje",
+          "name": "Velenje",
+          "lonLat": [
+            15.11,
+            46.36
+          ],
+          "pop": 15000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ravne",
+          "name": "Ravne na Koroškem",
+          "lonLat": [
+            14.94,
+            46.55
+          ],
+          "pop": 15000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "dravograd",
+          "name": "Dravograd",
+          "lonLat": [
+            15.02,
+            46.59
+          ],
+          "pop": 15000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mezica",
+          "name": "Mežica",
+          "lonLat": [
+            14.86,
+            46.52
+          ],
+          "pop": 9400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "spittal",
+      "name": "Spittal an der Drau",
+      "terrain": "mountains",
+      "capital": "spittal",
+      "towns": [
+        {
+          "id": "spittal",
+          "name": "Spittal",
+          "lonLat": [
+            13.49,
+            46.8
+          ],
+          "pop": 24400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Upper Drava valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "st-veit",
+      "name": "Sankt Veit an der Glan",
+      "terrain": "mountains",
+      "capital": "st-veit-an-der-glan",
+      "towns": [
+        {
+          "id": "st-veit-an-der-glan",
+          "name": "St. Veit an der Glan",
+          "lonLat": [
+            14.36,
+            46.77
+          ],
+          "pop": 35700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ducal town of Carinthia"
+        },
+        {
+          "id": "friesach",
+          "name": "Friesach",
+          "lonLat": [
+            14.4,
+            46.95
+          ],
+          "pop": 35700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Salzburg's silver mining town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "villach",
+      "name": "Villach",
+      "terrain": "mountains",
+      "capital": "villach",
+      "towns": [
+        {
+          "id": "villach",
+          "name": "Villach",
+          "lonLat": [
+            13.85,
+            46.61
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Roman Santicum, pass road to Italy"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "wolfsberg",
+      "name": "Wolfsberg",
+      "terrain": "mountains",
+      "capital": "wolfsberg",
+      "towns": [
+        {
+          "id": "wolfsberg",
+          "name": "Wolfsberg",
+          "lonLat": [
+            14.84,
+            46.84
+          ],
+          "pop": 30100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lavant valley"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

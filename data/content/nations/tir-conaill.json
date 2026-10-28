@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tir-conaill",
+  "name": "Tír Chonaill",
+  "color": "#8a2f6e",
+  "capital": "donegal",
+  "flag": {
+    "field": "#8a2f6e",
+    "charge": {
+      "icon": "sun",
+      "color": "#e0b43a"
+    }
+  },
+  "playable": false
+}

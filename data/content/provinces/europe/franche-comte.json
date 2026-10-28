@@ -1,0 +1,462 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "franche-comte",
+  "name": "Franche-Comté",
+  "holder": "france",
+  "capital": "besancon",
+  "counties": [
+    {
+      "id": "besancon",
+      "name": "Besançon",
+      "terrain": "mountains",
+      "capital": "besancon",
+      "towns": [
+        {
+          "id": "besancon",
+          "name": "Besançon",
+          "lonLat": [
+            6.02,
+            47.24
+          ],
+          "pop": 61300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Imperial archbishopric on the Doubs loop"
+        },
+        {
+          "id": "pontarlier",
+          "name": "Pontarlier",
+          "lonLat": [
+            6.35,
+            46.9
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Jura pass"
+        },
+        {
+          "id": "baume-les-dames",
+          "name": "Baume-les-Dames",
+          "lonLat": [
+            6.36,
+            47.35
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Ladies' abbey on the Doubs"
+        },
+        {
+          "id": "ornans",
+          "name": "Ornans",
+          "lonLat": [
+            6.15,
+            47.1
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Loue valley"
+        },
+        {
+          "id": "morteau",
+          "name": "Morteau",
+          "lonLat": [
+            6.6,
+            47.06
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Jura plateau"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dole",
+      "name": "Dole",
+      "terrain": "mountains",
+      "capital": "dole",
+      "towns": [
+        {
+          "id": "dole",
+          "name": "Dole",
+          "lonLat": [
+            5.49,
+            47.09
+          ],
+          "pop": 35000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Doubs-Jura crossing"
+        },
+        {
+          "id": "salins-les-bains",
+          "name": "Salins-les-Bains",
+          "lonLat": [
+            5.88,
+            46.94
+          ],
+          "pop": 30700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Great saltpans of the Jura"
+        },
+        {
+          "id": "arbois",
+          "name": "Arbois",
+          "lonLat": [
+            5.77,
+            46.9
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Jura vineyards"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gray",
+      "name": "Gray",
+      "terrain": "hills",
+      "capital": "gray",
+      "towns": [
+        {
+          "id": "gray",
+          "name": "Gray",
+          "lonLat": [
+            5.59,
+            47.45
+          ],
+          "pop": 30700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Saône port on the plain"
+        },
+        {
+          "id": "champlitte",
+          "name": "Champlitte",
+          "lonLat": [
+            5.54,
+            47.62
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau farms"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lons-le-saunier",
+      "name": "Lons-le-Saunier",
+      "terrain": "mountains",
+      "capital": "lons-le-saunier",
+      "towns": [
+        {
+          "id": "lons-le-saunier",
+          "name": "Lons-le-Saunier",
+          "lonLat": [
+            5.55,
+            46.67
+          ],
+          "pop": 30700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Salt works of the Salins region"
+        },
+        {
+          "id": "poligny",
+          "name": "Poligny",
+          "lonLat": [
+            5.71,
+            46.84
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Cheese and wine, Poligny"
+        },
+        {
+          "id": "saint-claude",
+          "name": "Saint-Claude",
+          "lonLat": [
+            5.86,
+            46.39
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Monastery of Saint Oyend"
+        },
+        {
+          "id": "baume-les-messieurs",
+          "name": "Baume-les-Messieurs",
+          "lonLat": [
+            5.65,
+            46.69
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cluny's mother abbey in a rocky valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "montbeliard",
+      "name": "Montbéliard",
+      "terrain": "mountains",
+      "capital": "montbeliard",
+      "towns": [
+        {
+          "id": "montbeliard",
+          "name": "Montbéliard",
+          "lonLat": [
+            6.8,
+            47.51
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "County seat on the Allan"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vesoul",
+      "name": "Vesoul",
+      "terrain": "hills",
+      "capital": "vesoul",
+      "towns": [
+        {
+          "id": "luxeuil",
+          "name": "Luxeuil",
+          "lonLat": [
+            6.37,
+            47.82
+          ],
+          "pop": 35000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Colombanian abbey, now a canon community"
+        },
+        {
+          "id": "vesoul",
+          "name": "Vesoul",
+          "lonLat": [
+            6.15,
+            47.62
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Frontier hill-town above the Durgeon"
+        },
+        {
+          "id": "lure",
+          "name": "Lure",
+          "lonLat": [
+            6.49,
+            47.69
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Abbey in the forest"
+        },
+        {
+          "id": "faucogney",
+          "name": "Faucogney",
+          "lonLat": [
+            6.605,
+            47.935
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Vosges foothills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

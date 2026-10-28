@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "bono",
+  "name": "Bono State",
+  "color": "#d98a1f",
+  "capital": "bono",
+  "playable": false,
+  "flag": {
+    "field": "#d98a1f",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f2e6c8"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#1a1a1a"
+    }
+  }
+}

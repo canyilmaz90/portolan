@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kyogoku",
+  "name": "Kyōgoku",
+  "color": "#cf30a0",
+  "capital": "izumo",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#cf30a0",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "oak-leaf",
+      "color": "#1c1c28"
+    }
+  }
+}

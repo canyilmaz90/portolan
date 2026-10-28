@@ -1,0 +1,728 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "iceland",
+  "name": "Iceland",
+  "holder": "denmark",
+  "capital": "akureyri",
+  "counties": [
+    {
+      "id": "east-iceland",
+      "name": "East Iceland",
+      "terrain": "hills",
+      "capital": "egilsstadir",
+      "towns": [
+        {
+          "id": "egilsstadir",
+          "name": "Egilsstaðir",
+          "lonLat": [
+            -14.39,
+            65.27
+          ],
+          "pop": 2000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Lagarfljót valley"
+        },
+        {
+          "id": "vopnafjordur",
+          "name": "Vopnafjörður",
+          "lonLat": [
+            -14.835,
+            65.75
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Northeast farms of the Sagas"
+        },
+        {
+          "id": "seydisfjordur",
+          "name": "Seyðisfjörður",
+          "lonLat": [
+            -14.01,
+            65.26
+          ],
+          "pop": 1200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fjord settled from Norway"
+        },
+        {
+          "id": "eskifjordur",
+          "name": "Eskifjörður",
+          "lonLat": [
+            -14.03,
+            65.07
+          ],
+          "pop": 1200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Eastfjords harbour"
+        },
+        {
+          "id": "hofn",
+          "name": "Höfn",
+          "lonLat": [
+            -15.21,
+            64.27
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Southeast coast"
+        },
+        {
+          "id": "hof-iceland",
+          "name": "Hof",
+          "lonLat": [
+            -14.4,
+            65.3
+          ],
+          "pop": 800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Farmsteads east of the lake"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "north-iceland",
+      "name": "North Iceland",
+      "terrain": "hills",
+      "capital": "akureyri",
+      "towns": [
+        {
+          "id": "akureyri",
+          "name": "Akureyri",
+          "lonLat": [
+            -18.1,
+            65.68
+          ],
+          "pop": 3200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Eyjafjörður, the north's longest fjord"
+        },
+        {
+          "id": "saudarkrokur",
+          "name": "Sauðárkrókur",
+          "lonLat": [
+            -19.64,
+            65.74
+          ],
+          "pop": 2700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Skagafjörður, rich pastures"
+        },
+        {
+          "id": "holar",
+          "name": "Hólar",
+          "lonLat": [
+            -19.12,
+            65.74
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Hjaltadalur farms"
+        },
+        {
+          "id": "husavik",
+          "name": "Húsavík",
+          "lonLat": [
+            -17.34,
+            66.04
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Skjálfandi bay, tradition of Garðar Svavarsson"
+        },
+        {
+          "id": "blonduos",
+          "name": "Blönduós",
+          "lonLat": [
+            -20.3,
+            65.66
+          ],
+          "pop": 2000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Húnaflói's river salmon"
+        },
+        {
+          "id": "hvammstangi",
+          "name": "Hvammstangi",
+          "lonLat": [
+            -20.95,
+            65.4
+          ],
+          "pop": 1900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Vatnsnes farms"
+        },
+        {
+          "id": "reykjahlid",
+          "name": "Reykjahlíð",
+          "lonLat": [
+            -16.92,
+            65.64
+          ],
+          "pop": 1600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lake Mývatn's farms"
+        },
+        {
+          "id": "grund",
+          "name": "Grund",
+          "lonLat": [
+            -18.1,
+            65.55
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 1
+            }
+          ],
+          "note": "Eyjafjörður farm"
+        },
+        {
+          "id": "raufarhofn",
+          "name": "Raufarhöfn",
+          "lonLat": [
+            -15.95,
+            66.46
+          ],
+          "pop": 800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Melrakkaslétta's coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "godafoss",
+          "name": "Goðafoss",
+          "kind": "natural",
+          "lonLat": [
+            -17.55,
+            65.68
+          ],
+          "note": "Waterfall where Iceland's law speaker cast the old gods in 1000"
+        }
+      ]
+    },
+    {
+      "id": "reykjavik",
+      "name": "Reykjavík",
+      "terrain": "hills",
+      "capital": "reykjavik",
+      "towns": [
+        {
+          "id": "borgarnes",
+          "name": "Borgarnes",
+          "lonLat": [
+            -21.95,
+            64.55
+          ],
+          "pop": 5000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Borgarfjörður, home of Egill Skallagrímsson"
+        },
+        {
+          "id": "akranes",
+          "name": "Akranes",
+          "lonLat": [
+            -22.09,
+            64.32
+          ],
+          "pop": 3000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hvalfjörður's farms"
+        },
+        {
+          "id": "stykkisholmur",
+          "name": "Stykkishólmur",
+          "lonLat": [
+            -22.73,
+            65.07
+          ],
+          "pop": 3000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Helgafell and Breiðafjörður farms"
+        },
+        {
+          "id": "keflavik",
+          "name": "Keflavík",
+          "lonLat": [
+            -22.56,
+            64
+          ],
+          "pop": 2000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Reykjanes fishing coast"
+        },
+        {
+          "id": "reykjavik",
+          "name": "Reykjavík",
+          "lonLat": [
+            -21.94,
+            64.15
+          ],
+          "pop": 1900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ingólfr Arnarson's first settlement, \"smoky bay\""
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "thingvellir",
+          "name": "Þingvellir",
+          "kind": "natural",
+          "lonLat": [
+            -21.26,
+            64.315
+          ],
+          "note": "Site of the Alþingi, founded 930"
+        }
+      ]
+    },
+    {
+      "id": "south-iceland",
+      "name": "South Iceland",
+      "terrain": "plateau",
+      "capital": "selfoss",
+      "towns": [
+        {
+          "id": "selfoss",
+          "name": "Selfoss",
+          "lonLat": [
+            -21,
+            63.93
+          ],
+          "pop": 3000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Ölfusá farms"
+        },
+        {
+          "id": "skalholt",
+          "name": "Skálholt",
+          "lonLat": [
+            -20.52,
+            64.12
+          ],
+          "pop": 3000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Future seat of Iceland's first bishopric (1056)"
+        },
+        {
+          "id": "oddi",
+          "name": "Oddi",
+          "lonLat": [
+            -20.4,
+            63.8
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Seat of the Oddaverjar"
+        },
+        {
+          "id": "hvolsvollur",
+          "name": "Hlíðarendi",
+          "lonLat": [
+            -20.2,
+            63.75
+          ],
+          "pop": 1600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Gunnar of Hlíðarendi's farm in Njáls saga"
+        },
+        {
+          "id": "vik",
+          "name": "Vík",
+          "lonLat": [
+            -19.01,
+            63.42
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "South coast below Mýrdalsjökull"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "geysir",
+          "name": "Geysir",
+          "kind": "natural",
+          "lonLat": [
+            -20.3,
+            64.31
+          ],
+          "note": "Hot spring that gave all geysers their name"
+        },
+        {
+          "id": "hekla",
+          "name": "Hekla",
+          "kind": "natural",
+          "lonLat": [
+            -19.7,
+            63.99
+          ],
+          "note": "Volcano, \"gateway to hell\""
+        }
+      ]
+    },
+    {
+      "id": "westfjords",
+      "name": "Westfjords",
+      "terrain": "mountains",
+      "capital": "isafjordur",
+      "towns": [
+        {
+          "id": "isafjordur",
+          "name": "Ísafjörður",
+          "lonLat": [
+            -23.12,
+            66.07
+          ],
+          "pop": 1900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Deep fjords full of fish"
+        },
+        {
+          "id": "holmavik",
+          "name": "Hólmavík",
+          "lonLat": [
+            -21.68,
+            65.71
+          ],
+          "pop": 1600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Strandir coast with driftwood"
+        },
+        {
+          "id": "patreksfjordur",
+          "name": "Patreksfjörður",
+          "lonLat": [
+            -23.99,
+            65.6
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Named for St Patrick"
+        },
+        {
+          "id": "thingeyri",
+          "name": "Þingeyri",
+          "lonLat": [
+            -23.49,
+            65.88
+          ],
+          "pop": 1200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dýrafjörður thing site"
+        },
+        {
+          "id": "bolungarvik",
+          "name": "Bolungarvík",
+          "lonLat": [
+            -23.25,
+            66.15
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Northernmost fishing station"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

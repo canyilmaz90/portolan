@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bunyoro-kitara",
+  "name": "Bunyoro-Kitara",
+  "holder": "bunyoro-kitara",
+  "capital": "hoima",
+  "counties": [
+    {
+      "id": "bunyoro",
+      "name": "Bunyoro",
+      "terrain": "plains",
+      "capital": "hoima",
+      "towns": [
+        {
+          "id": "hoima",
+          "name": "Hoima",
+          "lonLat": [
+            31.35,
+            1.43
+          ],
+          "pop": 53200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kitara's heartland"
+        },
+        {
+          "id": "masindi",
+          "name": "Masindi",
+          "lonLat": [
+            31.72,
+            1.68
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kagadi",
+          "name": "Kagadi",
+          "lonLat": [
+            30.82,
+            0.94
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kibiro",
+          "name": "Kibiro",
+          "lonLat": [
+            30.98,
+            1.62
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Salt works on Lake Albert"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kibiro-salt",
+          "name": "Kibiro Salt Works",
+          "kind": "built",
+          "lonLat": [
+            30.98,
+            1.62
+          ],
+          "note": "Hot-spring salt boiled on the Albert escarpment"
+        }
+      ]
+    },
+    {
+      "id": "mwenge",
+      "name": "Mwenge",
+      "terrain": "plateau",
+      "capital": "mwenge-seat",
+      "towns": [
+        {
+          "id": "mwenge-seat",
+          "name": "Mwenge",
+          "lonLat": [
+            30.69,
+            0.63
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

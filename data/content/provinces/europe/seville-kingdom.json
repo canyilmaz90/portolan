@@ -1,0 +1,559 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "seville-kingdom",
+  "name": "Kingdom of Seville",
+  "holder": "castile",
+  "capital": "cadiz",
+  "counties": [
+    {
+      "id": "antequera",
+      "name": "Antequera",
+      "terrain": "mountains",
+      "capital": "antequera",
+      "towns": [
+        {
+          "id": "antequera",
+          "name": "Antequera",
+          "lonLat": [
+            -4.56,
+            37.02
+          ],
+          "pop": 49600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Antaquira"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bobastro",
+          "name": "Bobastro",
+          "kind": "built",
+          "lonLat": [
+            -4.76,
+            36.97
+          ],
+          "note": "Ibn Hafsun's rock-hewn mountain stronghold"
+        }
+      ]
+    },
+    {
+      "id": "aracena",
+      "name": "Aracena",
+      "terrain": "hills",
+      "capital": "riotinto",
+      "towns": [
+        {
+          "id": "riotinto",
+          "name": "Minas de Riotinto",
+          "lonLat": [
+            -6.55,
+            37.7
+          ],
+          "pop": 29900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "silver",
+              "richness": 3
+            }
+          ],
+          "note": "Ancient copper and silver mines"
+        },
+        {
+          "id": "aracena",
+          "name": "Aracena",
+          "lonLat": [
+            -6.56,
+            37.89
+          ],
+          "pop": 29900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Acorn pig country"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "cadiz",
+      "name": "Cádiz",
+      "terrain": "plains",
+      "capital": "cadiz",
+      "towns": [
+        {
+          "id": "jerez",
+          "name": "Jerez de la Frontera",
+          "lonLat": [
+            -6.14,
+            36.69
+          ],
+          "pop": 78800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Sherish, sherry"
+        },
+        {
+          "id": "cadiz",
+          "name": "Cádiz",
+          "lonLat": [
+            -6.29,
+            36.53
+          ],
+          "pop": 49600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Qadis, ancient Gadir"
+        },
+        {
+          "id": "medina-sidonia",
+          "name": "Medina Sidonia",
+          "lonLat": [
+            -5.93,
+            36.45
+          ],
+          "pop": 39400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Shidhuna"
+        },
+        {
+          "id": "arcos",
+          "name": "Arcos de la Frontera",
+          "lonLat": [
+            -5.81,
+            36.75
+          ],
+          "pop": 29900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Arkosh"
+        },
+        {
+          "id": "sanlucar",
+          "name": "Sanlúcar de Barrameda",
+          "lonLat": [
+            -6.35,
+            36.78
+          ],
+          "pop": 24800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Guadalquivir mouth"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ecija",
+      "name": "Écija",
+      "terrain": "plains",
+      "capital": "ecija",
+      "towns": [
+        {
+          "id": "ecija",
+          "name": "Écija",
+          "lonLat": [
+            -5.08,
+            37.54
+          ],
+          "pop": 78800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Istiyya"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "huelva",
+      "name": "Huelva",
+      "terrain": "hills",
+      "capital": "huelva",
+      "towns": [
+        {
+          "id": "niebla",
+          "name": "Niebla",
+          "lonLat": [
+            -6.68,
+            37.36
+          ],
+          "pop": 118900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Labla, taifa capital in 1023"
+        },
+        {
+          "id": "huelva",
+          "name": "Huelva",
+          "lonLat": [
+            -6.95,
+            37.26
+          ],
+          "pop": 49600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Welba, port of the Odiel"
+        },
+        {
+          "id": "ayamonte",
+          "name": "Ayamonte",
+          "lonLat": [
+            -7.4,
+            37.21
+          ],
+          "pop": 19700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Guadiana mouth"
+        },
+        {
+          "id": "palos",
+          "name": "Palos de la Frontera",
+          "lonLat": [
+            -6.89,
+            37.23
+          ],
+          "pop": 19700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Tinto estuary"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "medina-sidonia",
+      "name": "Medina Sidonia",
+      "terrain": "plains",
+      "capital": "algeciras",
+      "towns": [
+        {
+          "id": "algeciras",
+          "name": "Algeciras",
+          "lonLat": [
+            -5.45,
+            36.13
+          ],
+          "pop": 99100,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Al-Jazira al-Khadra, the green island"
+        },
+        {
+          "id": "vejer",
+          "name": "Vejer de la Frontera",
+          "lonLat": [
+            -5.97,
+            36.25
+          ],
+          "pop": 24800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hill town"
+        },
+        {
+          "id": "tarifa",
+          "name": "Tarifa",
+          "lonLat": [
+            -5.6,
+            36.01
+          ],
+          "pop": 19700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Strait fishery"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "osuna",
+      "name": "Osuna",
+      "terrain": "plains",
+      "capital": "osuna",
+      "towns": [
+        {
+          "id": "osuna",
+          "name": "Osuna",
+          "lonLat": [
+            -5.08,
+            37.24
+          ],
+          "pop": 29900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Awsuna"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "seville",
+      "name": "Seville",
+      "terrain": "plains",
+      "capital": "sevilla",
+      "towns": [
+        {
+          "id": "sevilla",
+          "name": "Seville",
+          "lonLat": [
+            -5.99,
+            37.39
+          ],
+          "pop": 66700,
+          "slots": 8,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Ishbiliya, river port on the Guadalquivir"
+        },
+        {
+          "id": "carmona",
+          "name": "Carmona",
+          "lonLat": [
+            -5.84,
+            37.47
+          ],
+          "pop": 59100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Karmuna"
+        },
+        {
+          "id": "utrera",
+          "name": "Utrera",
+          "lonLat": [
+            -5.78,
+            37.18
+          ],
+          "pop": 29900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Marshland"
+        },
+        {
+          "id": "cazalla",
+          "name": "Cazalla de la Sierra",
+          "lonLat": [
+            -5.76,
+            37.93
+          ],
+          "pop": 24800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "marble",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sierra Norte"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "italica",
+          "name": "Itálica",
+          "kind": "built",
+          "lonLat": [
+            -6.046,
+            37.441
+          ],
+          "note": "Roman city of Trajan and Hadrian"
+        }
+      ]
+    }
+  ]
+}

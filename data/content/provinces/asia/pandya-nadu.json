@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pandya-nadu",
+  "name": "Pandya Nadu",
+  "holder": "vijayanagara",
+  "capital": "tirunelveli",
+  "counties": [
+    {
+      "id": "madurai",
+      "name": "Madurai",
+      "terrain": "plains",
+      "capital": "madurai",
+      "towns": [
+        {
+          "id": "madurai",
+          "name": "Madurai",
+          "lonLat": [
+            78.12,
+            9.92
+          ],
+          "pop": 528000,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Pandya capital, 'Athens of the East'"
+        },
+        {
+          "id": "dindigul",
+          "name": "Dindigul",
+          "lonLat": [
+            77.97,
+            10.37
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "meenakshi-temple",
+          "name": "Meenakshi temple site",
+          "kind": "built",
+          "lonLat": [
+            78.12,
+            9.92
+          ],
+          "note": "Pandya shrine, much rebuilt"
+        }
+      ]
+    },
+    {
+      "id": "ramanathapuram",
+      "name": "Ramanathapuram",
+      "terrain": "plains",
+      "capital": "ramanathapuram",
+      "towns": [
+        {
+          "id": "ramanathapuram",
+          "name": "Ramanathapuram",
+          "lonLat": [
+            78.83,
+            9.37
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "rameswaram",
+          "name": "Rameswaram",
+          "lonLat": [
+            79.31,
+            9.29
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 3
+            }
+          ],
+          "note": "Shrine on Rama's island"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tirunelveli",
+      "name": "Tirunelveli",
+      "terrain": "plains",
+      "capital": "tirunelveli",
+      "towns": [
+        {
+          "id": "tirunelveli",
+          "name": "Tirunelveli",
+          "lonLat": [
+            77.7,
+            8.73
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Tamraparni rice plains"
+        },
+        {
+          "id": "korkai",
+          "name": "Korkai",
+          "lonLat": [
+            78.07,
+            8.64
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient Pandya port"
+        },
+        {
+          "id": "tuticorin",
+          "name": "Tuticorin",
+          "lonLat": [
+            78.14,
+            8.76
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Pearl fishery coast"
+        },
+        {
+          "id": "tenkasi",
+          "name": "Tenkasi",
+          "lonLat": [
+            77.31,
+            8.96
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

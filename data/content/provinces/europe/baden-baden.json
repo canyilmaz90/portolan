@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "baden-baden",
+  "name": "Baden-Baden",
+  "holder": "hre",
+  "capital": "karlsruhe",
+  "counties": [
+    {
+      "id": "baden-baden",
+      "name": "Baden-Baden",
+      "terrain": "plains",
+      "capital": "baden-baden",
+      "towns": [
+        {
+          "id": "baden-baden",
+          "name": "Baden-Baden",
+          "lonLat": [
+            8.24,
+            48.76
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Roman bath town, Aquae"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "durlach",
+      "name": "Durlach",
+      "terrain": "plains",
+      "capital": "karlsruhe",
+      "towns": [
+        {
+          "id": "bruchsal",
+          "name": "Bruchsal",
+          "lonLat": [
+            8.6,
+            49.12
+          ],
+          "pop": 65700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Bishop of Speyer's Kraichgau estate"
+        },
+        {
+          "id": "bretten",
+          "name": "Bretten",
+          "lonLat": [
+            8.7,
+            49.04
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Kraichgau hills"
+        },
+        {
+          "id": "karlsruhe",
+          "name": "Karlsruhe",
+          "lonLat": [
+            8.4,
+            49.01
+          ],
+          "pop": 16900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Hardt forest, not yet a town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pforzheim",
+      "name": "Pforzheim",
+      "terrain": "plains",
+      "capital": "pforzheim",
+      "towns": [
+        {
+          "id": "pforzheim",
+          "name": "Pforzheim",
+          "lonLat": [
+            8.7,
+            48.89
+          ],
+          "pop": 65700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Gateway to the Black Forest"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

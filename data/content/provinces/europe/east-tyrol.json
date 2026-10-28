@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "east-tyrol",
+  "name": "East Tyrol",
+  "holder": "hre",
+  "capital": "lienz",
+  "counties": [
+    {
+      "id": "lienz",
+      "name": "Lienz",
+      "terrain": "mountains",
+      "capital": "lienz",
+      "towns": [
+        {
+          "id": "lienz",
+          "name": "Lienz",
+          "lonLat": [
+            12.77,
+            46.83
+          ],
+          "pop": 15000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Eastern Tyrol, the Drau and Isel"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

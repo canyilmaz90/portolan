@@ -1,0 +1,370 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "poitou",
+  "name": "Poitou",
+  "holder": "france",
+  "capital": "poitiers",
+  "counties": [
+    {
+      "id": "bocage-vendeen",
+      "name": "Vendée",
+      "terrain": "plains",
+      "capital": "la-roche-sur-yon",
+      "towns": [
+        {
+          "id": "les-sables-dolonne",
+          "name": "Les Sables-d'Olonne",
+          "lonLat": [
+            -1.79,
+            46.5
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing coast"
+        },
+        {
+          "id": "noirmoutier",
+          "name": "Noirmoutier",
+          "lonLat": [
+            -2.22,
+            46.99
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Island of salt and the monastery of Saint-Philibert"
+        },
+        {
+          "id": "montaigu",
+          "name": "Montaigu",
+          "lonLat": [
+            -1.31,
+            46.98
+          ],
+          "pop": 21900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Bocage"
+        },
+        {
+          "id": "la-roche-sur-yon",
+          "name": "La Roche-sur-Yon",
+          "lonLat": [
+            -1.43,
+            46.67
+          ],
+          "pop": 18600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Plain before the town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chatellerault",
+      "name": "Châtellerault",
+      "terrain": "plains",
+      "capital": "chatellerault",
+      "towns": [
+        {
+          "id": "chatellerault",
+          "name": "Châtellerault",
+          "lonLat": [
+            0.55,
+            46.82
+          ],
+          "pop": 42700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Vienne bridge-town"
+        },
+        {
+          "id": "loudun",
+          "name": "Loudun",
+          "lonLat": [
+            0.08,
+            47.01
+          ],
+          "pop": 30700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Castle town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "fontenay",
+      "name": "Fontenay-le-Comte",
+      "terrain": "plains",
+      "capital": "lucon",
+      "towns": [
+        {
+          "id": "lucon",
+          "name": "Luçon",
+          "lonLat": [
+            -1.17,
+            46.46
+          ],
+          "pop": 37200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Marais Poitevin bishopric"
+        },
+        {
+          "id": "fontenay-le-comte",
+          "name": "Fontenay-le-Comte",
+          "lonLat": [
+            -0.81,
+            46.47
+          ],
+          "pop": 30700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Vendée river"
+        },
+        {
+          "id": "maillezais",
+          "name": "Maillezais",
+          "lonLat": [
+            -0.74,
+            46.37
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Marsh abbey founded 989"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "niort",
+      "name": "Niort",
+      "terrain": "plains",
+      "capital": "niort",
+      "towns": [
+        {
+          "id": "niort",
+          "name": "Niort",
+          "lonLat": [
+            -0.46,
+            46.32
+          ],
+          "pop": 37200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sèvre crossing"
+        },
+        {
+          "id": "melle",
+          "name": "Melle",
+          "lonLat": [
+            -0.15,
+            46.22
+          ],
+          "pop": 37200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Carolingian silver mint"
+        },
+        {
+          "id": "saint-maixent",
+          "name": "Saint-Maixent",
+          "lonLat": [
+            -0.21,
+            46.41
+          ],
+          "pop": 30700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Abbey and market"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "parthenay",
+      "name": "Parthenay",
+      "terrain": "plains",
+      "capital": "parthenay",
+      "towns": [
+        {
+          "id": "parthenay",
+          "name": "Parthenay",
+          "lonLat": [
+            -0.25,
+            46.65
+          ],
+          "pop": 37200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Gâtine"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "poitiers",
+      "name": "Poitiers",
+      "terrain": "plains",
+      "capital": "poitiers",
+      "towns": [
+        {
+          "id": "poitiers",
+          "name": "Poitiers",
+          "lonLat": [
+            0.34,
+            46.58
+          ],
+          "pop": 147800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dukes of Aquitaine's capital"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "baptistery-of-saint-jean",
+          "name": "Baptistery of Saint-Jean",
+          "kind": "built",
+          "lonLat": [
+            0.346,
+            46.581
+          ],
+          "note": "One of the oldest Christian monuments in France"
+        }
+      ]
+    }
+  ]
+}

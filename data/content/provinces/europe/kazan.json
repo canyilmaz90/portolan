@@ -1,0 +1,603 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kazan",
+  "name": "Kazan",
+  "holder": "kazan",
+  "capital": "kazan",
+  "counties": [
+    {
+      "id": "alatyr",
+      "name": "Alatyr",
+      "terrain": "forest",
+      "capital": "alatyr",
+      "towns": [
+        {
+          "id": "alatyr",
+          "name": "Alatyr",
+          "lonLat": [
+            46.6,
+            54.84
+          ],
+          "pop": 28700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "On the Sura"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "almetyevsk",
+      "name": "Almetyevsk",
+      "terrain": "hills",
+      "capital": "almetyevsk",
+      "towns": [
+        {
+          "id": "almetyevsk",
+          "name": "Almetyevsk",
+          "lonLat": [
+            52.3,
+            54.9
+          ],
+          "pop": 47900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Oil under Bulgar steppe"
+        },
+        {
+          "id": "elabuga",
+          "name": "Yelabuga",
+          "lonLat": [
+            52.05,
+            55.76
+          ],
+          "pop": 47900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Bulgar fortress on the Kama"
+        },
+        {
+          "id": "bugulma",
+          "name": "Bugulma",
+          "lonLat": [
+            52.8,
+            54.54
+          ],
+          "pop": 35900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "naberezhnye-chelny",
+          "name": "Naberezhnye Chelny",
+          "lonLat": [
+            52.4,
+            55.74
+          ],
+          "pop": 35900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bolgar",
+      "name": "Bolgar",
+      "terrain": "plains",
+      "capital": "bolgar",
+      "towns": [
+        {
+          "id": "bolgar",
+          "name": "Bolgar",
+          "lonLat": [
+            49.05,
+            54.97
+          ],
+          "pop": 95800,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Bolghar, capital of the Volga Bulgars and gateway of the fur trade"
+        },
+        {
+          "id": "bilyar",
+          "name": "Bilyar",
+          "lonLat": [
+            50.4,
+            54.72
+          ],
+          "pop": 59900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bilär, a great Bulgar city"
+        },
+        {
+          "id": "spassk",
+          "name": "Spassk",
+          "lonLat": [
+            49.13,
+            55.15
+          ],
+          "pop": 28700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Fields along the Volga's left bank"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bolgar-ruins",
+          "name": "Bolghar",
+          "kind": "built",
+          "lonLat": [
+            49.05,
+            54.97
+          ],
+          "note": "The Bulgars' city of mosques and markets on the Volga"
+        }
+      ]
+    },
+    {
+      "id": "cheboksary",
+      "name": "Cheboksary",
+      "terrain": "forest",
+      "capital": "cheboksary",
+      "towns": [
+        {
+          "id": "cheboksary",
+          "name": "Cheboksary",
+          "lonLat": [
+            47.25,
+            56.13
+          ],
+          "pop": 35900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Forest town on the Volga's right bank"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dimitrovgrad",
+      "name": "Dimitrovgrad",
+      "terrain": "hills",
+      "capital": "melekess",
+      "towns": [
+        {
+          "id": "melekess",
+          "name": "Dimitrovgrad",
+          "lonLat": [
+            49.6,
+            54.22
+          ],
+          "pop": 35900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kazan",
+      "name": "Kazan",
+      "terrain": "plains",
+      "capital": "kazan",
+      "towns": [
+        {
+          "id": "arsk",
+          "name": "Arsk",
+          "lonLat": [
+            49.88,
+            56.09
+          ],
+          "pop": 35900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Forest land of the Udmurt borders"
+        },
+        {
+          "id": "kazan",
+          "name": "Kazan",
+          "lonLat": [
+            49.11,
+            55.79
+          ],
+          "pop": 28700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "A small Bulgar fort on the Kazanka"
+        },
+        {
+          "id": "laishevo",
+          "name": "Laishevo",
+          "lonLat": [
+            49.55,
+            55.4
+          ],
+          "pop": 28700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kozmodemyansk",
+      "name": "Kozmodemyansk",
+      "terrain": "plains",
+      "capital": "kozmodemyansk-seat",
+      "towns": [
+        {
+          "id": "kozmodemyansk-seat",
+          "name": "Kozmodemyansk",
+          "lonLat": [
+            46.97,
+            56.69
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ulyanovsk",
+      "name": "Ulyanovsk",
+      "terrain": "hills",
+      "capital": "ulyanovsk",
+      "towns": [
+        {
+          "id": "ulyanovsk",
+          "name": "Ulyanovsk",
+          "lonLat": [
+            48.4,
+            54.32
+          ],
+          "pop": 35900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Simbirsk, founded later on the Volga heights"
+        },
+        {
+          "id": "inza",
+          "name": "Inza",
+          "lonLat": [
+            46.35,
+            53.85
+          ],
+          "pop": 28700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "barysh",
+          "name": "Barysh",
+          "lonLat": [
+            47.1,
+            53.65
+          ],
+          "pop": 28700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vyatskiye-polyany",
+      "name": "Vyatskiye Polyany",
+      "terrain": "forest",
+      "capital": "vyatskiye-polyany",
+      "towns": [
+        {
+          "id": "malmyzh",
+          "name": "Malmyzh",
+          "lonLat": [
+            50.68,
+            56.52
+          ],
+          "pop": 15100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Udmurt and Tatar borderland"
+        },
+        {
+          "id": "vyatskiye-polyany",
+          "name": "Vyatskiye Polyany",
+          "lonLat": [
+            51.07,
+            56.23
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "urzhum",
+          "name": "Urzhum",
+          "lonLat": [
+            49.99,
+            57.11
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yoshkar-ola",
+      "name": "Yoshkar-Ola",
+      "terrain": "forest",
+      "capital": "yoshkar-ola",
+      "towns": [
+        {
+          "id": "yoshkar-ola",
+          "name": "Yoshkar-Ola",
+          "lonLat": [
+            47.89,
+            56.63
+          ],
+          "pop": 15100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Founded 1584; Mari forest villages"
+        },
+        {
+          "id": "volzhsk",
+          "name": "Volzhsk",
+          "lonLat": [
+            48.36,
+            55.87
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Volga's Mari lowland"
+        },
+        {
+          "id": "zvenigovo",
+          "name": "Zvenigovo",
+          "lonLat": [
+            48.01,
+            55.97
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "morki",
+          "name": "Morki",
+          "lonLat": [
+            48.9,
+            56.43
+          ],
+          "pop": 8600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

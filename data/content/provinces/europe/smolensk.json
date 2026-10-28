@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "smolensk",
+  "name": "Smolensk",
+  "holder": "lithuania",
+  "capital": "smolensk",
+  "counties": [
+    {
+      "id": "roslavl",
+      "name": "Roslavl",
+      "terrain": "hills",
+      "capital": "roslavl",
+      "towns": [
+        {
+          "id": "roslavl",
+          "name": "Roslavl",
+          "lonLat": [
+            32.87,
+            53.95
+          ],
+          "pop": 28700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "yelnya",
+          "name": "Yelnya",
+          "lonLat": [
+            33.17,
+            54.58
+          ],
+          "pop": 24000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "pochinok",
+          "name": "Pochinok",
+          "lonLat": [
+            32.48,
+            54.375
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "smolensk",
+      "name": "Smolensk",
+      "terrain": "hills",
+      "capital": "smolensk",
+      "towns": [
+        {
+          "id": "smolensk",
+          "name": "Smolensk",
+          "lonLat": [
+            32.05,
+            54.78
+          ],
+          "pop": 59900,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Smolensk, the Dnieper portage and key to the Greeks' road"
+        },
+        {
+          "id": "gnezdovo",
+          "name": "Gnezdovo",
+          "lonLat": [
+            31.87,
+            54.78
+          ],
+          "pop": 24000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Varangian trading settlement beside Smolensk"
+        },
+        {
+          "id": "krasny",
+          "name": "Krasny",
+          "lonLat": [
+            31.4,
+            54.57
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "toropets",
+      "name": "Toropets",
+      "terrain": "plains",
+      "capital": "toropets",
+      "towns": [
+        {
+          "id": "toropets",
+          "name": "Toropets",
+          "lonLat": [
+            31.64,
+            56.5
+          ],
+          "pop": 24000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Toropets, Lovat gateway; Rus and Latgalian march"
+        },
+        {
+          "id": "nelidovo",
+          "name": "Nelidovo",
+          "lonLat": [
+            32.78,
+            56.22
+          ],
+          "pop": 7200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "velikiye-luki",
+      "name": "Velikiye Luki",
+      "terrain": "plains",
+      "capital": "nevel",
+      "towns": [
+        {
+          "id": "nevel",
+          "name": "Nevel",
+          "lonLat": [
+            29.9,
+            56.02
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sebezh",
+          "name": "Sebezh",
+          "lonLat": [
+            28.47,
+            56.28
+          ],
+          "pop": 13200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vyazma",
+      "name": "Vyazma",
+      "terrain": "forest",
+      "capital": "vyazma",
+      "towns": [
+        {
+          "id": "vyazma",
+          "name": "Vyazma",
+          "lonLat": [
+            34.3,
+            55.21
+          ],
+          "pop": 35900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "On the Vyazma river"
+        },
+        {
+          "id": "dorogobuzh",
+          "name": "Dorogobuzh",
+          "lonLat": [
+            33.22,
+            54.9
+          ],
+          "pop": 24000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

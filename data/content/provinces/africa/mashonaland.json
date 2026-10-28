@@ -1,0 +1,362 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mashonaland",
+  "name": "Mashonaland",
+  "holder": "mutapa",
+  "capital": "mount-darwin",
+  "counties": [
+    {
+      "id": "mashonaland-central",
+      "name": "Mashonaland Central",
+      "terrain": "hills",
+      "capital": "mount-darwin",
+      "towns": [
+        {
+          "id": "mount-darwin",
+          "name": "Mount Darwin",
+          "lonLat": [
+            31.58,
+            -16.77
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Mutapa's historic heart in the Zambezi escarpment"
+        },
+        {
+          "id": "bindura",
+          "name": "Bindura",
+          "lonLat": [
+            31.33,
+            -17.3
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Gold working Shona uplands"
+        },
+        {
+          "id": "mazowe",
+          "name": "Mazowe",
+          "lonLat": [
+            30.97,
+            -17.5
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Alluvial gold on the Mazowe river"
+        },
+        {
+          "id": "guruve",
+          "name": "Guruve",
+          "lonLat": [
+            30.7,
+            -16.66
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Escarpment woodland"
+        },
+        {
+          "id": "centenary",
+          "name": "Centenary",
+          "lonLat": [
+            31.1,
+            -16.72
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plains farms"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mashonaland-east",
+      "name": "Mashonaland East",
+      "terrain": "plateau",
+      "capital": "marondera",
+      "towns": [
+        {
+          "id": "mutoko",
+          "name": "Mutoko",
+          "lonLat": [
+            32.22,
+            -17.4
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Hills with rock-art"
+        },
+        {
+          "id": "murewa",
+          "name": "Murewa",
+          "lonLat": [
+            31.78,
+            -17.65
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Hills of Shona farmers"
+        },
+        {
+          "id": "marondera",
+          "name": "Marondera",
+          "lonLat": [
+            31.55,
+            -18.19
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Shona farmland"
+        },
+        {
+          "id": "mutawatawa",
+          "name": "Mudzi",
+          "lonLat": [
+            32.85,
+            -17.12
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Escarpment gold-bearing country"
+        },
+        {
+          "id": "wedza",
+          "name": "Wedza",
+          "lonLat": [
+            31.57,
+            -18.62
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Shona plateau"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mashonaland-west",
+      "name": "Mashonaland West",
+      "terrain": "plateau",
+      "capital": "chinhoyi",
+      "towns": [
+        {
+          "id": "chinhoyi",
+          "name": "Chinhoyi",
+          "lonLat": [
+            30.2,
+            -17.36
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Central Shona upland"
+        },
+        {
+          "id": "kadoma",
+          "name": "Kadoma",
+          "lonLat": [
+            29.92,
+            -18.33
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Gold ores on the Great Dyke"
+        },
+        {
+          "id": "karoi",
+          "name": "Karoi",
+          "lonLat": [
+            29.69,
+            -16.82
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mid-Zambezi woodland"
+        },
+        {
+          "id": "hurungwe",
+          "name": "Hurungwe",
+          "lonLat": [
+            29.4,
+            -16.5
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Hurungwe forest"
+        },
+        {
+          "id": "kariba",
+          "name": "Kariba",
+          "lonLat": [
+            28.8,
+            -16.52
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Tonga and Korekore on the Zambezi"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "great-dyke",
+          "name": "Great Dyke",
+          "kind": "natural",
+          "lonLat": [
+            30.2,
+            -17.6
+          ],
+          "note": "A long ridge of mineral-rich rock"
+        }
+      ]
+    }
+  ]
+}

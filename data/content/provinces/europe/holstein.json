@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "holstein",
+  "name": "Duchy of Holstein",
+  "holder": "holstein",
+  "capital": "kiel",
+  "counties": [
+    {
+      "id": "dithmarschen",
+      "name": "Dithmarschen",
+      "terrain": "plains",
+      "capital": "dithmarschen-seat",
+      "towns": [
+        {
+          "id": "dithmarschen-seat",
+          "name": "Dithmarschen",
+          "lonLat": [
+            9.15,
+            54.16
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kiel",
+      "name": "Kiel",
+      "terrain": "plains",
+      "capital": "kiel",
+      "towns": [
+        {
+          "id": "neumunster",
+          "name": "Neumünster",
+          "lonLat": [
+            9.98,
+            54.07
+          ],
+          "pop": 24400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Heath and bog"
+        },
+        {
+          "id": "kiel",
+          "name": "Kiel",
+          "lonLat": [
+            10.14,
+            54.32
+          ],
+          "pop": 20700,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Fjord of the Baltic"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ostholstein",
+      "name": "Ostholstein",
+      "terrain": "plains",
+      "capital": "oldenburg",
+      "towns": [
+        {
+          "id": "oldenburg",
+          "name": "Oldenburg in Holstein",
+          "lonLat": [
+            10.88,
+            54.29
+          ],
+          "pop": 40900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Starigard, Obotrite stronghold and bishopric"
+        },
+        {
+          "id": "heiligenhafen",
+          "name": "Heiligenhafen",
+          "lonLat": [
+            10.98,
+            54.37
+          ],
+          "pop": 16500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Baltic coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rendsburg",
+      "name": "Rendsburg",
+      "terrain": "plains",
+      "capital": "eckernforde",
+      "towns": [
+        {
+          "id": "eckernforde",
+          "name": "Eckernförde",
+          "lonLat": [
+            9.84,
+            54.47
+          ],
+          "pop": 20700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Baltic bay"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "segeberg",
+      "name": "Segeberg",
+      "terrain": "plains",
+      "capital": "segeberg",
+      "towns": [
+        {
+          "id": "segeberg",
+          "name": "Bad Segeberg",
+          "lonLat": [
+            10.31,
+            53.94
+          ],
+          "pop": 24400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Holstein's interior, with a salt dome"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "steinburg",
+      "name": "Steinburg",
+      "terrain": "plains",
+      "capital": "itzehoe",
+      "towns": [
+        {
+          "id": "itzehoe",
+          "name": "Itzehoe",
+          "lonLat": [
+            9.51,
+            53.92
+          ],
+          "pop": 24400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Stör river"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "stormarn",
+      "name": "Stormarn",
+      "terrain": "plains",
+      "capital": "stormarn-seat",
+      "towns": [
+        {
+          "id": "stormarn-seat",
+          "name": "Stormarn",
+          "lonLat": [
+            10.29,
+            53.71
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -10,7 +10,13 @@ Portolan is a real-time-with-pause grand strategy game on the real world map: 1 
 
 ## Where things come from
 
-`/home/can/dev/learn-cc` is the archive this game grows from: its map pipeline (`scripts/map/`, `scripts/terrain/`), map data (`data/map/`), the 1483 nations and holders (`data/content/`), and `docs/lessons.md`, what we learnt there. Read the lessons before a structural decision. Port by copying and adapting; never depend on learn-cc at build time.
+`/home/can/dev/learn-cc` is the archive this game grew from. Its map and terrain pipeline, map data and the 1483 content were copied here in step 3; its `docs/lessons.md` holds what we learnt there: read it before a structural decision. Port by copying and adapting; never depend on learn-cc at build time.
+
+## Map and content
+
+- `build/map/` and `build/terrain/` are built by `npm run map:build` and `npm run terrain:build` (gitignored); `npm run map:export` turns them into what Godot draws, `godot/data/map/`. Never edit those by hand. Change the sources in `data/map/` (region CSVs, sea-zone seeds, strait overrides, remote-island decisions, place-name fixes, lake rules), then run `npm run map:build && npm run map:check && npm run map:export`. `map:draft --force` regenerates the region CSVs and destroys hand edits. The raw sources (`data/raw/`, 5.4 GB, gitignored) come from `npm run map:download` and `npm run terrain:download`; `map:build` also needs `npm run map:districts` once.
+- Game content lives in `data/content/` (rules, resources, buildings, one file per nation, one per province of 1483 with its counties, towns and landmarks). Content and the sim say province, county and town; the map pipeline and `meta.json` say region and subregion, with the same ids. `crates/content` owns the content's format (its serde types are the schema; `npm run content:schemas` writes `data/schemas/` from them). After changing content, run `npm run content:check` (the format and references, then the map: provinces and counties as drawn, towns on their land, ports on the sea) and `npm run content:build`, which writes `godot/data/content.bin`; a test fails while that file is out of date.
+- To regroup regions, don't hand-edit CSV rows. Write a staging CSV (`adm1_code,region_id,region_name`) in `data/map/staging/`, check it with `npm run map:groups -- <file> --scope <ISO,... or scope.tsv>` (run `npm run map:units` first), then run `npm run map:apply -- <files>`. Subregions are the CSVs' `subregion_id,subregion_name` columns, drawn through the same flow.
 
 ## Architecture rules (agreed so far)
 
@@ -20,4 +26,5 @@ Portolan is a real-time-with-pause grand strategy game on the real world map: 1 
 
 ## Workflow
 
+- `scripts/check.sh` runs every check: rustfmt, clippy with warnings as errors, `cargo test` (the golden hash, saves and replays, content up to date, the map numbered as the sim), the pipeline's types and tests, Godot's bench on the GPU, and the Linux and Android exports. `--quick` stops after the pipeline. Rust is in `~/.cargo/bin`, which a non-interactive shell may not have on its PATH.
 - Commit at the end of each step with every check green, using Conventional Commits (`feat(sim): ...`, `fix(map): ...`).

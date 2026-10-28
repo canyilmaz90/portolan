@@ -1,0 +1,144 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "beja-tunisia",
+  "name": "Béja and the Kef",
+  "holder": "hafsids",
+  "capital": "beja-tunis",
+  "counties": [
+    {
+      "id": "beja-tunisia",
+      "name": "Béja",
+      "terrain": "hills",
+      "capital": "beja-tunis",
+      "towns": [
+        {
+          "id": "beja-tunis",
+          "name": "Béja",
+          "lonLat": [
+            9.18,
+            36.73
+          ],
+          "pop": 71200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 5
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Vaga, the granary of Ifriqiya"
+        },
+        {
+          "id": "jendouba",
+          "name": "Jendouba",
+          "lonLat": [
+            8.78,
+            36.5
+          ],
+          "pop": 44900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bulla Regia's plain"
+        },
+        {
+          "id": "tabarka",
+          "name": "Tabarka",
+          "lonLat": [
+            8.76,
+            36.95
+          ],
+          "pop": 18100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Cork-oak forests and coral"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bulla-regia",
+          "name": "Bulla Regia",
+          "kind": "built",
+          "lonLat": [
+            8.755,
+            36.56
+          ],
+          "note": "Roman city with houses built underground"
+        }
+      ]
+    },
+    {
+      "id": "le-kef",
+      "name": "Le Kef",
+      "terrain": "hills",
+      "capital": "le-kef",
+      "towns": [
+        {
+          "id": "le-kef",
+          "name": "Le Kef",
+          "lonLat": [
+            8.71,
+            36.17
+          ],
+          "pop": 53600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sicca Veneria on its mountain"
+        },
+        {
+          "id": "siliana",
+          "name": "Siliana",
+          "lonLat": [
+            9.37,
+            36.08
+          ],
+          "pop": 35600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Upland farms"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

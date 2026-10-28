@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "pagaruyung",
+  "name": "Kingdom of Pagaruyung",
+  "color": "#ad1457",
+  "capital": "tanah-datar",
+  "playable": false,
+  "flag": {
+    "field": "#ad1457",
+    "parted": {
+      "kind": "pale",
+      "color": "#1b1b1b"
+    },
+    "ordinary": {
+      "kind": "fess",
+      "color": "#fbc02d"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#ffffff"
+    }
+  }
+}

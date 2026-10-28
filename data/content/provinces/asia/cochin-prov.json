@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "cochin-prov",
+  "name": "Cochin",
+  "holder": "vijayanagara",
+  "capital": "kochi-malabar",
+  "counties": [
+    {
+      "id": "cochin",
+      "name": "Cochin",
+      "terrain": "plains",
+      "capital": "kochi-malabar",
+      "towns": [
+        {
+          "id": "kodungallur",
+          "name": "Kodungallur",
+          "lonLat": [
+            76.205,
+            10.23
+          ],
+          "pop": 528000,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mahodayapuram, capital of the Cheras, near ancient Muziris"
+        },
+        {
+          "id": "thrissur",
+          "name": "Thrissur",
+          "lonLat": [
+            76.21,
+            10.53
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kochi-malabar",
+          "name": "Kochi",
+          "lonLat": [
+            76.28,
+            9.98
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "A fishing inlet formed by the 1341 flood"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kodungallur-masjid",
+          "name": "Cheraman Juma Masjid",
+          "kind": "built",
+          "lonLat": [
+            76.19,
+            10.21
+          ],
+          "note": "Kerala's oldest mosque, tradition says founded early"
+        }
+      ]
+    }
+  ]
+}

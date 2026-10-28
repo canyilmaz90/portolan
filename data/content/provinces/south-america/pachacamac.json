@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pachacamac",
+  "name": "Pachacamac",
+  "holder": "inca",
+  "capital": "pachacamac",
+  "counties": [
+    {
+      "id": "huaura",
+      "name": "Huaura",
+      "terrain": "desert",
+      "capital": "chancay-peru",
+      "towns": [
+        {
+          "id": "chancay-peru",
+          "name": "Chancay",
+          "lonLat": [
+            -77.27,
+            -11.56
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Chancay weavers and fishers"
+        },
+        {
+          "id": "huacho-peru",
+          "name": "Huacho",
+          "lonLat": [
+            -77.6,
+            -11.1
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Valley and coast of Huaura"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "caral",
+          "name": "Caral",
+          "kind": "built",
+          "lonLat": [
+            -77.52,
+            -10.89
+          ],
+          "note": "Ruined city of one of the oldest civilizations, abandoned 3,000 years before"
+        }
+      ]
+    },
+    {
+      "id": "lima",
+      "name": "Lima",
+      "terrain": "desert",
+      "capital": "pachacamac",
+      "towns": [
+        {
+          "id": "pachacamac",
+          "name": "Pachacámac",
+          "lonLat": [
+            -76.9,
+            -12.25
+          ],
+          "pop": 63300,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Pilgrimage city of the Wari and Ychsma oracle"
+        },
+        {
+          "id": "lima-peru",
+          "name": "Lima",
+          "lonLat": [
+            -77.04,
+            -12.05
+          ],
+          "pop": 47500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Rímac valley, with its huacas"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yauyos",
+      "name": "Yauyos",
+      "terrain": "desert",
+      "capital": "canete-peru",
+      "towns": [
+        {
+          "id": "canete-peru",
+          "name": "Cañete",
+          "lonLat": [
+            -76.4,
+            -13.08
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lunahuaná valley"
+        },
+        {
+          "id": "huarochiri",
+          "name": "Huarochirí",
+          "lonLat": [
+            -76.23,
+            -12.13
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Highland valleys, source of the Huarochirí Manuscript"
+        },
+        {
+          "id": "yauyos-peru",
+          "name": "Yauyos",
+          "lonLat": [
+            -75.9,
+            -12.46
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Cañete river highlands"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hesse-upper",
+  "name": "Upper Hesse",
+  "holder": "hre",
+  "capital": "marburg",
+  "counties": [
+    {
+      "id": "giessen",
+      "name": "Gießen",
+      "terrain": "plains",
+      "capital": "giessen-seat",
+      "towns": [
+        {
+          "id": "giessen-seat",
+          "name": "Gießen",
+          "lonLat": [
+            9.2,
+            50.64
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "marburg",
+      "name": "Marburg",
+      "terrain": "hills",
+      "capital": "marburg",
+      "towns": [
+        {
+          "id": "marburg",
+          "name": "Marburg",
+          "lonLat": [
+            8.805,
+            50.85
+          ],
+          "pop": 28600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

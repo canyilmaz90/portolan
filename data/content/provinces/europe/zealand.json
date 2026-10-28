@@ -1,0 +1,368 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "zealand",
+  "name": "Zealand",
+  "holder": "denmark",
+  "capital": "copenhagen",
+  "counties": [
+    {
+      "id": "bornholm",
+      "name": "Bornholm",
+      "terrain": "plains",
+      "capital": "ronne",
+      "towns": [
+        {
+          "id": "ronne",
+          "name": "Rønne",
+          "lonLat": [
+            14.7,
+            55.1
+          ],
+          "pop": 14000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Bornholm, the Baltic island"
+        },
+        {
+          "id": "gudhjem",
+          "name": "Gudhjem",
+          "lonLat": [
+            14.97,
+            55.2
+          ],
+          "pop": 9400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bornholm's eastern coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "copenhagen",
+      "name": "Copenhagen",
+      "terrain": "plains",
+      "capital": "copenhagen",
+      "towns": [
+        {
+          "id": "hillerod",
+          "name": "Hillerød",
+          "lonLat": [
+            12.31,
+            55.93
+          ],
+          "pop": 16400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "North Zealand lakes and beech forest"
+        },
+        {
+          "id": "frederikssund",
+          "name": "Frederikssund",
+          "lonLat": [
+            12.07,
+            55.84
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Roskilde Fjord"
+        },
+        {
+          "id": "helsingor",
+          "name": "Helsingør",
+          "lonLat": [
+            12.59,
+            56.04
+          ],
+          "pop": 11700,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Narrowest point of the Øresund"
+        },
+        {
+          "id": "copenhagen",
+          "name": "Copenhagen",
+          "lonLat": [
+            12.565,
+            55.68
+          ],
+          "pop": 9400,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing village on the Øresund, future capital"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zealand",
+      "name": "Zealand",
+      "terrain": "plains",
+      "capital": "roskilde",
+      "towns": [
+        {
+          "id": "roskilde",
+          "name": "Roskilde",
+          "lonLat": [
+            12.08,
+            55.64
+          ],
+          "pop": 23500,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Harald Bluetooth's royal seat and first Danish bishopric"
+        },
+        {
+          "id": "ringsted",
+          "name": "Ringsted",
+          "lonLat": [
+            11.79,
+            55.44
+          ],
+          "pop": 23500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Zealand's thing site"
+        },
+        {
+          "id": "naestved",
+          "name": "Næstved",
+          "lonLat": [
+            11.76,
+            55.23
+          ],
+          "pop": 21100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Suså river"
+        },
+        {
+          "id": "slagelse",
+          "name": "Slagelse",
+          "lonLat": [
+            11.35,
+            55.4
+          ],
+          "pop": 21100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Near Trelleborg's ring fortress"
+        },
+        {
+          "id": "lejre",
+          "name": "Lejre",
+          "lonLat": [
+            11.97,
+            55.6
+          ],
+          "pop": 18700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Legendary seat of the Skjoldung kings"
+        },
+        {
+          "id": "koge",
+          "name": "Køge",
+          "lonLat": [
+            12.18,
+            55.46
+          ],
+          "pop": 16400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Bay of Køge"
+        },
+        {
+          "id": "kalundborg",
+          "name": "Kalundborg",
+          "lonLat": [
+            11.09,
+            55.68
+          ],
+          "pop": 16400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "West Zealand fjord"
+        },
+        {
+          "id": "vordingborg",
+          "name": "Vordingborg",
+          "lonLat": [
+            11.905,
+            55
+          ],
+          "pop": 16400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Southern Zealand's coastal crossing"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "trelleborg-slagelse",
+          "name": "Trelleborg ring fortress",
+          "kind": "built",
+          "lonLat": [
+            11.26,
+            55.39
+          ],
+          "note": "Bluetooth's Zealand ring fortress"
+        },
+        {
+          "id": "roskilde-ships",
+          "name": "Roskilde ship sound",
+          "kind": "built",
+          "lonLat": [
+            12.06,
+            55.65
+          ],
+          "note": "Fjord defended by sunken Viking ships"
+        }
+      ]
+    }
+  ]
+}

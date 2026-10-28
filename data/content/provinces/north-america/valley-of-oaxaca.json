@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "valley-of-oaxaca",
+  "name": "Valley of Oaxaca",
+  "holder": "zapotecs",
+  "capital": "oaxaca-mexico",
+  "counties": [
+    {
+      "id": "isthmus-of-tehuantepec",
+      "name": "Isthmus of Tehuantepec",
+      "terrain": "plains",
+      "capital": "tehuantepec",
+      "towns": [
+        {
+          "id": "tehuantepec",
+          "name": "Tehuantepec",
+          "lonLat": [
+            -95.24,
+            16.32
+          ],
+          "pop": 68800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Zapotec kingdom of the isthmus"
+        },
+        {
+          "id": "juchitan",
+          "name": "Juchitán",
+          "lonLat": [
+            -95.02,
+            16.43
+          ],
+          "pop": 68800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Zapotec lowland towns"
+        },
+        {
+          "id": "ixtepec",
+          "name": "Ixtepec",
+          "lonLat": [
+            -95.1,
+            16.56
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Zapotec-Zoque plain"
+        },
+        {
+          "id": "salina-cruz",
+          "name": "Salina Cruz",
+          "lonLat": [
+            -95.2,
+            16.17
+          ],
+          "pop": 22900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 4
+            }
+          ],
+          "note": "Salt-making bays"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "oaxaca-valley",
+      "name": "Valley of Oaxaca",
+      "terrain": "plateau",
+      "capital": "oaxaca-mexico",
+      "towns": [
+        {
+          "id": "oaxaca-mexico",
+          "name": "Oaxaca",
+          "lonLat": [
+            -96.73,
+            17.06
+          ],
+          "pop": 137700,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "dyes",
+              "richness": 3
+            }
+          ],
+          "note": "Valley of the Zapotecs"
+        },
+        {
+          "id": "zaachila",
+          "name": "Zaachila",
+          "lonLat": [
+            -96.76,
+            16.95
+          ],
+          "pop": 80300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Zapotec capital in the valley"
+        },
+        {
+          "id": "monte-alban",
+          "name": "Monte Albán",
+          "lonLat": [
+            -96.77,
+            17.04
+          ],
+          "pop": 22900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Mountaintop city, abandoned but still sacred"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "monte-alban-plaza",
+          "name": "Monte Albán",
+          "kind": "built",
+          "lonLat": [
+            -96.77,
+            17.04
+          ],
+          "note": "Zapotec capital on a leveled mountaintop"
+        }
+      ]
+    },
+    {
+      "id": "sierra-norte-oaxaca",
+      "name": "Sierra Norte de Oaxaca",
+      "terrain": "plateau",
+      "capital": "mitla",
+      "towns": [
+        {
+          "id": "mitla",
+          "name": "Mitla",
+          "lonLat": [
+            -96.36,
+            16.92
+          ],
+          "pop": 68800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Mixtec-Zapotec religious center"
+        },
+        {
+          "id": "ixtlan",
+          "name": "Ixtlán de Juárez",
+          "lonLat": [
+            -96.48,
+            17.33
+          ],
+          "pop": 45900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Sierra Juárez forests"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hierve-el-agua",
+          "name": "Hierve el Agua",
+          "kind": "natural",
+          "lonLat": [
+            -96.28,
+            16.87
+          ],
+          "note": "Petrified waterfalls beside terraced canals"
+        }
+      ]
+    },
+    {
+      "id": "sierra-sur",
+      "name": "Sierra Sur",
+      "terrain": "plains",
+      "capital": "huatulco",
+      "towns": [
+        {
+          "id": "huatulco",
+          "name": "Huatulco",
+          "lonLat": [
+            -96.13,
+            15.77
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "dyes",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Cochineal and purple dye shell on the bays"
+        },
+        {
+          "id": "puerto-escondido",
+          "name": "Puerto Escondido",
+          "lonLat": [
+            -97.07,
+            15.86
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 1
+            }
+          ],
+          "note": "Chatino coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

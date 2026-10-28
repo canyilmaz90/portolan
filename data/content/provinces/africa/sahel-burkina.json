@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sahel-burkina",
+  "name": "Sahel of Burkina",
+  "holder": null,
+  "capital": "djibo",
+  "counties": [
+    {
+      "id": "liptako",
+      "name": "Liptako",
+      "terrain": "plains",
+      "capital": "dori",
+      "towns": [
+        {
+          "id": "dori",
+          "name": "Dori",
+          "lonLat": [
+            -0.03,
+            14.03
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Fula pasture land"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "oudalan",
+      "name": "Oudalan",
+      "terrain": "plains",
+      "capital": "gorom-gorom",
+      "towns": [
+        {
+          "id": "gorom-gorom",
+          "name": "Gorom-Gorom",
+          "lonLat": [
+            -0.24,
+            14.44
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "soum",
+      "name": "Soum",
+      "terrain": "steppe",
+      "capital": "djibo",
+      "towns": [
+        {
+          "id": "djibo",
+          "name": "Djibo",
+          "lonLat": [
+            -1.63,
+            14.1
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

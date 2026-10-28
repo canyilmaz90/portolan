@@ -1,0 +1,446 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "moravia",
+  "name": "Moravia",
+  "holder": "hungary",
+  "capital": "mikulcice",
+  "counties": [
+    {
+      "id": "brno",
+      "name": "Brno",
+      "terrain": "plains",
+      "capital": "brno",
+      "towns": [
+        {
+          "id": "brno",
+          "name": "Brno",
+          "lonLat": [
+            16.61,
+            49.2
+          ],
+          "pop": 112700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Moravian stronghold at the Svratka"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hodonin",
+      "name": "Hodonín",
+      "terrain": "plains",
+      "capital": "mikulcice",
+      "towns": [
+        {
+          "id": "mikulcice",
+          "name": "Mikulčice",
+          "lonLat": [
+            17.06,
+            48.81
+          ],
+          "pop": 112700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Great Moravian princely stronghold"
+        },
+        {
+          "id": "hodonin",
+          "name": "Hodonín",
+          "lonLat": [
+            17.13,
+            48.85
+          ],
+          "pop": 75100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Marchland of the Morava"
+        },
+        {
+          "id": "mikulov",
+          "name": "Mikulov",
+          "lonLat": [
+            16.64,
+            48.81
+          ],
+          "pop": 60100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Vineyards on the Pálava"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mikulcice-church",
+          "name": "Mikulčice Stronghold",
+          "kind": "built",
+          "lonLat": [
+            17.05,
+            48.81
+          ],
+          "note": "Great Moravia's greatest fortress, with twelve churches"
+        }
+      ]
+    },
+    {
+      "id": "hradiste",
+      "name": "Uherské Hradiště",
+      "terrain": "hills",
+      "capital": "uherske-hradiste",
+      "towns": [
+        {
+          "id": "uherske-hradiste",
+          "name": "Uherské Hradiště",
+          "lonLat": [
+            17.46,
+            49.07
+          ],
+          "pop": 150300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Near Staré Město, heart of Great Moravia"
+        },
+        {
+          "id": "vsetin",
+          "name": "Vsetín",
+          "lonLat": [
+            17.99,
+            49.34
+          ],
+          "pop": 37600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "velehrad",
+          "name": "Velehrad",
+          "kind": "built",
+          "lonLat": [
+            17.38,
+            49.1
+          ],
+          "note": "Seat of Methodius, Great Moravia's church"
+        }
+      ]
+    },
+    {
+      "id": "kromeriz",
+      "name": "Kroměříž",
+      "terrain": "hills",
+      "capital": "kromeriz",
+      "towns": [
+        {
+          "id": "kromeriz",
+          "name": "Kroměříž",
+          "lonLat": [
+            17.39,
+            49.3
+          ],
+          "pop": 67600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "zlin",
+          "name": "Zlín",
+          "lonLat": [
+            17.67,
+            49.23
+          ],
+          "pop": 45100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "olomouc",
+      "name": "Olomouc",
+      "terrain": "plains",
+      "capital": "olomouc",
+      "towns": [
+        {
+          "id": "olomouc",
+          "name": "Olomouc",
+          "lonLat": [
+            17.25,
+            49.59
+          ],
+          "pop": 135200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bishopric from 1063, seat of Moravian princes"
+        },
+        {
+          "id": "prerov",
+          "name": "Přerov",
+          "lonLat": [
+            17.45,
+            49.46
+          ],
+          "pop": 90200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Early Moravian stronghold on the Bečva"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sumperk",
+      "name": "Šumperk",
+      "terrain": "plains",
+      "capital": "sumperk",
+      "towns": [
+        {
+          "id": "sumperk",
+          "name": "Šumperk",
+          "lonLat": [
+            16.97,
+            49.96
+          ],
+          "pop": 60100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "svitavy",
+      "name": "Svitavy",
+      "terrain": "plains",
+      "capital": "svitavy-seat",
+      "towns": [
+        {
+          "id": "svitavy-seat",
+          "name": "Svitavy",
+          "lonLat": [
+            16.34,
+            49.75
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "trebic",
+      "name": "Třebíč",
+      "terrain": "hills",
+      "capital": "trebic",
+      "towns": [
+        {
+          "id": "trebic",
+          "name": "Třebíč",
+          "lonLat": [
+            15.88,
+            49.22
+          ],
+          "pop": 60100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vyskov",
+      "name": "Vyškov",
+      "terrain": "plains",
+      "capital": "prostejov",
+      "towns": [
+        {
+          "id": "prostejov",
+          "name": "Prostějov",
+          "lonLat": [
+            17.11,
+            49.47
+          ],
+          "pop": 75100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zdar",
+      "name": "Žďár",
+      "terrain": "hills",
+      "capital": "zdar",
+      "towns": [
+        {
+          "id": "zdar",
+          "name": "Žďár nad Sázavou",
+          "lonLat": [
+            15.94,
+            49.56
+          ],
+          "pop": 37600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "znojmo",
+      "name": "Znojmo",
+      "terrain": "plains",
+      "capital": "znojmo",
+      "towns": [
+        {
+          "id": "znojmo",
+          "name": "Znojmo",
+          "lonLat": [
+            16.05,
+            48.86
+          ],
+          "pop": 90200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Přemyslid castle on the Dyje"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

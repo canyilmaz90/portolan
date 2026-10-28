@@ -1,0 +1,845 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "arran",
+  "name": "Arran",
+  "holder": "aq-qoyunlu",
+  "capital": "ganja",
+  "counties": [
+    {
+      "id": "barda",
+      "name": "Barda",
+      "terrain": "plains",
+      "capital": "barda",
+      "towns": [
+        {
+          "id": "barda",
+          "name": "Barda",
+          "lonLat": [
+            47.13,
+            40.37
+          ],
+          "pop": 63100,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Partav, Arran's great city"
+        },
+        {
+          "id": "mingachevir",
+          "name": "Mingachevir",
+          "lonLat": [
+            47.06,
+            40.77
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Kura crossings"
+        },
+        {
+          "id": "yevlakh",
+          "name": "Yevlakh",
+          "lonLat": [
+            47.15,
+            40.62
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "barda-mausoleum",
+          "name": "Barda Mausoleum",
+          "kind": "built",
+          "lonLat": [
+            47.13,
+            40.38
+          ],
+          "note": "Medieval tomb of Barda's old necropolis"
+        }
+      ]
+    },
+    {
+      "id": "ganja",
+      "name": "Ganja",
+      "terrain": "hills",
+      "capital": "ganja",
+      "towns": [
+        {
+          "id": "ganja",
+          "name": "Ganja",
+          "lonLat": [
+            46.36,
+            40.68
+          ],
+          "pop": 63100,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Gandzak, seat of the Shaddadids and a silk centre"
+        },
+        {
+          "id": "shamkir",
+          "name": "Shamkir",
+          "lonLat": [
+            46.02,
+            40.83
+          ],
+          "pop": 18900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Shamkur, a large town on the Kura road"
+        },
+        {
+          "id": "samukh",
+          "name": "Samukh",
+          "lonLat": [
+            46.41,
+            40.77
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "goranboy",
+          "name": "Goranboy",
+          "lonLat": [
+            46.79,
+            40.61
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "goygol",
+          "name": "Goygol",
+          "lonLat": [
+            46.32,
+            40.59
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gadabay",
+          "name": "Gadabay",
+          "lonLat": [
+            45.82,
+            40.57
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dashkasan",
+          "name": "Dashkasan",
+          "lonLat": [
+            46.08,
+            40.52
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Iron ore in the lesser Caucasus"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jabrayil",
+      "name": "Jabrayil",
+      "terrain": "plains",
+      "capital": "agdam",
+      "towns": [
+        {
+          "id": "agdam",
+          "name": "Agdam",
+          "lonLat": [
+            47.075,
+            39.975
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "fuzuli",
+          "name": "Fuzuli",
+          "lonLat": [
+            47.14,
+            39.6
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Karabakh steppe by the Araxes"
+        },
+        {
+          "id": "agjabadi",
+          "name": "Agjabadi",
+          "lonLat": [
+            47.46,
+            40.05
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jabrayil",
+          "name": "Jabrayil",
+          "lonLat": [
+            47.03,
+            39.395
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kalbajar",
+      "name": "Kalbajar",
+      "terrain": "plains",
+      "capital": "kalbajar",
+      "towns": [
+        {
+          "id": "terter",
+          "name": "Terter",
+          "lonLat": [
+            46.93,
+            40.34
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kalbajar",
+          "name": "Kalbajar",
+          "lonLat": [
+            46.04,
+            40.1
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Highland pastures and gold-bearing quartz"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dadivank",
+          "name": "Dadivank",
+          "kind": "built",
+          "lonLat": [
+            46.07,
+            40.07
+          ],
+          "note": "Albanian-Armenian monastery of the Khachen lords"
+        }
+      ]
+    },
+    {
+      "id": "karabakh",
+      "name": "Karabakh",
+      "terrain": "hills",
+      "capital": "shusha",
+      "towns": [
+        {
+          "id": "khankendi",
+          "name": "Khankendi",
+          "lonLat": [
+            46.75,
+            39.82
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "shusha",
+          "name": "Shusha",
+          "lonLat": [
+            46.75,
+            39.76
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Plateau above Karabakh's forests"
+        },
+        {
+          "id": "khojaly",
+          "name": "Khojaly",
+          "lonLat": [
+            46.79,
+            39.91
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "khojavend",
+          "name": "Khojavend",
+          "lonLat": [
+            47.11,
+            39.79
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "amaras",
+          "name": "Amaras",
+          "lonLat": [
+            46.99,
+            39.68
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "amaras-monastery",
+          "name": "Amaras Monastery",
+          "kind": "built",
+          "lonLat": [
+            46.99,
+            39.68
+          ],
+          "note": "Fourth-century monastery of Saint Grigoris"
+        },
+        {
+          "id": "azykh-cave",
+          "name": "Azykh Cave",
+          "kind": "natural",
+          "lonLat": [
+            46.98,
+            39.62
+          ],
+          "note": "Cave of early settlement"
+        }
+      ]
+    },
+    {
+      "id": "lachin",
+      "name": "Lachin",
+      "terrain": "mountains",
+      "capital": "lachin",
+      "towns": [
+        {
+          "id": "lachin",
+          "name": "Lachin",
+          "lonLat": [
+            46.53,
+            39.65
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gubadli",
+          "name": "Gubadli",
+          "lonLat": [
+            46.58,
+            39.34
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "zangilan",
+          "name": "Zangilan",
+          "lonLat": [
+            46.66,
+            39.09
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Araxes valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mughan",
+      "name": "Mughan",
+      "terrain": "plains",
+      "capital": "imishli",
+      "towns": [
+        {
+          "id": "imishli",
+          "name": "Imishli",
+          "lonLat": [
+            48.06,
+            39.87
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "bilasuvar",
+          "name": "Bilasuvar",
+          "lonLat": [
+            48.54,
+            39.46
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "neftchala",
+          "name": "Neftchala",
+          "lonLat": [
+            49.25,
+            39.36
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sabirabad",
+      "name": "Sabirabad",
+      "terrain": "plains",
+      "capital": "sabirabad",
+      "towns": [
+        {
+          "id": "sabirabad",
+          "name": "Sabirabad",
+          "lonLat": [
+            48.48,
+            40
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Kura floodplain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "talysh",
+      "name": "Talysh",
+      "terrain": "forest",
+      "capital": "lankaran",
+      "towns": [
+        {
+          "id": "lankaran",
+          "name": "Lankaran",
+          "lonLat": [
+            48.85,
+            38.75
+          ],
+          "pop": 12600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Rice and tea country on the Caspian"
+        },
+        {
+          "id": "masalli",
+          "name": "Masalli",
+          "lonLat": [
+            48.66,
+            39.03
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jalilabad",
+          "name": "Jalilabad",
+          "lonLat": [
+            48.655,
+            39.13
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "astara",
+          "name": "Astara",
+          "lonLat": [
+            48.87,
+            38.46
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "lerik",
+          "name": "Lerik",
+          "lonLat": [
+            48.42,
+            38.77
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "yardimli",
+          "name": "Yardimli",
+          "lonLat": [
+            48.25,
+            38.91
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hirkan-forest",
+          "name": "Hirkan Forest",
+          "kind": "natural",
+          "lonLat": [
+            48.7,
+            38.6
+          ],
+          "note": "Relict Caspian broadleaf forest"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "granada",
+  "name": "Granada",
+  "holder": "granada",
+  "capital": "granada",
+  "counties": [
+    {
+      "id": "alpujarras",
+      "name": "Alpujarras",
+      "terrain": "mountains",
+      "capital": "motril",
+      "towns": [
+        {
+          "id": "motril",
+          "name": "Motril",
+          "lonLat": [
+            -3.52,
+            36.75
+          ],
+          "pop": 29900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "sugar",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Sugar cane coast"
+        },
+        {
+          "id": "almunecar",
+          "name": "Almuñécar",
+          "lonLat": [
+            -3.69,
+            36.73
+          ],
+          "pop": 29900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "sugar",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Sexi, sugar cane and custard apples"
+        },
+        {
+          "id": "alpujarra",
+          "name": "Órgiva",
+          "lonLat": [
+            -3.42,
+            36.9
+          ],
+          "pop": 29900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Alpujarra silk"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mulhacen",
+          "name": "Sierra Nevada",
+          "kind": "natural",
+          "lonLat": [
+            -3.311,
+            37.054
+          ],
+          "note": "Highest mountains of the Iberian peninsula"
+        }
+      ]
+    },
+    {
+      "id": "baza",
+      "name": "Baza",
+      "terrain": "mountains",
+      "capital": "baza",
+      "towns": [
+        {
+          "id": "baza",
+          "name": "Baza",
+          "lonLat": [
+            -2.77,
+            37.49
+          ],
+          "pop": 49600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Basta"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "granada",
+      "name": "Granada",
+      "terrain": "mountains",
+      "capital": "granada",
+      "towns": [
+        {
+          "id": "granada",
+          "name": "Granada",
+          "lonLat": [
+            -3.6,
+            37.18
+          ],
+          "pop": 44500,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Elvira and Gharnata, soon the Zirid capital"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "guadix",
+      "name": "Guadix",
+      "terrain": "mountains",
+      "capital": "guadix",
+      "towns": [
+        {
+          "id": "guadix",
+          "name": "Guadix",
+          "lonLat": [
+            -3.14,
+            37.3
+          ],
+          "pop": 78800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Wadi Ash"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "loja-spain",
+      "name": "Loja",
+      "terrain": "mountains",
+      "capital": "loja",
+      "towns": [
+        {
+          "id": "loja",
+          "name": "Loja",
+          "lonLat": [
+            -4.15,
+            37.17
+          ],
+          "pop": 39400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lawsha"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "sibir",
+  "name": "Khanate of Tyumen (Sibir)",
+  "color": "#3f7f5f",
+  "capital": "tyumen",
+  "playable": false,
+  "flag": {
+    "field": "#2f6b5e",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#e8d9a0"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#e8d9a0"
+    }
+  }
+}

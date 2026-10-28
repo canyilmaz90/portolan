@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gulf-of-guinea-islands",
+  "name": "Gulf of Guinea Islands",
+  "holder": "portugal",
+  "capital": "malabo",
+  "counties": [
+    {
+      "id": "bioko",
+      "name": "Bioko",
+      "terrain": "jungle",
+      "capital": "malabo",
+      "towns": [
+        {
+          "id": "malabo",
+          "name": "Malabo",
+          "lonLat": [
+            8.78,
+            3.75
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Bioko island, home of the Bubi"
+        },
+        {
+          "id": "luba",
+          "name": "Luba",
+          "lonLat": [
+            8.55,
+            3.455
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pico-basile",
+          "name": "Pico Basilé",
+          "kind": "natural",
+          "lonLat": [
+            8.78,
+            3.58
+          ],
+          "note": "Volcanic summit of Bioko"
+        }
+      ]
+    },
+    {
+      "id": "sao-tome-principe",
+      "name": "São Tomé and Príncipe",
+      "terrain": "jungle",
+      "capital": "sao-tome",
+      "towns": [
+        {
+          "id": "sao-tome",
+          "name": "São Tomé",
+          "lonLat": [
+            6.73,
+            0.34
+          ],
+          "pop": 100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Uninhabited volcanic island"
+        },
+        {
+          "id": "santo-antonio",
+          "name": "Santo António",
+          "lonLat": [
+            7.43,
+            1.64
+          ],
+          "pop": 100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Uninhabited island of Príncipe"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pico-sao-tome",
+          "name": "Pico de São Tomé",
+          "kind": "natural",
+          "lonLat": [
+            6.58,
+            0.28
+          ],
+          "note": "Cloud-forest peak of the island"
+        }
+      ]
+    }
+  ]
+}

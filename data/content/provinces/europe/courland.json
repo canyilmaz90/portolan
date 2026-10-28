@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "courland",
+  "name": "Courland",
+  "holder": "livonian-order",
+  "capital": "liepaja",
+  "counties": [
+    {
+      "id": "kuldiga",
+      "name": "Kuldīga",
+      "terrain": "hills",
+      "capital": "kuldiga",
+      "towns": [
+        {
+          "id": "kuldiga",
+          "name": "Kuldīga",
+          "lonLat": [
+            21.97,
+            56.97
+          ],
+          "pop": 21600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Goldingen, Curonian castle on the Venta rapids"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "liepaja",
+      "name": "Liepāja",
+      "terrain": "plains",
+      "capital": "liepaja",
+      "towns": [
+        {
+          "id": "grobina",
+          "name": "Grobiņa",
+          "lonLat": [
+            21.17,
+            56.54
+          ],
+          "pop": 21600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "amber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Grobin and Seeburg, Viking-era Scandinavian colony and Curonian centre"
+        },
+        {
+          "id": "liepaja",
+          "name": "Liepāja",
+          "lonLat": [
+            21.01,
+            56.51
+          ],
+          "pop": 17200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "amber",
+              "richness": 2
+            }
+          ],
+          "note": "Libau, Curonian coast"
+        },
+        {
+          "id": "durbe",
+          "name": "Durbe",
+          "lonLat": [
+            21.37,
+            56.59
+          ],
+          "pop": 8600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "seeburg",
+          "name": "Seeburg",
+          "kind": "built",
+          "lonLat": [
+            21.17,
+            56.54
+          ],
+          "note": "Viking trading colony near Grobiņa"
+        }
+      ]
+    },
+    {
+      "id": "saldus",
+      "name": "Saldus",
+      "terrain": "hills",
+      "capital": "saldus",
+      "towns": [
+        {
+          "id": "saldus",
+          "name": "Saldus",
+          "lonLat": [
+            22.49,
+            56.66
+          ],
+          "pop": 12900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "talsi",
+      "name": "Talsi",
+      "terrain": "plains",
+      "capital": "talsi",
+      "towns": [
+        {
+          "id": "talsi",
+          "name": "Talsi",
+          "lonLat": [
+            22.59,
+            57.25
+          ],
+          "pop": 12900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Curonian Talsi hill-forts"
+        },
+        {
+          "id": "sabile",
+          "name": "Sabile",
+          "lonLat": [
+            22.57,
+            57.04
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Sabile"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tukums",
+      "name": "Tukums",
+      "terrain": "plains",
+      "capital": "tukums-seat",
+      "towns": [
+        {
+          "id": "tukums-seat",
+          "name": "Tukums",
+          "lonLat": [
+            23.03,
+            56.95
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

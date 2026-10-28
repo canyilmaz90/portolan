@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "majapahit",
+  "name": "Majapahit",
+  "color": "#c62828",
+  "capital": "kediri",
+  "playable": true,
+  "flag": {
+    "field": "#c62828",
+    "parted": {
+      "kind": "fess",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#fbc02d"
+    }
+  }
+}

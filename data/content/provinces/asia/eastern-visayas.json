@@ -1,0 +1,344 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "eastern-visayas",
+  "name": "Eastern Visayas",
+  "holder": null,
+  "capital": "tacloban",
+  "counties": [
+    {
+      "id": "leyte",
+      "name": "Leyte",
+      "terrain": "hills",
+      "capital": "tacloban",
+      "towns": [
+        {
+          "id": "tacloban",
+          "name": "Tacloban",
+          "lonLat": [
+            125,
+            11.24
+          ],
+          "pop": 42400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "San Juanico Strait"
+        },
+        {
+          "id": "ormoc",
+          "name": "Ormoc",
+          "lonLat": [
+            124.61,
+            11.005
+          ],
+          "pop": 33900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "West coast harbor of the Ormoc valley"
+        },
+        {
+          "id": "maasin",
+          "name": "Maasin",
+          "lonLat": [
+            124.84,
+            10.14
+          ],
+          "pop": 20400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Southern Leyte"
+        },
+        {
+          "id": "baybay",
+          "name": "Baybay",
+          "lonLat": [
+            124.805,
+            10.68
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Leyte's western coast"
+        },
+        {
+          "id": "naval",
+          "name": "Naval",
+          "lonLat": [
+            124.41,
+            11.56
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Biliran Island's main town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "masbate",
+      "name": "Masbate",
+      "terrain": "plains",
+      "capital": "masbate-city",
+      "towns": [
+        {
+          "id": "masbate-city",
+          "name": "Masbate",
+          "lonLat": [
+            123.62,
+            12.365
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Masbate harbor"
+        },
+        {
+          "id": "aroroy",
+          "name": "Aroroy",
+          "lonLat": [
+            123.4,
+            12.51
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Gold deposits of Masbate"
+        },
+        {
+          "id": "cataingan",
+          "name": "Cataingan",
+          "lonLat": [
+            123.97,
+            12
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Eastern Masbate"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "samar",
+      "name": "Samar",
+      "terrain": "forest",
+      "capital": "catbalogan",
+      "towns": [
+        {
+          "id": "catbalogan",
+          "name": "Catbalogan",
+          "lonLat": [
+            124.89,
+            11.78
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Samar Sea harbor"
+        },
+        {
+          "id": "calbayog",
+          "name": "Calbayog",
+          "lonLat": [
+            124.6,
+            12.07
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Western Samar coast"
+        },
+        {
+          "id": "catarman",
+          "name": "Catarman",
+          "lonLat": [
+            124.64,
+            12.5
+          ],
+          "pop": 20400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Northern Samar"
+        },
+        {
+          "id": "borongan",
+          "name": "Borongan",
+          "lonLat": [
+            125.44,
+            11.61
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Pacific side of Samar"
+        },
+        {
+          "id": "guiuan",
+          "name": "Guiuan",
+          "lonLat": [
+            125.735,
+            11.04
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Southeast of Samar"
+        },
+        {
+          "id": "basey",
+          "name": "Basey",
+          "lonLat": [
+            125.07,
+            11.285
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Basey and the Samar Sea"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

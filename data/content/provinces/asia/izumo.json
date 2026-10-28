@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "izumo",
+  "name": "Izumo",
+  "holder": "kyogoku",
+  "capital": "izumo",
+  "counties": [
+    {
+      "id": "iwami",
+      "name": "Iwami",
+      "terrain": "hills",
+      "capital": "hamada",
+      "towns": [
+        {
+          "id": "hamada",
+          "name": "Hamada",
+          "lonLat": [
+            132.08,
+            34.9
+          ],
+          "pop": 65300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Iwami's coast, silver mines unknown for centuries"
+        },
+        {
+          "id": "masuda",
+          "name": "Masuda",
+          "lonLat": [
+            131.85,
+            34.68
+          ],
+          "pop": 52200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "izumo",
+      "name": "Izumo",
+      "terrain": "hills",
+      "capital": "izumo",
+      "towns": [
+        {
+          "id": "izumo",
+          "name": "Izumo",
+          "lonLat": [
+            132.68,
+            35.37
+          ],
+          "pop": 152300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Izumo Grand Shrine and tatara steelmaking"
+        },
+        {
+          "id": "matsue",
+          "name": "Matsue",
+          "lonLat": [
+            133.05,
+            35.47
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Lake Shinji"
+        },
+        {
+          "id": "oki",
+          "name": "Oki",
+          "lonLat": [
+            133.3,
+            36.2
+          ],
+          "pop": 34800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Island of exiles"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "izumo-taisha",
+          "name": "Izumo Taisha",
+          "kind": "built",
+          "lonLat": [
+            132.69,
+            35.4
+          ],
+          "note": "One of Japan's oldest and tallest shrines"
+        }
+      ]
+    }
+  ]
+}

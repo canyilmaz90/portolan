@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "faroe-islands",
+  "name": "Faroe Islands",
+  "holder": "denmark",
+  "capital": "torshavn",
+  "counties": [
+    {
+      "id": "faroe-islands",
+      "name": "Faroe Islands",
+      "terrain": "hills",
+      "capital": "torshavn",
+      "towns": [
+        {
+          "id": "torshavn",
+          "name": "Tórshavn",
+          "lonLat": [
+            -6.77,
+            62.01
+          ],
+          "pop": 1600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Tinganes, seat of the Faroese Thing"
+        },
+        {
+          "id": "kirkjubour",
+          "name": "Kirkjubøur",
+          "lonLat": [
+            -6.81,
+            61.98
+          ],
+          "pop": 1300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Medieval bishopric of the islands, farm beside the sea"
+        },
+        {
+          "id": "gota",
+          "name": "Gøta",
+          "lonLat": [
+            -6.76,
+            62.2
+          ],
+          "pop": 1200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Home of Tróndur í Gøtu, the Faroese chieftain"
+        },
+        {
+          "id": "klaksvik",
+          "name": "Klaksvík",
+          "lonLat": [
+            -6.58,
+            62.23
+          ],
+          "pop": 900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Borðoy's fishing coast"
+        },
+        {
+          "id": "tvoroyri",
+          "name": "Tvøroyri",
+          "lonLat": [
+            -6.81,
+            61.55
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Suðuroy, southernmost island"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

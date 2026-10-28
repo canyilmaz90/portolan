@@ -1,0 +1,801 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "home-counties",
+  "name": "Home Counties",
+  "holder": "england",
+  "capital": "london",
+  "counties": [
+    {
+      "id": "bedfordshire",
+      "name": "Bedfordshire",
+      "terrain": "plains",
+      "capital": "bedford",
+      "towns": [
+        {
+          "id": "bedford",
+          "name": "Bedford",
+          "lonLat": [
+            -0.47,
+            52.14
+          ],
+          "pop": 19400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Danish burh on the Ouse"
+        },
+        {
+          "id": "luton",
+          "name": "Luton",
+          "lonLat": [
+            -0.42,
+            51.88
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lea springs"
+        },
+        {
+          "id": "biggleswade",
+          "name": "Biggleswade",
+          "lonLat": [
+            -0.26,
+            52.09
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Ivel valley"
+        },
+        {
+          "id": "leighton-buzzard",
+          "name": "Leighton Buzzard",
+          "lonLat": [
+            -0.66,
+            51.92
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Sandy ridge"
+        },
+        {
+          "id": "dunstable",
+          "name": "Dunstable",
+          "lonLat": [
+            -0.52,
+            51.89
+          ],
+          "pop": 6200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Icknield Way crossing"
+        },
+        {
+          "id": "sandy",
+          "name": "Sandy",
+          "lonLat": [
+            -0.3,
+            52.13
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ivel Greensand"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "buckinghamshire",
+      "name": "Buckinghamshire",
+      "terrain": "hills",
+      "capital": "buckingham",
+      "towns": [
+        {
+          "id": "aylesbury",
+          "name": "Aylesbury",
+          "lonLat": [
+            -0.81,
+            51.82
+          ],
+          "pop": 19400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Minster and market"
+        },
+        {
+          "id": "buckingham",
+          "name": "Buckingham",
+          "lonLat": [
+            -0.99,
+            51.99
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Burh of the Ouse"
+        },
+        {
+          "id": "newport-pagnell",
+          "name": "Newport Pagnell",
+          "lonLat": [
+            -0.72,
+            52.09
+          ],
+          "pop": 9300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ouse valley"
+        },
+        {
+          "id": "high-wycombe",
+          "name": "High Wycombe",
+          "lonLat": [
+            -0.76,
+            51.63
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Chiltern beechwoods"
+        },
+        {
+          "id": "olney",
+          "name": "Olney",
+          "lonLat": [
+            -0.7,
+            52.15
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ouse meadows"
+        },
+        {
+          "id": "princes-risborough",
+          "name": "Princes Risborough",
+          "lonLat": [
+            -0.84,
+            51.72
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Chiltern slopes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hertfordshire",
+      "name": "Hertfordshire",
+      "terrain": "plains",
+      "capital": "st-albans",
+      "towns": [
+        {
+          "id": "st-albans",
+          "name": "St Albans",
+          "lonLat": [
+            -0.34,
+            51.75
+          ],
+          "pop": 27100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Verulamium, abbey of the first English martyr"
+        },
+        {
+          "id": "hertford",
+          "name": "Hertford",
+          "lonLat": [
+            -0.08,
+            51.8
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Burh on the Lea"
+        },
+        {
+          "id": "hitchin",
+          "name": "Hitchin",
+          "lonLat": [
+            -0.28,
+            51.95
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Chalk plain market"
+        },
+        {
+          "id": "bishops-stortford",
+          "name": "Bishop's Stortford",
+          "lonLat": [
+            0.16,
+            51.87
+          ],
+          "pop": 9300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Stort crossing"
+        },
+        {
+          "id": "berkhamsted",
+          "name": "Berkhamsted",
+          "lonLat": [
+            -0.56,
+            51.76
+          ],
+          "pop": 7700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Chiltern gap"
+        },
+        {
+          "id": "watford",
+          "name": "Watford",
+          "lonLat": [
+            -0.4,
+            51.66
+          ],
+          "pop": 6200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Colne valley"
+        },
+        {
+          "id": "ware",
+          "name": "Ware",
+          "lonLat": [
+            0.03,
+            51.81
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lea crossing"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "middlesex",
+      "name": "London",
+      "terrain": "plains",
+      "capital": "london",
+      "towns": [
+        {
+          "id": "westminster",
+          "name": "Westminster",
+          "lonLat": [
+            -0.13,
+            51.5
+          ],
+          "pop": 23300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Minster and royal palace on Thorney Island"
+        },
+        {
+          "id": "london",
+          "name": "London",
+          "lonLat": [
+            -0.09,
+            51.51
+          ],
+          "pop": 23100,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lundenburh, England's greatest trading town"
+        },
+        {
+          "id": "brentford",
+          "name": "Brentford",
+          "lonLat": [
+            -0.31,
+            51.49
+          ],
+          "pop": 9300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Thames ford and market"
+        },
+        {
+          "id": "harrow",
+          "name": "Harrow",
+          "lonLat": [
+            -0.34,
+            51.58
+          ],
+          "pop": 6200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hill sanctuary"
+        },
+        {
+          "id": "uxbridge",
+          "name": "Uxbridge",
+          "lonLat": [
+            -0.47,
+            51.55
+          ],
+          "pop": 6200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Colne ford"
+        },
+        {
+          "id": "enfield",
+          "name": "Enfield",
+          "lonLat": [
+            -0.08,
+            51.65
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Hunting chase"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "westminster-abbey",
+          "name": "Westminster Abbey",
+          "kind": "built",
+          "lonLat": [
+            -0.13,
+            51.5
+          ],
+          "note": "Edward the Confessor's abbey rising"
+        }
+      ]
+    },
+    {
+      "id": "oxfordshire",
+      "name": "Oxfordshire",
+      "terrain": "hills",
+      "capital": "oxford",
+      "towns": [
+        {
+          "id": "oxford",
+          "name": "Oxford",
+          "lonLat": [
+            -1.26,
+            51.75
+          ],
+          "pop": 24700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Oxnaforda, burh at the ford of the oxen"
+        },
+        {
+          "id": "witney",
+          "name": "Witney",
+          "lonLat": [
+            -1.48,
+            51.78
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Royal estate"
+        },
+        {
+          "id": "burford",
+          "name": "Burford",
+          "lonLat": [
+            -1.64,
+            51.81
+          ],
+          "pop": 7100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 5
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Windrush valley sheepwalks"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "surrey",
+      "name": "Surrey",
+      "terrain": "hills",
+      "capital": "guildford",
+      "towns": [
+        {
+          "id": "kingston-upon-thames",
+          "name": "Kingston upon Thames",
+          "lonLat": [
+            -0.325,
+            51.395
+          ],
+          "pop": 11800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Place where tenth-century kings were crowned"
+        },
+        {
+          "id": "southwark",
+          "name": "Southwark",
+          "lonLat": [
+            -0.24,
+            51.37
+          ],
+          "pop": 11800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Suthringa geweorc, bridgehead south of London"
+        },
+        {
+          "id": "guildford",
+          "name": "Guildford",
+          "lonLat": [
+            -0.57,
+            51.24
+          ],
+          "pop": 9900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Royal burh on the Wey"
+        },
+        {
+          "id": "chertsey",
+          "name": "Chertsey",
+          "lonLat": [
+            -0.5,
+            51.39
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Abbey on the Thames"
+        },
+        {
+          "id": "farnham",
+          "name": "Farnham",
+          "lonLat": [
+            -0.8,
+            51.21
+          ],
+          "pop": 5900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Wey valley"
+        },
+        {
+          "id": "dorking",
+          "name": "Dorking",
+          "lonLat": [
+            -0.33,
+            51.23
+          ],
+          "pop": 3100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mole Gap"
+        },
+        {
+          "id": "reigate",
+          "name": "Reigate",
+          "lonLat": [
+            -0.21,
+            51.24
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Fuller's earth hills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

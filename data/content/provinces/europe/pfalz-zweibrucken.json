@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pfalz-zweibrucken",
+  "name": "Zweibrücken and Simmern",
+  "holder": "hre",
+  "capital": "kaiserslautern",
+  "counties": [
+    {
+      "id": "kaiserslautern",
+      "name": "Kaiserslautern",
+      "terrain": "hills",
+      "capital": "kaiserslautern",
+      "towns": [
+        {
+          "id": "kaiserslautern",
+          "name": "Kaiserslautern",
+          "lonLat": [
+            7.77,
+            49.44
+          ],
+          "pop": 42800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Barbarossa's"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kreuznach",
+      "name": "Kreuznach",
+      "terrain": "hills",
+      "capital": "bad-kreuznach",
+      "towns": [
+        {
+          "id": "bad-kreuznach",
+          "name": "Bad Kreuznach",
+          "lonLat": [
+            7.87,
+            49.84
+          ],
+          "pop": 28600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "simmern",
+      "name": "Simmern",
+      "terrain": "plains",
+      "capital": "simmern-seat",
+      "towns": [
+        {
+          "id": "simmern-seat",
+          "name": "Simmern",
+          "lonLat": [
+            7.51,
+            50.03
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zweibrucken",
+      "name": "Zweibrücken",
+      "terrain": "hills",
+      "capital": "homburg",
+      "towns": [
+        {
+          "id": "homburg",
+          "name": "Homburg",
+          "lonLat": [
+            7.34,
+            49.33
+          ],
+          "pop": 21400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "pirmasens",
+          "name": "Pirmasens",
+          "lonLat": [
+            7.6,
+            49.2
+          ],
+          "pop": 17700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

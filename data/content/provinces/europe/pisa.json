@@ -1,0 +1,147 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pisa",
+  "name": "Pisa",
+  "holder": "florence",
+  "capital": "pisa",
+  "counties": [
+    {
+      "id": "livorno",
+      "name": "Livorno",
+      "terrain": "plains",
+      "capital": "livorno",
+      "towns": [
+        {
+          "id": "livorno",
+          "name": "Livorno",
+          "lonLat": [
+            10.31,
+            43.55
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing village of Liburna"
+        },
+        {
+          "id": "cecina",
+          "name": "Cecina",
+          "lonLat": [
+            10.52,
+            43.31
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Maremma coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pisa",
+      "name": "Pisa",
+      "terrain": "plains",
+      "capital": "pisa",
+      "towns": [
+        {
+          "id": "pisa",
+          "name": "Pisa",
+          "lonLat": [
+            10.4,
+            43.72
+          ],
+          "pop": 139300,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "marble",
+              "richness": 2
+            }
+          ],
+          "note": "Maritime republic and its new cathedral"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "volterra",
+      "name": "Volterra",
+      "terrain": "plains",
+      "capital": "volterra",
+      "towns": [
+        {
+          "id": "volterra",
+          "name": "Volterra",
+          "lonLat": [
+            10.86,
+            43.4
+          ],
+          "pop": 27900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Etruscan hill city"
+        },
+        {
+          "id": "san-miniato",
+          "name": "San Miniato",
+          "lonLat": [
+            10.85,
+            43.68
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Imperial vicariate"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

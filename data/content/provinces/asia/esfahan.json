@@ -1,0 +1,380 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "esfahan",
+  "name": "Isfahan",
+  "holder": "aq-qoyunlu",
+  "capital": "isfahan",
+  "counties": [
+    {
+      "id": "bakhtiari",
+      "name": "Bakhtiari",
+      "terrain": "mountains",
+      "capital": "shahr-e-kord",
+      "towns": [
+        {
+          "id": "borujen",
+          "name": "Borujen",
+          "lonLat": [
+            51.3,
+            31.97
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "shahr-e-kord",
+          "name": "Shahr-e Kord",
+          "lonLat": [
+            50.86,
+            32.33
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Dezak, a hill town among Bakhtiari tribes"
+        },
+        {
+          "id": "lordegan",
+          "name": "Lordegan",
+          "lonLat": [
+            50.83,
+            31.51
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "farsan",
+          "name": "Farsan",
+          "lonLat": [
+            50.4,
+            32.26
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "ardal",
+          "name": "Ardal",
+          "lonLat": [
+            50.65,
+            31.99
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "choghakhor-wetland",
+          "name": "Choghakhor Wetland",
+          "kind": "natural",
+          "lonLat": [
+            50.92,
+            32.3
+          ],
+          "note": "A reedy lake among the Zagros crests"
+        }
+      ]
+    },
+    {
+      "id": "golpayegan",
+      "name": "Golpayegan",
+      "terrain": "plateau",
+      "capital": "golpayegan",
+      "towns": [
+        {
+          "id": "golpayegan",
+          "name": "Golpayegan",
+          "lonLat": [
+            50.29,
+            33.45
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "isfahan",
+      "name": "Isfahan",
+      "terrain": "plateau",
+      "capital": "isfahan",
+      "towns": [
+        {
+          "id": "isfahan",
+          "name": "Isfahan",
+          "lonLat": [
+            51.67,
+            32.65
+          ],
+          "pop": 62900,
+          "slots": 8,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Jayy and Yahudiyya, rich city on the Zayandeh"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "jameh-mosque-of-isfahan",
+          "name": "Jameh Mosque of Isfahan",
+          "kind": "built",
+          "lonLat": [
+            51.69,
+            32.67
+          ],
+          "note": "Eighth-century congregational mosque, developed by the Buyids"
+        }
+      ]
+    },
+    {
+      "id": "kashan",
+      "name": "Kashan",
+      "terrain": "plateau",
+      "capital": "kashan",
+      "towns": [
+        {
+          "id": "kashan",
+          "name": "Kashan",
+          "lonLat": [
+            51.45,
+            33.99
+          ],
+          "pop": 42000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Kashan, its tiles and silk known across Asia"
+        },
+        {
+          "id": "natanz",
+          "name": "Natanz",
+          "lonLat": [
+            51.92,
+            33.51
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nain",
+      "name": "Nain",
+      "terrain": "plateau",
+      "capital": "nain",
+      "towns": [
+        {
+          "id": "nain",
+          "name": "Nain",
+          "lonLat": [
+            53.09,
+            32.86
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Nā'īn, a town of wool and fine cloaks"
+        },
+        {
+          "id": "ardestan",
+          "name": "Ardestan",
+          "lonLat": [
+            52.37,
+            33.38
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nain-jameh-mosque",
+          "name": "Nain Jameh Mosque",
+          "kind": "built",
+          "lonLat": [
+            53.09,
+            32.87
+          ],
+          "note": "One of the earliest mosques of Iran, tenth century"
+        }
+      ]
+    },
+    {
+      "id": "shahreza",
+      "name": "Shahreza",
+      "terrain": "plateau",
+      "capital": "shahreza",
+      "towns": [
+        {
+          "id": "shahreza",
+          "name": "Shahreza",
+          "lonLat": [
+            51.87,
+            32
+          ],
+          "pop": 17500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Qumsheh, a market town on the road to Fars"
+        },
+        {
+          "id": "semirom",
+          "name": "Semirom",
+          "lonLat": [
+            51.57,
+            31.41
+          ],
+          "pop": 8400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pol-e-shahrestan",
+          "name": "Pol-e Shahrestan",
+          "kind": "built",
+          "lonLat": [
+            51.74,
+            32.67
+          ],
+          "note": "Sasanian-era bridge over the Zayandeh"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "northern-yuan",
+  "name": "Northern Yuan",
+  "color": "#6f8fa8",
+  "capital": "tov",
+  "playable": false,
+  "flag": {
+    "field": "#2e5fa0",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#f2d36b"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#f2d36b"
+    }
+  }
+}

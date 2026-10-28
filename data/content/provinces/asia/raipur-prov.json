@@ -1,0 +1,143 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "raipur-prov",
+  "name": "Raipur",
+  "holder": "delhi",
+  "capital": "raipur",
+  "counties": [
+    {
+      "id": "durg",
+      "name": "Durg",
+      "terrain": "plains",
+      "capital": "durg",
+      "towns": [
+        {
+          "id": "durg",
+          "name": "Durg",
+          "lonLat": [
+            81.28,
+            21.19
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Plains by the Shivnath, iron-rich hills nearby"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "raipur",
+      "name": "Raipur",
+      "terrain": "plains",
+      "capital": "raipur",
+      "towns": [
+        {
+          "id": "sirpur",
+          "name": "Sirpur",
+          "lonLat": [
+            82.18,
+            21.35
+          ],
+          "pop": 220000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Shripura, Panduvamsi capital on the Mahanadi"
+        },
+        {
+          "id": "raipur",
+          "name": "Raipur",
+          "lonLat": [
+            81.63,
+            21.25
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Rice bowl of Dakshina Kosala"
+        },
+        {
+          "id": "rajim",
+          "name": "Rajim",
+          "lonLat": [
+            81.88,
+            20.96
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Rajivalochana temple at the Mahanadi confluence"
+        },
+        {
+          "id": "dhamtari",
+          "name": "Dhamtari",
+          "lonLat": [
+            81.55,
+            20.71
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mahanadi basin"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lakshmana-temple-sirpur",
+          "name": "Lakshmana Temple, Sirpur",
+          "kind": "built",
+          "lonLat": [
+            82.18,
+            21.35
+          ],
+          "note": "7th century brick temple of Kosala"
+        }
+      ]
+    }
+  ]
+}

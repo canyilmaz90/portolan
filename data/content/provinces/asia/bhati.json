@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bhati",
+  "name": "Bhati",
+  "holder": "bengal",
+  "capital": "dhaka",
+  "counties": [
+    {
+      "id": "comilla",
+      "name": "Comilla",
+      "terrain": "hills",
+      "capital": "comilla",
+      "towns": [
+        {
+          "id": "comilla",
+          "name": "Comilla",
+          "lonLat": [
+            91.18,
+            23.46
+          ],
+          "pop": 264000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Samatata and the Chandra kingdom"
+        },
+        {
+          "id": "noakhali",
+          "name": "Noakhali",
+          "lonLat": [
+            91.1,
+            22.82
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Meghna delta land"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mainamati",
+          "name": "Mainamati",
+          "kind": "built",
+          "lonLat": [
+            91.13,
+            23.43
+          ],
+          "note": "Buddhist monastery ruins of the Deva and Chandra dynasties"
+        }
+      ]
+    },
+    {
+      "id": "dhaka",
+      "name": "Dhaka",
+      "terrain": "plains",
+      "capital": "dhaka",
+      "towns": [
+        {
+          "id": "vikramapura",
+          "name": "Vikramapura",
+          "lonLat": [
+            90.43,
+            23.55
+          ],
+          "pop": 440000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Chandra and Sena capital in the delta"
+        },
+        {
+          "id": "sonargaon",
+          "name": "Sonargaon",
+          "lonLat": [
+            90.6,
+            23.65
+          ],
+          "pop": 264000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Suvarnagrama, river port of the east delta"
+        },
+        {
+          "id": "dhaka",
+          "name": "Dhaka",
+          "lonLat": [
+            90.41,
+            23.81
+          ],
+          "pop": 132000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fine muslin weavers"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mymensingh",
+      "name": "Mymensingh",
+      "terrain": "plains",
+      "capital": "mymensingh",
+      "towns": [
+        {
+          "id": "mymensingh",
+          "name": "Mymensingh",
+          "lonLat": [
+            90.4,
+            24.75
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Brahmaputra floodplain"
+        },
+        {
+          "id": "tangail",
+          "name": "Tangail",
+          "lonLat": [
+            89.92,
+            24.25
+          ],
+          "pop": 193600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Muslin and saris of the Jamuna"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

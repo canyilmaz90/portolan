@@ -1,0 +1,352 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "frisia",
+  "name": "Frisian Freedom",
+  "holder": "hre",
+  "capital": "groningen",
+  "counties": [
+    {
+      "id": "groningen",
+      "name": "Groningen",
+      "terrain": "marsh",
+      "capital": "groningen",
+      "towns": [
+        {
+          "id": "groningen",
+          "name": "Groningen",
+          "lonLat": [
+            6.57,
+            53.22
+          ],
+          "pop": 37900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Trade town on the terp"
+        },
+        {
+          "id": "appingedam",
+          "name": "Appingedam",
+          "lonLat": [
+            6.86,
+            53.32
+          ],
+          "pop": 15000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Fivel harbor"
+        },
+        {
+          "id": "delfzijl",
+          "name": "Delfzijl",
+          "lonLat": [
+            6.92,
+            53.33
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Ems estuary"
+        },
+        {
+          "id": "winschoten",
+          "name": "Winschoten",
+          "lonLat": [
+            7.04,
+            53.14
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Clay farms"
+        },
+        {
+          "id": "hoogezand",
+          "name": "Hoogezand",
+          "lonLat": [
+            6.76,
+            53.16
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Peat reclamation"
+        },
+        {
+          "id": "zoutkamp",
+          "name": "Zoutkamp",
+          "lonLat": [
+            6.29,
+            53.33
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Lauwers coast"
+        },
+        {
+          "id": "ter-apel",
+          "name": "Ter Apel",
+          "lonLat": [
+            7.08,
+            52.88
+          ],
+          "pop": 8600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Heath monastery"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "leeuwarden",
+      "name": "Leeuwarden",
+      "terrain": "marsh",
+      "capital": "leeuwarden",
+      "towns": [
+        {
+          "id": "leeuwarden",
+          "name": "Leeuwarden",
+          "lonLat": [
+            5.79,
+            53.2
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Terp town in the Frisian lands"
+        },
+        {
+          "id": "franeker",
+          "name": "Franeker",
+          "lonLat": [
+            5.54,
+            53.19
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Frisian clay farms"
+        },
+        {
+          "id": "dokkum",
+          "name": "Dokkum",
+          "lonLat": [
+            6,
+            53.33
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Where Boniface was martyred"
+        },
+        {
+          "id": "heerenveen",
+          "name": "Heerenveen",
+          "lonLat": [
+            5.92,
+            52.96
+          ],
+          "pop": 8600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Peatlands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sneek",
+      "name": "Sneek",
+      "terrain": "marsh",
+      "capital": "bolsward",
+      "towns": [
+        {
+          "id": "bolsward",
+          "name": "Bolsward",
+          "lonLat": [
+            5.52,
+            53.06
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Old Frisian town"
+        },
+        {
+          "id": "stavoren",
+          "name": "Stavoren",
+          "lonLat": [
+            5.36,
+            52.89
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ancient port of Frisian kings"
+        },
+        {
+          "id": "harlingen",
+          "name": "Harlingen",
+          "lonLat": [
+            5.43,
+            53.17
+          ],
+          "pop": 15000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Wadden harbor"
+        },
+        {
+          "id": "sneek",
+          "name": "Sneek",
+          "lonLat": [
+            5.66,
+            53.03
+          ],
+          "pop": 15000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lake town"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

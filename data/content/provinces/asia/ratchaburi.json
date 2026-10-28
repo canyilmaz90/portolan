@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ratchaburi",
+  "name": "Ratchaburi",
+  "holder": "ayutthaya",
+  "capital": "phetchaburi",
+  "counties": [
+    {
+      "id": "kanchanaburi",
+      "name": "Kanchanaburi",
+      "terrain": "hills",
+      "capital": "kanchanaburi",
+      "towns": [
+        {
+          "id": "kanchanaburi",
+          "name": "Kanchanaburi",
+          "lonLat": [
+            99.53,
+            14.02
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Kwae Noi gateway to Burma"
+        },
+        {
+          "id": "sangkhla-buri",
+          "name": "Sangkhla Buri",
+          "lonLat": [
+            98.47,
+            15.15
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nakhon-pathom",
+      "name": "Nakhon Pathom",
+      "terrain": "plains",
+      "capital": "nakhon-pathom",
+      "towns": [
+        {
+          "id": "nakhon-pathom",
+          "name": "Nakhon Pathom",
+          "lonLat": [
+            100.06,
+            13.82
+          ],
+          "pop": 60900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Dvaravati city and great stupa"
+        },
+        {
+          "id": "samut-sakhon",
+          "name": "Samut Sakhon",
+          "lonLat": [
+            100.27,
+            13.55
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Tha Chin mouth"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "phra-pathom-chedi",
+          "name": "Phra Pathom Chedi",
+          "kind": "built",
+          "lonLat": [
+            100.06,
+            13.82
+          ],
+          "note": "Stupa marking Dvaravati's chief city"
+        }
+      ]
+    },
+    {
+      "id": "phetchaburi",
+      "name": "Phetchaburi",
+      "terrain": "plains",
+      "capital": "phetchaburi",
+      "towns": [
+        {
+          "id": "phetchaburi",
+          "name": "Phetchaburi",
+          "lonLat": [
+            99.94,
+            13.11
+          ],
+          "pop": 52200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Phripphri on the Gulf"
+        },
+        {
+          "id": "hua-hin",
+          "name": "Hua Hin",
+          "lonLat": [
+            99.96,
+            12.57
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "prachuap-khiri-khan",
+          "name": "Prachuap Khiri Khan",
+          "lonLat": [
+            99.8,
+            11.82
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cha-am",
+          "name": "Cha-am",
+          "lonLat": [
+            99.995,
+            12.805
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ratchaburi",
+      "name": "Ratchaburi",
+      "terrain": "hills",
+      "capital": "ratchaburi",
+      "towns": [
+        {
+          "id": "ratchaburi",
+          "name": "Ratchaburi",
+          "lonLat": [
+            99.82,
+            13.53
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 1
+            }
+          ],
+          "note": "Mae Klong river town"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

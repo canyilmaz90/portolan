@@ -1,0 +1,553 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "highlands",
+  "name": "The Highlands",
+  "holder": "scotland",
+  "capital": "inverness",
+  "counties": [
+    {
+      "id": "argyll",
+      "name": "Argyll",
+      "terrain": "mountains",
+      "capital": "oban",
+      "towns": [
+        {
+          "id": "oban",
+          "name": "Oban",
+          "lonLat": [
+            -5.47,
+            56.41
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Firth of Lorn harbour"
+        },
+        {
+          "id": "inveraray",
+          "name": "Inveraray",
+          "lonLat": [
+            -5.07,
+            56.23
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Loch Fyne herring coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "caithness-and-sutherland",
+      "name": "Caithness and Sutherland",
+      "terrain": "plains",
+      "capital": "wick",
+      "towns": [
+        {
+          "id": "wick",
+          "name": "Wick",
+          "lonLat": [
+            -3.09,
+            58.44
+          ],
+          "pop": 3900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Norse Vík, Caithness's harbour"
+        },
+        {
+          "id": "thurso",
+          "name": "Thurso",
+          "lonLat": [
+            -3.52,
+            58.59
+          ],
+          "pop": 3900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Þórsá, trading port with Orkney"
+        },
+        {
+          "id": "dornoch",
+          "name": "Dornoch",
+          "lonLat": [
+            -4.03,
+            57.98
+          ],
+          "pop": 3100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Firth farms, Sutherland's south shore"
+        },
+        {
+          "id": "helmsdale",
+          "name": "Helmsdale",
+          "lonLat": [
+            -3.66,
+            58.12
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Strath Ullie coast"
+        },
+        {
+          "id": "lairg",
+          "name": "Lairg",
+          "lonLat": [
+            -4.4,
+            58.02
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Crossroads of the interior"
+        },
+        {
+          "id": "durness",
+          "name": "Durness",
+          "lonLat": [
+            -4.75,
+            58.57
+          ],
+          "pop": 1300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Far north coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "inverness-shire",
+      "name": "Inverness-shire",
+      "terrain": "mountains",
+      "capital": "inverness",
+      "towns": [
+        {
+          "id": "inverness",
+          "name": "Inverness",
+          "lonLat": [
+            -4.16,
+            57.43
+          ],
+          "pop": 3900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Seat of the Pictish king Bridei near the Ness"
+        },
+        {
+          "id": "portree",
+          "name": "Portree",
+          "lonLat": [
+            -6.19,
+            57.41
+          ],
+          "pop": 3100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Isle of Skye, ruled by Norse chiefs"
+        },
+        {
+          "id": "nairn",
+          "name": "Nairn",
+          "lonLat": [
+            -3.805,
+            57.555
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Moray Firth farms"
+        },
+        {
+          "id": "dunvegan",
+          "name": "Dunvegan",
+          "lonLat": [
+            -6.58,
+            57.44
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Skye's western sea-loch"
+        },
+        {
+          "id": "fort-william",
+          "name": "Fort William",
+          "lonLat": [
+            -5.11,
+            56.82
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lochaber, below Ben Nevis"
+        },
+        {
+          "id": "kingussie",
+          "name": "Kingussie",
+          "lonLat": [
+            -4.05,
+            57.08
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Spey valley, Badenoch"
+        },
+        {
+          "id": "fort-augustus",
+          "name": "Fort Augustus",
+          "lonLat": [
+            -4.69,
+            57.15
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Great Glen head of Loch Ness"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "loch-ness",
+          "name": "Loch Ness",
+          "kind": "natural",
+          "lonLat": [
+            -4.45,
+            57.3
+          ],
+          "note": "Deep loch of the Great Glen, where Columba met a monster"
+        }
+      ]
+    },
+    {
+      "id": "ross-and-cromarty",
+      "name": "Ross and Cromarty",
+      "terrain": "hills",
+      "capital": "dingwall",
+      "towns": [
+        {
+          "id": "dingwall",
+          "name": "Dingwall",
+          "lonLat": [
+            -4.43,
+            57.6
+          ],
+          "pop": 3900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Norse thing site at the head of the Cromarty Firth"
+        },
+        {
+          "id": "tain",
+          "name": "Tain",
+          "lonLat": [
+            -4.05,
+            57.81
+          ],
+          "pop": 3100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Sacred sanctuary of St Duthac"
+        },
+        {
+          "id": "portmahomack",
+          "name": "Portmahomack",
+          "lonLat": [
+            -3.84,
+            57.83
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tarbat, a Pictish monastery"
+        },
+        {
+          "id": "cromarty",
+          "name": "Cromarty",
+          "lonLat": [
+            -4.04,
+            57.68
+          ],
+          "pop": 2400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Sheltered firth mouth"
+        },
+        {
+          "id": "ullapool",
+          "name": "Ullapool",
+          "lonLat": [
+            -5.155,
+            57.9
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Loch Broom herring"
+        },
+        {
+          "id": "applecross",
+          "name": "Applecross",
+          "lonLat": [
+            -5.665,
+            57.575
+          ],
+          "pop": 1800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Maelrubai's monastery of 673"
+        },
+        {
+          "id": "gairloch",
+          "name": "Gairloch",
+          "lonLat": [
+            -5.69,
+            57.72
+          ],
+          "pop": 1500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Wester Ross coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

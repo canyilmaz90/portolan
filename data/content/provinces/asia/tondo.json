@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tondo",
+  "name": "Tondo",
+  "holder": "tondo",
+  "capital": "manila",
+  "counties": [
+    {
+      "id": "manila",
+      "name": "Manila",
+      "terrain": "plains",
+      "capital": "manila",
+      "towns": [
+        {
+          "id": "manila",
+          "name": "Manila",
+          "lonLat": [
+            120.97,
+            14.6
+          ],
+          "pop": 76400,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Maynila, a Tagalog trading town on the Pasig, soon to be a Muslim polity"
+        },
+        {
+          "id": "tondo",
+          "name": "Tondo",
+          "lonLat": [
+            120.97,
+            14.63
+          ],
+          "pop": 50900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Seat of the Tondo rajahs, who traded with Song China"
+        },
+        {
+          "id": "malolos-bulacan",
+          "name": "Malolos",
+          "lonLat": [
+            120.81,
+            14.84
+          ],
+          "pop": 33900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Marsh and ricefields on the north shore of the bay"
+        },
+        {
+          "id": "pasig",
+          "name": "Pasig",
+          "lonLat": [
+            121.08,
+            14.57
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Settlements along the river between bay and lake"
+        },
+        {
+          "id": "san-mateo-rizal",
+          "name": "San Mateo",
+          "lonLat": [
+            121.12,
+            14.7
+          ],
+          "pop": 20400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Rizal's foothills, rice and timber"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "laguna-copperplate",
+          "name": "Laguna Copperplate Inscription",
+          "kind": "built",
+          "lonLat": [
+            121.08,
+            14.57
+          ],
+          "note": "Dated 900 AD, the oldest written Philippine document, a debt cancelled in Tondo"
+        }
+      ]
+    }
+  ]
+}

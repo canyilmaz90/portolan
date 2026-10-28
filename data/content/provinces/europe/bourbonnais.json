@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bourbonnais",
+  "name": "Bourbonnais and Marche",
+  "holder": "france",
+  "capital": "moulins",
+  "counties": [
+    {
+      "id": "aubusson",
+      "name": "Aubusson",
+      "terrain": "hills",
+      "capital": "aubusson",
+      "towns": [
+        {
+          "id": "aubusson",
+          "name": "Aubusson",
+          "lonLat": [
+            2.17,
+            45.96
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Weavers of the Creuse"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gueret",
+      "name": "Guéret",
+      "terrain": "hills",
+      "capital": "gueret",
+      "towns": [
+        {
+          "id": "gueret",
+          "name": "Guéret",
+          "lonLat": [
+            1.87,
+            46.17
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Creuse hill country"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "montlucon",
+      "name": "Montluçon",
+      "terrain": "plains",
+      "capital": "montlucon",
+      "towns": [
+        {
+          "id": "montlucon",
+          "name": "Montluçon",
+          "lonLat": [
+            2.6,
+            46.34
+          ],
+          "pop": 25200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Cher crossing"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "moulins",
+      "name": "Moulins",
+      "terrain": "plains",
+      "capital": "moulins",
+      "towns": [
+        {
+          "id": "moulins",
+          "name": "Moulins",
+          "lonLat": [
+            3.33,
+            46.57
+          ],
+          "pop": 29600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Allier crossing, seat of the Bourbon lords"
+        },
+        {
+          "id": "souvigny",
+          "name": "Souvigny",
+          "lonLat": [
+            3.19,
+            46.54
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cluniac priory, Bourbon burial place"
+        },
+        {
+          "id": "bourbon-larchambault",
+          "name": "Bourbon-l'Archambault",
+          "lonLat": [
+            3.06,
+            46.58
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Castle of the Bourbon dynasty"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vichy",
+      "name": "Vichy",
+      "terrain": "plains",
+      "capital": "vichy",
+      "towns": [
+        {
+          "id": "vichy",
+          "name": "Vichy",
+          "lonLat": [
+            3.43,
+            46.13
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Allier mineral springs"
+        },
+        {
+          "id": "saint-pourcain",
+          "name": "Saint-Pourçain",
+          "lonLat": [
+            3.28,
+            46.31
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Vineyards of the Sioule"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

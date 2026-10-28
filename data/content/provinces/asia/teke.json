@@ -1,0 +1,177 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "teke",
+  "name": "Teke",
+  "holder": "ottomans",
+  "capital": "antalya",
+  "counties": [
+    {
+      "id": "antalya",
+      "name": "Antalya",
+      "terrain": "mountains",
+      "capital": "antalya",
+      "towns": [
+        {
+          "id": "antalya",
+          "name": "Antalya",
+          "lonLat": [
+            30.7,
+            36.89
+          ],
+          "pop": 30300,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Attaleia, capital of the Byzantine theme of the Cibyrrhaeots"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "aspendos",
+          "name": "Aspendos",
+          "kind": "built",
+          "lonLat": [
+            31.17,
+            36.94
+          ],
+          "note": "Roman theatre in a ruined city"
+        },
+        {
+          "id": "termessos",
+          "name": "Termessos",
+          "kind": "built",
+          "lonLat": [
+            30.46,
+            36.98
+          ],
+          "note": "An abandoned mountain city above Antalya"
+        }
+      ]
+    },
+    {
+      "id": "elmali",
+      "name": "Elmalı",
+      "terrain": "mountains",
+      "capital": "elmali",
+      "towns": [
+        {
+          "id": "elmali",
+          "name": "Elmalı",
+          "lonLat": [
+            29.92,
+            36.74
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain plain of apples"
+        },
+        {
+          "id": "finike",
+          "name": "Finike",
+          "lonLat": [
+            30.15,
+            36.3
+          ],
+          "pop": 8200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Phoenix of Lycia"
+        },
+        {
+          "id": "kas-teke",
+          "name": "Kaş",
+          "lonLat": [
+            29.64,
+            36.2
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Antiphellos, a Lycian cove"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "myra-st-nicholas",
+          "name": "Church of St Nicholas at Myra",
+          "kind": "built",
+          "lonLat": [
+            29.98,
+            36.26
+          ],
+          "note": "Tomb church of the saint, a pilgrimage site"
+        }
+      ]
+    },
+    {
+      "id": "manavgat",
+      "name": "Manavgat",
+      "terrain": "mountains",
+      "capital": "side",
+      "towns": [
+        {
+          "id": "side",
+          "name": "Side",
+          "lonLat": [
+            31.39,
+            36.77
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Side's ruins and the Manavgat river"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

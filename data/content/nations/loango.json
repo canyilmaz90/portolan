@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "loango",
+  "name": "Kingdom of Loango",
+  "color": "#2fa07a",
+  "capital": "loango",
+  "playable": false,
+  "flag": {
+    "field": "#2fa07a",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#a62d2d"
+    },
+    "charge": {
+      "icon": "palm-tree",
+      "color": "#f2e6c8"
+    }
+  },
+  "overlord": "kongo"
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "khammouane",
+  "name": "Khammouane",
+  "holder": "lan-xang",
+  "capital": "savannakhet",
+  "counties": [
+    {
+      "id": "bolikhamsai",
+      "name": "Bolikhamsai",
+      "terrain": "plains",
+      "capital": "paksan",
+      "towns": [
+        {
+          "id": "paksan",
+          "name": "Pakxan",
+          "lonLat": [
+            103.65,
+            18.39
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "khammouane",
+      "name": "Khammouane",
+      "terrain": "plains",
+      "capital": "thakhek",
+      "towns": [
+        {
+          "id": "thakhek",
+          "name": "Thakhek",
+          "lonLat": [
+            104.83,
+            17.41
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Mekong market town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "savannakhet",
+      "name": "Savannakhet",
+      "terrain": "plains",
+      "capital": "savannakhet",
+      "towns": [
+        {
+          "id": "savannakhet",
+          "name": "Savannakhet",
+          "lonLat": [
+            104.75,
+            16.56
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Mekong river plain"
+        },
+        {
+          "id": "seno",
+          "name": "Seno",
+          "lonLat": [
+            105,
+            16.67
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "xepon",
+          "name": "Xepon",
+          "lonLat": [
+            106.25,
+            16.68
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gold in Annamite foothills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

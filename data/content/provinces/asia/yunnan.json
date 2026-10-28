@@ -1,0 +1,1168 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "yunnan",
+  "name": "Yunnan",
+  "holder": "ming",
+  "capital": "dali",
+  "counties": [
+    {
+      "id": "baoshan",
+      "name": "Baoshan",
+      "terrain": "hills",
+      "capital": "baoshan",
+      "towns": [
+        {
+          "id": "baoshan",
+          "name": "Baoshan",
+          "lonLat": [
+            99.17,
+            25.12
+          ],
+          "pop": 100900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Yongchang, the Burma road's Dali frontier"
+        },
+        {
+          "id": "tengchong",
+          "name": "Tengchong",
+          "lonLat": [
+            98.5,
+            25.02
+          ],
+          "pop": 80700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tengyue, hot springs and jade trade"
+        },
+        {
+          "id": "longling",
+          "name": "Longling",
+          "lonLat": [
+            98.69,
+            24.59
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Salween valley"
+        },
+        {
+          "id": "mangshi",
+          "name": "Mangshi",
+          "lonLat": [
+            98.59,
+            24.43
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Dai kingdom on the Burma frontier"
+        },
+        {
+          "id": "ruili",
+          "name": "Ruili",
+          "lonLat": [
+            97.85,
+            24.01
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Border plains trading with Pagan"
+        },
+        {
+          "id": "yingjiang",
+          "name": "Yingjiang",
+          "lonLat": [
+            97.93,
+            24.71
+          ],
+          "pop": 20200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Jingpo and Dai villages"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "rehai",
+          "name": "Rehai Geothermal Field",
+          "kind": "natural",
+          "lonLat": [
+            98.44,
+            24.95
+          ],
+          "note": "Hot springs of the Tengchong volcanic field"
+        }
+      ]
+    },
+    {
+      "id": "chuxiong",
+      "name": "Chuxiong",
+      "terrain": "plateau",
+      "capital": "chuxiong",
+      "towns": [
+        {
+          "id": "chuxiong",
+          "name": "Chuxiong",
+          "lonLat": [
+            101.55,
+            25.03
+          ],
+          "pop": 110900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Basin on the Dali road"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dali",
+      "name": "Dali",
+      "terrain": "plateau",
+      "capital": "dali",
+      "towns": [
+        {
+          "id": "dali",
+          "name": "Dali",
+          "lonLat": [
+            100.16,
+            25.69
+          ],
+          "pop": 181500,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Yangjuimie, the capital of the Dali kingdom beneath Cangshan"
+        },
+        {
+          "id": "eryuan",
+          "name": "Eryuan",
+          "lonLat": [
+            99.95,
+            26.11
+          ],
+          "pop": 80700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Erhai lake's northern basin"
+        },
+        {
+          "id": "weishan",
+          "name": "Weishan",
+          "lonLat": [
+            100.31,
+            25.23
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Menghui, birthplace of Nanzhao"
+        },
+        {
+          "id": "binchuan",
+          "name": "Binchuan",
+          "lonLat": [
+            100.58,
+            25.83
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Fields below Jizu Mountain"
+        },
+        {
+          "id": "yunlong",
+          "name": "Yunlong",
+          "lonLat": [
+            99.37,
+            25.88
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Nuodeng brine wells"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "three-pagodas",
+          "name": "Chongsheng Temple Three Pagodas",
+          "kind": "built",
+          "lonLat": [
+            100.15,
+            25.71
+          ],
+          "note": "Pagodas of the Nanzhao-Dali kingdoms"
+        },
+        {
+          "id": "erhai",
+          "name": "Erhai Lake",
+          "kind": "natural",
+          "lonLat": [
+            100.2,
+            25.8
+          ],
+          "note": "Ear-shaped lake below Cangshan"
+        }
+      ]
+    },
+    {
+      "id": "honghe",
+      "name": "Honghe",
+      "terrain": "mountains",
+      "capital": "mengzi",
+      "towns": [
+        {
+          "id": "jianshui",
+          "name": "Jianshui",
+          "lonLat": [
+            102.83,
+            23.63
+          ],
+          "pop": 100900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Lin'an basin, Dali's southern governor's seat"
+        },
+        {
+          "id": "mengzi",
+          "name": "Mengzi",
+          "lonLat": [
+            103.37,
+            23.4
+          ],
+          "pop": 80700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 3
+            }
+          ],
+          "note": "Hani and Yi, trade towards Annam"
+        },
+        {
+          "id": "yuanyang",
+          "name": "Yuanyang",
+          "lonLat": [
+            102.83,
+            23.22
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Hani rice terraces cut up the mountains"
+        },
+        {
+          "id": "honghe-town",
+          "name": "Honghe",
+          "lonLat": [
+            102.42,
+            23.37
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Red River valley"
+        },
+        {
+          "id": "gejiu",
+          "name": "Gejiu",
+          "lonLat": [
+            103.15,
+            23.36
+          ],
+          "pop": 40300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 5
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Tin mines of the Red River highlands"
+        },
+        {
+          "id": "pingbian",
+          "name": "Pingbian",
+          "lonLat": [
+            103.69,
+            22.98
+          ],
+          "pop": 30300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Tropical slopes on the Annam road"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hani-terraces",
+          "name": "Hani Rice Terraces",
+          "kind": "built",
+          "lonLat": [
+            102.77,
+            23.1
+          ],
+          "note": "Thousand-year-old terraces on the Ailao mountains"
+        }
+      ]
+    },
+    {
+      "id": "kunming",
+      "name": "Kunming",
+      "terrain": "plateau",
+      "capital": "kunming",
+      "towns": [
+        {
+          "id": "kunming",
+          "name": "Kunming",
+          "lonLat": [
+            102.71,
+            25.04
+          ],
+          "pop": 121000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Tuodong, the eastern capital of the Dali kingdom on Dian Lake"
+        },
+        {
+          "id": "yuxi",
+          "name": "Yuxi",
+          "lonLat": [
+            102.55,
+            24.35
+          ],
+          "pop": 90800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Xingyun lakes and rice basins"
+        },
+        {
+          "id": "chengjiang",
+          "name": "Chengjiang",
+          "lonLat": [
+            102.92,
+            24.67
+          ],
+          "pop": 80700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fuxian Lake villages"
+        },
+        {
+          "id": "songming",
+          "name": "Songming",
+          "lonLat": [
+            103.04,
+            25.34
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau fields north of the lake"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "stone-forest",
+          "name": "Stone Forest",
+          "kind": "natural",
+          "lonLat": [
+            103.32,
+            24.82
+          ],
+          "note": "Limestone pillars of the Lunan plateau"
+        },
+        {
+          "id": "dian-lake",
+          "name": "Dian Lake",
+          "kind": "natural",
+          "lonLat": [
+            102.7,
+            24.9
+          ],
+          "note": "Large highland lake"
+        }
+      ]
+    },
+    {
+      "id": "lijiang",
+      "name": "Lijiang",
+      "terrain": "mountains",
+      "capital": "lijiang",
+      "towns": [
+        {
+          "id": "lijiang",
+          "name": "Lijiang",
+          "lonLat": [
+            100.23,
+            26.87
+          ],
+          "pop": 70600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dayan, a Naxi market under Jade Dragon Snow Mountain"
+        },
+        {
+          "id": "jianchuan",
+          "name": "Jianchuan",
+          "lonLat": [
+            99.9,
+            26.54
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Shibaoshan, lake basin of the Bai"
+        },
+        {
+          "id": "heqing",
+          "name": "Heqing",
+          "lonLat": [
+            100.18,
+            26.57
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Fertile valley by the Jinsha"
+        },
+        {
+          "id": "shangrila",
+          "name": "Shangri-La",
+          "lonLat": [
+            99.7,
+            27.82
+          ],
+          "pop": 24200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Zhongdian, high pastures of the Tibetan borderlands"
+        },
+        {
+          "id": "weixi",
+          "name": "Weixi",
+          "lonLat": [
+            99.28,
+            27.17
+          ],
+          "pop": 24200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Lisu and Naxi hill country"
+        },
+        {
+          "id": "deqin",
+          "name": "Deqin",
+          "lonLat": [
+            98.91,
+            28.49
+          ],
+          "pop": 16100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tibetan valleys under Kawagarbo"
+        },
+        {
+          "id": "fugong",
+          "name": "Fugong",
+          "lonLat": [
+            98.87,
+            27
+          ],
+          "pop": 12100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Nujiang gorge"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tiger-leaping-gorge",
+          "name": "Tiger Leaping Gorge",
+          "kind": "natural",
+          "lonLat": [
+            100.12,
+            27.18
+          ],
+          "note": "Jinsha gorge between two snow peaks"
+        },
+        {
+          "id": "shibaoshan",
+          "name": "Shibaoshan Grottoes",
+          "kind": "built",
+          "lonLat": [
+            99.88,
+            26.4
+          ],
+          "note": "Nanzhao and Dali kingdom rock carvings"
+        }
+      ]
+    },
+    {
+      "id": "lincang",
+      "name": "Lincang",
+      "terrain": "plateau",
+      "capital": "fengqing",
+      "towns": [
+        {
+          "id": "fengqing",
+          "name": "Fengqing",
+          "lonLat": [
+            100.2,
+            24.7
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Early tea groves of the Lancang"
+        },
+        {
+          "id": "jinggu",
+          "name": "Jinggu",
+          "lonLat": [
+            100.7,
+            23.5
+          ],
+          "pop": 30300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 3
+            }
+          ],
+          "note": "Jungle valleys on the Dali-Dai frontier"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "puer",
+      "name": "Pu'er",
+      "terrain": "jungle",
+      "capital": "puer",
+      "towns": [
+        {
+          "id": "puer",
+          "name": "Pu'er",
+          "lonLat": [
+            100.97,
+            22.79
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Pu'er tea terraces and jungle"
+        },
+        {
+          "id": "mojiang",
+          "name": "Mojiang",
+          "lonLat": [
+            101.63,
+            23.415
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Red-soil uplands"
+        },
+        {
+          "id": "lancang",
+          "name": "Lancang",
+          "lonLat": [
+            99.93,
+            22.57
+          ],
+          "pop": 24200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lahu hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "qujing",
+      "name": "Qujing",
+      "terrain": "plateau",
+      "capital": "qujing",
+      "towns": [
+        {
+          "id": "qujing",
+          "name": "Qujing",
+          "lonLat": [
+            103.8,
+            25.49
+          ],
+          "pop": 141200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Wuman and Han on the plateau"
+        },
+        {
+          "id": "dongchuan",
+          "name": "Dongchuan",
+          "lonLat": [
+            103.19,
+            26.08
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 5
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Red-earth country of the richest copper"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "wenshan",
+      "name": "Wenshan",
+      "terrain": "mountains",
+      "capital": "wenshan",
+      "towns": [
+        {
+          "id": "wenshan",
+          "name": "Wenshan",
+          "lonLat": [
+            104.24,
+            23.37
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Zhuang and Miao highland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "xishuangbanna",
+      "name": "Xishuangbanna",
+      "terrain": "jungle",
+      "capital": "jinghong",
+      "towns": [
+        {
+          "id": "jinghong",
+          "name": "Jinghong",
+          "lonLat": [
+            100.8,
+            22.01
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Dai towns on the Mekong"
+        },
+        {
+          "id": "menghai",
+          "name": "Menghai",
+          "lonLat": [
+            100.45,
+            21.96
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Mountain tea and rice"
+        },
+        {
+          "id": "mengla",
+          "name": "Mengla",
+          "lonLat": [
+            101.56,
+            21.48
+          ],
+          "pop": 20200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Border jungle, Yiwu tea mountain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zhaotong",
+      "name": "Zhaotong",
+      "terrain": "mountains",
+      "capital": "zhaotong",
+      "towns": [
+        {
+          "id": "zhaotong",
+          "name": "Zhaotong",
+          "lonLat": [
+            103.72,
+            27.34
+          ],
+          "pop": 70600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Wuman chieftains on the upper Yangtze"
+        },
+        {
+          "id": "huize",
+          "name": "Huize",
+          "lonLat": [
+            103.3,
+            26.41
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "silver",
+              "richness": 3
+            }
+          ],
+          "note": "High copper and lead"
+        },
+        {
+          "id": "ludian",
+          "name": "Ludian",
+          "lonLat": [
+            103.55,
+            27.2
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau lake villages"
+        },
+        {
+          "id": "yongshan",
+          "name": "Yongshan",
+          "lonLat": [
+            103.64,
+            28.23
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Yangtze gorge villages"
+        },
+        {
+          "id": "yanjin",
+          "name": "Yanjin",
+          "lonLat": [
+            104.23,
+            28.12
+          ],
+          "pop": 40300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Salt road to Sichuan"
+        },
+        {
+          "id": "zhenxiong",
+          "name": "Zhenxiong",
+          "lonLat": [
+            104.87,
+            27.45
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Plateau of Yi herders"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

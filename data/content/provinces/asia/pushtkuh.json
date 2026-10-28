@@ -1,0 +1,121 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pushtkuh",
+  "name": "Pusht-i Kuh",
+  "holder": "aq-qoyunlu",
+  "capital": "ilam",
+  "counties": [
+    {
+      "id": "dehloran",
+      "name": "Dehloran",
+      "terrain": "hills",
+      "capital": "dehloran",
+      "towns": [
+        {
+          "id": "dehloran",
+          "name": "Dehloran",
+          "lonLat": [
+            47.27,
+            32.69
+          ],
+          "pop": 13300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Oil seeps in the hot lowland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ilam",
+      "name": "Ilam",
+      "terrain": "hills",
+      "capital": "ilam",
+      "towns": [
+        {
+          "id": "ilam",
+          "name": "Ilam",
+          "lonLat": [
+            46.42,
+            33.64
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Highland pastures of the Zagros foothills"
+        },
+        {
+          "id": "mehran",
+          "name": "Mehran",
+          "lonLat": [
+            46.16,
+            33.12
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "eyvan",
+          "name": "Eyvan",
+          "lonLat": [
+            46.31,
+            33.83
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Oak woods on the Zagros slopes"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "seymareh",
+          "name": "Seymareh valley",
+          "kind": "natural",
+          "lonLat": [
+            46.84,
+            33.27
+          ],
+          "note": "River gorge cut through the Zagros ridges"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "north-bohemia",
+  "name": "North Bohemia",
+  "holder": "bohemia",
+  "capital": "zatec",
+  "counties": [
+    {
+      "id": "liberec",
+      "name": "Liberec",
+      "terrain": "hills",
+      "capital": "liberec-seat",
+      "towns": [
+        {
+          "id": "liberec-seat",
+          "name": "Liberec",
+          "lonLat": [
+            15.16,
+            50.72
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "litomerice",
+      "name": "Litoměřice",
+      "terrain": "hills",
+      "capital": "zatec",
+      "towns": [
+        {
+          "id": "zatec",
+          "name": "Žatec",
+          "lonLat": [
+            13.55,
+            50.33
+          ],
+          "pop": 37600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Žatec, Czech border stronghold of the Lučané"
+        },
+        {
+          "id": "litomerice",
+          "name": "Litoměřice",
+          "lonLat": [
+            14.13,
+            50.54
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "most",
+      "name": "Most",
+      "terrain": "hills",
+      "capital": "most",
+      "towns": [
+        {
+          "id": "most",
+          "name": "Most",
+          "lonLat": [
+            13.64,
+            50.5
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Brown coal beneath"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "usti",
+      "name": "Ústí nad Labem",
+      "terrain": "hills",
+      "capital": "usti-nad-labem",
+      "towns": [
+        {
+          "id": "usti-nad-labem",
+          "name": "Ústí nad Labem",
+          "lonLat": [
+            14.04,
+            50.66
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Elbe gorge"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

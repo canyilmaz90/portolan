@@ -1,0 +1,261 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lobi-wala",
+  "name": "Lobi and Wala",
+  "holder": null,
+  "capital": "wa",
+  "counties": [
+    {
+      "id": "gonja",
+      "name": "Gonja",
+      "terrain": "plains",
+      "capital": "damongo",
+      "towns": [
+        {
+          "id": "damongo",
+          "name": "Damongo",
+          "lonLat": [
+            -1.82,
+            9.08
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mole-park",
+          "name": "Mole savanna",
+          "kind": "natural",
+          "lonLat": [
+            -1.85,
+            9.25
+          ],
+          "note": "Savanna woodland of elephants and antelope"
+        }
+      ]
+    },
+    {
+      "id": "komoe",
+      "name": "Komoé",
+      "terrain": "plateau",
+      "capital": "banfora",
+      "towns": [
+        {
+          "id": "banfora",
+          "name": "Banfora",
+          "lonLat": [
+            -4.76,
+            10.63
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Cascades below the Sindou peaks"
+        },
+        {
+          "id": "niangoloko",
+          "name": "Niangoloko",
+          "lonLat": [
+            -4.92,
+            10.28
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sindou-peaks",
+          "name": "Sindou peaks",
+          "kind": "natural",
+          "lonLat": [
+            -5.065,
+            10.58
+          ],
+          "note": "Sandstone needles"
+        }
+      ]
+    },
+    {
+      "id": "poni",
+      "name": "Poni",
+      "terrain": "plateau",
+      "capital": "gaoua",
+      "towns": [
+        {
+          "id": "gaoua",
+          "name": "Gaoua",
+          "lonLat": [
+            -3.18,
+            10.33
+          ],
+          "pop": 36100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lobi gold country"
+        },
+        {
+          "id": "dano",
+          "name": "Dano",
+          "lonLat": [
+            -3.06,
+            11.15
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "loropeni-ruins",
+          "name": "Loropéni ruins",
+          "kind": "built",
+          "lonLat": [
+            -3.55,
+            10.28
+          ],
+          "note": "Stone-walled enclosure of the gold trade"
+        }
+      ]
+    },
+    {
+      "id": "upper-west",
+      "name": "Upper West",
+      "terrain": "plains",
+      "capital": "wa",
+      "towns": [
+        {
+          "id": "wa",
+          "name": "Wa",
+          "lonLat": [
+            -2.5,
+            10.06
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Wala country"
+        },
+        {
+          "id": "lawra",
+          "name": "Lawra",
+          "lonLat": [
+            -2.9,
+            10.65
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jirapa",
+          "name": "Jirapa",
+          "lonLat": [
+            -2.72,
+            10.53
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tumu",
+          "name": "Tumu",
+          "lonLat": [
+            -1.98,
+            10.88
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kalasin",
+  "name": "Isan",
+  "holder": "lan-xang",
+  "capital": "sakon-nakhon",
+  "counties": [
+    {
+      "id": "amnat-charoen",
+      "name": "Amnat Charoen",
+      "terrain": "plains",
+      "capital": "yasothon",
+      "towns": [
+        {
+          "id": "yasothon",
+          "name": "Yasothon",
+          "lonLat": [
+            104.15,
+            15.79
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "amnat-charoen",
+          "name": "Amnat Charoen",
+          "lonLat": [
+            104.63,
+            15.86
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "khon-kaen",
+      "name": "Khon Kaen",
+      "terrain": "plateau",
+      "capital": "khon-kaen",
+      "towns": [
+        {
+          "id": "khon-kaen",
+          "name": "Khon Kaen",
+          "lonLat": [
+            102.84,
+            16.44
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kalasin",
+          "name": "Kalasin",
+          "lonLat": [
+            103.51,
+            16.43
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "roi-et",
+      "name": "Roi Et",
+      "terrain": "plateau",
+      "capital": "roi-et",
+      "towns": [
+        {
+          "id": "roi-et",
+          "name": "Roi Et",
+          "lonLat": [
+            103.65,
+            16.05
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Old Sakhet walled city"
+        },
+        {
+          "id": "maha-sarakham",
+          "name": "Maha Sarakham",
+          "lonLat": [
+            103.3,
+            16.18
+          ],
+          "pop": 31300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sakon-nakhon",
+      "name": "Sakon Nakhon",
+      "terrain": "plateau",
+      "capital": "sakon-nakhon",
+      "towns": [
+        {
+          "id": "sakon-nakhon",
+          "name": "Sakon Nakhon",
+          "lonLat": [
+            104.14,
+            17.16
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Nong Han lake town"
+        },
+        {
+          "id": "nakhon-phanom",
+          "name": "Nakhon Phanom",
+          "lonLat": [
+            104.78,
+            17.41
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Mekong riverside"
+        },
+        {
+          "id": "that-phanom",
+          "name": "That Phanom",
+          "lonLat": [
+            104.71,
+            16.94
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mukdahan",
+          "name": "Mukdahan",
+          "lonLat": [
+            104.72,
+            16.54
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wat-phra-that-phanom",
+          "name": "That Phanom Stupa",
+          "kind": "built",
+          "lonLat": [
+            104.71,
+            16.94
+          ],
+          "note": "Ancient Lao-Khmer pilgrim stupa"
+        }
+      ]
+    },
+    {
+      "id": "surin",
+      "name": "Surin",
+      "terrain": "plateau",
+      "capital": "surin",
+      "towns": [
+        {
+          "id": "surin",
+          "name": "Surin",
+          "lonLat": [
+            103.49,
+            14.88
+          ],
+          "pop": 52200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Elephant country; Khmer border"
+        },
+        {
+          "id": "si-sa-ket",
+          "name": "Si Sa Ket",
+          "lonLat": [
+            104.32,
+            15.12
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Prasat Sikhoraphum Khmer shrines"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ubon",
+      "name": "Ubon",
+      "terrain": "plains",
+      "capital": "ubon",
+      "towns": [
+        {
+          "id": "ubon",
+          "name": "Ubon Ratchathani",
+          "lonLat": [
+            104.86,
+            15.23
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mun river town"
+        },
+        {
+          "id": "khong-chiam",
+          "name": "Khong Chiam",
+          "lonLat": [
+            105.5,
+            15.32
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Where the Mun meets the Mekong"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "loango",
+  "name": "Loango",
+  "holder": "loango",
+  "capital": "pointe-noire",
+  "counties": [
+    {
+      "id": "loango",
+      "name": "Loango",
+      "terrain": "jungle",
+      "capital": "pointe-noire",
+      "towns": [
+        {
+          "id": "loango-diosso",
+          "name": "Loango",
+          "lonLat": [
+            11.88,
+            -4.65
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Mbanza Loango, the Vili kingdom's capital"
+        },
+        {
+          "id": "pointe-noire",
+          "name": "Pointe-Noire",
+          "lonLat": [
+            11.86,
+            -4.79
+          ],
+          "pop": 21300,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Vili coast"
+        },
+        {
+          "id": "hinda",
+          "name": "Hinda",
+          "lonLat": [
+            11.895,
+            -4.88
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mayombe",
+      "name": "Mayombe",
+      "terrain": "hills",
+      "capital": "mayombe-seat",
+      "towns": [
+        {
+          "id": "mayombe-seat",
+          "name": "Mayombe",
+          "lonLat": [
+            12.56,
+            -4.77
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "niari",
+      "name": "Niari",
+      "terrain": "hills",
+      "capital": "dolisie",
+      "towns": [
+        {
+          "id": "dolisie",
+          "name": "Dolisie",
+          "lonLat": [
+            12.67,
+            -4.2
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Niari valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nyanga",
+      "name": "Nyanga",
+      "terrain": "jungle",
+      "capital": "mouila",
+      "towns": [
+        {
+          "id": "mouila",
+          "name": "Mouila",
+          "lonLat": [
+            11.06,
+            -1.87
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tchibanga",
+          "name": "Tchibanga",
+          "lonLat": [
+            11.02,
+            -2.85
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "omboue",
+          "name": "Omboué",
+          "lonLat": [
+            9.26,
+            -1.57
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mayumba",
+          "name": "Mayumba",
+          "lonLat": [
+            10.65,
+            -3.43
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

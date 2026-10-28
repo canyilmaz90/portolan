@@ -1,14 +1,13 @@
-// The trial's map export: learn-cc's built counties of 1483 as shapes to draw, a county-id image to pick with, and
-// a table of counties and holders.
+// The map Godot draws: the built counties of 1483 (build/map, from build.ts) as shapes to draw, a county-id image to
+// pick with, and a table of counties and holders.
 //
-//   node scripts/map/export.ts --from ../learn-cc
+//   npm run map:export [-- --preview <png>]
 //
-// Reads learn-cc's built map (public/map/world-{lo,mid,hi,max}.topo.json, meta.json) and its 1483 content
-// (data/content/), and writes godot/data/map/: shapes_<level>.bin.zst, county_ids.rg8.zst and counties.json. A
-// one-off import for the trial; step 3 ports learn-cc's pipeline itself.
+// Reads build/map/world-{lo,mid,hi,max}.topo.json and meta.json, and the 1483 content (data/content/), and writes
+// godot/data/map/: shapes_<level>.bin.zst, county_ids.rg8.zst and counties.json.
 //
 // Everything is in the image's pixels: Miller cylindrical, east-west wrapping, 84°N to about 57.8°S, WIDTH x HEIGHT.
-// County n is counties[n - 1] in the table; 0 is water.
+// County n is counties[n - 1] in the table, the counties sorted by id as the sim numbers them; 0 is water.
 //
 // The image: row-major from the top, two bytes per pixel (low byte, high byte) of a county number.
 //
@@ -18,15 +17,17 @@
 //   each county, then each lake: its polygon count; per polygon its ring count (the outer ring first, then holes);
 //   per ring its arc count and the arcs (~i for arc i reversed).
 
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { crc32, deflateSync, zstdCompressSync } from "node:zlib";
 import mapshaper from "mapshaper";
+import { loadContent } from "../content/load.ts";
+import { OUT_META, OUT_TOPO, ROOT } from "./paths.ts";
 
 const WIDTH = 8192;
 const HEIGHT = 4096;
 const LAT_TOP = 84;
-/** Stateless land in the preview, as in learn-cc. */
+/** Stateless land in the preview, as on the map. */
 const STATELESS = [214, 211, 204];
 const WATER = [38, 62, 88];
 
@@ -38,10 +39,8 @@ type Topology = {
 };
 
 const args = process.argv.slice(2);
-const from = args[args.indexOf("--from") + 1];
-if (!args.includes("--from") || !from) throw new Error("usage: node scripts/map/export.ts --from <learn-cc> [--preview <png>]");
 const preview = args.includes("--preview") ? args[args.indexOf("--preview") + 1] : undefined;
-const outDir = new URL("../../godot/data/map/", import.meta.url).pathname;
+const outDir = join(ROOT, "godot/data/map");
 
 // --- Projection ------------------------------------------------------------------------------------------------
 
@@ -70,7 +69,7 @@ async function loadTopology(level: (typeof LEVELS)[number]): Promise<{ topo: Top
   const out = await mapshaper.applyCommands(
     "-i in.json -clean gap-fill-area=0 target=subregions -clean gap-fill-area=0 target=lakes " +
       "-o format=topojson no-quantization target=subregions,lakes out.json",
-    { "in.json": readFileSync(join(from!, `public/map/world-${level}.topo.json`), "utf8") },
+    { "in.json": readFileSync(OUT_TOPO(level), "utf8") },
   );
   const topo = JSON.parse(String(out["out.json"])) as Topology;
   return { topo, arcs: topo.arcs };
@@ -130,23 +129,11 @@ function fill(shape: Ring[], value: number): number {
 // --- Content ---------------------------------------------------------------------------------------------------
 
 type Meta = { subregions: { id: string; name: string; region: string; label: [number, number] }[] };
-type Nation = { id: string; name: string; color: string; overlord?: string; playable: boolean };
-type Province = { id: string; owner: string | null; counties: { id: string }[] };
-
-const meta = JSON.parse(readFileSync(join(from, "public/map/meta.json"), "utf8")) as Meta;
-const contentDir = join(from, "data/content");
-const nations = readdirSync(join(contentDir, "nations"))
-  .filter((f) => f.endsWith(".json"))
-  .map((f) => JSON.parse(readFileSync(join(contentDir, "nations", f), "utf8")) as Nation)
-  .sort((a, b) => (a.id < b.id ? -1 : 1));
+const meta = JSON.parse(readFileSync(OUT_META, "utf8")) as Meta;
+const content = loadContent();
+const nations = content.nationIds.map((id) => content.nations[id]!);
 const nationIndex = new Map(nations.map((n, i) => [n.id, i]));
-const ownerOf = new Map<string, string | null>();
-for (const area of readdirSync(join(contentDir, "provinces"))) {
-  for (const f of readdirSync(join(contentDir, "provinces", area)).filter((f) => f.endsWith(".json"))) {
-    const p = JSON.parse(readFileSync(join(contentDir, "provinces", area, f), "utf8")) as Province;
-    for (const c of p.counties) ownerOf.set(c.id, p.owner);
-  }
-}
+const holderOfCounty = new Map(content.countyIds.map((c) => [c, content.provinces[content.counties[c]!.province]!.holder]));
 
 // Counties sorted by id, so the numbering doesn't depend on file order.
 const counties = meta.subregions.slice().sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -178,15 +165,15 @@ const packed = zstdCompressSync(raw);
 writeFileSync(join(outDir, "county_ids.rg8.zst"), packed);
 
 const holderOf = (countyId: string): number | null => {
-  const owner = ownerOf.get(countyId) ?? null;
-  if (owner === null) return null;
-  const i = nationIndex.get(owner);
-  if (i === undefined) throw new Error(`county ${countyId}: unknown holder ${owner}`);
+  const holder = holderOfCounty.get(countyId) ?? null;
+  if (holder === null) return null;
+  const i = nationIndex.get(holder);
+  if (i === undefined) throw new Error(`county ${countyId}: unknown holder ${holder}`);
   return i;
 };
 const table = {
   format: 1,
-  source: "learn-cc's map and content of 1483",
+  source: "the map and content of 1483",
   image: {
     file: "county_ids.rg8.zst",
     width: WIDTH,

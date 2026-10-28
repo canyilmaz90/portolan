@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "busoga",
+  "name": "Busoga and Teso",
+  "holder": null,
+  "capital": "jinja",
+  "counties": [
+    {
+      "id": "busoga",
+      "name": "Busoga",
+      "terrain": "plains",
+      "capital": "jinja",
+      "towns": [
+        {
+          "id": "jinja",
+          "name": "Jinja",
+          "lonLat": [
+            33.2,
+            0.43
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Where the Nile leaves Lake Victoria"
+        },
+        {
+          "id": "iganga",
+          "name": "Iganga",
+          "lonLat": [
+            33.47,
+            0.61
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "mbale",
+          "name": "Mbale",
+          "lonLat": [
+            34.17,
+            1.08
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Bagisu farms on Elgon's slopes"
+        },
+        {
+          "id": "kamuli",
+          "name": "Kamuli",
+          "lonLat": [
+            33.12,
+            0.95
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bugiri",
+          "name": "Bugiri",
+          "lonLat": [
+            33.75,
+            0.57
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tororo",
+          "name": "Tororo",
+          "lonLat": [
+            34.18,
+            0.69
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "busia-ug",
+          "name": "Busia",
+          "lonLat": [
+            34.09,
+            0.47
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kapchorwa",
+          "name": "Kapchorwa",
+          "lonLat": [
+            34.45,
+            1.4
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ripon-falls",
+          "name": "Source of the Nile",
+          "kind": "natural",
+          "lonLat": [
+            33.19,
+            0.42
+          ],
+          "note": "Ripon Falls where the Victoria Nile begins"
+        },
+        {
+          "id": "elgon",
+          "name": "Mount Elgon",
+          "kind": "natural",
+          "lonLat": [
+            34.55,
+            1.12
+          ],
+          "note": "Vast extinct volcano with its elephant caves"
+        }
+      ]
+    },
+    {
+      "id": "teso",
+      "name": "Teso",
+      "terrain": "marsh",
+      "capital": "soroti",
+      "towns": [
+        {
+          "id": "soroti",
+          "name": "Soroti",
+          "lonLat": [
+            33.61,
+            1.71
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Itesot on the Kyoga flats"
+        },
+        {
+          "id": "kumi",
+          "name": "Kumi",
+          "lonLat": [
+            33.94,
+            1.46
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "katakwi",
+          "name": "Katakwi",
+          "lonLat": [
+            33.97,
+            1.9
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "serere",
+          "name": "Serere",
+          "lonLat": [
+            33.55,
+            1.5
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nyero",
+          "name": "Nyero Rock Paintings",
+          "kind": "built",
+          "lonLat": [
+            33.83,
+            1.5
+          ],
+          "note": "Ancient painted shelters of the Teso hills"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "swiss",
+  "name": "Swiss Confederacy",
+  "color": "#0b8a8a",
+  "capital": "bern",
+  "playable": false,
+  "overlord": "hre",
+  "flag": {
+    "field": "#d90429",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#ffffff"
+    }
+  }
+}

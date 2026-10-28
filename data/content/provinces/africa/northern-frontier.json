@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "northern-frontier",
+  "name": "Northern Frontier",
+  "holder": null,
+  "capital": "garissa",
+  "counties": [
+    {
+      "id": "marsabit",
+      "name": "Marsabit",
+      "terrain": "desert",
+      "capital": "marsabit",
+      "towns": [
+        {
+          "id": "marsabit",
+          "name": "Marsabit",
+          "lonLat": [
+            37.99,
+            2.33
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ],
+          "note": "Rendille and Gabbra camel herders"
+        },
+        {
+          "id": "moyale-ke",
+          "name": "Moyale",
+          "lonLat": [
+            39.05,
+            3.52
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "laisamis",
+          "name": "Laisamis",
+          "lonLat": [
+            37.82,
+            1.6
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "north-horr",
+          "name": "North Horr",
+          "lonLat": [
+            37.07,
+            3.32
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "loiyangalani",
+          "name": "Loiyangalani",
+          "lonLat": [
+            36.72,
+            2.75
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "north-eastern-kenya",
+      "name": "North Eastern",
+      "terrain": "desert",
+      "capital": "garissa",
+      "towns": [
+        {
+          "id": "garissa",
+          "name": "Garissa",
+          "lonLat": [
+            39.64,
+            -0.46
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Pastoral wells on the Tana"
+        },
+        {
+          "id": "wajir",
+          "name": "Wajir",
+          "lonLat": [
+            40.06,
+            1.75
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "The wells of the Degodia"
+        },
+        {
+          "id": "mandera",
+          "name": "Mandera",
+          "lonLat": [
+            41.855,
+            3.94
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "habaswein",
+          "name": "Habaswein",
+          "lonLat": [
+            39.49,
+            1.01
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "elwak",
+          "name": "El Wak",
+          "lonLat": [
+            40.93,
+            2.8
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kainuu-province",
+  "name": "Kainuu",
+  "holder": null,
+  "capital": "kajaani",
+  "counties": [
+    {
+      "id": "kainuu",
+      "name": "Kainuu",
+      "terrain": "forest",
+      "capital": "kajaani",
+      "towns": [
+        {
+          "id": "kajaani",
+          "name": "Kajaani",
+          "lonLat": [
+            27.73,
+            64.23
+          ],
+          "pop": 2500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kainuu lakes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kuusamo",
+      "name": "Kuusamo",
+      "terrain": "forest",
+      "capital": "kuusamo",
+      "towns": [
+        {
+          "id": "kuusamo",
+          "name": "Kuusamo",
+          "lonLat": [
+            29.19,
+            65.97
+          ],
+          "pop": 1300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Far eastern wilderness"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

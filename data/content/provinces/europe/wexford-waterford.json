@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "wexford-waterford",
+  "name": "Wexford and Waterford",
+  "holder": "england",
+  "capital": "waterford",
+  "counties": [
+    {
+      "id": "waterford",
+      "name": "Waterford",
+      "terrain": "hills",
+      "capital": "waterford",
+      "towns": [
+        {
+          "id": "waterford",
+          "name": "Waterford",
+          "lonLat": [
+            -7.11,
+            52.255
+          ],
+          "pop": 16600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Veðrafjǫrðr, Norse harbor on the Suir"
+        },
+        {
+          "id": "lismore",
+          "name": "Lismore",
+          "lonLat": [
+            -7.93,
+            52.14
+          ],
+          "pop": 14200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Monastic university city on the Blackwater"
+        },
+        {
+          "id": "dungarvan",
+          "name": "Dungarvan",
+          "lonLat": [
+            -7.625,
+            52.09
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bay and river-mouth fishing town"
+        },
+        {
+          "id": "carrick-on-suir",
+          "name": "Carrick-on-Suir",
+          "lonLat": [
+            -7.425,
+            52.34
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Suir riverside farms"
+        },
+        {
+          "id": "ardmore",
+          "name": "Ardmore",
+          "lonLat": [
+            -7.72,
+            51.95
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Saint Declan's monastery by the sea"
+        },
+        {
+          "id": "tramore",
+          "name": "Tramore",
+          "lonLat": [
+            -7.15,
+            52.16
+          ],
+          "pop": 3900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Strand and sea fishery"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ardmore-round-tower",
+          "name": "Ardmore round tower",
+          "kind": "built",
+          "lonLat": [
+            -7.72,
+            51.95
+          ],
+          "note": "Monastic tower on the coast"
+        }
+      ]
+    },
+    {
+      "id": "wexford",
+      "name": "Wexford",
+      "terrain": "hills",
+      "capital": "wexford",
+      "towns": [
+        {
+          "id": "wexford",
+          "name": "Wexford",
+          "lonLat": [
+            -6.46,
+            52.33
+          ],
+          "pop": 7600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Waesfjord, Norse harbor in the south-east"
+        },
+        {
+          "id": "ferns",
+          "name": "Ferns",
+          "lonLat": [
+            -6.5,
+            52.59
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Seat of the kings of Leinster"
+        },
+        {
+          "id": "enniscorthy",
+          "name": "Enniscorthy",
+          "lonLat": [
+            -6.56,
+            52.5
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Slaney crossing"
+        },
+        {
+          "id": "fethard",
+          "name": "Fethard",
+          "lonLat": [
+            -6.84,
+            52.2
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Hook Head fishing coast"
+        },
+        {
+          "id": "bunclody",
+          "name": "Bunclody",
+          "lonLat": [
+            -6.66,
+            52.665
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Wooded Slaney valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hook-head",
+          "name": "Hook Head",
+          "kind": "natural",
+          "lonLat": [
+            -6.93,
+            52.13
+          ],
+          "note": "Long peninsula guarding the estuary of three rivers"
+        }
+      ]
+    }
+  ]
+}

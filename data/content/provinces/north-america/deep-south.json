@@ -1,0 +1,751 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "deep-south",
+  "name": "Deep South",
+  "holder": null,
+  "capital": "montgomery-alabama",
+  "counties": [
+    {
+      "id": "alabama",
+      "name": "Alabama",
+      "terrain": "plains",
+      "capital": "montgomery-alabama",
+      "towns": [
+        {
+          "id": "moundville",
+          "name": "Moundville",
+          "lonLat": [
+            -87.63,
+            33
+          ],
+          "pop": 34400,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Moundville, a great Mississippian mound capital on the Black Warrior"
+        },
+        {
+          "id": "montgomery-alabama",
+          "name": "Montgomery",
+          "lonLat": [
+            -86.3,
+            32.37
+          ],
+          "pop": 22900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Alabama and Coosa towns where the rivers meet"
+        },
+        {
+          "id": "mobile-alabama",
+          "name": "Mobile",
+          "lonLat": [
+            -88.045,
+            30.69
+          ],
+          "pop": 24100,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Bottle Creek and Mobile Bay shell-mound villages"
+        },
+        {
+          "id": "selma-alabama",
+          "name": "Selma",
+          "lonLat": [
+            -87.02,
+            32.41
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Cahaba river bluffs over dark prairie soil"
+        },
+        {
+          "id": "tuscaloosa-alabama",
+          "name": "Tuscaloosa",
+          "lonLat": [
+            -87.57,
+            33.21
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Black Warrior fall line, with coal below"
+        },
+        {
+          "id": "birmingham-alabama",
+          "name": "Birmingham",
+          "lonLat": [
+            -86.8,
+            33.52
+          ],
+          "pop": 18400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Red Mountain, iron ore and coal under Creek lands"
+        },
+        {
+          "id": "huntsville-alabama",
+          "name": "Huntsville",
+          "lonLat": [
+            -86.59,
+            34.73
+          ],
+          "pop": 46000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Tennessee Valley farms and springs"
+        },
+        {
+          "id": "tuskegee-alabama",
+          "name": "Tuskegee",
+          "lonLat": [
+            -85.7,
+            32.43
+          ],
+          "pop": 25300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Creek towns of the Tallapoosa"
+        },
+        {
+          "id": "florence-alabama",
+          "name": "Florence",
+          "lonLat": [
+            -87.68,
+            34.8
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Muscle Shoals, the Tennessee River rapids"
+        },
+        {
+          "id": "bottle-creek",
+          "name": "Bottle Creek",
+          "lonLat": [
+            -87.93,
+            31
+          ],
+          "pop": 25300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Mississippian mound town in the Mobile-Tensaw delta"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "moundville-mounds",
+          "name": "Moundville Mounds",
+          "kind": "built",
+          "lonLat": [
+            -87.63,
+            33
+          ],
+          "note": "Twenty-nine platform mounds around a great plaza"
+        },
+        {
+          "id": "russell-cave",
+          "name": "Russell Cave",
+          "kind": "natural",
+          "lonLat": [
+            -85.8,
+            34.97
+          ],
+          "note": "Cave shelter occupied for thousands of years"
+        }
+      ]
+    },
+    {
+      "id": "coastal-georgia",
+      "name": "Coastal Georgia",
+      "terrain": "marsh",
+      "capital": "savannah-georgia",
+      "towns": [
+        {
+          "id": "augusta-georgia",
+          "name": "Augusta",
+          "lonLat": [
+            -81.97,
+            33.47
+          ],
+          "pop": 22900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Savannah River falls, Mississippian mound towns"
+        },
+        {
+          "id": "savannah-georgia",
+          "name": "Savannah",
+          "lonLat": [
+            -81.1,
+            32.08
+          ],
+          "pop": 18400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Guale and Yamacraw villages on the river bluff"
+        },
+        {
+          "id": "brunswick-georgia",
+          "name": "Brunswick",
+          "lonLat": [
+            -81.5,
+            31.15
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Guale chiefdom behind the Golden Isles"
+        },
+        {
+          "id": "darien-georgia",
+          "name": "Darien",
+          "lonLat": [
+            -81.43,
+            31.37
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Altamaha delta villages, Mocama to the south"
+        },
+        {
+          "id": "statesboro-georgia",
+          "name": "Statesboro",
+          "lonLat": [
+            -81.78,
+            32.45
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ogeechee pine and floodplain"
+        },
+        {
+          "id": "waycross-georgia",
+          "name": "Waycross",
+          "lonLat": [
+            -82.35,
+            31.21
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Edge of the Okefenokee swamp"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "okefenokee-swamp",
+          "name": "Okefenokee Swamp",
+          "kind": "natural",
+          "lonLat": [
+            -82.3,
+            30.75
+          ],
+          "note": "Great blackwater swamp, the \"land of trembling earth\""
+        }
+      ]
+    },
+    {
+      "id": "north-georgia",
+      "name": "North Georgia",
+      "terrain": "mountains",
+      "capital": "atlanta-georgia",
+      "towns": [
+        {
+          "id": "cartersville",
+          "name": "Cartersville",
+          "lonLat": [
+            -84.8,
+            34.12
+          ],
+          "pop": 27500,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Etowah Mounds, a great Mississippian mound centre on the Etowah River"
+        },
+        {
+          "id": "macon-georgia",
+          "name": "Macon",
+          "lonLat": [
+            -83.6,
+            32.84
+          ],
+          "pop": 27500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Ocmulgee mounds, the great Mississippian town on the Ocmulgee"
+        },
+        {
+          "id": "atlanta-georgia",
+          "name": "Atlanta",
+          "lonLat": [
+            -84.39,
+            33.75
+          ],
+          "pop": 18400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Muskogean towns in the Chattahoochee piedmont"
+        },
+        {
+          "id": "rome-georgia",
+          "name": "Rome",
+          "lonLat": [
+            -85.16,
+            34.26
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Coosa chiefdom country at the river forks"
+        },
+        {
+          "id": "athens-georgia",
+          "name": "Athens",
+          "lonLat": [
+            -83.38,
+            33.96
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Oconee headwater towns"
+        },
+        {
+          "id": "milledgeville-georgia",
+          "name": "Milledgeville",
+          "lonLat": [
+            -83.23,
+            33.08
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Oconee valley farms"
+        },
+        {
+          "id": "gainesville-georgia",
+          "name": "Gainesville",
+          "lonLat": [
+            -83.82,
+            34.3
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Chattahoochee upland villages"
+        },
+        {
+          "id": "dahlonega-georgia",
+          "name": "Dahlonega",
+          "lonLat": [
+            -83.98,
+            34.53
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cherokee mountains with gold in the streams"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "track-rock-gap",
+          "name": "Track Rock Gap",
+          "kind": "natural",
+          "lonLat": [
+            -83.86,
+            34.77
+          ],
+          "note": "Soapstone with Cherokee petroglyphs"
+        },
+        {
+          "id": "ocmulgee-mounds",
+          "name": "Ocmulgee Mounds",
+          "kind": "built",
+          "lonLat": [
+            -83.6,
+            32.84
+          ],
+          "note": "Mississippian earthworks and earth lodge"
+        }
+      ]
+    },
+    {
+      "id": "south-georgia",
+      "name": "South Georgia",
+      "terrain": "plains",
+      "capital": "valdosta-georgia",
+      "towns": [
+        {
+          "id": "albany-georgia",
+          "name": "Albany",
+          "lonLat": [
+            -84.16,
+            31.58
+          ],
+          "pop": 18400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Flint River bluff towns"
+        },
+        {
+          "id": "columbus-georgia",
+          "name": "Columbus",
+          "lonLat": [
+            -85.005,
+            32.55
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Lower Creek towns at the falls of the Chattahoochee"
+        },
+        {
+          "id": "valdosta-georgia",
+          "name": "Valdosta",
+          "lonLat": [
+            -83.28,
+            30.83
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Timucua and Apalachee borderlands"
+        },
+        {
+          "id": "kolomoki",
+          "name": "Kolomoki",
+          "lonLat": [
+            -84.8,
+            31.47
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Kolomoki mounds on the Chattahoochee plain"
+        },
+        {
+          "id": "thomasville-georgia",
+          "name": "Thomasville",
+          "lonLat": [
+            -83.98,
+            30.84
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Pinewoods and old fields"
+        },
+        {
+          "id": "tifton-georgia",
+          "name": "Tifton",
+          "lonLat": [
+            -83.51,
+            31.45
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal plain farms"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

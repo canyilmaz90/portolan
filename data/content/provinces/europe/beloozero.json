@@ -1,0 +1,465 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "beloozero",
+  "name": "Beloozero and Vologda",
+  "holder": "muscovy",
+  "capital": "belozersk",
+  "counties": [
+    {
+      "id": "belozersk",
+      "name": "Belozersk",
+      "terrain": "forest",
+      "capital": "belozersk",
+      "towns": [
+        {
+          "id": "belozersk",
+          "name": "Belozersk",
+          "lonLat": [
+            37.78,
+            60.03
+          ],
+          "pop": 38300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Beloozero, Ves capital on Lake Beloye"
+        },
+        {
+          "id": "kirillov",
+          "name": "Kirillov",
+          "lonLat": [
+            38.37,
+            59.86
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cherepovets",
+          "name": "Cherepovets",
+          "lonLat": [
+            37.9,
+            59.13
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Mologa-Sheksna, where iron is now smelted"
+        },
+        {
+          "id": "vytegra",
+          "name": "Vytegra",
+          "lonLat": [
+            36.45,
+            61
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ferapontovo",
+          "name": "Ferapontovo",
+          "lonLat": [
+            38.58,
+            59.95
+          ],
+          "pop": 7200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-beloye",
+          "name": "Lake Beloye",
+          "kind": "natural",
+          "lonLat": [
+            37.6,
+            60.15
+          ],
+          "note": "White Lake, around which the Ves lived"
+        }
+      ]
+    },
+    {
+      "id": "luza",
+      "name": "Luza",
+      "terrain": "forest",
+      "capital": "luza",
+      "towns": [
+        {
+          "id": "luza",
+          "name": "Luza",
+          "lonLat": [
+            47.25,
+            60.63
+          ],
+          "pop": 8600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "podosinovets",
+          "name": "Podosinovets",
+          "lonLat": [
+            47,
+            60.3
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "totma",
+      "name": "Totma",
+      "terrain": "forest",
+      "capital": "totma",
+      "towns": [
+        {
+          "id": "totma",
+          "name": "Totma",
+          "lonLat": [
+            42.76,
+            59.97
+          ],
+          "pop": 16800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Salt wells of the Sukhona"
+        },
+        {
+          "id": "tarnogsky",
+          "name": "Tarnogsky Gorodok",
+          "lonLat": [
+            43.6,
+            60.5
+          ],
+          "pop": 9600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "veliky-ustyug",
+      "name": "Veliky Ustyug",
+      "terrain": "forest",
+      "capital": "veliky-ustyug",
+      "towns": [
+        {
+          "id": "veliky-ustyug",
+          "name": "Veliky Ustyug",
+          "lonLat": [
+            46.3,
+            60.76
+          ],
+          "pop": 24000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Where the Sukhona meets the Yug and forms the Dvina"
+        },
+        {
+          "id": "solvychegodsk",
+          "name": "Solvychegodsk",
+          "lonLat": [
+            46.92,
+            61.33
+          ],
+          "pop": 12500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Salt springs of the Vychegda, Perm Vychegodskaya"
+        },
+        {
+          "id": "kichmengsky",
+          "name": "Kichmengsky Gorodok",
+          "lonLat": [
+            45.77,
+            59.98
+          ],
+          "pop": 9600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nyuksenitsa",
+          "name": "Nyuksenitsa",
+          "lonLat": [
+            44.2,
+            60.42
+          ],
+          "pop": 7200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "opoki",
+          "name": "Opoki",
+          "lonLat": [
+            46.2,
+            60.75
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kotlas",
+          "name": "Kotlas",
+          "lonLat": [
+            46.5,
+            61.25
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Where the Vychegda meets the Dvina"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vologda",
+      "name": "Vologda",
+      "terrain": "forest",
+      "capital": "vologda",
+      "towns": [
+        {
+          "id": "vologda",
+          "name": "Vologda",
+          "lonLat": [
+            39.89,
+            59.22
+          ],
+          "pop": 24000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Founded around 1147; meadows by the Vologda river"
+        },
+        {
+          "id": "gryazovets",
+          "name": "Gryazovets",
+          "lonLat": [
+            40.25,
+            58.88
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sokol",
+          "name": "Sokol",
+          "lonLat": [
+            40.1,
+            59.47
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kadnikov",
+          "name": "Kadnikov",
+          "lonLat": [
+            40.34,
+            59.5
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kadnikov on the Sukhona, Kubena Lake's"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "benishangul",
+  "name": "Benishangul",
+  "holder": null,
+  "capital": "asosa",
+  "counties": [
+    {
+      "id": "benishangul",
+      "name": "Benishangul-Gumuz",
+      "terrain": "hills",
+      "capital": "asosa",
+      "towns": [
+        {
+          "id": "asosa",
+          "name": "Asosa",
+          "lonLat": [
+            34.53,
+            10.07
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Gold-washing Berta country"
+        },
+        {
+          "id": "bambasi",
+          "name": "Bambasi",
+          "lonLat": [
+            34.72,
+            9.75
+          ],
+          "pop": 10300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

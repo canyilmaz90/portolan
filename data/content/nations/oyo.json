@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "oyo",
+  "name": "Oyo Empire",
+  "color": "#3a5ac0",
+  "capital": "oyo",
+  "playable": false,
+  "flag": {
+    "field": "#3a5ac0",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#f2e6c8"
+    },
+    "charge": {
+      "icon": "spears",
+      "color": "#f2c94c"
+    }
+  }
+}

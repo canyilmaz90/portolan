@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "dagestan",
+  "name": "Dagestan",
+  "holder": null,
+  "capital": "avaria-seat",
+  "counties": [
+    {
+      "id": "avaria",
+      "name": "Avaria",
+      "terrain": "mountains",
+      "capital": "avaria-seat",
+      "towns": [
+        {
+          "id": "avaria-seat",
+          "name": "Avaria",
+          "lonLat": [
+            46.17,
+            42.49
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

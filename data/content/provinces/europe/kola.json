@@ -1,0 +1,343 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kola",
+  "name": "Kola and Northern Karelia",
+  "holder": null,
+  "capital": "kalevala",
+  "counties": [
+    {
+      "id": "apatity",
+      "name": "Apatity",
+      "terrain": "hills",
+      "capital": "kandalaksha",
+      "towns": [
+        {
+          "id": "kandalaksha",
+          "name": "Kandalaksha",
+          "lonLat": [
+            32.41,
+            67.16
+          ],
+          "pop": 2900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Sami fishing on the White Sea's Kandalaksha Gulf"
+        },
+        {
+          "id": "umba",
+          "name": "Umba",
+          "lonLat": [
+            34.34,
+            66.68
+          ],
+          "pop": 1900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Pomor and Sami fishing at the river mouth"
+        },
+        {
+          "id": "apatity",
+          "name": "Apatity",
+          "lonLat": [
+            33.4,
+            67.57
+          ],
+          "pop": 1200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Khibiny mountains' hunters, apatite and nepheline unmined"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kostamus",
+      "name": "Kostamus",
+      "terrain": "forest",
+      "capital": "kalevala",
+      "towns": [
+        {
+          "id": "kalevala",
+          "name": "Kalevala",
+          "lonLat": [
+            31.2,
+            65.2
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Epic-singers' Vienan Karelia"
+        },
+        {
+          "id": "louhi",
+          "name": "Louhi",
+          "lonLat": [
+            33.1,
+            66
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kostomuksha",
+          "name": "Kostomuksha",
+          "lonLat": [
+            30.7,
+            64.6
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Forest with great iron-ore body"
+        },
+        {
+          "id": "solovki",
+          "name": "Solovetsky Islands",
+          "lonLat": [
+            35.705,
+            65.03
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Islands of the White Sea, fished by Karelians"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "solovetsky-islands",
+          "name": "Solovetsky Islands",
+          "kind": "natural",
+          "lonLat": [
+            35.705,
+            65.03
+          ],
+          "note": "Sacred island group where a great monastery later rose"
+        }
+      ]
+    },
+    {
+      "id": "murmansk",
+      "name": "Murmansk",
+      "terrain": "tundra",
+      "capital": "kola",
+      "towns": [
+        {
+          "id": "kola",
+          "name": "Kola",
+          "lonLat": [
+            33.03,
+            68.88
+          ],
+          "pop": 3600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Sami winter-village at the Kola and Tuloma rivers"
+        },
+        {
+          "id": "pechenga",
+          "name": "Pechenga",
+          "lonLat": [
+            31.17,
+            69.52
+          ],
+          "pop": 1900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Sami fishing grounds on the Barents coast, copper under them"
+        },
+        {
+          "id": "teriberka",
+          "name": "Teriberka",
+          "lonLat": [
+            35.13,
+            69.17
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Murman coast fishing camps"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ponoy",
+      "name": "Tersky Coast",
+      "terrain": "tundra",
+      "capital": "varzuga",
+      "towns": [
+        {
+          "id": "varzuga",
+          "name": "Varzuga",
+          "lonLat": [
+            36.62,
+            66.41
+          ],
+          "pop": 2900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Salmon and river pearls on the Tersky Coast"
+        },
+        {
+          "id": "lovozero",
+          "name": "Lovozero",
+          "lonLat": [
+            35.02,
+            68
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Sami reindeer herders on the lake"
+        },
+        {
+          "id": "ponoy",
+          "name": "Ponoy",
+          "lonLat": [
+            41.08,
+            67
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "At the Ponoy's mouth, Sami and Pomor fishing"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "varzuga-river",
+          "name": "Varzuga River",
+          "kind": "natural",
+          "lonLat": [
+            36.62,
+            66.41
+          ],
+          "note": "A great salmon river and the White Sea's pearl mussels"
+        }
+      ]
+    }
+  ]
+}

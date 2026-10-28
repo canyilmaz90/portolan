@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Province",
+  "description": "A province as it was on 1 January 1483: its holder's grouping of counties, which the holder can redraw in the\ngame. The same id as on the map, where it's a region.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "capital": {
+      "description": "The town that leads the province; it leads its county too.",
+      "type": "string"
+    },
+    "counties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/County"
+      }
+    },
+    "holder": {
+      "description": "Who held it in 1483; null where no state did.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "capital",
+    "counties"
+  ],
+  "$defs": {
+    "County": {
+      "description": "What nations hold: a county is conquered on its own, and belongs to one of its holder's provinces. The same id as\non the map, where it's a subregion.",
+      "type": "object",
+      "properties": {
+        "capital": {
+          "description": "The town that leads it.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "landmarks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Landmark"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "people": {
+          "description": "Who lived there, where no state held it in 1483: \"Haudenosaunee\", \"Sámi\".",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "terrain": {
+          "$ref": "#/$defs/Terrain"
+        },
+        "towns": {
+          "description": "1 to 10.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Town"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "terrain",
+        "capital",
+        "towns"
+      ]
+    },
+    "Landmark": {
+      "description": "A named place worth seeing: Hagia Sophia, Mount Ararat. Effects come later.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/LandmarkKind"
+        },
+        "lonLat": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "lonLat"
+      ]
+    },
+    "LandmarkKind": {
+      "type": "string",
+      "enum": [
+        "natural",
+        "built"
+      ]
+    },
+    "Richness": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "richness": {
+          "description": "1 to 5.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "richness"
+      ]
+    },
+    "Terrain": {
+      "type": "string",
+      "enum": [
+        "plains",
+        "hills",
+        "mountains",
+        "plateau",
+        "steppe",
+        "desert",
+        "forest",
+        "jungle",
+        "marsh",
+        "tundra"
+      ]
+    },
+    "Town": {
+      "description": "A place in a county: a city, town or village with the land around it. Its people pay tax and its land holds\nresources.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "lonLat": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "name": {
+          "description": "Its name today (İzmir, not Smyrna).",
+          "type": "string"
+        },
+        "note": {
+          "description": "What it was or is known for: \"Smyrna, the Aegean's great port\".",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pop": {
+          "description": "The people of the place and its land.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "port": {
+          "description": "On the sea, with a harbor's worth of coast.",
+          "type": "boolean",
+          "default": false
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Richness"
+          }
+        },
+        "slots": {
+          "description": "Building capacity, 1 to 12.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "lonLat",
+        "pop",
+        "slots"
+      ]
+    }
+  }
+}

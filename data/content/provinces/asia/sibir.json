@@ -1,0 +1,582 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sibir",
+  "name": "Sibir",
+  "holder": "sibir",
+  "capital": "tyumen",
+  "counties": [
+    {
+      "id": "irbit",
+      "name": "Irbit",
+      "terrain": "plains",
+      "capital": "irbit",
+      "towns": [
+        {
+          "id": "irbit",
+          "name": "Irbit",
+          "lonLat": [
+            63.07,
+            57.68
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Forest-steppe of the Nitsa and Irbit rivers"
+        },
+        {
+          "id": "turinsk",
+          "name": "Turinsk",
+          "lonLat": [
+            63.7,
+            58.04
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Tura river hunters"
+        },
+        {
+          "id": "kamyshlov",
+          "name": "Kamyshlov",
+          "lonLat": [
+            62.7,
+            56.85
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pyshma floodplain"
+        },
+        {
+          "id": "alapayevsk",
+          "name": "Alapayevsk",
+          "lonLat": [
+            61.7,
+            57.85
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Ural foothills"
+        },
+        {
+          "id": "tavda",
+          "name": "Tavda",
+          "lonLat": [
+            65.25,
+            58.05
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Tavda taiga"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ishim",
+      "name": "Ishim",
+      "terrain": "steppe",
+      "capital": "ishim",
+      "towns": [
+        {
+          "id": "ishim",
+          "name": "Ishim",
+          "lonLat": [
+            69.45,
+            56.11
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Forest-steppe herders"
+        },
+        {
+          "id": "abatskoye",
+          "name": "Abatskoye",
+          "lonLat": [
+            70.45,
+            56.28
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Ishim river steppe"
+        },
+        {
+          "id": "berdyuzhye",
+          "name": "Berdyuzhye",
+          "lonLat": [
+            68.3,
+            56.4
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Siberian Tatar farms"
+        },
+        {
+          "id": "vikulovo",
+          "name": "Vikulovo",
+          "lonLat": [
+            70.9,
+            56.8
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Birch groves and lakes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "khanty-mansiysk",
+      "name": "Khanty-Mansiysk",
+      "terrain": "forest",
+      "capital": "khanty-mansiysk",
+      "towns": [
+        {
+          "id": "khanty-mansiysk",
+          "name": "Khanty-Mansiysk",
+          "lonLat": [
+            69.02,
+            61
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Where the Irtysh meets the Ob"
+        },
+        {
+          "id": "samarovo",
+          "name": "Samarovo",
+          "lonLat": [
+            69,
+            60.6
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Ob river fishers"
+        },
+        {
+          "id": "urai",
+          "name": "Urai",
+          "lonLat": [
+            64.8,
+            60.1
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 1
+            }
+          ],
+          "note": "Taiga north of the Konda"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kurgan",
+      "name": "Kurgan",
+      "terrain": "steppe",
+      "capital": "kurgan",
+      "towns": [
+        {
+          "id": "kurgan",
+          "name": "Kurgan",
+          "lonLat": [
+            65.34,
+            55.45
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tobol river steppe"
+        },
+        {
+          "id": "shadrinsk",
+          "name": "Shadrinsk",
+          "lonLat": [
+            63.63,
+            56.09
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Iset steppe"
+        },
+        {
+          "id": "shumikha",
+          "name": "Shumikha",
+          "lonLat": [
+            63.3,
+            55.23
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Black-earth steppe"
+        },
+        {
+          "id": "kurtamysh",
+          "name": "Kurtamysh",
+          "lonLat": [
+            64.43,
+            54.92
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Tobol steppe lakes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tobolsk",
+      "name": "Tobolsk",
+      "terrain": "forest",
+      "capital": "tobolsk",
+      "towns": [
+        {
+          "id": "tobolsk",
+          "name": "Tobolsk",
+          "lonLat": [
+            68.25,
+            58.2
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Irtysh-Tobol confluence, Siberian Tatar country"
+        },
+        {
+          "id": "vagay",
+          "name": "Vagay",
+          "lonLat": [
+            69,
+            57.95
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Irtysh floodlands"
+        },
+        {
+          "id": "uvat",
+          "name": "Uvat",
+          "lonLat": [
+            68.9,
+            59.13
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Taiga of the lower Irtysh"
+        },
+        {
+          "id": "yarkovo",
+          "name": "Yarkovo",
+          "lonLat": [
+            68.9,
+            57.5
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tobol forests"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "isker",
+          "name": "Isker",
+          "kind": "built",
+          "lonLat": [
+            68.37,
+            58.17
+          ],
+          "note": "Qashliq fort above the Irtysh, seat of the later Khanate of Sibir"
+        }
+      ]
+    },
+    {
+      "id": "tyumen",
+      "name": "Tyumen",
+      "terrain": "forest",
+      "capital": "tyumen",
+      "towns": [
+        {
+          "id": "tyumen",
+          "name": "Tyumen",
+          "lonLat": [
+            65.53,
+            57.15
+          ],
+          "pop": 6100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Chimgi-Tura, trading post on the Tura"
+        },
+        {
+          "id": "yalutorovsk",
+          "name": "Yalutorovsk",
+          "lonLat": [
+            66.31,
+            56.66
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tobol steppe"
+        },
+        {
+          "id": "zavodoukovsk",
+          "name": "Zavodoukovsk",
+          "lonLat": [
+            66.55,
+            56.5
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tobol steppe"
+        },
+        {
+          "id": "nizhnyaya-tavda",
+          "name": "Nizhnyaya Tavda",
+          "lonLat": [
+            66.2,
+            57.7
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tavda river taiga"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "hatakeyama",
+  "name": "Hatakeyama",
+  "color": "#27a537",
+  "capital": "kii",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#27a537",
+    "ordinary": {
+      "kind": "chevron",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "wolf-head",
+      "color": "#1c1c28"
+    },
+    "parted": {
+      "kind": "pale",
+      "color": "#6b2462"
+    }
+  }
+}

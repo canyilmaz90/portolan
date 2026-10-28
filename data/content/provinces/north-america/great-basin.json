@@ -1,0 +1,748 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "great-basin",
+  "name": "Great Basin",
+  "holder": null,
+  "capital": "salt-lake-city",
+  "counties": [
+    {
+      "id": "canyon-country",
+      "name": "Canyon Country",
+      "terrain": "desert",
+      "capital": "moab-utah",
+      "towns": [
+        {
+          "id": "moab-utah",
+          "name": "Moab",
+          "lonLat": [
+            -109.55,
+            38.57
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Ancestral Puebloan farmers on the Colorado"
+        },
+        {
+          "id": "monticello-utah",
+          "name": "Monticello",
+          "lonLat": [
+            -109.34,
+            37.87
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ancestral Pueblo farming"
+        },
+        {
+          "id": "blanding-utah",
+          "name": "Blanding",
+          "lonLat": [
+            -109.48,
+            37.62
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Cedar Mesa Puebloans"
+        },
+        {
+          "id": "green-river-utah",
+          "name": "Green River",
+          "lonLat": [
+            -110.16,
+            38.99
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Fremont farmers"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "newspaper-rock",
+          "name": "Newspaper Rock",
+          "kind": "built",
+          "lonLat": [
+            -109.52,
+            38.19
+          ],
+          "note": "Petroglyph panel over centuries"
+        },
+        {
+          "id": "mesa-verde-edge",
+          "name": "Hovenweep",
+          "kind": "built",
+          "lonLat": [
+            -109.08,
+            37.39
+          ],
+          "note": "Puebloan towers and homes"
+        }
+      ]
+    },
+    {
+      "id": "northern-nevada",
+      "name": "Northern Nevada",
+      "terrain": "desert",
+      "capital": "reno-nevada",
+      "towns": [
+        {
+          "id": "fallon-nevada",
+          "name": "Fallon",
+          "lonLat": [
+            -118.78,
+            39.47
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Stillwater Marsh fishers"
+        },
+        {
+          "id": "reno-nevada",
+          "name": "Reno",
+          "lonLat": [
+            -119.81,
+            39.53
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Washoe seasonal camps"
+        },
+        {
+          "id": "carson-city",
+          "name": "Carson City",
+          "lonLat": [
+            -119.77,
+            39.16
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Washoe and Paiute"
+        },
+        {
+          "id": "elko-nevada",
+          "name": "Elko",
+          "lonLat": [
+            -115.76,
+            40.83
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Western Shoshone range"
+        },
+        {
+          "id": "winnemucca-nevada",
+          "name": "Winnemucca",
+          "lonLat": [
+            -117.74,
+            40.97
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Northern Paiute fishers"
+        },
+        {
+          "id": "yerington-nevada",
+          "name": "Yerington",
+          "lonLat": [
+            -119.16,
+            39
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Walker River Paiute"
+        },
+        {
+          "id": "lovelock-nevada",
+          "name": "Lovelock",
+          "lonLat": [
+            -118.47,
+            40.18
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lovelock Cave people"
+        },
+        {
+          "id": "wells-nevada",
+          "name": "Wells",
+          "lonLat": [
+            -114.96,
+            41.11
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Humboldt headwaters"
+        },
+        {
+          "id": "ely-nevada",
+          "name": "Ely",
+          "lonLat": [
+            -114.89,
+            39.25
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Steptoe valley"
+        },
+        {
+          "id": "battle-mountain",
+          "name": "Battle Mountain",
+          "lonLat": [
+            -116.93,
+            40.64
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Humboldt basin"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-tahoe",
+          "name": "Lake Tahoe",
+          "kind": "natural",
+          "lonLat": [
+            -120,
+            39.1
+          ],
+          "note": "Da ow aga, the Washoe's sacred lake"
+        },
+        {
+          "id": "pyramid-lake",
+          "name": "Pyramid Lake",
+          "kind": "natural",
+          "lonLat": [
+            -119.53,
+            40
+          ],
+          "note": "Cui-ui fishery of the Northern Paiute"
+        },
+        {
+          "id": "lovelock-cave",
+          "name": "Lovelock Cave",
+          "kind": "natural",
+          "lonLat": [
+            -118.38,
+            40.07
+          ],
+          "note": "Cave with duck decoys"
+        }
+      ]
+    },
+    {
+      "id": "southern-nevada",
+      "name": "Southern Nevada",
+      "terrain": "desert",
+      "capital": "las-vegas-nevada",
+      "towns": [
+        {
+          "id": "las-vegas-nevada",
+          "name": "Las Vegas",
+          "lonLat": [
+            -115.14,
+            36.17
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Southern Paiute meadows"
+        },
+        {
+          "id": "mesquite-nevada",
+          "name": "Mesquite",
+          "lonLat": [
+            -114.07,
+            36.8
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Moapa valley"
+        },
+        {
+          "id": "boulder-city",
+          "name": "Boulder City",
+          "lonLat": [
+            -114.83,
+            35.98
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Colorado River Paiute"
+        },
+        {
+          "id": "pahrump-nevada",
+          "name": "Pahrump",
+          "lonLat": [
+            -115.98,
+            36.21
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Southern Paiute"
+        },
+        {
+          "id": "tonopah-nevada",
+          "name": "Tonopah",
+          "lonLat": [
+            -117.23,
+            38.07
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "High desert"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pueblo-grande-de-nevada",
+          "name": "Lost City",
+          "kind": "built",
+          "lonLat": [
+            -114.43,
+            36.65
+          ],
+          "note": "Puebloan site on the Muddy River"
+        }
+      ]
+    },
+    {
+      "id": "wasatch-front",
+      "name": "Wasatch Front",
+      "terrain": "desert",
+      "capital": "salt-lake-city",
+      "towns": [
+        {
+          "id": "provo-utah",
+          "name": "Provo",
+          "lonLat": [
+            -111.66,
+            40.23
+          ],
+          "pop": 18300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Fremont farmers by Utah Lake"
+        },
+        {
+          "id": "salt-lake-city",
+          "name": "Salt Lake City",
+          "lonLat": [
+            -111.89,
+            40.76
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Fremont and Shoshone along the Jordan"
+        },
+        {
+          "id": "ogden-utah",
+          "name": "Ogden",
+          "lonLat": [
+            -111.97,
+            41.22
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Weber valley Fremont-Shoshone"
+        },
+        {
+          "id": "logan-utah",
+          "name": "Logan",
+          "lonLat": [
+            -111.83,
+            41.74
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Cache Valley"
+        },
+        {
+          "id": "brigham",
+          "name": "Brigham City",
+          "lonLat": [
+            -112.02,
+            41.51
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Bear River delta"
+        },
+        {
+          "id": "vernal-utah",
+          "name": "Vernal",
+          "lonLat": [
+            -109.53,
+            40.46
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Uinta Basin Fremont"
+        },
+        {
+          "id": "price-utah",
+          "name": "Price",
+          "lonLat": [
+            -110.745,
+            39.49
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Fremont Range Creek"
+        },
+        {
+          "id": "st-george-utah",
+          "name": "St. George",
+          "lonLat": [
+            -113.44,
+            37.03
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Virgin Anasazi farmers"
+        },
+        {
+          "id": "cedar-city",
+          "name": "Cedar City",
+          "lonLat": [
+            -112.95,
+            37.615
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Parowan Fremont iron"
+        },
+        {
+          "id": "heber-utah",
+          "name": "Heber City",
+          "lonLat": [
+            -111.41,
+            40.51
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Wasatch valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "great-salt-lake",
+          "name": "Great Salt Lake",
+          "kind": "natural",
+          "lonLat": [
+            -112.5,
+            41.17
+          ],
+          "note": "Inland sea"
+        },
+        {
+          "id": "antelope-island",
+          "name": "Antelope Island",
+          "kind": "natural",
+          "lonLat": [
+            -112.23,
+            40.96
+          ],
+          "note": "Island in the lake"
+        },
+        {
+          "id": "bonneville-salt-flats",
+          "name": "Bonneville Salt Flats",
+          "kind": "natural",
+          "lonLat": [
+            -113.85,
+            40.77
+          ],
+          "note": "Dry lakebed of ancient Lake Bonneville"
+        }
+      ]
+    }
+  ]
+}

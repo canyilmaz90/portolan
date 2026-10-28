@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ndongo",
+  "name": "Kingdom of Ndongo",
+  "color": "#e07a2f",
+  "capital": "cuanza-norte",
+  "playable": false,
+  "flag": {
+    "field": "#e07a2f",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#f2e6c8"
+    },
+    "charge": {
+      "icon": "spear-feather",
+      "color": "#1a1a1a"
+    }
+  },
+  "overlord": "kongo"
+}

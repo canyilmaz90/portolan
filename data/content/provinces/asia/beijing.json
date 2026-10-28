@@ -1,0 +1,287 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "beijing",
+  "name": "Beijing",
+  "holder": "ming",
+  "capital": "beijing",
+  "counties": [
+    {
+      "id": "beijing",
+      "name": "Beijing",
+      "terrain": "plains",
+      "capital": "beijing",
+      "towns": [
+        {
+          "id": "beijing",
+          "name": "Beijing",
+          "lonLat": [
+            116.4,
+            39.9
+          ],
+          "pop": 478700,
+          "slots": 10,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Yanjing, the Liao's Southern Capital"
+        },
+        {
+          "id": "daxing",
+          "name": "Daxing",
+          "lonLat": [
+            116.34,
+            39.73
+          ],
+          "pop": 195800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Orchards and farms of the Yongding plain"
+        },
+        {
+          "id": "shunyi",
+          "name": "Shunyi",
+          "lonLat": [
+            116.65,
+            40.13
+          ],
+          "pop": 174100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Fields east of Yanjing on the Chaobai"
+        },
+        {
+          "id": "fangshan",
+          "name": "Fangshan",
+          "lonLat": [
+            115.99,
+            39.74
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Quarry and coal hills of the western mountains"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tanzhe-temple",
+          "name": "Tanzhe Temple",
+          "kind": "built",
+          "lonLat": [
+            116.02,
+            39.99
+          ],
+          "note": "Buddhist monastery in the western hills, founded in the Jin dynasty era"
+        }
+      ]
+    },
+    {
+      "id": "miyun",
+      "name": "Miyun",
+      "terrain": "plains",
+      "capital": "miyun",
+      "towns": [
+        {
+          "id": "miyun",
+          "name": "Miyun",
+          "lonLat": [
+            116.84,
+            40.38
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "A pass toward the steppe"
+        },
+        {
+          "id": "yanqing",
+          "name": "Yanqing",
+          "lonLat": [
+            115.97,
+            40.46
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mountain valley beyond Juyong Pass"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "juyong-pass",
+          "name": "Juyong Pass",
+          "kind": "built",
+          "lonLat": [
+            116.07,
+            40.29
+          ],
+          "note": "Gate in the Jundu mountains guarding the road north"
+        }
+      ]
+    },
+    {
+      "id": "tianjin",
+      "name": "Tianjin",
+      "terrain": "marsh",
+      "capital": "tianjin",
+      "towns": [
+        {
+          "id": "wuqing",
+          "name": "Wuqing",
+          "lonLat": [
+            117.05,
+            39.38
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "baodi",
+          "name": "Baodi",
+          "lonLat": [
+            117.3,
+            39.72
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tianjin",
+          "name": "Tianjin",
+          "lonLat": [
+            117.2,
+            39.13
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Zhigu, a Grand Canal river-mouth village"
+        },
+        {
+          "id": "jinghai",
+          "name": "Jinghai",
+          "lonLat": [
+            116.92,
+            38.94
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dagu",
+          "name": "Dagu",
+          "lonLat": [
+            117.68,
+            38.99
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Mouth of the Hai river"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gotland",
+  "name": "Gotland",
+  "holder": "denmark",
+  "capital": "visby",
+  "counties": [
+    {
+      "id": "gotland",
+      "name": "Gotland",
+      "terrain": "plains",
+      "capital": "visby",
+      "towns": [
+        {
+          "id": "hemse",
+          "name": "Hemse",
+          "lonLat": [
+            18.37,
+            57.25
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Southern Gotland limestone farms"
+        },
+        {
+          "id": "visby",
+          "name": "Visby",
+          "lonLat": [
+            18.29,
+            57.64
+          ],
+          "pop": 7400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 3
+            }
+          ],
+          "note": "Baltic trading harbour of Gotland"
+        },
+        {
+          "id": "roma",
+          "name": "Roma",
+          "lonLat": [
+            18.46,
+            57.52
+          ],
+          "pop": 7400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Central Gotland farms"
+        },
+        {
+          "id": "slite",
+          "name": "Slite",
+          "lonLat": [
+            18.8,
+            57.7
+          ],
+          "pop": 6000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Limestone quarries"
+        },
+        {
+          "id": "farosund",
+          "name": "Fårösund",
+          "lonLat": [
+            19.07,
+            57.87
+          ],
+          "pop": 4500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fårö sound"
+        },
+        {
+          "id": "burgsvik",
+          "name": "Burgsvik",
+          "lonLat": [
+            18.28,
+            57.03
+          ],
+          "pop": 4500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Southern tip trade harbour"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gotland-picture-stones",
+          "name": "Picture stones",
+          "kind": "built",
+          "lonLat": [
+            18.45,
+            57.5
+          ],
+          "note": "Carved memorial stones of Gotland"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "muscovy",
+  "name": "Moscow",
+  "holder": "muscovy",
+  "capital": "moscow",
+  "counties": [
+    {
+      "id": "kolomna",
+      "name": "Kolomna",
+      "terrain": "plains",
+      "capital": "kolomna",
+      "towns": [
+        {
+          "id": "kolomna",
+          "name": "Kolomna",
+          "lonLat": [
+            38.77,
+            55.08
+          ],
+          "pop": 29900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Kolomna at the Moskva and Oka, Ryazan principality's border"
+        },
+        {
+          "id": "voskresensk",
+          "name": "Voskresensk",
+          "lonLat": [
+            38.7,
+            55.32
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "yegoryevsk",
+          "name": "Yegoryevsk",
+          "lonLat": [
+            39.04,
+            55.38
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "stupino",
+          "name": "Stupino",
+          "lonLat": [
+            38.07,
+            54.88
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kashira",
+          "name": "Kashira",
+          "lonLat": [
+            38.15,
+            54.85
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Kashira on the Oka; Moscow coal basin"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "moscow",
+      "name": "Moscow",
+      "terrain": "hills",
+      "capital": "moscow",
+      "towns": [
+        {
+          "id": "moscow",
+          "name": "Moscow",
+          "lonLat": [
+            37.62,
+            55.75
+          ],
+          "pop": 15100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Moskva; a few Vyatichi hamlets on the Moskva river, first recorded in 1147"
+        },
+        {
+          "id": "podolsk",
+          "name": "Podolsk",
+          "lonLat": [
+            37.55,
+            55.43
+          ],
+          "pop": 7200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Pakhra river"
+        },
+        {
+          "id": "shchelkovo",
+          "name": "Shchelkovo",
+          "lonLat": [
+            37.98,
+            55.92
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kuntsevo",
+          "name": "Kuntsevo",
+          "lonLat": [
+            37.45,
+            55.73
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Hill-fort of the Vyatichi on the river"
+        },
+        {
+          "id": "troitsk-muscovy",
+          "name": "Troitsk",
+          "lonLat": [
+            37.3,
+            55.48
+          ],
+          "pop": 4800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "moskva-river",
+          "name": "Moskva River",
+          "kind": "natural",
+          "lonLat": [
+            37.6,
+            55.75
+          ],
+          "note": "The river where Vyatichi hamlets stood"
+        }
+      ]
+    },
+    {
+      "id": "sergiyev-posad",
+      "name": "Sergiyev Posad",
+      "terrain": "forest",
+      "capital": "sergiyev-posad",
+      "towns": [
+        {
+          "id": "dmitrov",
+          "name": "Dmitrov",
+          "lonLat": [
+            37.53,
+            56.35
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Founded 1154 on the Yakhroma"
+        },
+        {
+          "id": "sergiyev-posad",
+          "name": "Sergiyev Posad",
+          "lonLat": [
+            38.13,
+            56.31
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Founded 1337 around Radonezh; Merya forests"
+        },
+        {
+          "id": "pushkino",
+          "name": "Pushkino",
+          "lonLat": [
+            37.85,
+            56
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "serpukhov",
+      "name": "Serpukhov",
+      "terrain": "plains",
+      "capital": "serpukhov",
+      "towns": [
+        {
+          "id": "serpukhov",
+          "name": "Serpukhov",
+          "lonLat": [
+            37.42,
+            54.92
+          ],
+          "pop": 18000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Oka town on the Nara, later a fortress against the steppe"
+        },
+        {
+          "id": "tarusa",
+          "name": "Tarusa",
+          "lonLat": [
+            37.27,
+            54.835
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Tarusa on the Oka"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "volokolamsk",
+      "name": "Volokolamsk",
+      "terrain": "forest",
+      "capital": "volokolamsk",
+      "towns": [
+        {
+          "id": "gagarin",
+          "name": "Gagarin",
+          "lonLat": [
+            35,
+            55.55
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Gzhatsk"
+        },
+        {
+          "id": "sychyovka",
+          "name": "Sychyovka",
+          "lonLat": [
+            34.32,
+            55.83
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "volokolamsk",
+          "name": "Volokolamsk",
+          "lonLat": [
+            35.95,
+            56.03
+          ],
+          "pop": 18000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Novgorod's portage town between Lama and Moskva"
+        },
+        {
+          "id": "mozhaysk",
+          "name": "Mozhaysk",
+          "lonLat": [
+            36.03,
+            55.5
+          ],
+          "pop": 15100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Mozhaysk on the Moskva"
+        },
+        {
+          "id": "zvenigorod",
+          "name": "Zvenigorod",
+          "lonLat": [
+            36.85,
+            55.73
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ruza",
+          "name": "Ruza",
+          "lonLat": [
+            36.2,
+            55.7
+          ],
+          "pop": 9100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

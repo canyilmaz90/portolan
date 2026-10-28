@@ -1,0 +1,165 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "southern-madagascar",
+  "name": "Southern Madagascar",
+  "holder": null,
+  "capital": "toliara",
+  "counties": [
+    {
+      "id": "androy",
+      "name": "Androy",
+      "terrain": "desert",
+      "capital": "ambovombe",
+      "towns": [
+        {
+          "id": "ambovombe",
+          "name": "Ambovombe",
+          "lonLat": [
+            46.09,
+            -25.17
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Antandroy spiny forest"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "anosy",
+      "name": "Anosy",
+      "terrain": "desert",
+      "capital": "tolagnaro",
+      "towns": [
+        {
+          "id": "tolagnaro",
+          "name": "Tolagnaro",
+          "lonLat": [
+            46.99,
+            -25.03
+          ],
+          "pop": 14900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 1
+            }
+          ],
+          "note": "Anosy south-east"
+        },
+        {
+          "id": "betroka",
+          "name": "Betroka",
+          "lonLat": [
+            46.1,
+            -23.27
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Bara cattle country"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "atsimo-andrefana",
+      "name": "Atsimo-Andrefana",
+      "terrain": "desert",
+      "capital": "toliara",
+      "towns": [
+        {
+          "id": "toliara",
+          "name": "Toliara",
+          "lonLat": [
+            43.68,
+            -23.35
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Vezo fishermen, Mikea forest"
+        },
+        {
+          "id": "androka",
+          "name": "Androka",
+          "lonLat": [
+            44.07,
+            -25
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dry south-west coast"
+        },
+        {
+          "id": "sakaraha",
+          "name": "Sakaraha",
+          "lonLat": [
+            44.53,
+            -22.91
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sapphire fields, zero use"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

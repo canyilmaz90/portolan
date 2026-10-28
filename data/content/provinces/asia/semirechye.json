@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "semirechye",
+  "name": "Ili and Semirechye",
+  "holder": "moghulistan",
+  "capital": "almaty",
+  "counties": [
+    {
+      "id": "alakol",
+      "name": "Alakol",
+      "terrain": "mountains",
+      "capital": "alakol-seat",
+      "towns": [
+        {
+          "id": "alakol-seat",
+          "name": "Alakol",
+          "lonLat": [
+            81.15,
+            45.91
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "almaty",
+      "name": "Almaty",
+      "terrain": "mountains",
+      "capital": "almaty",
+      "towns": [
+        {
+          "id": "almaty",
+          "name": "Almaty",
+          "lonLat": [
+            76.95,
+            43.25
+          ],
+          "pop": 28700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Apple country below the Zailiysky Alatau, later Almatu"
+        },
+        {
+          "id": "talgar",
+          "name": "Talgar",
+          "lonLat": [
+            77.25,
+            43.3
+          ],
+          "pop": 15400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Talgar, a mountain-foot town on the Silk Road"
+        },
+        {
+          "id": "issyk",
+          "name": "Issyk",
+          "lonLat": [
+            77.47,
+            43.35
+          ],
+          "pop": 15400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Saka gold burial region"
+        },
+        {
+          "id": "kaskelen",
+          "name": "Kaskelen",
+          "lonLat": [
+            76.62,
+            43.2
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Foothill farms west of Almaty"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "issyk-kurgan",
+          "name": "Issyk kurgan",
+          "kind": "built",
+          "lonLat": [
+            77.47,
+            43.35
+          ],
+          "note": "Saka burial with the Golden Man, an ancient burial"
+        }
+      ]
+    },
+    {
+      "id": "urdzhar",
+      "name": "Urdzhar",
+      "terrain": "steppe",
+      "capital": "urzhar",
+      "towns": [
+        {
+          "id": "urzhar",
+          "name": "Urzhar",
+          "lonLat": [
+            81.6,
+            47.1
+          ],
+          "pop": 4200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Alakol approach, long a nomad highway"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zhetysu",
+      "name": "Zhetysu",
+      "terrain": "steppe",
+      "capital": "konyr-olen",
+      "towns": [
+        {
+          "id": "taldykorgan",
+          "name": "Taldykorgan",
+          "lonLat": [
+            78.37,
+            45.02
+          ],
+          "pop": 9400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Zhetysu foothills"
+        },
+        {
+          "id": "ushtobe",
+          "name": "Ushtobe",
+          "lonLat": [
+            77.98,
+            45.25
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Karatal river delta farms"
+        },
+        {
+          "id": "konyr-olen",
+          "name": "Konyr-Olen",
+          "lonLat": [
+            79.6,
+            45.5
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Seven-rivers country fields and pasture"
+        },
+        {
+          "id": "sarkand",
+          "name": "Sarkand",
+          "lonLat": [
+            79.92,
+            45.42
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Basin of Sarkand"
+        },
+        {
+          "id": "panfilov",
+          "name": "Panfilov",
+          "lonLat": [
+            80,
+            44.17
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ili slopes"
+        },
+        {
+          "id": "tekeli",
+          "name": "Tekeli",
+          "lonLat": [
+            78.82,
+            44.6
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Dzungarian Alatau foothills"
+        },
+        {
+          "id": "kerbulak",
+          "name": "Kerbulak",
+          "lonLat": [
+            78.57,
+            44.3
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Ili valley steppe"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

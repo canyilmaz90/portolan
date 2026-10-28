@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "arabistan",
+  "name": "Arabistan",
+  "holder": "mushasha",
+  "capital": "hoveyzeh-seat",
+  "counties": [
+    {
+      "id": "hoveyzeh",
+      "name": "Hoveyzeh",
+      "terrain": "plains",
+      "capital": "hoveyzeh-seat",
+      "towns": [
+        {
+          "id": "hoveyzeh-seat",
+          "name": "Hoveyzeh",
+          "lonLat": [
+            48.05,
+            31.56
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

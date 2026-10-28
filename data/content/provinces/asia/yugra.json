@@ -1,0 +1,574 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "yugra",
+  "name": "Yugra",
+  "holder": null,
+  "capital": "beryozovo",
+  "counties": [
+    {
+      "id": "beryozovo",
+      "name": "Beryozovo",
+      "terrain": "forest",
+      "capital": "beryozovo",
+      "towns": [
+        {
+          "id": "beryozovo",
+          "name": "Beryozovo",
+          "lonLat": [
+            65.04,
+            63.93
+          ],
+          "pop": 4000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Sosva Mansi, the Yugra of the old sagas"
+        },
+        {
+          "id": "igrim",
+          "name": "Igrim",
+          "lonLat": [
+            64.42,
+            63.19
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Lower Ob Khanty"
+        },
+        {
+          "id": "nyagan",
+          "name": "Nyagan",
+          "lonLat": [
+            65.645,
+            62.045
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Taiga of the Konda and Sosva"
+        },
+        {
+          "id": "sovetsky",
+          "name": "Sovetsky",
+          "lonLat": [
+            63.57,
+            61.37
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mansi hunters"
+        },
+        {
+          "id": "saranpaul",
+          "name": "Saranpaul",
+          "lonLat": [
+            60.9,
+            64.27
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Urals foothills with Mansi hunters"
+        },
+        {
+          "id": "sosva",
+          "name": "Sosva",
+          "lonLat": [
+            63.7,
+            63.5
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Sosva river camps"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "novy-urengoy",
+      "name": "Novy Urengoy",
+      "terrain": "marsh",
+      "capital": "novy-urengoy",
+      "towns": [
+        {
+          "id": "nadym",
+          "name": "Nadym",
+          "lonLat": [
+            72.7,
+            65.53
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Forest-tundra Selkup and Nenets"
+        },
+        {
+          "id": "noyabrsk",
+          "name": "Noyabrsk",
+          "lonLat": [
+            75.4,
+            63.2
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Selkup hunters of the Pur"
+        },
+        {
+          "id": "novy-urengoy",
+          "name": "Novy Urengoy",
+          "lonLat": [
+            76.68,
+            66.08
+          ],
+          "pop": 1600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 5
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Gas fields under tundra, unknown yet"
+        },
+        {
+          "id": "tazovsky",
+          "name": "Tazovsky",
+          "lonLat": [
+            78.7,
+            67.47
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Taz estuary Nenets"
+        },
+        {
+          "id": "gubkinsky",
+          "name": "Gubkinsky",
+          "lonLat": [
+            76.5,
+            64.4
+          ],
+          "pop": 1200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Gas-bearing marshes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "salekhard",
+      "name": "Salekhard",
+      "terrain": "tundra",
+      "capital": "salekhard",
+      "towns": [
+        {
+          "id": "salekhard",
+          "name": "Salekhard",
+          "lonLat": [
+            66.53,
+            66.53
+          ],
+          "pop": 3000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Obdorsk, Nenets and Khanty trade at the polar Urals"
+        },
+        {
+          "id": "aksarka",
+          "name": "Aksarka",
+          "lonLat": [
+            67.8,
+            66.56
+          ],
+          "pop": 1600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ob delta herders"
+        },
+        {
+          "id": "shuryshkary",
+          "name": "Shuryshkary",
+          "lonLat": [
+            63.6,
+            65.9
+          ],
+          "pop": 1200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mansi villages on the Ob"
+        },
+        {
+          "id": "muzhi",
+          "name": "Muzhi",
+          "lonLat": [
+            64.7,
+            65.38
+          ],
+          "pop": 1200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Khanty river hunters"
+        },
+        {
+          "id": "kharp",
+          "name": "Kharp",
+          "lonLat": [
+            65.8,
+            66.8
+          ],
+          "pop": 1000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Polar Urals foothills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "surgut",
+      "name": "Surgut",
+      "terrain": "marsh",
+      "capital": "surgut",
+      "towns": [
+        {
+          "id": "surgut",
+          "name": "Surgut",
+          "lonLat": [
+            73.4,
+            61.25
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Khanty on the Ob, oil under the marsh"
+        },
+        {
+          "id": "nizhnevartovsk",
+          "name": "Nizhnevartovsk",
+          "lonLat": [
+            76.57,
+            60.94
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Samotlor field, richest oil in Siberia, unknown yet"
+        },
+        {
+          "id": "kogalym",
+          "name": "Kogalym",
+          "lonLat": [
+            74.55,
+            62.26
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Marshes of the Pim and Ob"
+        },
+        {
+          "id": "megion",
+          "name": "Megion",
+          "lonLat": [
+            76.1,
+            61.03
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Ob shore"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yamal",
+      "name": "Yamal",
+      "terrain": "tundra",
+      "capital": "mys-kamenny",
+      "towns": [
+        {
+          "id": "mys-kamenny",
+          "name": "Mys Kamenny",
+          "lonLat": [
+            73.6,
+            68.5
+          ],
+          "pop": 1000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Ob Gulf coast"
+        },
+        {
+          "id": "seyakha",
+          "name": "Seyakha",
+          "lonLat": [
+            72.5,
+            70.2
+          ],
+          "pop": 1000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Reindeer routes of northern Yamal"
+        },
+        {
+          "id": "bovanenkovo",
+          "name": "Bovanenkovo",
+          "lonLat": [
+            68.4,
+            70.37
+          ],
+          "pop": 800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Yamal tundra with its giant gas field, unknown yet"
+        },
+        {
+          "id": "sabetta",
+          "name": "Sabetta",
+          "lonLat": [
+            72,
+            71.3
+          ],
+          "pop": 600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Kara Sea shore"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

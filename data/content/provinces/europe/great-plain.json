@@ -1,0 +1,299 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "great-plain",
+  "name": "Great Plain",
+  "holder": "hungary",
+  "capital": "kecskemet",
+  "counties": [
+    {
+      "id": "bacs-kiskun",
+      "name": "Bács-Kiskun",
+      "terrain": "plains",
+      "capital": "kecskemet",
+      "towns": [
+        {
+          "id": "kecskemet",
+          "name": "Kecskemét",
+          "lonLat": [
+            19.69,
+            46.9
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kalocsa",
+          "name": "Kalocsa",
+          "lonLat": [
+            18.98,
+            46.53
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Archbishopric founded 1000s"
+        },
+        {
+          "id": "baja",
+          "name": "Baja",
+          "lonLat": [
+            18.96,
+            46.18
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bekes",
+      "name": "Békés",
+      "terrain": "plains",
+      "capital": "gyula",
+      "towns": [
+        {
+          "id": "gyula",
+          "name": "Gyula",
+          "lonLat": [
+            21.28,
+            46.65
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Home of the Gyula chiefs"
+        },
+        {
+          "id": "bekescsaba",
+          "name": "Békéscsaba",
+          "lonLat": [
+            21.09,
+            46.68
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "csongrad",
+      "name": "Csongrád",
+      "terrain": "plains",
+      "capital": "szeged",
+      "towns": [
+        {
+          "id": "szeged",
+          "name": "Szeged",
+          "lonLat": [
+            20.15,
+            46.25
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Tisza salt-trade city"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hajdu-bihar",
+      "name": "Hajdú-Bihar",
+      "terrain": "steppe",
+      "capital": "debrecen",
+      "towns": [
+        {
+          "id": "debrecen",
+          "name": "Debrecen",
+          "lonLat": [
+            21.63,
+            47.53
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hortobagy",
+          "name": "Hortobágy",
+          "kind": "natural",
+          "lonLat": [
+            21.15,
+            47.58
+          ],
+          "note": "The great puszta"
+        }
+      ]
+    },
+    {
+      "id": "szabolcs",
+      "name": "Szabolcs",
+      "terrain": "steppe",
+      "capital": "szabolcs",
+      "towns": [
+        {
+          "id": "szabolcs",
+          "name": "Szabolcs",
+          "lonLat": [
+            21.58,
+            47.98
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ancient tribal fortress county"
+        },
+        {
+          "id": "nyiregyhaza",
+          "name": "Nyíregyháza",
+          "lonLat": [
+            21.72,
+            47.95
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "szolnok",
+      "name": "Szolnok",
+      "terrain": "steppe",
+      "capital": "szolnok",
+      "towns": [
+        {
+          "id": "szolnok",
+          "name": "Szolnok",
+          "lonLat": [
+            20.18,
+            47.17
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Tisza crossing"
+        },
+        {
+          "id": "jaszbereny",
+          "name": "Jászberény",
+          "lonLat": [
+            19.91,
+            47.5
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "champa",
+  "name": "Champa (Panduranga)",
+  "color": "#5fa83c",
+  "capital": "ninh-thuan",
+  "overlord": "dai-viet",
+  "playable": false,
+  "flag": {
+    "field": "#5fa83c",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#e8d23a"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#ffffff"
+    }
+  }
+}

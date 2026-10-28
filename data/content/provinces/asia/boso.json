@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "boso",
+  "name": "Bōsō",
+  "holder": "koga-kubo",
+  "capital": "chiba",
+  "counties": [
+    {
+      "id": "awa-boso",
+      "name": "Awa",
+      "terrain": "plains",
+      "capital": "tateyama",
+      "towns": [
+        {
+          "id": "tateyama",
+          "name": "Tateyama",
+          "lonLat": [
+            139.87,
+            35
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Awa tip of Boso"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kazusa",
+      "name": "Kazusa",
+      "terrain": "plains",
+      "capital": "kisarazu",
+      "towns": [
+        {
+          "id": "kisarazu",
+          "name": "Kisarazu",
+          "lonLat": [
+            139.92,
+            35.38
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Kazusa's bay coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shimosa",
+      "name": "Shimōsa",
+      "terrain": "plains",
+      "capital": "chiba",
+      "towns": [
+        {
+          "id": "chiba",
+          "name": "Chiba",
+          "lonLat": [
+            140.12,
+            35.6
+          ],
+          "pop": 130600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Shimosa's bayside plain"
+        },
+        {
+          "id": "narita",
+          "name": "Narita",
+          "lonLat": [
+            140.32,
+            35.78
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

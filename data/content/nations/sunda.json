@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "sunda",
+  "name": "Kingdom of Sunda",
+  "color": "#ef6c00",
+  "capital": "bogor",
+  "playable": false,
+  "flag": {
+    "field": "#ef6c00",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#1b1b1b"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#ffffff"
+    }
+  }
+}

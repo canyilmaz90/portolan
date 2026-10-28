@@ -1,0 +1,154 @@
+//! A tiny world for the sim's tests: three nations (Cora a subject of Alba), five provinces and seven counties, one
+//! town each, and land no one holds.
+//!
+//! | province   | holder | counties       |
+//! |------------|--------|----------------|
+//! | alba-north | alba   | alba-1, alba-2 |
+//! | alba-south | alba   | alba-3         |
+//! | brem       | brem   | brem-1, brem-2 |
+//! | cora       | cora   | cora-1         |
+//! | wilds      | none   | wild-1         |
+
+use crate::content::*;
+use crate::ids::*;
+
+const PROVINCES: [(&str, Option<&str>, &[&str]); 5] = [
+    ("alba-north", Some("alba"), &["alba-1", "alba-2"]),
+    ("alba-south", Some("alba"), &["alba-3"]),
+    ("brem", Some("brem"), &["brem-1", "brem-2"]),
+    ("cora", Some("cora"), &["cora-1"]),
+    ("wilds", None, &["wild-1"]),
+];
+const NATIONS: [(&str, &str, Option<&str>); 3] =
+    [("alba", "alba-1", None), ("brem", "brem-1", None), ("cora", "cora-1", Some("alba"))];
+
+/// "wild-1" becomes "Wild One", "alba-north" "Alba North".
+fn name_of(id: &str) -> String {
+    let words: Vec<String> = id
+        .split('-')
+        .map(|word| match word {
+            "1" => "One".to_owned(),
+            "2" => "Two".to_owned(),
+            "3" => "Three".to_owned(),
+            _ => word[..1].to_uppercase() + &word[1..],
+        })
+        .collect();
+    words.join(" ")
+}
+
+pub fn tiny() -> World {
+    let county_ids: Vec<&str> = {
+        let mut ids: Vec<&str> = PROVINCES.iter().flat_map(|p| p.2.iter().copied()).collect();
+        ids.sort();
+        ids
+    };
+    let nation = |id: &str| NationId::new(NATIONS.iter().position(|n| n.0 == id).unwrap());
+    let county = |id: &str| CountyId::new(county_ids.iter().position(|&c| c == id).unwrap());
+    let province_of = |c: &str| ProvinceId::new(PROVINCES.iter().position(|p| p.2.contains(&c)).unwrap());
+    let content = Content {
+        rules: Rules {
+            starting_treasury: 60_000,
+            starting_stock: vec![(ResourceId(0), 100)],
+            tax_per_1000_pop: 7,
+            food_per_slot: 1,
+            cancel_refund_pct: 50,
+            starting_buildings: false,
+        },
+        resources: vec![Resource {
+            id: "grain".into(),
+            name: "Grain".into(),
+            kind: ResourceKind::Need,
+            food: true,
+            era: Era::Renaissance,
+            value: 20,
+            icon: "wheat".into(),
+        }],
+        buildings: vec![Building {
+            id: "farm".into(),
+            name: "Farm".into(),
+            icon: None,
+            scope: BuildingScope::Town,
+            port: false,
+            era: Era::Renaissance,
+            cost: 12_000,
+            materials: vec![],
+            build_days: 60,
+            upkeep: 100,
+            income: 0,
+            produces: Some((ResourceId(0), 10)),
+            boosts: None,
+            tax_pct: 0,
+            start: None,
+        }],
+        nations: NATIONS
+            .iter()
+            .map(|&(id, capital, overlord)| Nation {
+                id: id.into(),
+                name: name_of(id),
+                color: [100, 50, 50],
+                flag: None,
+                capital: county(capital),
+                overlord: overlord.map(nation),
+                playable: overlord.is_none(),
+            })
+            .collect(),
+        provinces: PROVINCES
+            .iter()
+            .map(|&(id, holder, counties)| Province {
+                id: id.into(),
+                name: name_of(id),
+                holder: holder.map(nation),
+                capital: county(counties[0]),
+                counties: counties.iter().map(|c| county(c)).collect(),
+            })
+            .collect(),
+        counties: county_ids
+            .iter()
+            .enumerate()
+            .map(|(i, &id)| County {
+                id: id.into(),
+                name: name_of(id),
+                province: province_of(id),
+                terrain: Terrain::Plains,
+                capital: TownId::new(i),
+                towns: vec![TownId::new(i)],
+                landmarks: vec![],
+                people: None,
+            })
+            .collect(),
+        towns: county_ids
+            .iter()
+            .enumerate()
+            .map(|(i, &id)| Town {
+                id: id.into(),
+                name: name_of(id),
+                county: CountyId::new(i),
+                lon_lat: [i as i32 * 1_000_000, 45_000_000],
+                pop: 10_000,
+                slots: 3,
+                port: false,
+                resources: vec![(ResourceId(0), 2)],
+                note: None,
+            })
+            .collect(),
+        landmarks: vec![],
+    };
+    Content::load(&content.to_bytes()).expect("the tiny world loads")
+}
+
+/// Ids in the tiny world by their names.
+pub mod tiny_id {
+    use super::*;
+
+    pub fn nation(world: &World, id: &str) -> NationId {
+        world.content.nation(id).unwrap()
+    }
+
+    pub fn province(world: &World, id: &str) -> ProvinceId {
+        world.content.province(id).unwrap()
+    }
+
+    pub fn county(world: &World, id: &str) -> CountyId {
+        world.content.county(id).unwrap()
+    }
+}

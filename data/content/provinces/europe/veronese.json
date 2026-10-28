@@ -1,0 +1,348 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "veronese",
+  "name": "Verona and Vicenza",
+  "holder": "venice",
+  "capital": "verona",
+  "counties": [
+    {
+      "id": "bassano",
+      "name": "Bassano",
+      "terrain": "hills",
+      "capital": "bassano",
+      "towns": [
+        {
+          "id": "bassano",
+          "name": "Bassano",
+          "lonLat": [
+            11.74,
+            45.77
+          ],
+          "pop": 13200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Brenta outlet to the plain"
+        },
+        {
+          "id": "marostica",
+          "name": "Marostica",
+          "lonLat": [
+            11.65,
+            45.75
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Piedmont of the Asiago plateau"
+        },
+        {
+          "id": "asiago",
+          "name": "Asiago",
+          "lonLat": [
+            11.51,
+            45.88
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "High-plateau Cimbrian settlements"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "legnago",
+      "name": "Legnago",
+      "terrain": "plains",
+      "capital": "legnago",
+      "towns": [
+        {
+          "id": "legnago",
+          "name": "Legnago",
+          "lonLat": [
+            11.31,
+            45.19
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Adige crossing"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rovereto",
+      "name": "Rovereto",
+      "terrain": "mountains",
+      "capital": "rovereto",
+      "towns": [
+        {
+          "id": "rovereto",
+          "name": "Rovereto",
+          "lonLat": [
+            11.04,
+            45.89
+          ],
+          "pop": 11600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Vallagarina on the Adige"
+        },
+        {
+          "id": "riva-del-garda",
+          "name": "Riva del Garda",
+          "lonLat": [
+            10.84,
+            45.89
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Lake Garda's northern port"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "verona",
+      "name": "Verona",
+      "terrain": "plains",
+      "capital": "verona",
+      "towns": [
+        {
+          "id": "verona",
+          "name": "Verona",
+          "lonLat": [
+            11,
+            45.44
+          ],
+          "pop": 68100,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Roman amphitheatre, the Adige city, Ottonian march"
+        },
+        {
+          "id": "peschiera",
+          "name": "Peschiera",
+          "lonLat": [
+            10.69,
+            45.44
+          ],
+          "pop": 9300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Garda outflow fortress"
+        },
+        {
+          "id": "soave",
+          "name": "Soave",
+          "lonLat": [
+            11.25,
+            45.42
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Castle on the hills"
+        },
+        {
+          "id": "bardolino",
+          "name": "Bardolino",
+          "lonLat": [
+            10.72,
+            45.55
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Eastern Garda shore"
+        },
+        {
+          "id": "villafranca-veneto",
+          "name": "Villafranca",
+          "lonLat": [
+            10.84,
+            45.35
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plain farms"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vicenza",
+      "name": "Vicenza",
+      "terrain": "hills",
+      "capital": "vicenza",
+      "towns": [
+        {
+          "id": "vicenza",
+          "name": "Vicenza",
+          "lonLat": [
+            11.55,
+            45.55
+          ],
+          "pop": 26300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Lombard-era city on the Bacchiglione"
+        },
+        {
+          "id": "schio",
+          "name": "Schio",
+          "lonLat": [
+            11.36,
+            45.71
+          ],
+          "pop": 9300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Leogra valley"
+        },
+        {
+          "id": "lonigo",
+          "name": "Lonigo",
+          "lonLat": [
+            11.38,
+            45.38
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Berici hills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

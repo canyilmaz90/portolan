@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "hanthawaddy",
+  "name": "Kingdom of Hanthawaddy (Pegu)",
+  "color": "#e0609a",
+  "capital": "bago",
+  "playable": false,
+  "flag": {
+    "field": "#e0609a",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#7a1f4d"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#fbe9a6"
+    }
+  }
+}

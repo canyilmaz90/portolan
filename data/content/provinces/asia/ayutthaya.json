@@ -1,0 +1,242 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ayutthaya",
+  "name": "Ayutthaya",
+  "holder": "ayutthaya",
+  "capital": "ayutthaya-city",
+  "counties": [
+    {
+      "id": "ayutthaya",
+      "name": "Ayutthaya",
+      "terrain": "plains",
+      "capital": "ayutthaya-city",
+      "towns": [
+        {
+          "id": "suphan-buri",
+          "name": "Suphan Buri",
+          "lonLat": [
+            100.215,
+            14.515
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Old U Thong lands"
+        },
+        {
+          "id": "ayutthaya-city",
+          "name": "Ayutthaya",
+          "lonLat": [
+            100.57,
+            14.35
+          ],
+          "pop": 34800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Island site, soon the capital"
+        },
+        {
+          "id": "ang-thong",
+          "name": "Ang Thong",
+          "lonLat": [
+            100.45,
+            14.59
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bangkok",
+      "name": "Bangkok",
+      "terrain": "plains",
+      "capital": "bangkok",
+      "towns": [
+        {
+          "id": "bangkok",
+          "name": "Bangkok",
+          "lonLat": [
+            100.5,
+            13.75
+          ],
+          "pop": 34800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Bang Makok on the Chao Phraya, a hamlet"
+        },
+        {
+          "id": "samut-prakan",
+          "name": "Samut Prakan",
+          "lonLat": [
+            100.6,
+            13.6
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chai-nat",
+      "name": "Chai Nat",
+      "terrain": "plains",
+      "capital": "chai-nat-seat",
+      "towns": [
+        {
+          "id": "chai-nat-seat",
+          "name": "Chai Nat",
+          "lonLat": [
+            100.08,
+            15.12
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lopburi",
+      "name": "Lopburi",
+      "terrain": "plains",
+      "capital": "lopburi",
+      "towns": [
+        {
+          "id": "lopburi",
+          "name": "Lopburi",
+          "lonLat": [
+            100.91,
+            14.8
+          ],
+          "pop": 69500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Lavo, Khmer governor's city"
+        },
+        {
+          "id": "saraburi",
+          "name": "Saraburi",
+          "lonLat": [
+            100.91,
+            14.53
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "prang-sam-yot",
+          "name": "Prang Sam Yot",
+          "kind": "built",
+          "lonLat": [
+            100.91,
+            14.8
+          ],
+          "note": "Three-tower Khmer shrine at Lopburi"
+        }
+      ]
+    },
+    {
+      "id": "suphan-buri",
+      "name": "Suphan Buri",
+      "terrain": "hills",
+      "capital": "u-thong",
+      "towns": [
+        {
+          "id": "u-thong",
+          "name": "U Thong",
+          "lonLat": [
+            99.9,
+            14.36
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

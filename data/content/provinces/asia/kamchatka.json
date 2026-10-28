@@ -1,0 +1,379 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kamchatka",
+  "name": "Kamchatka",
+  "holder": null,
+  "capital": "klyuchi",
+  "counties": [
+    {
+      "id": "klyuchi",
+      "name": "Klyuchi",
+      "terrain": "mountains",
+      "capital": "klyuchi",
+      "towns": [
+        {
+          "id": "klyuchi",
+          "name": "Klyuchi",
+          "lonLat": [
+            160.85,
+            56.31
+          ],
+          "pop": 6500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Itelmen villages of the Kamchatka valley, salmon in every river"
+        },
+        {
+          "id": "ust-kamchatsk",
+          "name": "Ust-Kamchatsk",
+          "lonLat": [
+            162.46,
+            56.215
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "ivory",
+              "richness": 1
+            }
+          ],
+          "note": "River mouth hunters"
+        },
+        {
+          "id": "milkovo",
+          "name": "Milkovo",
+          "lonLat": [
+            158.6,
+            55.6
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Kamchatka river"
+        },
+        {
+          "id": "kozyrevsk",
+          "name": "Kozyrevsk",
+          "lonLat": [
+            159.88,
+            56.05
+          ],
+          "pop": 3500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Itelmen salmon grounds"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "klyuchevskaya-sopka",
+          "name": "Klyuchevskaya Sopka",
+          "kind": "natural",
+          "lonLat": [
+            160.64,
+            56.06
+          ],
+          "note": "Eurasia's highest active volcano"
+        }
+      ]
+    },
+    {
+      "id": "koryakia",
+      "name": "Koryakia",
+      "terrain": "tundra",
+      "capital": "tilichiki",
+      "towns": [
+        {
+          "id": "tilichiki",
+          "name": "Tilichiki",
+          "lonLat": [
+            166.1,
+            60.47
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Koryak reindeer herders and sea hunters"
+        },
+        {
+          "id": "korf",
+          "name": "Korf",
+          "lonLat": [
+            165.8,
+            60.35
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Koryak settlements on Korf Bay"
+        },
+        {
+          "id": "vyvenka",
+          "name": "Vyvenka",
+          "lonLat": [
+            166.1,
+            61.9
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Reindeer herding country"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "palana",
+      "name": "Palana",
+      "terrain": "tundra",
+      "capital": "palana",
+      "towns": [
+        {
+          "id": "palana",
+          "name": "Palana",
+          "lonLat": [
+            159.95,
+            59.08
+          ],
+          "pop": 3500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Koryak and Itelmen sea hunters on the Okhotsk coast"
+        },
+        {
+          "id": "tigil",
+          "name": "Tigil",
+          "lonLat": [
+            158.7,
+            57.8
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "River mouth fishers"
+        },
+        {
+          "id": "ust-khayryuzovo",
+          "name": "Ust-Khayryuzovo",
+          "lonLat": [
+            156.8,
+            57.1
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Coastal salmon camps"
+        },
+        {
+          "id": "ossora",
+          "name": "Ossora",
+          "lonLat": [
+            163.065,
+            59.24
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Bering Sea coast, reindeer and fish"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "petropavlovsk",
+      "name": "Petropavlovsk",
+      "terrain": "mountains",
+      "capital": "petropavlovsk",
+      "towns": [
+        {
+          "id": "petropavlovsk",
+          "name": "Petropavlovsk-Kamchatsky",
+          "lonLat": [
+            158.65,
+            53.04
+          ],
+          "pop": 7800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Itelmen village at Avacha Bay"
+        },
+        {
+          "id": "yelizovo",
+          "name": "Yelizovo",
+          "lonLat": [
+            158.38,
+            53.19
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Itelmen salmon rivers on the Avacha"
+        },
+        {
+          "id": "vilyuchinsk",
+          "name": "Vilyuchinsk",
+          "lonLat": [
+            158.4,
+            52.93
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Itelmen sea-hunters across the bay"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "avachinsky",
+          "name": "Avachinsky Volcano",
+          "kind": "natural",
+          "lonLat": [
+            158.83,
+            53.26
+          ],
+          "note": "A volcano above Avacha Bay"
+        },
+        {
+          "id": "valley-of-geysers",
+          "name": "Valley of Geysers",
+          "kind": "natural",
+          "lonLat": [
+            160.14,
+            54.43
+          ],
+          "note": "Second-largest geyser field on Earth"
+        }
+      ]
+    }
+  ]
+}

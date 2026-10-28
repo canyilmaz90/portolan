@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "great-horde",
+  "name": "Great Horde",
+  "color": "#7b5b3a",
+  "capital": "astrakhan",
+  "playable": true,
+  "flag": {
+    "field": "#7b5b3a",
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#f1ece0"
+    }
+  }
+}

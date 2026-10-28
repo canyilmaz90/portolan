@@ -1,0 +1,558 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bashkiria",
+  "name": "Bashkiria",
+  "holder": "nogai",
+  "capital": "ufa",
+  "counties": [
+    {
+      "id": "chelyabinsk",
+      "name": "Chelyabinsk",
+      "terrain": "hills",
+      "capital": "chelyabinsk",
+      "towns": [
+        {
+          "id": "chelyabinsk",
+          "name": "Chelyabinsk",
+          "lonLat": [
+            61.4,
+            55.16
+          ],
+          "pop": 8100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Bashkir and Finno-Ugric steppe"
+        },
+        {
+          "id": "magnitogorsk",
+          "name": "Magnitogorsk",
+          "lonLat": [
+            58.97,
+            53.42
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Mount Magnitnaya, iron mountain, unknown yet"
+        },
+        {
+          "id": "zlatoust",
+          "name": "Zlatoust",
+          "lonLat": [
+            59.67,
+            55.17
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Ural ridge forests"
+        },
+        {
+          "id": "troitsk",
+          "name": "Troitsk",
+          "lonLat": [
+            61.55,
+            54.09
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Trans-Ural steppe"
+        },
+        {
+          "id": "miass",
+          "name": "Miass",
+          "lonLat": [
+            60.1,
+            55.05
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Ilmen gold-bearing river"
+        },
+        {
+          "id": "kyshtym",
+          "name": "Kyshtym",
+          "lonLat": [
+            60.56,
+            55.71
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Ilmen mountains with minerals"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "arkaim",
+          "name": "Arkaim",
+          "kind": "built",
+          "lonLat": [
+            60.62,
+            52.65
+          ],
+          "note": "Bronze Age fortified settlement of the Sintashta culture"
+        }
+      ]
+    },
+    {
+      "id": "orenburg",
+      "name": "Orenburg",
+      "terrain": "steppe",
+      "capital": "orenburg",
+      "towns": [
+        {
+          "id": "orenburg",
+          "name": "Orenburg",
+          "lonLat": [
+            55.1,
+            51.77
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Ural river steppe, Pecheneg and Oghuz grazing"
+        },
+        {
+          "id": "orsk",
+          "name": "Orsk",
+          "lonLat": [
+            58.57,
+            51.2
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ural gap"
+        },
+        {
+          "id": "iletsk",
+          "name": "Iletsk",
+          "lonLat": [
+            54.9,
+            51.16
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Great salt deposit"
+        },
+        {
+          "id": "buzuluk",
+          "name": "Buzuluk",
+          "lonLat": [
+            52.26,
+            52.78
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pine forests of the Samara steppe"
+        },
+        {
+          "id": "buguruslan",
+          "name": "Buguruslan",
+          "lonLat": [
+            52.43,
+            53.65
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Steppe oil seeps, unknown yet"
+        },
+        {
+          "id": "gay",
+          "name": "Gay",
+          "lonLat": [
+            58.45,
+            51.46
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Copper ores"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sibay",
+      "name": "Sibay",
+      "terrain": "mountains",
+      "capital": "sibay",
+      "towns": [
+        {
+          "id": "beloretsk",
+          "name": "Beloretsk",
+          "lonLat": [
+            58.4,
+            53.97
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Ironwoods of the Belaya source"
+        },
+        {
+          "id": "baymak",
+          "name": "Baymak",
+          "lonLat": [
+            58.31,
+            52.59
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Bashkir gold and herds"
+        },
+        {
+          "id": "uchaly",
+          "name": "Uchaly",
+          "lonLat": [
+            59.4,
+            54.3
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Ural ore belt"
+        },
+        {
+          "id": "sibay",
+          "name": "Sibay",
+          "lonLat": [
+            58.65,
+            52.72
+          ],
+          "pop": 4000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Copper mountain of the southern Urals"
+        },
+        {
+          "id": "kugarchi",
+          "name": "Kugarchi",
+          "lonLat": [
+            57.3,
+            52.3
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Burzyan Bashkirs' pastures"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "shulgan-tash-cave",
+          "name": "Shulgan-Tash Cave",
+          "kind": "natural",
+          "lonLat": [
+            57.05,
+            53.04
+          ],
+          "note": "Kapova cave with Paleolithic paintings"
+        }
+      ]
+    },
+    {
+      "id": "ufa",
+      "name": "Ufa",
+      "terrain": "forest",
+      "capital": "ufa",
+      "towns": [
+        {
+          "id": "ufa",
+          "name": "Ufa",
+          "lonLat": [
+            56.04,
+            54.74
+          ],
+          "pop": 10100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bashkir winter camps on the Belaya"
+        },
+        {
+          "id": "sterlitamak",
+          "name": "Sterlitamak",
+          "lonLat": [
+            55.95,
+            53.63
+          ],
+          "pop": 8100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Belaya steppe"
+        },
+        {
+          "id": "birsk",
+          "name": "Birsk",
+          "lonLat": [
+            55.43,
+            55.42
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Belaya-Kama forest-steppe"
+        },
+        {
+          "id": "belebey",
+          "name": "Belebey",
+          "lonLat": [
+            54.12,
+            54.1
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bugulma upland"
+        },
+        {
+          "id": "tuymazy",
+          "name": "Tuymazy",
+          "lonLat": [
+            53.7,
+            54.6
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 4
+            }
+          ],
+          "note": "Bashkir oil field, unknown yet"
+        },
+        {
+          "id": "salavat",
+          "name": "Salavat",
+          "lonLat": [
+            55.93,
+            53.38
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Steppe on the Belaya"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

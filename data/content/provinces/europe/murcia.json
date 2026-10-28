@@ -1,0 +1,383 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "murcia",
+  "name": "Kingdom of Murcia",
+  "holder": "castile",
+  "capital": "murcia",
+  "counties": [
+    {
+      "id": "albacete",
+      "name": "Albacete",
+      "terrain": "plateau",
+      "capital": "albacete",
+      "towns": [
+        {
+          "id": "albacete",
+          "name": "Albacete",
+          "lonLat": [
+            -1.86,
+            38.99
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Al-Basit"
+        },
+        {
+          "id": "chinchilla",
+          "name": "Chinchilla",
+          "lonLat": [
+            -1.72,
+            38.92
+          ],
+          "pop": 14000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hilltop fortress"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "alcaraz",
+      "name": "Alcaraz",
+      "terrain": "plateau",
+      "capital": "alcaraz",
+      "towns": [
+        {
+          "id": "alcaraz",
+          "name": "Alcaraz",
+          "lonLat": [
+            -2.49,
+            38.67
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Qalat Karaz"
+        },
+        {
+          "id": "villarrobledo",
+          "name": "Villarrobledo",
+          "lonLat": [
+            -2.6,
+            39.27
+          ],
+          "pop": 8900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "La Mancha"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hellin",
+      "name": "Hellín",
+      "terrain": "plateau",
+      "capital": "hellin",
+      "towns": [
+        {
+          "id": "hellin",
+          "name": "Hellín",
+          "lonLat": [
+            -1.7,
+            38.51
+          ],
+          "pop": 14000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Ilyin"
+        },
+        {
+          "id": "almansa",
+          "name": "Almansa",
+          "lonLat": [
+            -1.1,
+            38.87
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Pass to Valencia"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jumilla",
+      "name": "Jumilla",
+      "terrain": "plains",
+      "capital": "jumilla",
+      "towns": [
+        {
+          "id": "jumilla",
+          "name": "Jumilla",
+          "lonLat": [
+            -1.33,
+            38.48
+          ],
+          "pop": 13300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Vineyards"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lorca",
+      "name": "Lorca",
+      "terrain": "plains",
+      "capital": "lorca",
+      "towns": [
+        {
+          "id": "lorca",
+          "name": "Lorca",
+          "lonLat": [
+            -1.7,
+            37.67
+          ],
+          "pop": 47000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lurqa"
+        },
+        {
+          "id": "mazarron",
+          "name": "Mazarrón",
+          "lonLat": [
+            -1.31,
+            37.6
+          ],
+          "pop": 10200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "alum",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Mining coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "murcia-spain",
+      "name": "Murcia",
+      "terrain": "plains",
+      "capital": "murcia",
+      "towns": [
+        {
+          "id": "murcia",
+          "name": "Murcia",
+          "lonLat": [
+            -1.13,
+            37.99
+          ],
+          "pop": 39400,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Mursiya, founded 825 on the Segura"
+        },
+        {
+          "id": "cartagena",
+          "name": "Cartagena",
+          "lonLat": [
+            -0.99,
+            37.6
+          ],
+          "pop": 33700,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Qartayanna, mines and naval port"
+        },
+        {
+          "id": "cieza",
+          "name": "Cieza",
+          "lonLat": [
+            -1.42,
+            38.24
+          ],
+          "pop": 20300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Siyasa"
+        },
+        {
+          "id": "mula",
+          "name": "Mula",
+          "lonLat": [
+            -1.49,
+            38.04
+          ],
+          "pop": 17200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mula"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mar-menor",
+          "name": "Mar Menor",
+          "kind": "natural",
+          "lonLat": [
+            -0.84,
+            37.705
+          ],
+          "note": "Salt lagoon"
+        }
+      ]
+    },
+    {
+      "id": "villena",
+      "name": "Villena",
+      "terrain": "hills",
+      "capital": "villena",
+      "towns": [
+        {
+          "id": "villena",
+          "name": "Villena",
+          "lonLat": [
+            -0.87,
+            38.63
+          ],
+          "pop": 20300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Biyana"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

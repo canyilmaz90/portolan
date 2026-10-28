@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ndongo",
+  "name": "Ndongo",
+  "holder": "ndongo",
+  "capital": "mbanza-kongo-angola",
+  "counties": [
+    {
+      "id": "cuanza-norte",
+      "name": "Cuanza Norte",
+      "terrain": "hills",
+      "capital": "mbanza-kongo-angola",
+      "towns": [
+        {
+          "id": "mbanza-kongo-angola",
+          "name": "Quibaxe",
+          "lonLat": [
+            14.6,
+            -8.6
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Dembos forest"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "cuanza-sul",
+      "name": "Cuanza Sul",
+      "terrain": "plateau",
+      "capital": "quibala",
+      "towns": [
+        {
+          "id": "quibala",
+          "name": "Quibala",
+          "lonLat": [
+            14.98,
+            -10.73
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Highland farm villages"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "malanje",
+      "name": "Malanje",
+      "terrain": "plateau",
+      "capital": "malanje",
+      "towns": [
+        {
+          "id": "malanje",
+          "name": "Malanje",
+          "lonLat": [
+            16.35,
+            -9.54
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ndongo kingdom heartland"
+        },
+        {
+          "id": "pungo-andongo",
+          "name": "Pungo Andongo",
+          "lonLat": [
+            15.6,
+            -9.67
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ndongo-held black rocks"
+        },
+        {
+          "id": "kalandula",
+          "name": "Kalandula",
+          "lonLat": [
+            16,
+            -9.07
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lucala river falls"
+        },
+        {
+          "id": "cangandala",
+          "name": "Cangandala",
+          "lonLat": [
+            16.62,
+            -9.78
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Wide plateau grasslands"
+        },
+        {
+          "id": "xa-muteba",
+          "name": "Xá-Muteba",
+          "lonLat": [
+            17,
+            -9.3
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Cuango borderland"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pedras-negras",
+          "name": "Pungo Andongo Rocks",
+          "kind": "natural",
+          "lonLat": [
+            15.59,
+            -9.69
+          ],
+          "note": "Black granite monoliths with ancient footprints"
+        }
+      ]
+    }
+  ]
+}

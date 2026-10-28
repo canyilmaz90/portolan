@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "deogarh-prov",
+  "name": "Deogarh",
+  "holder": "delhi",
+  "capital": "chhindwara",
+  "counties": [
+    {
+      "id": "betul",
+      "name": "Betul",
+      "terrain": "plains",
+      "capital": "betul-seat",
+      "towns": [
+        {
+          "id": "betul-seat",
+          "name": "Betul",
+          "lonLat": [
+            77.94,
+            21.87
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chhindwara",
+      "name": "Chhindwara",
+      "terrain": "plateau",
+      "capital": "chhindwara",
+      "towns": [
+        {
+          "id": "chhindwara",
+          "name": "Chhindwara",
+          "lonLat": [
+            78.94,
+            22.06
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Satpura forest plateau"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

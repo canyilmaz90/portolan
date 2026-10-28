@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "county-of-flanders",
+  "name": "Flanders",
+  "holder": "hre",
+  "capital": "ypres",
+  "counties": [
+    {
+      "id": "aalst",
+      "name": "Aalst",
+      "terrain": "plains",
+      "capital": "aalst",
+      "towns": [
+        {
+          "id": "aalst",
+          "name": "Aalst",
+          "lonLat": [
+            4.04,
+            50.94
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Dender valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bruges",
+      "name": "Bruges",
+      "terrain": "plains",
+      "capital": "bruges",
+      "towns": [
+        {
+          "id": "bruges",
+          "name": "Bruges",
+          "lonLat": [
+            3.22,
+            51.21
+          ],
+          "pop": 24400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Brugge, coastal trading town"
+        },
+        {
+          "id": "veurne",
+          "name": "Veurne",
+          "lonLat": [
+            2.67,
+            51.07
+          ],
+          "pop": 18800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Furnes in the polders"
+        },
+        {
+          "id": "ostend",
+          "name": "Ostend",
+          "lonLat": [
+            2.92,
+            51.23
+          ],
+          "pop": 15800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Coastal fishermen"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ghent",
+      "name": "Ghent",
+      "terrain": "plains",
+      "capital": "oudenaarde",
+      "towns": [
+        {
+          "id": "oudenaarde",
+          "name": "Oudenaarde",
+          "lonLat": [
+            3.61,
+            50.84
+          ],
+          "pop": 28600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Scheldt fortress"
+        },
+        {
+          "id": "ghent",
+          "name": "Ghent",
+          "lonLat": [
+            3.72,
+            51.05
+          ],
+          "pop": 24400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 4
+            }
+          ],
+          "note": "Gent, abbeys at the Scheldt and Lys"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ghent-saint-bavo",
+          "name": "Ghent Saint Bavo",
+          "kind": "built",
+          "lonLat": [
+            3.73,
+            51.06
+          ],
+          "note": "Abbey on the Scheldt"
+        }
+      ]
+    },
+    {
+      "id": "kortrijk",
+      "name": "Kortrijk",
+      "terrain": "plains",
+      "capital": "ypres",
+      "towns": [
+        {
+          "id": "ypres",
+          "name": "Ypres",
+          "lonLat": [
+            2.88,
+            50.85
+          ],
+          "pop": 39400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Ieper, cloth market"
+        },
+        {
+          "id": "kortrijk",
+          "name": "Kortrijk",
+          "lonLat": [
+            3.27,
+            50.83
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 5
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Courtrai, on the Lys"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

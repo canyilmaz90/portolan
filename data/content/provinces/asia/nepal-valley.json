@@ -1,0 +1,154 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "nepal-valley",
+  "name": "Nepal Valley",
+  "holder": null,
+  "capital": "kathmandu",
+  "counties": [
+    {
+      "id": "kathmandu",
+      "name": "Kathmandu",
+      "terrain": "hills",
+      "capital": "kathmandu",
+      "towns": [
+        {
+          "id": "kathmandu",
+          "name": "Kathmandu",
+          "lonLat": [
+            85.31,
+            27.7
+          ],
+          "pop": 264000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 1
+            }
+          ],
+          "note": "Yengal, trading city of the Newar valley"
+        },
+        {
+          "id": "patan-lalitpur",
+          "name": "Patan",
+          "lonLat": [
+            85.32,
+            27.67
+          ],
+          "pop": 220000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Yala, city of metalworkers"
+        },
+        {
+          "id": "bhaktapur",
+          "name": "Bhaktapur",
+          "lonLat": [
+            85.43,
+            27.67
+          ],
+          "pop": 193600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Khwopa, rice and pottery"
+        },
+        {
+          "id": "banepa",
+          "name": "Banepa",
+          "lonLat": [
+            85.52,
+            27.63
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Eastern gateway of the valley"
+        },
+        {
+          "id": "nuwakot",
+          "name": "Nuwakot",
+          "lonLat": [
+            85.17,
+            27.91
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Fort on the road to Tibet"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pashupatinath",
+          "name": "Pashupatinath Temple",
+          "kind": "built",
+          "lonLat": [
+            85.35,
+            27.71
+          ],
+          "note": "Shiva's shrine on the Bagmati"
+        },
+        {
+          "id": "swayambhunath",
+          "name": "Swayambhunath",
+          "kind": "built",
+          "lonLat": [
+            85.29,
+            27.72
+          ],
+          "note": "Hilltop stupa of the Newar Buddhists"
+        },
+        {
+          "id": "changu-narayan",
+          "name": "Changu Narayan",
+          "kind": "built",
+          "lonLat": [
+            85.43,
+            27.72
+          ],
+          "note": "Oldest Vishnu temple in the valley"
+        }
+      ]
+    }
+  ]
+}

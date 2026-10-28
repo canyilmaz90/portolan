@@ -1,0 +1,121 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "satgaon",
+  "name": "Satgaon",
+  "holder": "bengal",
+  "capital": "bardhaman",
+  "counties": [
+    {
+      "id": "barddhaman",
+      "name": "Barddhaman",
+      "terrain": "plains",
+      "capital": "bardhaman",
+      "towns": [
+        {
+          "id": "bardhaman",
+          "name": "Bardhaman",
+          "lonLat": [
+            87.86,
+            23.23
+          ],
+          "pop": 264000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Vardhamanabhukti, rice heartland"
+        },
+        {
+          "id": "saptagram",
+          "name": "Saptagram",
+          "lonLat": [
+            88.38,
+            22.97
+          ],
+          "pop": 220000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "River port of the Saraswati"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tamluk",
+      "name": "Tamluk",
+      "terrain": "plains",
+      "capital": "tamralipta",
+      "towns": [
+        {
+          "id": "tamralipta",
+          "name": "Tamluk",
+          "lonLat": [
+            87.92,
+            22.3
+          ],
+          "pop": 264000,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tamralipta, ancient port, silting up"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "twenty-four-parganas",
+      "name": "Twenty-Four Parganas",
+      "terrain": "plains",
+      "capital": "kolkata",
+      "towns": [
+        {
+          "id": "kolkata",
+          "name": "Kolkata",
+          "lonLat": [
+            88.36,
+            22.57
+          ],
+          "pop": 70400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Kalikata, small villages beside the Hooghly"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

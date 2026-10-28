@@ -1,0 +1,240 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "breifne",
+  "name": "Oriel and Breifne",
+  "holder": "tir-eoghain",
+  "capital": "cavan",
+  "counties": [
+    {
+      "id": "cavan",
+      "name": "Cavan",
+      "terrain": "hills",
+      "capital": "cavan",
+      "towns": [
+        {
+          "id": "cavan",
+          "name": "Cavan",
+          "lonLat": [
+            -7.36,
+            53.99
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Drumlin belt"
+        },
+        {
+          "id": "cootehill",
+          "name": "Cootehill",
+          "lonLat": [
+            -7.08,
+            54.07
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lakeland"
+        },
+        {
+          "id": "ballyjamesduff",
+          "name": "Ballyjamesduff",
+          "lonLat": [
+            -7.2,
+            53.86
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "South Cavan"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "fermanagh",
+      "name": "Fermanagh",
+      "terrain": "hills",
+      "capital": "enniskillen",
+      "towns": [
+        {
+          "id": "enniskillen",
+          "name": "Enniskillen",
+          "lonLat": [
+            -7.64,
+            54.34
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lough Erne island town"
+        },
+        {
+          "id": "devenish",
+          "name": "Devenish",
+          "lonLat": [
+            -7.65,
+            54.37
+          ],
+          "pop": 3900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Monastic island with round tower"
+        },
+        {
+          "id": "lisnaskea",
+          "name": "Lisnaskea",
+          "lonLat": [
+            -7.45,
+            54.25
+          ],
+          "pop": 3900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lough Erne south"
+        },
+        {
+          "id": "belleek",
+          "name": "Belleek",
+          "lonLat": [
+            -8.1,
+            54.475
+          ],
+          "pop": 3100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Western end of the Erne"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "devenish-tower",
+          "name": "Devenish round tower",
+          "kind": "built",
+          "lonLat": [
+            -7.65,
+            54.37
+          ],
+          "note": "Monastic round tower"
+        }
+      ]
+    },
+    {
+      "id": "monaghan",
+      "name": "Monaghan",
+      "terrain": "hills",
+      "capital": "monaghan",
+      "towns": [
+        {
+          "id": "monaghan",
+          "name": "Monaghan",
+          "lonLat": [
+            -6.97,
+            54.25
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Oriel"
+        },
+        {
+          "id": "clones",
+          "name": "Clones",
+          "lonLat": [
+            -7.23,
+            54.18
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "St Tighernach's monastery"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

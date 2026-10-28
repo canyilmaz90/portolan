@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "canpech",
+  "name": "Canpech",
+  "color": "#3b6ea5",
+  "capital": "canpech",
+  "playable": false,
+  "flag": {
+    "field": "#3b6ea5",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#f6e7c1"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#f6e7c1"
+    }
+  }
+}

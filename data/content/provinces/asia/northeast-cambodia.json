@@ -1,0 +1,98 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "northeast-cambodia",
+  "name": "Northeast Cambodia",
+  "holder": "cambodia",
+  "capital": "gia-nghia",
+  "counties": [
+    {
+      "id": "dak-nong",
+      "name": "Đắk Nông",
+      "terrain": "plateau",
+      "capital": "gia-nghia",
+      "towns": [
+        {
+          "id": "gia-nghia",
+          "name": "Gia Nghĩa",
+          "lonLat": [
+            107.7,
+            12
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mondulkiri",
+      "name": "Mondulkiri",
+      "terrain": "forest",
+      "capital": "sen-monorom",
+      "towns": [
+        {
+          "id": "sen-monorom",
+          "name": "Sen Monorom",
+          "lonLat": [
+            107.19,
+            12.45
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Mondulkiri plateau"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ratanakiri",
+      "name": "Ratanakiri",
+      "terrain": "forest",
+      "capital": "banlung",
+      "towns": [
+        {
+          "id": "banlung",
+          "name": "Banlung",
+          "lonLat": [
+            106.99,
+            13.74
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Ratanakiri"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

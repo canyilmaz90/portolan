@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mascarenes",
+  "name": "Mascarenes",
+  "holder": null,
+  "capital": "port-louis",
+  "counties": [
+    {
+      "id": "mascarenes",
+      "name": "Mascarenes",
+      "terrain": "jungle",
+      "capital": "port-louis",
+      "towns": [
+        {
+          "id": "port-louis",
+          "name": "Port Louis",
+          "lonLat": [
+            57.5,
+            -20.16
+          ],
+          "pop": 100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Uninhabited harbor of the Dodo"
+        },
+        {
+          "id": "saint-denis-mascarene-islands",
+          "name": "Saint-Denis",
+          "lonLat": [
+            55.45,
+            -20.88
+          ],
+          "pop": 100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Uninhabited volcanic island"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

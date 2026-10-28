@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "wurttemberg-stuttgart",
+  "name": "Württemberg-Stuttgart",
+  "holder": "hre",
+  "capital": "schwabisch-hall",
+  "counties": [
+    {
+      "id": "boblingen",
+      "name": "Böblingen",
+      "terrain": "plains",
+      "capital": "boblingen-seat",
+      "towns": [
+        {
+          "id": "boblingen-seat",
+          "name": "Böblingen",
+          "lonLat": [
+            8.72,
+            48.65
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hohenlohe",
+      "name": "Hohenlohe",
+      "terrain": "hills",
+      "capital": "schwabisch-hall",
+      "towns": [
+        {
+          "id": "schwabisch-hall",
+          "name": "Schwäbisch Hall",
+          "lonLat": [
+            9.74,
+            49.11
+          ],
+          "pop": 65700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Salt-boiling town on the Kocher"
+        },
+        {
+          "id": "ohringen",
+          "name": "Öhringen",
+          "lonLat": [
+            9.5,
+            49.2
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Hohenlohe plain"
+        },
+        {
+          "id": "crailsheim",
+          "name": "Crailsheim",
+          "lonLat": [
+            10.07,
+            49.14
+          ],
+          "pop": 41300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Jagst valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ludwigsburg",
+      "name": "Ludwigsburg",
+      "terrain": "hills",
+      "capital": "heilbronn",
+      "towns": [
+        {
+          "id": "ludwigsburg-plain",
+          "name": "Ludwigsburg plain",
+          "lonLat": [
+            9.19,
+            48.9
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Neckar farm country"
+        },
+        {
+          "id": "heilbronn",
+          "name": "Heilbronn",
+          "lonLat": [
+            9.285,
+            49.195
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Frankish Neckar crossing"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ostalb",
+      "name": "Ostalb",
+      "terrain": "hills",
+      "capital": "heidenheim",
+      "towns": [
+        {
+          "id": "heidenheim",
+          "name": "Heidenheim",
+          "lonLat": [
+            10.15,
+            48.68
+          ],
+          "pop": 41300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Swabian Alb iron"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "stuttgart",
+      "name": "Stuttgart",
+      "terrain": "hills",
+      "capital": "stuttgart",
+      "towns": [
+        {
+          "id": "esslingen",
+          "name": "Esslingen",
+          "lonLat": [
+            9.31,
+            48.74
+          ],
+          "pop": 65700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Neckar town with Saint Vitalis' relics"
+        },
+        {
+          "id": "stuttgart",
+          "name": "Stuttgart",
+          "lonLat": [
+            9.18,
+            48.78
+          ],
+          "pop": 24400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Founded as a stud farm, a village"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "waiblingen",
+      "name": "Waiblingen",
+      "terrain": "hills",
+      "capital": "waiblingen",
+      "towns": [
+        {
+          "id": "waiblingen",
+          "name": "Waiblingen",
+          "lonLat": [
+            9.32,
+            48.83
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Staufer estate on the Rems"
+        },
+        {
+          "id": "goppingen",
+          "name": "Göppingen",
+          "lonLat": [
+            9.65,
+            48.7
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Filstal below Hohenstaufen"
+        },
+        {
+          "id": "goppingen-alb",
+          "name": "Göppingen Alb",
+          "lonLat": [
+            9.85,
+            48.6
+          ],
+          "pop": 33800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Swabian Jura sheep"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hohenstaufen-castle",
+          "name": "Hohenstaufen castle",
+          "kind": "built",
+          "lonLat": [
+            9.71,
+            48.73
+          ],
+          "note": "Ancestral height of the Staufer dynasty"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "varendra",
+  "name": "Varendra",
+  "holder": "bengal",
+  "capital": "bogura",
+  "counties": [
+    {
+      "id": "bogra",
+      "name": "Bogra",
+      "terrain": "plains",
+      "capital": "bogura",
+      "towns": [
+        {
+          "id": "mahasthangarh",
+          "name": "Mahasthangarh",
+          "lonLat": [
+            89.35,
+            24.96
+          ],
+          "pop": 308000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Pundravardhana, ancient provincial capital"
+        },
+        {
+          "id": "bogura",
+          "name": "Bogura",
+          "lonLat": [
+            89.37,
+            24.85
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Varendra, heart of the Pala empire"
+        },
+        {
+          "id": "pabna",
+          "name": "Pabna",
+          "lonLat": [
+            89.24,
+            24
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Chalan bil lowland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dinajpur",
+      "name": "Dinajpur",
+      "terrain": "plains",
+      "capital": "dinajpur-seat",
+      "towns": [
+        {
+          "id": "dinajpur-seat",
+          "name": "Dinajpur",
+          "lonLat": [
+            88.44,
+            25.98
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rajshahi",
+      "name": "Rajshahi",
+      "terrain": "plains",
+      "capital": "rajshahi",
+      "towns": [
+        {
+          "id": "rajshahi",
+          "name": "Rajshahi",
+          "lonLat": [
+            88.6,
+            24.37
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Padma river silk country"
+        },
+        {
+          "id": "paharpur",
+          "name": "Paharpur",
+          "lonLat": [
+            88.98,
+            25.03
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Somapura Mahavihara, great Buddhist monastery"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "somapura-mahavihara",
+          "name": "Somapura Mahavihara",
+          "kind": "built",
+          "lonLat": [
+            88.98,
+            25.03
+          ],
+          "note": "Largest Buddhist monastery south of the Himalaya, 8th century"
+        }
+      ]
+    }
+  ]
+}

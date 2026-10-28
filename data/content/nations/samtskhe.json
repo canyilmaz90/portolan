@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "samtskhe",
+  "name": "Samtskhe-Saatabago",
+  "color": "#0f8b8d",
+  "capital": "samtskhe",
+  "playable": false,
+  "flag": {
+    "field": "#0f8b8d",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#ffffff"
+    }
+  }
+}

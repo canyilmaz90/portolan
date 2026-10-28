@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hsipaw",
+  "name": "Hsipaw",
+  "holder": "hsipaw",
+  "capital": "hsipaw",
+  "counties": [
+    {
+      "id": "hsipaw",
+      "name": "Hsipaw",
+      "terrain": "plateau",
+      "capital": "hsipaw",
+      "towns": [
+        {
+          "id": "hsipaw",
+          "name": "Hsipaw",
+          "lonLat": [
+            97.3,
+            22.62
+          ],
+          "pop": 8700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ],
+          "note": "Tai state in a highland valley"
+        },
+        {
+          "id": "namtu",
+          "name": "Namtu",
+          "lonLat": [
+            97.4,
+            23.08
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Bawdwin, ancient silver-lead mines"
+        },
+        {
+          "id": "kyaukme",
+          "name": "Kyaukme",
+          "lonLat": [
+            97.03,
+            22.54
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Palaung tea hills"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

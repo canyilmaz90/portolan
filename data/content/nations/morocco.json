@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "morocco",
+  "name": "Wattasid Sultanate of Morocco",
+  "color": "#c0392b",
+  "capital": "fes",
+  "playable": true,
+  "flag": {
+    "field": "#c0392b",
+    "charge": {
+      "icon": "sun",
+      "color": "#1b5e20"
+    }
+  }
+}

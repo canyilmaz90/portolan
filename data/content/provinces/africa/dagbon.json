@@ -1,0 +1,226 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "dagbon",
+  "name": "Dagbon",
+  "holder": "dagbon",
+  "capital": "tamale",
+  "counties": [
+    {
+      "id": "dagbon",
+      "name": "Dagbon",
+      "terrain": "plains",
+      "capital": "tamale",
+      "towns": [
+        {
+          "id": "yendi",
+          "name": "Yendi",
+          "lonLat": [
+            -0.01,
+            9.43
+          ],
+          "pop": 41300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dagbon's royal seat"
+        },
+        {
+          "id": "nalerigu",
+          "name": "Nalerigu",
+          "lonLat": [
+            -0.37,
+            10.53
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Mamprusi capital"
+        },
+        {
+          "id": "bimbilla",
+          "name": "Bimbilla",
+          "lonLat": [
+            0.06,
+            8.86
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tamale",
+          "name": "Tamale",
+          "lonLat": [
+            -0.84,
+            9.4
+          ],
+          "pop": 25800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Heart of Dagomba country"
+        },
+        {
+          "id": "salaga",
+          "name": "Salaga",
+          "lonLat": [
+            -0.52,
+            8.55
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mamprugu",
+      "name": "Mamprugu",
+      "terrain": "plains",
+      "capital": "bolgatanga",
+      "towns": [
+        {
+          "id": "navrongo",
+          "name": "Navrongo",
+          "lonLat": [
+            -1.09,
+            10.9
+          ],
+          "pop": 36100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "bolgatanga",
+          "name": "Bolgatanga",
+          "lonLat": [
+            -0.85,
+            10.79
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Grunsi and Frafra farmland"
+        },
+        {
+          "id": "bawku",
+          "name": "Bawku",
+          "lonLat": [
+            -0.24,
+            11.06
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sandema",
+          "name": "Sandema",
+          "lonLat": [
+            -1.28,
+            10.7
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "paga-crocodile-pond",
+          "name": "Paga crocodile pond",
+          "kind": "natural",
+          "lonLat": [
+            -1.11,
+            10.99
+          ],
+          "note": "Sacred pond of tame crocodiles"
+        }
+      ]
+    }
+  ]
+}

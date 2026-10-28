@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "naples",
+  "name": "Kingdom of Naples",
+  "color": "#6a8f3a",
+  "capital": "naples",
+  "playable": true,
+  "flag": {
+    "field": "#6a8f3a",
+    "parted": {
+      "kind": "fess",
+      "color": "#f5f0e6"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#e8b923"
+    }
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pimeria",
+  "name": "Pimería",
+  "holder": null,
+  "capital": "culiacan-mexico",
+  "counties": [
+    {
+      "id": "altar-desert",
+      "name": "Altar Desert",
+      "terrain": "desert",
+      "capital": "caborca",
+      "towns": [
+        {
+          "id": "caborca",
+          "name": "Caborca",
+          "lonLat": [
+            -112.16,
+            30.72
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Tohono O'odham and Pima Altar farmers on the Magdalena"
+        },
+        {
+          "id": "altar-sonora",
+          "name": "Altar",
+          "lonLat": [
+            -111.83,
+            30.71
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Pima Bajo farms in the Altar valley"
+        },
+        {
+          "id": "nogales-sonora",
+          "name": "Nogales",
+          "lonLat": [
+            -110.79,
+            31.185
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 1
+            }
+          ],
+          "note": "Border valley of the Santa Cruz"
+        },
+        {
+          "id": "sonoyta",
+          "name": "Sonoyta",
+          "lonLat": [
+            -112.85,
+            31.86
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 1
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Desert oasis on the trail to the Gulf"
+        },
+        {
+          "id": "san-luis-rio-colorado",
+          "name": "San Luis Río Colorado",
+          "lonLat": [
+            -114.77,
+            32.46
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            },
+            {
+              "id": "maize",
+              "richness": 1
+            }
+          ],
+          "note": "Colorado River delta, Quechan lands"
+        },
+        {
+          "id": "puerto-penasco",
+          "name": "Puerto Peñasco",
+          "lonLat": [
+            -113.54,
+            31.32
+          ],
+          "pop": 2800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Seri and Cucapá fishers on the Gulf shore"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pinacate-peaks",
+          "name": "Pinacate Peaks",
+          "kind": "natural",
+          "lonLat": [
+            -113.5,
+            31.77
+          ],
+          "note": "Volcanic craters and dunes sacred to the O'odham"
+        }
+      ]
+    },
+    {
+      "id": "rio-sonora",
+      "name": "Río Sonora",
+      "terrain": "plateau",
+      "capital": "hermosillo-mexico",
+      "towns": [
+        {
+          "id": "hermosillo-mexico",
+          "name": "Hermosillo",
+          "lonLat": [
+            -110.96,
+            29.07
+          ],
+          "pop": 13800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Opata and Pima towns of the Sonora plain"
+        },
+        {
+          "id": "arizpe",
+          "name": "Arizpe",
+          "lonLat": [
+            -110.17,
+            30.34
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Opata towns of the upper Sonora river"
+        },
+        {
+          "id": "ures",
+          "name": "Ures",
+          "lonLat": [
+            -110.4,
+            29.43
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Opata pueblos in the river valley"
+        },
+        {
+          "id": "trincheras",
+          "name": "Trincheras",
+          "lonLat": [
+            -111.47,
+            30.4
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Terraced hill-towns of the Trincheras culture"
+        },
+        {
+          "id": "cananea",
+          "name": "Cananea",
+          "lonLat": [
+            -110.3,
+            31
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Copper hills, the largest ore body of the north"
+        },
+        {
+          "id": "bahia-kino",
+          "name": "Bahía Kino",
+          "lonLat": [
+            -111.94,
+            28.82
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Seri fishers on the Sonoran coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cerro-de-trincheras",
+          "name": "Cerro de Trincheras",
+          "kind": "built",
+          "lonLat": [
+            -111.47,
+            30.4
+          ],
+          "note": "A hill covered in stone terraces and walls"
+        }
+      ]
+    },
+    {
+      "id": "sinaloa",
+      "name": "Sinaloa",
+      "terrain": "plains",
+      "capital": "culiacan-mexico",
+      "towns": [
+        {
+          "id": "culiacan-mexico",
+          "name": "Culiacán",
+          "lonLat": [
+            -107.39,
+            24.81
+          ],
+          "pop": 22900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Tahue and Totorame towns on the Humaya and Tamazula"
+        },
+        {
+          "id": "los-mochis",
+          "name": "Los Mochis",
+          "lonLat": [
+            -108.99,
+            25.79
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ],
+          "note": "Zuaque and Ahome farmers on the Fuerte plain"
+        },
+        {
+          "id": "guasave-mexico",
+          "name": "Guasave",
+          "lonLat": [
+            -108.46,
+            25.57
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Guasave culture, burial mounds and rich bottomland"
+        },
+        {
+          "id": "mazatlan-mexico",
+          "name": "Mazatlán",
+          "lonLat": [
+            -106.42,
+            23.25
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Totorame fishing and salt coast"
+        },
+        {
+          "id": "el-fuerte-sinaloa",
+          "name": "El Fuerte",
+          "lonLat": [
+            -108.62,
+            26.42
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Cahita pueblos upriver"
+        },
+        {
+          "id": "escuinapa",
+          "name": "Escuinapa",
+          "lonLat": [
+            -105.78,
+            22.83
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Marshes and estuaries of the Totorame"
+        },
+        {
+          "id": "topolobampo",
+          "name": "Topolobampo",
+          "lonLat": [
+            -109.05,
+            25.6
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Ahome bay and its fishers"
+        },
+        {
+          "id": "cosala",
+          "name": "Cosalá",
+          "lonLat": [
+            -106.69,
+            24.41
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sierra foothills, mines of the future"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yaqui-and-mayo",
+      "name": "Yaqui and Mayo",
+      "terrain": "plains",
+      "capital": "ciudad-obregon",
+      "towns": [
+        {
+          "id": "ciudad-obregon",
+          "name": "Ciudad Obregón",
+          "lonLat": [
+            -109.93,
+            27.49
+          ],
+          "pop": 27500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Yaqui farm towns on the delta"
+        },
+        {
+          "id": "navojoa",
+          "name": "Navojoa",
+          "lonLat": [
+            -109.44,
+            27.07
+          ],
+          "pop": 22900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ],
+          "note": "Mayo villages along the Mayo river"
+        },
+        {
+          "id": "huatabampo",
+          "name": "Huatabampo",
+          "lonLat": [
+            -109.64,
+            26.83
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Mayo coastal plain farms"
+        },
+        {
+          "id": "alamos-sonora",
+          "name": "Álamos",
+          "lonLat": [
+            -108.94,
+            27.02
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Mayo foothills; silver in the hills"
+        },
+        {
+          "id": "guaymas-mexico",
+          "name": "Guaymas",
+          "lonLat": [
+            -110.9,
+            27.92
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Guaymas Seri fishers on the gulf"
+        },
+        {
+          "id": "yavaros",
+          "name": "Yavaros",
+          "lonLat": [
+            -109.52,
+            26.7
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Mayo fishers on the Gulf"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

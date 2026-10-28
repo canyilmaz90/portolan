@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "liege",
+  "name": "Prince-Bishopric of Liège",
+  "color": "#7b2cbf",
+  "capital": "liege",
+  "playable": false,
+  "overlord": "hre",
+  "flag": {
+    "field": "#c8102e",
+    "charge": {
+      "icon": "castle",
+      "color": "#e0b92e"
+    }
+  }
+}

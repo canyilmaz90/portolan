@@ -1,0 +1,1 @@
+{"startingTreasury": 60000, "startingStock": {"grain": 100, "timber": 80, "stone": 60}, "taxPer1000Pop": 7, "foodPerSlot": 1, "cancelRefundPct": 50, "startingBuildings": true}

@@ -1,0 +1,946 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "guangxi",
+  "name": "Guangxi",
+  "holder": "ming",
+  "capital": "wuzhou",
+  "counties": [
+    {
+      "id": "baise",
+      "name": "Baise",
+      "terrain": "mountains",
+      "capital": "baise",
+      "towns": [
+        {
+          "id": "baise",
+          "name": "Baise",
+          "lonLat": [
+            106.62,
+            23.9
+          ],
+          "pop": 50400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Youjiang, Zhuang chieftains and gold"
+        },
+        {
+          "id": "pingguo",
+          "name": "Pingguo",
+          "lonLat": [
+            107.57,
+            23.32
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "bauxite",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Red earth with bauxite"
+        },
+        {
+          "id": "tianlin",
+          "name": "Tianlin",
+          "lonLat": [
+            106.21,
+            24.3
+          ],
+          "pop": 24200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Karst uplands"
+        },
+        {
+          "id": "jingxi",
+          "name": "Jingxi",
+          "lonLat": [
+            106.42,
+            23.13
+          ],
+          "pop": 24200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Waterfall country on the Annam road"
+        },
+        {
+          "id": "fengshan",
+          "name": "Fengshan",
+          "lonLat": [
+            107.05,
+            24.54
+          ],
+          "pop": 20200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Caves, ridges, rice patches"
+        },
+        {
+          "id": "longlin",
+          "name": "Longlin",
+          "lonLat": [
+            105.34,
+            24.78
+          ],
+          "pop": 20200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Yao and Miao hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "guilin",
+      "name": "Guilin",
+      "terrain": "hills",
+      "capital": "guilin",
+      "towns": [
+        {
+          "id": "guilin",
+          "name": "Guilin",
+          "lonLat": [
+            110.29,
+            25.27
+          ],
+          "pop": 90800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Guizhou, whose karst peaks rise from the Li River"
+        },
+        {
+          "id": "yangshuo",
+          "name": "Yangshuo",
+          "lonLat": [
+            110.49,
+            24.78
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Karst river valley"
+        },
+        {
+          "id": "xingan",
+          "name": "Xing'an",
+          "lonLat": [
+            110.67,
+            25.61
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Lingqu Canal joins Yangtze and Pearl rivers"
+        },
+        {
+          "id": "quanzhou-gx",
+          "name": "Quanzhou",
+          "lonLat": [
+            111.07,
+            25.93
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Upper Xiang River"
+        },
+        {
+          "id": "gongcheng",
+          "name": "Gongcheng",
+          "lonLat": [
+            110.83,
+            24.83
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Yao villages and persimmons"
+        },
+        {
+          "id": "guanyang",
+          "name": "Guanyang",
+          "lonLat": [
+            111.14,
+            25.49
+          ],
+          "pop": 36300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Xiang headwaters"
+        },
+        {
+          "id": "lipu",
+          "name": "Lipu",
+          "lonLat": [
+            110.4,
+            24.49
+          ],
+          "pop": 36300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Lipu taro and orchards"
+        },
+        {
+          "id": "rongan",
+          "name": "Rong'an",
+          "lonLat": [
+            109.36,
+            25.17
+          ],
+          "pop": 24200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Dong villages"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lingqu-canal",
+          "name": "Lingqu Canal",
+          "kind": "built",
+          "lonLat": [
+            110.64,
+            25.92
+          ],
+          "note": "Qin canal connecting the Xiang and Li rivers"
+        }
+      ]
+    },
+    {
+      "id": "hechi",
+      "name": "Hechi",
+      "terrain": "hills",
+      "capital": "yishan",
+      "towns": [
+        {
+          "id": "yishan",
+          "name": "Yishan",
+          "lonLat": [
+            108.67,
+            24.5
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Yizhou, hill prefecture on the Longjiang"
+        },
+        {
+          "id": "nandan",
+          "name": "Nandan",
+          "lonLat": [
+            107.54,
+            25.02
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 5
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ],
+          "note": "Dachang tin mines"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "liuzhou",
+      "name": "Liuzhou",
+      "terrain": "hills",
+      "capital": "liuzhou",
+      "towns": [
+        {
+          "id": "liuzhou",
+          "name": "Liuzhou",
+          "lonLat": [
+            109.43,
+            24.32
+          ],
+          "pop": 80700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Liuzhou, Liu Zongyuan's exile and the Liu River basin"
+        },
+        {
+          "id": "laibin",
+          "name": "Laibin",
+          "lonLat": [
+            109.22,
+            23.75
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Hongshui river plain"
+        },
+        {
+          "id": "rongshui",
+          "name": "Rongshui",
+          "lonLat": [
+            109.25,
+            25.07
+          ],
+          "pop": 36300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Miao and Dong forest"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nanning",
+      "name": "Nanning",
+      "terrain": "plains",
+      "capital": "nanning",
+      "towns": [
+        {
+          "id": "nanning",
+          "name": "Nanning",
+          "lonLat": [
+            108.37,
+            22.82
+          ],
+          "pop": 80700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Yongzhou, southern Song horse market and Annam border trade"
+        },
+        {
+          "id": "chongzuo",
+          "name": "Chongzuo",
+          "lonLat": [
+            107.36,
+            22.4
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 3
+            }
+          ],
+          "note": "Taiping, Zuo River plains"
+        },
+        {
+          "id": "wuming",
+          "name": "Wuming",
+          "lonLat": [
+            108.28,
+            23.16
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Plain north of Yong River"
+        },
+        {
+          "id": "binyang",
+          "name": "Binyang",
+          "lonLat": [
+            108.81,
+            23.22
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Farms and sugar cane"
+        },
+        {
+          "id": "hengzhou",
+          "name": "Hengzhou",
+          "lonLat": [
+            109.26,
+            22.68
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Yu River paddy fields"
+        },
+        {
+          "id": "longzhou",
+          "name": "Longzhou",
+          "lonLat": [
+            106.85,
+            22.34
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tai chieftain towns on the Annam border"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "qinzhou",
+      "name": "Qinzhou",
+      "terrain": "plains",
+      "capital": "qinzhou",
+      "towns": [
+        {
+          "id": "qinzhou",
+          "name": "Qinzhou",
+          "lonLat": [
+            108.65,
+            21.95
+          ],
+          "pop": 80700,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Song port in trade with Annam"
+        },
+        {
+          "id": "lingshan",
+          "name": "Lingshan",
+          "lonLat": [
+            109.29,
+            22.42
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Lychee orchards"
+        },
+        {
+          "id": "hepu",
+          "name": "Hepu",
+          "lonLat": [
+            109.2,
+            21.66
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Lianzhou, pearl-diving county of old"
+        },
+        {
+          "id": "beihai",
+          "name": "Beihai",
+          "lonLat": [
+            109.12,
+            21.48
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Hepu's famed pearl harbor"
+        },
+        {
+          "id": "fangchenggang",
+          "name": "Fangchenggang",
+          "lonLat": [
+            108.355,
+            21.69
+          ],
+          "pop": 20200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Border bay with Annam"
+        },
+        {
+          "id": "dongxing",
+          "name": "Dongxing",
+          "lonLat": [
+            108,
+            21.54
+          ],
+          "pop": 16100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "River frontier with Annam"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hepu-han-tombs",
+          "name": "Hepu Han Tombs",
+          "kind": "built",
+          "lonLat": [
+            109.18,
+            21.67
+          ],
+          "note": "Tombs of the Han dynasty port"
+        }
+      ]
+    },
+    {
+      "id": "wuzhou",
+      "name": "Wuzhou",
+      "terrain": "hills",
+      "capital": "wuzhou",
+      "towns": [
+        {
+          "id": "wuzhou",
+          "name": "Wuzhou",
+          "lonLat": [
+            111.3,
+            23.48
+          ],
+          "pop": 141200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Cangwu, hub where the Gui and Xi rivers meet"
+        },
+        {
+          "id": "hezhou",
+          "name": "Hezhou",
+          "lonLat": [
+            111.55,
+            24.41
+          ],
+          "pop": 80700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Hezhou's tin mines"
+        },
+        {
+          "id": "tengxian",
+          "name": "Tengxian",
+          "lonLat": [
+            110.9,
+            23.38
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Xun River crossing"
+        },
+        {
+          "id": "cenxi",
+          "name": "Cenxi",
+          "lonLat": [
+            110.99,
+            22.92
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Hills to the Guangdong border"
+        },
+        {
+          "id": "mengshan",
+          "name": "Mengshan",
+          "lonLat": [
+            110.52,
+            24.2
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Hills of the Jiang"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yulin-guangxi",
+      "name": "Yulin",
+      "terrain": "hills",
+      "capital": "yulin-gx",
+      "towns": [
+        {
+          "id": "yulin-gx",
+          "name": "Yulin",
+          "lonLat": [
+            110.15,
+            22.63
+          ],
+          "pop": 100900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 4
+            }
+          ],
+          "note": "Rongzhou, cinnamon and rice"
+        },
+        {
+          "id": "guigang",
+          "name": "Guigang",
+          "lonLat": [
+            109.6,
+            23.1
+          ],
+          "pop": 80700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Yu River paddy fields"
+        },
+        {
+          "id": "beiliu",
+          "name": "Beiliu",
+          "lonLat": [
+            110.35,
+            22.71
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Beiliu river-lands"
+        },
+        {
+          "id": "guiping",
+          "name": "Guiping",
+          "lonLat": [
+            110.08,
+            23.39
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Xun River's mid-valley"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

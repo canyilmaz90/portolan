@@ -1,0 +1,250 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "meissen",
+  "name": "Margraviate of Meissen",
+  "holder": "hre",
+  "capital": "dresden",
+  "counties": [
+    {
+      "id": "chemnitz",
+      "name": "Chemnitz",
+      "terrain": "mountains",
+      "capital": "chemnitz",
+      "towns": [
+        {
+          "id": "zwickau",
+          "name": "Zwickau",
+          "lonLat": [
+            12.49,
+            50.72
+          ],
+          "pop": 25900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 4
+            }
+          ],
+          "note": "Pleiße"
+        },
+        {
+          "id": "chemnitz",
+          "name": "Chemnitz",
+          "lonLat": [
+            12.92,
+            50.83
+          ],
+          "pop": 20700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Kaßberg"
+        },
+        {
+          "id": "glauchau",
+          "name": "Glauchau",
+          "lonLat": [
+            12.54,
+            50.82
+          ],
+          "pop": 20700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dresden",
+      "name": "Dresden",
+      "terrain": "hills",
+      "capital": "dresden",
+      "towns": [
+        {
+          "id": "meissen",
+          "name": "Meissen",
+          "lonLat": [
+            13.47,
+            51.16
+          ],
+          "pop": 77800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Imperial margravate, bishopric"
+        },
+        {
+          "id": "dresden",
+          "name": "Dresden",
+          "lonLat": [
+            13.74,
+            51.05
+          ],
+          "pop": 25900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Slavic village on the Elbe"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "erzgebirge",
+      "name": "Erzgebirge",
+      "terrain": "mountains",
+      "capital": "annaberg",
+      "towns": [
+        {
+          "id": "annaberg",
+          "name": "Annaberg",
+          "lonLat": [
+            13,
+            50.58
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "silver",
+              "richness": 3
+            }
+          ],
+          "note": "Erzgebirge"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "freiberg",
+      "name": "Freiberg",
+      "terrain": "mountains",
+      "capital": "freiberg",
+      "towns": [
+        {
+          "id": "freiberg",
+          "name": "Freiberg",
+          "lonLat": [
+            13.27,
+            50.88
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Silver ore beneath"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pirna",
+      "name": "Pirna",
+      "terrain": "hills",
+      "capital": "pirna",
+      "towns": [
+        {
+          "id": "pirna",
+          "name": "Pirna",
+          "lonLat": [
+            13.93,
+            50.96
+          ],
+          "pop": 25900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vogtland",
+      "name": "Vogtland",
+      "terrain": "mountains",
+      "capital": "plauen",
+      "towns": [
+        {
+          "id": "plauen",
+          "name": "Plauen",
+          "lonLat": [
+            12.14,
+            50.5
+          ],
+          "pop": 25900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Vogtland"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

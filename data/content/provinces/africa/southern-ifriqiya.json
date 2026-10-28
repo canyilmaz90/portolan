@@ -1,0 +1,440 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "southern-ifriqiya",
+  "name": "Gafsa and Gabès",
+  "holder": "hafsids",
+  "capital": "gabes",
+  "counties": [
+    {
+      "id": "gabes",
+      "name": "Gabès",
+      "terrain": "plains",
+      "capital": "gabes",
+      "towns": [
+        {
+          "id": "gabes",
+          "name": "Gabès",
+          "lonLat": [
+            10.1,
+            33.88
+          ],
+          "pop": 71200,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Tacapae, a green oasis by the sea"
+        },
+        {
+          "id": "el-hamma",
+          "name": "El Hamma",
+          "lonLat": [
+            9.79,
+            33.89
+          ],
+          "pop": 21700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Hot-spring oasis"
+        },
+        {
+          "id": "mareth",
+          "name": "Mareth",
+          "lonLat": [
+            10.29,
+            33.63
+          ],
+          "pop": 18100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "matmata",
+          "name": "Matmata",
+          "lonLat": [
+            9.97,
+            33.54
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Berber homes dug into the earth"
+        },
+        {
+          "id": "ghannouch",
+          "name": "Ghannouch",
+          "lonLat": [
+            10.07,
+            33.93
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gafsa",
+      "name": "Gafsa",
+      "terrain": "plateau",
+      "capital": "gafsa",
+      "towns": [
+        {
+          "id": "gafsa",
+          "name": "Gafsa",
+          "lonLat": [
+            8.78,
+            34.43
+          ],
+          "pop": 44900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Qafsa, Berber-speaking oasis town"
+        },
+        {
+          "id": "metlaoui",
+          "name": "Metlaoui",
+          "lonLat": [
+            8.4,
+            34.32
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Phosphates under the hills, unknown yet"
+        },
+        {
+          "id": "redeyef",
+          "name": "Redeyef",
+          "lonLat": [
+            8.15,
+            34.38
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sened",
+          "name": "Sened",
+          "lonLat": [
+            9.05,
+            34.47
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "el-guettar",
+          "name": "El Guettar",
+          "lonLat": [
+            8.95,
+            34.33
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gafsa-pools",
+          "name": "Roman pools of Gafsa",
+          "kind": "built",
+          "lonLat": [
+            8.78,
+            34.425
+          ],
+          "note": "Springs and Roman baths in the oasis"
+        }
+      ]
+    },
+    {
+      "id": "kasserine",
+      "name": "Kasserine",
+      "terrain": "plains",
+      "capital": "sidi-bouzid",
+      "towns": [
+        {
+          "id": "sidi-bouzid",
+          "name": "Sidi Bouzid",
+          "lonLat": [
+            9.49,
+            35.04
+          ],
+          "pop": 35600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Steppe plains"
+        },
+        {
+          "id": "sbeitla",
+          "name": "Sbeitla",
+          "lonLat": [
+            9.15,
+            35.245
+          ],
+          "pop": 26800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Roman Sufetula, ruined"
+        },
+        {
+          "id": "kasserine",
+          "name": "Kasserine",
+          "lonLat": [
+            8.83,
+            35.17
+          ],
+          "pop": 26800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Highlands steppe"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "medenine",
+      "name": "Médenine",
+      "terrain": "plateau",
+      "capital": "medenine",
+      "towns": [
+        {
+          "id": "houmt-souk",
+          "name": "Houmt Souk",
+          "lonLat": [
+            10.86,
+            33.88
+          ],
+          "pop": 39200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Jerba's Ibadi island markets"
+        },
+        {
+          "id": "medenine",
+          "name": "Medenine",
+          "lonLat": [
+            10.5,
+            33.35
+          ],
+          "pop": 19600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Southern Tunisian ksour"
+        },
+        {
+          "id": "zarzis",
+          "name": "Zarzis",
+          "lonLat": [
+            11.115,
+            33.5
+          ],
+          "pop": 19600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "P"
+        },
+        {
+          "id": "ben-gardane",
+          "name": "Ben Gardane",
+          "lonLat": [
+            11.22,
+            33.14
+          ],
+          "pop": 16000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tataouine",
+      "name": "Tataouine",
+      "terrain": "plateau",
+      "capital": "tataouine",
+      "towns": [
+        {
+          "id": "tataouine",
+          "name": "Tataouine",
+          "lonLat": [
+            10.45,
+            32.93
+          ],
+          "pop": 16000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Berber ksour of the Dahar"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

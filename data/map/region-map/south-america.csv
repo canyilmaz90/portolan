@@ -1,0 +1,250 @@
+adm1_code,adm1_name,country,region_id,region_name,subregion_id,subregion_name
+ARG-1276,Neuquén,Argentina,araucania,Araucanía,neuquen,Neuquén
+ARG-1273,San Juan,Argentina,cuyo,Cuyo,san-juan,San Juan
+ARG-1275,Mendoza,Argentina,cuyo,Cuyo,mendoza,Mendoza
+ARG-1298,San Luis,Argentina,cuyo,Cuyo,san-luis,San Luis
+ARG-1304,Santiago del Estero,Argentina,gran-chaco,Gran Chaco,santiago-del-estero,Santiago del Estero
+ARG-1306,Chaco,Argentina,gran-chaco,Gran Chaco,chaco,Chaco
+ARG-1307,Formosa,Argentina,gran-chaco,Gran Chaco,formosa,Formosa
+ARG-1308,Corrientes,Argentina,guarani-lands,Guaraní Lands,corrientes,Corrientes
+ARG-1312,Misiones,Argentina,guarani-lands,Guaraní Lands,misiones-argentina,Misiones (Argentina)
+ARG-1295,Buenos Aires,Argentina,pampas,The Pampas,split,split
+ARG-1296,La Pampa,Argentina,pampas,The Pampas,la-pampa,La Pampa
+ARG-1299,Córdoba,Argentina,pampas,The Pampas,cordoba-argentina,Córdoba
+ARG-1309,Entre Ríos,Argentina,pampas,The Pampas,entre-rios,Entre Ríos
+ARG-1310,Santa Fe,Argentina,pampas,The Pampas,santa-fe,Santa Fe
+ARG-5493,Ciudad de Buenos Aires,Argentina,pampas,The Pampas,buenos-aires,Buenos Aires
+ARG-1271,Santa Cruz,Argentina,patagonia,Patagonia,santa-cruz-patagonia,Santa Cruz
+ARG-1274,Chubut,Argentina,patagonia,Patagonia,split,split
+ARG-1297,Río Negro,Argentina,patagonia,Patagonia,rio-negro-argentina,Río Negro
+ARG-1272,Tierra del Fuego,Argentina,tierra-del-fuego,Tierra del Fuego,tierra-del-fuego,Tierra del Fuego
+ARG-1300,Catamarca,Argentina,tucuman,Tucumán,catamarca,Catamarca
+ARG-1301,Jujuy,Argentina,tucuman,Tucumán,jujuy,Jujuy
+ARG-1302,La Rioja,Argentina,tucuman,Tucumán,la-rioja-argentina,La Rioja
+ARG-1303,Salta,Argentina,tucuman,Tucumán,split,split
+ARG-1305,Tucumán,Argentina,tucuman,Tucumán,tucuman,Tucumán
+ABW-5150,Aruba,Aruba,venezuela,Venezuela,falcon,Falcón
+BOL-1291,Cochabamba,Bolivia,charcas,Charcas,split,split
+BOL-1292,Chuquisaca,Bolivia,charcas,Charcas,split,split
+BOL-1939,Potosí,Bolivia,charcas,Charcas,split,split
+BOL-1941,Tarija,Bolivia,charcas,Charcas,tarija,Tarija
+BOL-1936,La Paz,Bolivia,collao,Collao,split,split
+BOL-1937,Oruro,Bolivia,collao,Collao,oruro,Oruro
+BOL-1293,El Beni,Bolivia,mojos-and-chiquitos,Mojos and Chiquitos,beni,Beni
+BOL-1938,Pando,Bolivia,mojos-and-chiquitos,Mojos and Chiquitos,pando,Pando
+BOL-1940,Santa Cruz,Bolivia,mojos-and-chiquitos,Mojos and Chiquitos,santa-cruz-bolivia,Santa Cruz
+BRA-624,Bahia,Brazil,bahia,Bahia,split,split
+BRA-1294,Goiás,Brazil,goias,Goiás,split,split
+BRA-596,Tocantins,Brazil,goias,Goiás,tocantins,Tocantins
+BRA-599,Distrito Federal,Brazil,goias,Goiás,goiania,Goiânia
+BRA-594,Pará,Brazil,grao-para,Grão-Pará,split,split
+BRA-681,Amapá,Brazil,grao-para,Grão-Pará,amapa,Amapá
+BRA-600,Mato Grosso do Sul,Brazil,mato-grosso,Mato Grosso,mato-grosso-do-sul,Mato Grosso do Sul
+BRA-602,Mato Grosso,Brazil,mato-grosso,Mato Grosso,split,split
+BRA-601,Minas Gerais,Brazil,minas-gerais,Minas Gerais,split,split
+BRA-595,Rondônia,Brazil,mojos-and-chiquitos,Mojos and Chiquitos,rondonia,Rondônia
+BRA-612,Rio Grande do Sul,Brazil,rio-grande,Rio Grande,split,split
+BRA-613,Paraná,Brazil,rio-grande,Rio Grande,curitiba,Curitiba
+BRA-614,Santa Catarina,Brazil,rio-grande,Rio Grande,santa-catarina,Santa Catarina
+BRA-592,Amazonas,Brazil,rio-negro,Rio Negro and Solimões,split,split
+BRA-670,Roraima,Brazil,rio-negro,Rio Negro and Solimões,roraima,Roraima
+BRA-1313,Pernambuco,Brazil,sertao,Sertão,pernambuco,Pernambuco
+BRA-593,Maranhão,Brazil,sertao,Sertão,maranhao,Maranhão
+BRA-621,Ceará,Brazil,sertao,Sertão,ceara,Ceará
+BRA-622,Piauí,Brazil,sertao,Sertão,piaui,Piauí
+BRA-623,Alagoas,Brazil,sertao,Sertão,pernambuco,Pernambuco
+BRA-626,Paraíba,Brazil,sertao,Sertão,paraiba,Paraíba
+BRA-628,Rio Grande do Norte,Brazil,sertao,Sertão,paraiba,Paraíba
+BRA-629,Sergipe,Brazil,sertao,Sertão,pernambuco,Pernambuco
+BRA-1311,São Paulo,Brazil,tupi-coast,Tupi Coast,sao-paulo,São Paulo
+BRA-625,Espírito Santo,Brazil,tupi-coast,Tupi Coast,espirito-santo,Espírito Santo
+BRA-627,Rio de Janeiro,Brazil,tupi-coast,Tupi Coast,rio-de-janeiro,Rio de Janeiro
+BRA-576,Acre,Brazil,upper-amazon,Upper Amazon,acre,Acre
+NLD-5149,Bonaire,Caribbean Netherlands,venezuela,Venezuela,falcon,Falcón
+CHL-2700,La Araucanía,Chile,araucania,Araucanía,araucania,Araucanía
+CHL-2701,Los Ríos,Chile,araucania,Araucanía,los-rios-chile,Los Ríos
+CHL-2702,Bío-Bío,Chile,araucania,Araucanía,biobio,Biobío
+CHL-2704,Los Lagos,Chile,araucania,Araucanía,los-lagos,Los Lagos
+CHL-2693,Tarapacá,Chile,atacama,Atacama,tarapaca,Tarapacá
+CHL-2695,Antofagasta,Chile,atacama,Atacama,split,split
+CHL-2696,Atacama,Chile,atacama,Atacama,split,split
+CHL-2697,Coquimbo,Chile,chile,Chile,coquimbo,Coquimbo
+CHL-2698,Región Metropolitana de Santiago,Chile,chile,Chile,santiago-chile,Santiago
+CHL-2699,Valparaíso,Chile,chile,Chile,valparaiso,Valparaíso
+CHL-2703,Libertador General Bernardo O'Higgins,Chile,chile,Chile,ohiggins,O'Higgins
+CHL-2694,Arica y Parinacota,Chile,cuntisuyu,Cuntisuyu,tacna,Tacna
+CHL-2691,Aisén del General Carlos Ibáñez del Campo,Chile,patagonia,Patagonia,aysen,Aysén
+CHL-20010,Ñuble,Chile,picunche,Picunche,nuble,Ñuble
+CHL-2705,Maule,Chile,picunche,Picunche,maule,Maule
+CHL-2692,Magallanes y Antártica Chilena,Chile,tierra-del-fuego,Tierra del Fuego,split,split
+COL-1402,Tolima,Colombia,alto-magdalena,Alto Magdalena,tolima,Tolima
+COL-1405,Huila,Colombia,alto-magdalena,Alto Magdalena,huila,Huila
+COL-1398,Cundinamarca,Colombia,bacata,Bacatá,split,split
+COL-1399,Bogota,Colombia,bacata,Bacatá,bogota,Bogotá
+COL-1314,Antioquia,Colombia,cauca-valley,Cauca Valley,antioquia,Antioquia
+COL-1397,Caldas,Colombia,cauca-valley,Cauca Valley,eje-cafetero,Eje Cafetero
+COL-1400,Quindío,Colombia,cauca-valley,Cauca Valley,eje-cafetero,Eje Cafetero
+COL-1401,Risaralda,Colombia,cauca-valley,Cauca Valley,eje-cafetero,Eje Cafetero
+COL-1404,Cauca,Colombia,cauca-valley,Cauca Valley,cauca,Cauca
+COL-1408,Valle del Cauca,Colombia,cauca-valley,Cauca Valley,valle-del-cauca,Valle del Cauca
+COL-1415,Chocó,Colombia,cauca-valley,Cauca Valley,choco,Chocó
+COL-1317,Santander,Colombia,eastern-andes,Eastern Andes,santander,Santander
+COL-1421,Norte de Santander,Colombia,eastern-andes,Eastern Andes,norte-de-santander,Norte de Santander
+COL-1315,Boyacá,Colombia,hunza,Hunza,split,split
+COL-1420,Arauca,Colombia,llanos,The Llanos,casanare,Casanare
+COL-1422,Casanare,Colombia,llanos,The Llanos,casanare,Casanare
+COL-1425,Meta,Colombia,llanos,The Llanos,meta,Meta
+COL-1427,Vichada,Colombia,llanos,The Llanos,vichada,Vichada
+COL-1406,Nariño,Colombia,pasto,Pasto,narino,Nariño
+COL-1283,Amazonas,Colombia,putumayo,Putumayo,amazonas-colombia,Amazonas
+COL-1403,Caquetá,Colombia,putumayo,Putumayo,caqueta,Caquetá
+COL-1407,Putumayo,Colombia,putumayo,Putumayo,putumayo,Putumayo
+COL-1423,Guaviare,Colombia,putumayo,Putumayo,guaviare,Guaviare
+COL-1424,Guainía,Colombia,putumayo,Putumayo,vaupes,Vaupés
+COL-1426,Vaupés,Colombia,putumayo,Putumayo,vaupes,Vaupés
+COL+99?,,Colombia,tairona-coast,Caribbean Colombia,cordoba-colombia,Córdoba
+COL-1316,Córdoba,Colombia,tairona-coast,Caribbean Colombia,cordoba-colombia,Córdoba
+COL-1318,La Guajira,Colombia,tairona-coast,Caribbean Colombia,la-guajira,La Guajira
+COL-1412,Atlántico,Colombia,tairona-coast,Caribbean Colombia,bolivar-colombia,Bolívar
+COL-1413,Bolívar,Colombia,tairona-coast,Caribbean Colombia,bolivar-colombia,Bolívar
+COL-1414,Cesar,Colombia,tairona-coast,Caribbean Colombia,cesar,Cesar
+COL-1416,Magdalena,Colombia,tairona-coast,Caribbean Colombia,magdalena,Magdalena
+COL-1417,Sucre,Colombia,tairona-coast,Caribbean Colombia,bolivar-colombia,Bolívar
+CUW-5151,Curaçao,Curaçao,venezuela,Venezuela,falcon,Falcón
+ECU-1281,Los Rios,Ecuador,ecuador,Ecuadorian Coast,babahoyo,Babahoyo
+ECU-1282,Manabi,Ecuador,ecuador,Ecuadorian Coast,manabi,Manabí
+ECU-1335,Esmeraldas,Ecuador,ecuador,Ecuadorian Coast,split,split
+ECU-5508,Santo Domingo de los Tsáchilas,Ecuador,ecuador,Ecuadorian Coast,babahoyo,Babahoyo
+ECU-1270,Galápagos,Ecuador,galapagos,Galápagos,galapagos,Galápagos
+ECU-1267,El Oro,Ecuador,guayaquil,Gulf of Guayaquil,el-oro,El Oro
+ECU-1280,Guayas,Ecuador,guayaquil,Gulf of Guayaquil,split,split
+ECU-5507,Santa Elena,Ecuador,guayaquil,Gulf of Guayaquil,guayaquil,Guayaquil
+ECU-1409,Carchi,Ecuador,pasto,Pasto,imbabura,Imbabura
+ECU-1410,Imbabura,Ecuador,pasto,Pasto,imbabura,Imbabura
+ECU-1411,Sucumbios,Ecuador,putumayo,Putumayo,putumayo,Putumayo
+ECU-1277,Bolivar,Ecuador,quito,Quito,chimborazo,Chimborazo
+ECU-1279,Cotopaxi,Ecuador,quito,Quito,cotopaxi,Cotopaxi
+ECU-1284,Chimborazo,Ecuador,quito,Quito,chimborazo,Chimborazo
+ECU-1286,Orellana,Ecuador,quito,Quito,split,split
+ECU-1287,Pichincha,Ecuador,quito,Quito,quito,Quito
+ECU-1288,Pastaza,Ecuador,quito,Quito,split,split
+ECU-1289,Napo,Ecuador,quito,Quito,tungurahua,Tungurahua
+ECU-1290,Tungurahua,Ecuador,quito,Quito,napo,Napo
+ECU-1266,Azuay,Ecuador,tomebamba,Tomebamba,cuenca-ecuador,Cuenca
+ECU-1268,Loja,Ecuador,tomebamba,Tomebamba,split,split
+ECU-1269,Zamora Chinchipe,Ecuador,tomebamba,Tomebamba,morona-santiago,Morona-Santiago
+ECU-1278,Cañar,Ecuador,tomebamba,Tomebamba,cuenca-ecuador,Cuenca
+ECU-1285,Morona Santiago,Ecuador,tomebamba,Tomebamba,morona-santiago,Morona-Santiago
+FLK-5152,Falkland Islands,Falkland Islands,tierra-del-fuego,Tierra del Fuego,tierra-del-fuego,Tierra del Fuego
+FRA-2000,Guyane française,France,the-guianas,The Guianas,french-guiana,French Guiana
+GUY-671,Mahaica-Berbice,Guyana,the-guianas,The Guianas,rupununi,Rupununi
+GUY-672,Potaro-Siparuni,Guyana,the-guianas,The Guianas,essequibo,Essequibo
+GUY-673,Upper Takutu-Upper Essequibo,Guyana,the-guianas,The Guianas,essequibo,Essequibo
+GUY-674,Upper Demerara-Berbice,Guyana,the-guianas,The Guianas,rupununi,Rupununi
+GUY-675,Barima-Waini,Guyana,the-guianas,The Guianas,demerara,Demerara
+GUY-676,Pomeroon-Supenaam,Guyana,the-guianas,The Guianas,essequibo,Essequibo
+GUY-677,East Berbice-Corentyne,Guyana,the-guianas,The Guianas,demerara,Demerara
+GUY-678,Demerara-Mahaica,Guyana,the-guianas,The Guianas,demerara,Demerara
+GUY-679,Essequibo Islands-West Demerara,Guyana,the-guianas,The Guianas,demerara,Demerara
+GUY-680,Cuyuni-Mazaruni,Guyana,the-guianas,The Guianas,demerara,Demerara
+BVT+00?,Bouvet Island,Norway,tierra-del-fuego,Tierra del Fuego,tierra-del-fuego,Tierra del Fuego
+PRY-597,Alto Paraguay,Paraguay,gran-chaco,Gran Chaco,alto-paraguay,Alto Paraguay
+PRY-598,Boquerón,Paraguay,gran-chaco,Gran Chaco,boqueron,Boquerón
+PRY-605,Presidente Hayes,Paraguay,gran-chaco,Gran Chaco,presidente-hayes,Presidente Hayes
+PRY-4837,Asunción,Paraguay,guarani-lands,Guaraní Lands,asuncion,Asunción
+PRY-603,Concepción,Paraguay,guarani-lands,Guaraní Lands,concepcion-paraguay,Concepción
+PRY-604,Cordillera,Paraguay,guarani-lands,Guaraní Lands,asuncion,Asunción
+PRY-606,San Pedro,Paraguay,guarani-lands,Guaraní Lands,concepcion-paraguay,Concepción
+PRY-607,Central,Paraguay,guarani-lands,Guaraní Lands,asuncion,Asunción
+PRY-608,Guairá,Paraguay,guarani-lands,Guaraní Lands,asuncion,Asunción
+PRY-609,Misiones,Paraguay,guarani-lands,Guaraní Lands,itapua,Itapúa
+PRY-610,Ñeembucú,Paraguay,guarani-lands,Guaraní Lands,itapua,Itapúa
+PRY-611,Paraguarí,Paraguay,guarani-lands,Guaraní Lands,asuncion,Asunción
+PRY-615,Amambay,Paraguay,guarani-lands,Guaraní Lands,concepcion-paraguay,Concepción
+PRY-616,Alto Paraná,Paraguay,guarani-lands,Guaraní Lands,alto-parana,Alto Paraná
+PRY-617,Caaguazú,Paraguay,guarani-lands,Guaraní Lands,alto-parana,Alto Paraná
+PRY-618,Caazapá,Paraguay,guarani-lands,Guaraní Lands,itapua,Itapúa
+PRY-619,Canindeyú,Paraguay,guarani-lands,Guaraní Lands,alto-parana,Alto Paraná
+PRY-620,Itapúa,Paraguay,guarani-lands,Guaraní Lands,itapua,Itapúa
+PER-578,Cajamarca,Peru,cajamarca,Cajamarca,split,split
+PER-584,Amazonas,Peru,cajamarca,Cajamarca,split,split
+PER-566,Lambayeque,Peru,chimu,Chimor,lambayeque,Lambayeque
+PER-567,Piura,Peru,chimu,Chimor,piura,Piura
+PER-568,Tumbes,Peru,chimu,Chimor,tumbes,Tumbes
+PER-580,La Libertad,Peru,chimu,Chimor,split,split
+PER-577,Áncash,Peru,chinchaysuyu,Chinchaysuyu,ancash,Áncash
+PER-579,Huánuco,Peru,chinchaysuyu,Chinchaysuyu,split,split
+PER-581,Pasco,Peru,chinchaysuyu,Chinchaysuyu,split,split
+PER-590,Junín,Peru,chinchaysuyu,Chinchaysuyu,split,split
+PER-573,Puno,Peru,collao,Collao,split,split
+PER-570,Arequipa,Peru,cuntisuyu,Cuntisuyu,split,split
+PER-574,Moquegua,Peru,cuntisuyu,Cuntisuyu,tacna,Tacna
+PER-575,Tacna,Peru,cuntisuyu,Cuntisuyu,tacna,Tacna
+PER-569,Apurímac,Peru,cusco,Cusco,apurimac,Apurímac
+PER-571,Cusco,Peru,cusco,Cusco,split,split
+PER-3505,Callao,Peru,pachacamac,Pachacamac,lima,Lima
+PER-587,Lima Province,Peru,pachacamac,Pachacamac,lima,Lima
+PER-591,Lima,Peru,pachacamac,Pachacamac,split,split
+PER-572,Madre de Dios,Peru,upper-amazon,Upper Amazon,madre-de-dios,Madre de Dios
+PER-582,San Martín,Peru,upper-amazon,Upper Amazon,san-martin,San Martín
+PER-583,Ucayali,Peru,upper-amazon,Upper Amazon,ucayali,Ucayali
+PER-585,Loreto,Peru,upper-amazon,Upper Amazon,split,split
+PER-586,Ayacucho,Peru,wari,Ayacucho,split,split
+PER-588,Huancavelica,Peru,wari,Ayacucho,huancavelica,Huancavelica
+PER-589,Ica,Peru,wari,Ayacucho,ica,Ica
+SGS+00?,South Georgia and the South Sandwich Islands,South Georgia and the Islands,tierra-del-fuego,Tierra del Fuego,tierra-del-fuego,Tierra del Fuego
+SUR-37,Nickerie,Suriname,the-guianas,The Guianas,paramaribo,Paramaribo
+SUR-66,Brokopondo,Suriname,the-guianas,The Guianas,paramaribo,Paramaribo
+SUR-67,Marowijne,Suriname,the-guianas,The Guianas,paramaribo,Paramaribo
+SUR-68,Para,Suriname,the-guianas,The Guianas,paramaribo,Paramaribo
+SUR-69,Sipaliwini,Suriname,the-guianas,The Guianas,sipaliwini,Sipaliwini
+SUR-70,Commewijne,Suriname,the-guianas,The Guianas,paramaribo,Paramaribo
+SUR-71,Coronie,Suriname,the-guianas,The Guianas,paramaribo,Paramaribo
+SUR-72,Paramaribo,Suriname,the-guianas,The Guianas,paramaribo,Paramaribo
+SUR-73,Saramacca,Suriname,the-guianas,The Guianas,paramaribo,Paramaribo
+SUR-74,Wanica,Suriname,the-guianas,The Guianas,paramaribo,Paramaribo
+URY-10,Salto,Uruguay,banda-oriental,Banda Oriental,salto,Salto
+URY-11,Soriano,Uruguay,banda-oriental,Banda Oriental,colonia,Colonia
+URY-12,Cerro Largo,Uruguay,banda-oriental,Banda Oriental,cerro-largo,Cerro Largo
+URY-13,Durazno,Uruguay,banda-oriental,Banda Oriental,durazno,Durazno
+URY-14,Rivera,Uruguay,banda-oriental,Banda Oriental,durazno,Durazno
+URY-15,Tacuarembó,Uruguay,banda-oriental,Banda Oriental,durazno,Durazno
+URY-16,Treinta y Tres,Uruguay,banda-oriental,Banda Oriental,cerro-largo,Cerro Largo
+URY-17,Canelones,Uruguay,banda-oriental,Banda Oriental,colonia,Colonia
+URY-18,Florida,Uruguay,banda-oriental,Banda Oriental,durazno,Durazno
+URY-19,Lavalleja,Uruguay,banda-oriental,Banda Oriental,maldonado,Maldonado
+URY-20,Maldonado,Uruguay,banda-oriental,Banda Oriental,maldonado,Maldonado
+URY-21,Montevideo,Uruguay,banda-oriental,Banda Oriental,colonia,Colonia
+URY-22,Rocha,Uruguay,banda-oriental,Banda Oriental,maldonado,Maldonado
+URY-4,Colonia,Uruguay,banda-oriental,Banda Oriental,colonia,Colonia
+URY-5,San José,Uruguay,banda-oriental,Banda Oriental,colonia,Colonia
+URY-6,Artigas,Uruguay,banda-oriental,Banda Oriental,salto,Salto
+URY-7,Flores,Uruguay,banda-oriental,Banda Oriental,durazno,Durazno
+URY-8,Paysandú,Uruguay,banda-oriental,Banda Oriental,salto,Salto
+URY-9,Río Negro,Uruguay,banda-oriental,Banda Oriental,colonia,Colonia
+VEN-27,Mérida,Venezuela,eastern-andes,Eastern Andes,merida,Mérida
+VEN-28,Táchira,Venezuela,eastern-andes,Eastern Andes,merida,Mérida
+VEN-29,Trujillo,Venezuela,eastern-andes,Eastern Andes,merida,Mérida
+VEN-25,Apure,Venezuela,llanos,The Llanos,apure,Apure
+VEN-26,Barinas,Venezuela,llanos,The Llanos,barinas,Barinas
+VEN-32,Cojedes,Venezuela,llanos,The Llanos,barinas,Barinas
+VEN-35,Portuguesa,Venezuela,llanos,The Llanos,barinas,Barinas
+VEN-45,Guárico,Venezuela,llanos,The Llanos,guarico,Guárico
+VEN-38,Amazonas,Venezuela,orinoco,Orinoco,puerto-ayacucho,Puerto Ayacucho
+VEN-39,Bolívar,Venezuela,orinoco,Orinoco,split,split
+VEN-31,Zulia,Venezuela,tairona-coast,Caribbean Colombia,zulia,Zulia
+VEN+99?,,Venezuela,venezuela,Venezuela,falcon,Falcón
+VEN-23,Falcón,Venezuela,venezuela,Venezuela,falcon,Falcón
+VEN-33,Carabobo,Venezuela,venezuela,Venezuela,carabobo,Carabobo
+VEN-34,Lara,Venezuela,venezuela,Venezuela,lara,Lara
+VEN-36,Yaracuy,Venezuela,venezuela,Venezuela,carabobo,Carabobo
+VEN-40,Anzoátegui,Venezuela,venezuela,Venezuela,anzoategui,Anzoátegui
+VEN-41,Aragua,Venezuela,venezuela,Venezuela,carabobo,Carabobo
+VEN-42,Vargas,Venezuela,venezuela,Venezuela,caracas,Caracas
+VEN-43,Distrito Capital,Venezuela,venezuela,Venezuela,caracas,Caracas
+VEN-44,Dependencias Federales,Venezuela,venezuela,Venezuela,falcon,Falcón
+VEN-46,Monagas,Venezuela,venezuela,Venezuela,monagas,Monagas
+VEN-47,Miranda,Venezuela,venezuela,Venezuela,caracas,Caracas
+VEN-48,Nueva Esparta,Venezuela,venezuela,Venezuela,sucre-venezuela,Sucre
+VEN-49,Sucre,Venezuela,venezuela,Venezuela,sucre-venezuela,Sucre
+VEN-65,Delta Amacuro,Venezuela,venezuela,Venezuela,delta-amacuro,Delta Amacuro

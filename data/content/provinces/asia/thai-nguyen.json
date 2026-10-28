@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "thai-nguyen",
+  "name": "Thái Nguyên",
+  "holder": "dai-viet",
+  "capital": "cao-bang",
+  "counties": [
+    {
+      "id": "cao-bang",
+      "name": "Cao Bằng",
+      "terrain": "mountains",
+      "capital": "cao-bang",
+      "towns": [
+        {
+          "id": "cao-bang",
+          "name": "Cao Bằng",
+          "lonLat": [
+            106.25,
+            22.67
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ],
+          "note": "Quảng Nguyên, Nùng chieftains of the Giao border"
+        },
+        {
+          "id": "trung-khanh",
+          "name": "Trùng Khánh",
+          "lonLat": [
+            106.52,
+            22.82
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Border valley under the Bản Giốc falls"
+        },
+        {
+          "id": "tinh-tuc",
+          "name": "Tĩnh Túc",
+          "lonLat": [
+            105.98,
+            22.65
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tin mines of the Nùng hills"
+        },
+        {
+          "id": "bao-lac",
+          "name": "Bảo Lạc",
+          "lonLat": [
+            105.67,
+            22.95
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "High highland gold-washing country"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ban-gioc-falls",
+          "name": "Bản Giốc Falls",
+          "kind": "natural",
+          "lonLat": [
+            106.7,
+            22.835
+          ],
+          "note": "Great waterfall on the Quây Sơn river"
+        }
+      ]
+    },
+    {
+      "id": "thai-nguyen",
+      "name": "Thái Nguyên",
+      "terrain": "hills",
+      "capital": "thai-nguyen-seat",
+      "towns": [
+        {
+          "id": "thai-nguyen-seat",
+          "name": "Thái Nguyên",
+          "lonLat": [
+            105.83,
+            22.18
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

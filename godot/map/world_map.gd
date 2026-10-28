@@ -100,13 +100,12 @@ func show_level_for(pixels_per_map_pixel: float) -> void:
 		level = wanted
 
 
-## Each county's holder (0 for no one), county 1 first, as the sim takes them.
-func holder_numbers() -> PackedInt32Array:
-	var out := PackedInt32Array()
-	out.resize(counties.size())
-	for n in range(1, counties.size() + 1):
-		out[n - 1] = holder_of(n)
-	return out
+## Sets every county's holder (0 for no one), county 1 first, as the sim has them.
+func set_holders(numbers: PackedInt32Array) -> void:
+	for n in range(1, numbers.size() + 1):
+		_set_holder(n, numbers[n - 1])
+	_holder_image.set_data(COUNTY_ROW, _holder_image.get_height(), false, Image.FORMAT_RG8, _holder_bytes)
+	_holder_texture.update(_holder_image)
 
 
 func holder_of(county: int) -> int:

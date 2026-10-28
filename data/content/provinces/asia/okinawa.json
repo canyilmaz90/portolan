@@ -1,0 +1,165 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "okinawa",
+  "name": "Okinawa",
+  "holder": "ryukyu",
+  "capital": "naha",
+  "counties": [
+    {
+      "id": "amami",
+      "name": "Amami",
+      "terrain": "plains",
+      "capital": "amami-seat",
+      "towns": [
+        {
+          "id": "amami-seat",
+          "name": "Amami",
+          "lonLat": [
+            129.37,
+            28.29
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chuzan",
+      "name": "Chūzan",
+      "terrain": "plains",
+      "capital": "naha",
+      "towns": [
+        {
+          "id": "naha",
+          "name": "Naha",
+          "lonLat": [
+            127.68,
+            26.21
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Ryukyu's port, as yet minor"
+        },
+        {
+          "id": "shuri",
+          "name": "Shuri",
+          "lonLat": [
+            127.72,
+            26.22
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Gusuku hill"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hokuzan",
+      "name": "Hokuzan",
+      "terrain": "plains",
+      "capital": "nakijin",
+      "towns": [
+        {
+          "id": "nakijin",
+          "name": "Nakijin",
+          "lonLat": [
+            127.93,
+            26.69
+          ],
+          "pop": 21800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gusuku of the northern region"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "miyako",
+      "name": "Miyako",
+      "terrain": "plains",
+      "capital": "miyakojima",
+      "towns": [
+        {
+          "id": "miyakojima",
+          "name": "Miyako",
+          "lonLat": [
+            125.3,
+            24.8
+          ],
+          "pop": 34800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 1
+            }
+          ],
+          "note": "Island of the south"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yaeyama",
+      "name": "Yaeyama",
+      "terrain": "plains",
+      "capital": "yaeyama-seat",
+      "towns": [
+        {
+          "id": "yaeyama-seat",
+          "name": "Yaeyama",
+          "lonLat": [
+            123.61,
+            25.82
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

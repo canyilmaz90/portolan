@@ -1,0 +1,258 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "dogado",
+  "name": "Dogado, Padua and Polesine",
+  "holder": "venice",
+  "capital": "venice",
+  "counties": [
+    {
+      "id": "padua",
+      "name": "Padua",
+      "terrain": "plains",
+      "capital": "padua",
+      "towns": [
+        {
+          "id": "padua",
+          "name": "Padua",
+          "lonLat": [
+            11.88,
+            45.41
+          ],
+          "pop": 45700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Ancient Patavium, bishop's city"
+        },
+        {
+          "id": "este",
+          "name": "Este",
+          "lonLat": [
+            11.66,
+            45.23
+          ],
+          "pop": 15500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Seat of the Este lords"
+        },
+        {
+          "id": "monselice",
+          "name": "Monselice",
+          "lonLat": [
+            11.75,
+            45.24
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Euganean hill fortress"
+        },
+        {
+          "id": "abano",
+          "name": "Abano",
+          "lonLat": [
+            11.79,
+            45.36
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Thermal springs of the Euganean hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rovigo",
+      "name": "Rovigo",
+      "terrain": "plains",
+      "capital": "rovigo",
+      "towns": [
+        {
+          "id": "rovigo",
+          "name": "Rovigo",
+          "lonLat": [
+            11.79,
+            45.07
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Polesine and Adige plain"
+        },
+        {
+          "id": "adria",
+          "name": "Adria",
+          "lonLat": [
+            12.06,
+            45.05
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ancient port, silted up and inland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "venice",
+      "name": "Venice",
+      "terrain": "plains",
+      "capital": "venice",
+      "towns": [
+        {
+          "id": "venice",
+          "name": "Venice",
+          "lonLat": [
+            12.295,
+            45.48
+          ],
+          "pop": 188800,
+          "slots": 8,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Doge's republic, merchant city of the lagoon"
+        },
+        {
+          "id": "torcello",
+          "name": "Torcello",
+          "lonLat": [
+            12.42,
+            45.5
+          ],
+          "pop": 30200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lagoon island, first center of Venetian power"
+        },
+        {
+          "id": "chioggia",
+          "name": "Chioggia",
+          "lonLat": [
+            12.28,
+            45.215
+          ],
+          "pop": 18600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 4
+            }
+          ],
+          "note": "Lagoon port in the south"
+        },
+        {
+          "id": "jesolo",
+          "name": "Jesolo",
+          "lonLat": [
+            12.64,
+            45.54
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Cavallino coast, Equilium"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

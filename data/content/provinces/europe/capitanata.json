@@ -1,0 +1,171 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "capitanata",
+  "name": "Capitanata",
+  "holder": "naples",
+  "capital": "siponto",
+  "counties": [
+    {
+      "id": "dauno",
+      "name": "Monti Dauni",
+      "terrain": "plains",
+      "capital": "troia",
+      "towns": [
+        {
+          "id": "troia",
+          "name": "Troia",
+          "lonLat": [
+            15.31,
+            41.36
+          ],
+          "pop": 56500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Aecae refounded by Byzantium in 1019"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "foggia",
+      "name": "Foggia",
+      "terrain": "plains",
+      "capital": "foggia",
+      "towns": [
+        {
+          "id": "lucera",
+          "name": "Lucera",
+          "lonLat": [
+            15.33,
+            41.51
+          ],
+          "pop": 35600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Luceria"
+        },
+        {
+          "id": "foggia",
+          "name": "Foggia",
+          "lonLat": [
+            15.55,
+            41.46
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tavoliere"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gargano",
+      "name": "Gargano",
+      "terrain": "plains",
+      "capital": "siponto",
+      "towns": [
+        {
+          "id": "siponto",
+          "name": "Siponto",
+          "lonLat": [
+            15.89,
+            41.6
+          ],
+          "pop": 27900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Port of the Gargano shrine pilgrims"
+        },
+        {
+          "id": "monte-sant-angelo",
+          "name": "Monte Sant'Angelo",
+          "lonLat": [
+            15.96,
+            41.71
+          ],
+          "pop": 27900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Shrine of the Archangel Michael"
+        },
+        {
+          "id": "vieste",
+          "name": "Vieste",
+          "lonLat": [
+            16.175,
+            41.88
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Gargano coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gargano",
+          "name": "Gargano",
+          "kind": "natural",
+          "lonLat": [
+            16.03,
+            41.85
+          ],
+          "note": "Forested spur of Italy"
+        }
+      ]
+    }
+  ]
+}

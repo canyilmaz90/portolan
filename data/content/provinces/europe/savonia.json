@@ -1,0 +1,203 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "savonia",
+  "name": "Savonia",
+  "holder": "sweden",
+  "capital": "jyvaskyla",
+  "counties": [
+    {
+      "id": "central-finland",
+      "name": "Central Finland",
+      "terrain": "forest",
+      "capital": "jyvaskyla",
+      "towns": [
+        {
+          "id": "jyvaskyla",
+          "name": "Jyväskylä",
+          "lonLat": [
+            25.75,
+            62.24
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Päijänne's northern shore"
+        },
+        {
+          "id": "aanekoski",
+          "name": "Äänekoski",
+          "lonLat": [
+            25.73,
+            62.6
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lakeland hunters"
+        },
+        {
+          "id": "saarijarvi",
+          "name": "Saarijärvi",
+          "lonLat": [
+            25.26,
+            62.7
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Forest and lake"
+        },
+        {
+          "id": "jamsa",
+          "name": "Jämsä",
+          "lonLat": [
+            25.19,
+            61.86
+          ],
+          "pop": 1600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Päijänne forests"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "northern-savonia",
+      "name": "Northern Savonia",
+      "terrain": "forest",
+      "capital": "kuopio",
+      "towns": [
+        {
+          "id": "kuopio",
+          "name": "Kuopio",
+          "lonLat": [
+            27.68,
+            62.89
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Kallavesi lake shores"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "southern-savonia",
+      "name": "Southern Savonia",
+      "terrain": "forest",
+      "capital": "mikkeli",
+      "towns": [
+        {
+          "id": "mikkeli",
+          "name": "Mikkeli",
+          "lonLat": [
+            27.27,
+            61.69
+          ],
+          "pop": 4100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Savonia's lake shores"
+        },
+        {
+          "id": "savonlinna",
+          "name": "Savonlinna",
+          "lonLat": [
+            28.88,
+            61.87
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Narrows of Lake Saimaa"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

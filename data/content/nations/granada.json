@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "granada",
+  "name": "Emirate of Granada",
+  "color": "#2f9e8f",
+  "capital": "granada",
+  "playable": false,
+  "flag": {
+    "field": "#b8312f",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#f2f2f2"
+    }
+  }
+}

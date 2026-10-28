@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ragusa",
+  "name": "Republic of Ragusa",
+  "color": "#1f7a99",
+  "capital": "dubrovnik",
+  "overlord": "ottomans",
+  "playable": false,
+  "flag": {
+    "field": "#1f7a99",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#f1ece0"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#f1ece0"
+    }
+  }
+}

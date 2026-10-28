@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "san-marino",
+  "name": "Republic of San Marino",
+  "color": "#a4161a",
+  "capital": "san-marino",
+  "flag": {
+    "field": "#f5f0e6",
+    "parted": {
+      "kind": "fess",
+      "color": "#5eb6e4"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#1d6fa5"
+    }
+  },
+  "playable": false
+}

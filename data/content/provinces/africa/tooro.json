@@ -1,0 +1,111 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tooro",
+  "name": "Tooro",
+  "holder": null,
+  "capital": "fort-portal",
+  "counties": [
+    {
+      "id": "tooro",
+      "name": "Tooro",
+      "terrain": "hills",
+      "capital": "fort-portal",
+      "towns": [
+        {
+          "id": "fort-portal",
+          "name": "Fort Portal",
+          "lonLat": [
+            30.27,
+            0.66
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Hills beneath the Rwenzori"
+        },
+        {
+          "id": "kasese",
+          "name": "Kasese",
+          "lonLat": [
+            30.08,
+            0.18
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Copper of Kilembe and the Katwe salt lake"
+        },
+        {
+          "id": "kyenjojo",
+          "name": "Kyenjojo",
+          "lonLat": [
+            30.47,
+            0.49
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bundibugyo",
+          "name": "Bundibugyo",
+          "lonLat": [
+            30.06,
+            0.71
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "rwenzori",
+          "name": "Rwenzori Mountains",
+          "kind": "natural",
+          "lonLat": [
+            29.9,
+            0.38
+          ],
+          "note": "Snow peaks, Ptolemy's Mountains of the Moon"
+        }
+      ]
+    }
+  ]
+}

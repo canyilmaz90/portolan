@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "syr-darya",
+  "name": "Syr Darya",
+  "holder": "kazakh",
+  "capital": "kyzylorda",
+  "counties": [
+    {
+      "id": "kyzylorda",
+      "name": "Kyzylorda",
+      "terrain": "desert",
+      "capital": "kyzylorda",
+      "towns": [
+        {
+          "id": "jand",
+          "name": "Jand",
+          "lonLat": [
+            64.98,
+            45.5
+          ],
+          "pop": 22700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Jand, Oghuz capital on the Syr Darya"
+        },
+        {
+          "id": "kyzylorda",
+          "name": "Kyzylorda",
+          "lonLat": [
+            65.5,
+            44.85
+          ],
+          "pop": 15000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Syr Darya oases, Jand and Sygnak were towns near here"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "suzak",
+      "name": "Suzak",
+      "terrain": "plains",
+      "capital": "suzak-seat",
+      "towns": [
+        {
+          "id": "suzak-seat",
+          "name": "Suzak",
+          "lonLat": [
+            68.67,
+            44.76
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "karatau-range",
+          "name": "Karatau range",
+          "kind": "natural",
+          "lonLat": [
+            69.5,
+            43.5
+          ],
+          "note": "Lead and silver mountains"
+        }
+      ]
+    }
+  ]
+}

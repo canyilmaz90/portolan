@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "balochistan",
+  "name": "Balochistan",
+  "holder": null,
+  "capital": "bela",
+  "counties": [
+    {
+      "id": "kalat",
+      "name": "Kalat",
+      "terrain": "plateau",
+      "capital": "kalat",
+      "towns": [
+        {
+          "id": "khuzdar",
+          "name": "Khuzdar",
+          "lonLat": [
+            66.62,
+            27.8
+          ],
+          "pop": 158400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Qusdar, capital of Turan in the Arab period"
+        },
+        {
+          "id": "kalat",
+          "name": "Kalat",
+          "lonLat": [
+            66.59,
+            29.03
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Qalat, hill fort of the Brahui"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lasbela",
+      "name": "Lasbela",
+      "terrain": "desert",
+      "capital": "bela",
+      "towns": [
+        {
+          "id": "bela",
+          "name": "Bela",
+          "lonLat": [
+            66.31,
+            26.23
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Armabil, Arab-era caravan town"
+        },
+        {
+          "id": "uthal",
+          "name": "Uthal",
+          "lonLat": [
+            66.62,
+            25.81
+          ],
+          "pop": 70400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Porali river farms"
+        },
+        {
+          "id": "sonmiani",
+          "name": "Sonmiani",
+          "lonLat": [
+            66.59,
+            25.43
+          ],
+          "pop": 52800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Harbor of the Lasbela coast"
+        },
+        {
+          "id": "ormara",
+          "name": "Ormara",
+          "lonLat": [
+            64.62,
+            25.2
+          ],
+          "pop": 44000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing port on the Makran coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hinglaj-mata",
+          "name": "Hinglaj Mata Temple",
+          "kind": "natural",
+          "lonLat": [
+            65.51,
+            25.51
+          ],
+          "note": "Cave shrine of the Hingol river, a great Hindu pilgrimage"
+        }
+      ]
+    },
+    {
+      "id": "zhob",
+      "name": "Zhob",
+      "terrain": "mountains",
+      "capital": "zhob",
+      "towns": [
+        {
+          "id": "zhob",
+          "name": "Zhob",
+          "lonLat": [
+            69.45,
+            31.34
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Pashtun highland, Zhob valley"
+        },
+        {
+          "id": "loralai",
+          "name": "Loralai",
+          "lonLat": [
+            68.6,
+            30.37
+          ],
+          "pop": 70400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Barkhan and Loralai grazing"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

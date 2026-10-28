@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "florence",
+  "name": "Republic of Florence",
+  "color": "#d6322e",
+  "capital": "florence",
+  "overlord": "hre",
+  "flag": {
+    "field": "#f5f0e6",
+    "charge": {
+      "icon": "fleur-de-lys",
+      "color": "#c4161c"
+    }
+  },
+  "playable": false
+}

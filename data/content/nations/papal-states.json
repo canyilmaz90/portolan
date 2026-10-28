@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "papal-states",
+  "name": "Papal States",
+  "color": "#f2c500",
+  "capital": "rome",
+  "playable": true,
+  "flag": {
+    "field": "#f2c500",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#c4161c"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#c4161c"
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "doab",
+  "name": "Doab",
+  "holder": "delhi",
+  "capital": "kannauj",
+  "counties": [
+    {
+      "id": "agra",
+      "name": "Agra",
+      "terrain": "plains",
+      "capital": "agra",
+      "towns": [
+        {
+          "id": "agra",
+          "name": "Agra",
+          "lonLat": [
+            78.01,
+            27.18
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Agrabana, an early village on the Yamuna"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bulandshahr",
+      "name": "Bulandshahr",
+      "terrain": "plains",
+      "capital": "aligarh",
+      "towns": [
+        {
+          "id": "aligarh",
+          "name": "Koil",
+          "lonLat": [
+            78.08,
+            27.9
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Kol, fort of the Doab"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kannauj",
+      "name": "Kannauj",
+      "terrain": "plains",
+      "capital": "kannauj",
+      "towns": [
+        {
+          "id": "kannauj",
+          "name": "Kannauj",
+          "lonLat": [
+            79.92,
+            27.06
+          ],
+          "pop": 880000,
+          "slots": 10,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Kanyakubja, Gurjara-Pratihara capital, the greatest city of the Gangetic plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kanpur",
+      "name": "Kanpur",
+      "terrain": "plains",
+      "capital": "etawah",
+      "towns": [
+        {
+          "id": "etawah",
+          "name": "Etawah",
+          "lonLat": [
+            79.02,
+            26.78
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Yamuna and Chambal junction"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mathura",
+      "name": "Mathura",
+      "terrain": "plains",
+      "capital": "mathura",
+      "towns": [
+        {
+          "id": "mathura",
+          "name": "Mathura",
+          "lonLat": [
+            77.67,
+            27.49
+          ],
+          "pop": 396000,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Krishna's sacred city, rich temples"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "meerut",
+      "name": "Meerut",
+      "terrain": "plains",
+      "capital": "meerut",
+      "towns": [
+        {
+          "id": "meerut",
+          "name": "Meerut",
+          "lonLat": [
+            77.71,
+            28.98
+          ],
+          "pop": 264000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "sugar",
+              "richness": 3
+            }
+          ],
+          "note": "Mayarashtra, upper doab farm town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "saharanpur",
+      "name": "Saharanpur",
+      "terrain": "plains",
+      "capital": "saharanpur",
+      "towns": [
+        {
+          "id": "saharanpur",
+          "name": "Saharanpur",
+          "lonLat": [
+            77.54,
+            29.97
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Upper doab foothill farms"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "jamaica",
+  "name": "Jamaica",
+  "holder": null,
+  "capital": "spanish-town-jamaica",
+  "counties": [
+    {
+      "id": "cornwall-jamaica",
+      "name": "Cornwall",
+      "terrain": "hills",
+      "capital": "montego-bay",
+      "towns": [
+        {
+          "id": "montego-bay",
+          "name": "Montego Bay",
+          "lonLat": [
+            -77.92,
+            18.47
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Xaymaca's northwest coast"
+        },
+        {
+          "id": "savanna-la-mar",
+          "name": "Savanna-la-Mar",
+          "lonLat": [
+            -78.13,
+            18.22
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Westmoreland plain"
+        },
+        {
+          "id": "falmouth-jamaica",
+          "name": "Falmouth",
+          "lonLat": [
+            -77.65,
+            18.49
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "North coast lagoon"
+        },
+        {
+          "id": "black-river-jamaica",
+          "name": "Black River",
+          "lonLat": [
+            -77.85,
+            18.03
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Swamp-lined south coast"
+        },
+        {
+          "id": "lucea",
+          "name": "Lucea",
+          "lonLat": [
+            -78.16,
+            18.445
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Harbor of the far northwest"
+        },
+        {
+          "id": "negril",
+          "name": "Negril",
+          "lonLat": [
+            -78.35,
+            18.27
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Western tip beaches"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "middlesex-jamaica",
+      "name": "Middlesex",
+      "terrain": "hills",
+      "capital": "spanish-town-jamaica",
+      "towns": [
+        {
+          "id": "spanish-town-jamaica",
+          "name": "Spanish Town",
+          "lonLat": [
+            -76.96,
+            17.99
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Villa de la Vega on the Rio Cobre, later the Spanish capital"
+        },
+        {
+          "id": "st-anns-bay-jamaica",
+          "name": "St. Ann's Bay",
+          "lonLat": [
+            -77.2,
+            18.43
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Maima, a major Taíno settlement"
+        },
+        {
+          "id": "may-pen",
+          "name": "May Pen",
+          "lonLat": [
+            -77.25,
+            17.97
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Clarendon plains"
+        },
+        {
+          "id": "ocho-rios",
+          "name": "Ocho Rios",
+          "lonLat": [
+            -77.1,
+            18.405
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "North coast springs"
+        },
+        {
+          "id": "old-harbour-jamaica",
+          "name": "Old Harbour",
+          "lonLat": [
+            -77.11,
+            17.94
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "South coast bay"
+        },
+        {
+          "id": "mandeville-jamaica",
+          "name": "Mandeville",
+          "lonLat": [
+            -77.5,
+            18.04
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cool highland plateau"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "surrey-jamaica",
+      "name": "Surrey",
+      "terrain": "mountains",
+      "capital": "kingston-jamaica",
+      "towns": [
+        {
+          "id": "kingston-jamaica",
+          "name": "Kingston",
+          "lonLat": [
+            -76.79,
+            17.97
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Liguanea plain and harbor"
+        },
+        {
+          "id": "port-antonio",
+          "name": "Port Antonio",
+          "lonLat": [
+            -76.45,
+            18.18
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Twin harbors under the Blue Mountains"
+        },
+        {
+          "id": "morant-bay",
+          "name": "Morant Bay",
+          "lonLat": [
+            -76.41,
+            17.88
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Southeast coast"
+        },
+        {
+          "id": "annotto-bay",
+          "name": "Annotto Bay",
+          "lonLat": [
+            -76.71,
+            18.245
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "North coast river mouth"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "blue-mountains-jamaica",
+          "name": "Blue Mountains",
+          "kind": "natural",
+          "lonLat": [
+            -76.58,
+            18.05
+          ],
+          "note": "Jamaica's highest range"
+        }
+      ]
+    }
+  ]
+}

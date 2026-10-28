@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "shirvan",
+  "name": "Shirvanshahdom",
+  "color": "#c2478a",
+  "capital": "shamakhi",
+  "playable": false,
+  "flag": {
+    "field": "#c2478a",
+    "parted": {
+      "kind": "pale",
+      "color": "#2a5aa0"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#e8c34a"
+    }
+  }
+}

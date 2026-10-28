@@ -1,0 +1,275 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "yedisan",
+  "name": "Yedisan",
+  "holder": "lithuania",
+  "capital": "mykolaiv",
+  "counties": [
+    {
+      "id": "balta",
+      "name": "Balta",
+      "terrain": "steppe",
+      "capital": "podilsk",
+      "towns": [
+        {
+          "id": "podilsk",
+          "name": "Podilsk",
+          "lonLat": [
+            29.55,
+            47.75
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "beryslav",
+      "name": "Beryslav",
+      "terrain": "steppe",
+      "capital": "kherson",
+      "towns": [
+        {
+          "id": "kherson",
+          "name": "Kherson",
+          "lonLat": [
+            32.615,
+            46.64
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hadjibey",
+      "name": "Hadjibey",
+      "terrain": "steppe",
+      "capital": "odesa",
+      "towns": [
+        {
+          "id": "odesa",
+          "name": "Odesa",
+          "lonLat": [
+            30.73,
+            46.48
+          ],
+          "pop": 4900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Later a Black Sea port"
+        },
+        {
+          "id": "chornomorsk",
+          "name": "Chornomorsk",
+          "lonLat": [
+            30.65,
+            46.3
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kryvyi-rih",
+      "name": "Kryvyi Rih",
+      "terrain": "steppe",
+      "capital": "kryvyi-rih",
+      "towns": [
+        {
+          "id": "kryvyi-rih",
+          "name": "Kryvyi Rih",
+          "lonLat": [
+            33.39,
+            47.91
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nikopol-zaporozhia",
+          "name": "Nikopol",
+          "lonLat": [
+            34.4,
+            47.57
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ochakiv",
+      "name": "Ochakiv",
+      "terrain": "steppe",
+      "capital": "mykolaiv",
+      "towns": [
+        {
+          "id": "mykolaiv",
+          "name": "Mykolaiv",
+          "lonLat": [
+            31.99,
+            46.97
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ochakiv",
+          "name": "Ochakiv",
+          "lonLat": [
+            31.55,
+            46.62
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Black Sea cape at the Dnieper-Bug liman"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "olbia",
+          "name": "Olbia",
+          "kind": "built",
+          "lonLat": [
+            31.9,
+            46.68
+          ],
+          "note": "Greek colony in ruins on the Bug liman"
+        }
+      ]
+    },
+    {
+      "id": "voznesensk",
+      "name": "Voznesensk",
+      "terrain": "steppe",
+      "capital": "pervomaisk",
+      "towns": [
+        {
+          "id": "pervomaisk",
+          "name": "Pervomaisk",
+          "lonLat": [
+            30.85,
+            48.04
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "voznesensk",
+          "name": "Voznesensk",
+          "lonLat": [
+            31.31,
+            47.57
+          ],
+          "pop": 2400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

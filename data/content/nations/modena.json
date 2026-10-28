@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "modena",
+  "name": "Duchy of Modena and Reggio",
+  "color": "#3fc1a0",
+  "capital": "modena",
+  "overlord": "hre",
+  "flag": {
+    "field": "#f5f0e6",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#2f3f9f"
+    },
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#2f3f9f"
+    }
+  },
+  "playable": false
+}

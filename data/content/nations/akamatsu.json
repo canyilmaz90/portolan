@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "akamatsu",
+  "name": "Akamatsu",
+  "color": "#7230cf",
+  "capital": "harima",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#7230cf",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#1c1c28"
+    }
+  }
+}

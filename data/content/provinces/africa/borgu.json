@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "borgu",
+  "name": "Borgu and Atakora",
+  "holder": null,
+  "capital": "parakou",
+  "counties": [
+    {
+      "id": "alibori",
+      "name": "Alibori",
+      "terrain": "plains",
+      "capital": "kandi",
+      "towns": [
+        {
+          "id": "kandi",
+          "name": "Kandi",
+          "lonLat": [
+            2.94,
+            11.13
+          ],
+          "pop": 36100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "malanville",
+          "name": "Malanville",
+          "lonLat": [
+            3.39,
+            11.87
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "On the Niger"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "atakora",
+      "name": "Atakora",
+      "terrain": "hills",
+      "capital": "natitingou",
+      "towns": [
+        {
+          "id": "natitingou",
+          "name": "Natitingou",
+          "lonLat": [
+            1.38,
+            10.3
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Atakora hills, Somba homesteads"
+        },
+        {
+          "id": "tanguieta",
+          "name": "Tanguiéta",
+          "lonLat": [
+            1.26,
+            10.62
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "boukombe",
+          "name": "Boukombé",
+          "lonLat": [
+            1.1,
+            10.18
+          ],
+          "pop": 20600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "borgou",
+      "name": "Borgou",
+      "terrain": "plains",
+      "capital": "parakou",
+      "towns": [
+        {
+          "id": "nikki",
+          "name": "Nikki",
+          "lonLat": [
+            3.21,
+            9.93
+          ],
+          "pop": 46400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Bariba kingdom's court"
+        },
+        {
+          "id": "parakou",
+          "name": "Parakou",
+          "lonLat": [
+            2.61,
+            9.34
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kalale",
+          "name": "Kalalé",
+          "lonLat": [
+            3.38,
+            10.29
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "collines",
+      "name": "Collines",
+      "terrain": "plains",
+      "capital": "savalou",
+      "towns": [
+        {
+          "id": "savalou",
+          "name": "Savalou",
+          "lonLat": [
+            1.98,
+            7.93
+          ],
+          "pop": 36100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "dassa-zoume",
+          "name": "Dassa-Zoumè",
+          "lonLat": [
+            2.18,
+            7.75
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "save",
+          "name": "Savè",
+          "lonLat": [
+            2.48,
+            8.03
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "donga",
+      "name": "Donga",
+      "terrain": "hills",
+      "capital": "djougou",
+      "towns": [
+        {
+          "id": "djougou",
+          "name": "Djougou",
+          "lonLat": [
+            1.67,
+            9.7
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "porto-novo",
+      "name": "Porto-Novo",
+      "terrain": "plains",
+      "capital": "porto-novo-seat",
+      "towns": [
+        {
+          "id": "porto-novo-seat",
+          "name": "Porto-Novo",
+          "lonLat": [
+            2.61,
+            7.49
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

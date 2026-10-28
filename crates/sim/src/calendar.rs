@@ -4,6 +4,8 @@ pub const START_YEAR: u32 = 1483;
 pub const DAYS_PER_YEAR: u32 = 365;
 
 const MONTH_LENGTHS: [u32; 12] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+/// The day of the year each month starts on.
+const MONTH_STARTS: [u32; 12] = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
 const MONTH_NAMES: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -25,8 +27,17 @@ pub fn date_of(days: u32) -> Date {
     Date { year: START_YEAR + days / DAYS_PER_YEAR, month: month as u32 + 1, day: rest + 1 }
 }
 
+/// The sim day of a date.
+pub fn day_of(date: Date) -> u32 {
+    (date.year - START_YEAR) * DAYS_PER_YEAR + MONTH_STARTS[date.month as usize - 1] + date.day - 1
+}
+
 pub fn is_first_of_month(days: u32) -> bool {
-    date_of(days).day == 1
+    MONTH_STARTS.contains(&(days % DAYS_PER_YEAR))
+}
+
+pub fn is_first_of_year(days: u32) -> bool {
+    days.is_multiple_of(DAYS_PER_YEAR)
 }
 
 /// For example "1 Feb 1483".
@@ -49,7 +60,14 @@ mod tests {
     }
 
     #[test]
-    fn a_year_has_twelve_firsts_of_the_month() {
+    fn a_year_has_twelve_firsts_of_the_month_and_one_new_year() {
         assert_eq!((0..DAYS_PER_YEAR).filter(|&d| is_first_of_month(d)).count(), 12);
+        assert!((0..DAYS_PER_YEAR * 3).filter(|&d| is_first_of_year(d)).eq([0, 365, 730]));
+    }
+
+    #[test]
+    fn day_of_undoes_date_of() {
+        assert!((0..DAYS_PER_YEAR * 2).all(|d| day_of(date_of(d)) == d));
+        assert!((0..DAYS_PER_YEAR * 2).all(|d| is_first_of_month(d) == (date_of(d).day == 1)));
     }
 }

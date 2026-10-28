@@ -1,0 +1,354 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "polesia",
+  "name": "Polesia",
+  "holder": "lithuania",
+  "capital": "pinsk",
+  "counties": [
+    {
+      "id": "baranovichy",
+      "name": "Baranavichy",
+      "terrain": "plains",
+      "capital": "baranovichy-seat",
+      "towns": [
+        {
+          "id": "baranovichy-seat",
+          "name": "Baranavichy",
+          "lonLat": [
+            25.94,
+            52.84
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "brest",
+      "name": "Brest",
+      "terrain": "marsh",
+      "capital": "brest",
+      "towns": [
+        {
+          "id": "brest",
+          "name": "Brest",
+          "lonLat": [
+            23.7,
+            52.1
+          ],
+          "pop": 35900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Berestye, a Rus border trading town on the Bug"
+        },
+        {
+          "id": "kobryn",
+          "name": "Kobryn",
+          "lonLat": [
+            24.36,
+            52.21
+          ],
+          "pop": 19200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "pruzhany",
+          "name": "Pruzhany",
+          "lonLat": [
+            24.46,
+            52.56
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kamenets",
+          "name": "Kamenets",
+          "lonLat": [
+            23.82,
+            52.4
+          ],
+          "pop": 14400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Kamyanyets"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gomel",
+      "name": "Gomel",
+      "terrain": "marsh",
+      "capital": "gomel",
+      "towns": [
+        {
+          "id": "gomel",
+          "name": "Gomel",
+          "lonLat": [
+            31,
+            52.44
+          ],
+          "pop": 35900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gomel on the Sozh, a Radimichi town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mozyr",
+      "name": "Mozyr",
+      "terrain": "marsh",
+      "capital": "mozyr",
+      "towns": [
+        {
+          "id": "mozyr",
+          "name": "Mazyr",
+          "lonLat": [
+            29.27,
+            52.05
+          ],
+          "pop": 24000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Mozyr on the Pripyat"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pinsk",
+      "name": "Pinsk",
+      "terrain": "marsh",
+      "capital": "pinsk",
+      "towns": [
+        {
+          "id": "turov",
+          "name": "Turov",
+          "lonLat": [
+            27.595,
+            52.02
+          ],
+          "pop": 47900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Turov, seat of its own Rus principality"
+        },
+        {
+          "id": "pinsk",
+          "name": "Pinsk",
+          "lonLat": [
+            26.1,
+            52.12
+          ],
+          "pop": 35900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Pinsk, the great marsh's capital"
+        },
+        {
+          "id": "luninets",
+          "name": "Luninets",
+          "lonLat": [
+            26.8,
+            52.25
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "stolin",
+          "name": "Stolin",
+          "lonLat": [
+            26.85,
+            51.89
+          ],
+          "pop": 12000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rechytsa",
+      "name": "Rechytsa",
+      "terrain": "marsh",
+      "capital": "rechitsa",
+      "towns": [
+        {
+          "id": "rechitsa",
+          "name": "Rechytsa",
+          "lonLat": [
+            30.4,
+            52.36
+          ],
+          "pop": 19200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zhlobin",
+      "name": "Zhlobin",
+      "terrain": "marsh",
+      "capital": "rogachev",
+      "towns": [
+        {
+          "id": "rogachev",
+          "name": "Rahachow",
+          "lonLat": [
+            30.05,
+            53.08
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

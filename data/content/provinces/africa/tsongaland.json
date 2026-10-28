@@ -1,0 +1,398 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tsongaland",
+  "name": "Tsongaland",
+  "holder": null,
+  "capital": "inhambane",
+  "counties": [
+    {
+      "id": "gaza",
+      "name": "Gaza",
+      "terrain": "plains",
+      "capital": "xai-xai",
+      "towns": [
+        {
+          "id": "xai-xai",
+          "name": "Xai-Xai",
+          "lonLat": [
+            33.73,
+            -25.05
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tsonga on the Limpopo mouth"
+        },
+        {
+          "id": "chokwe",
+          "name": "Chókwè",
+          "lonLat": [
+            33,
+            -24.53
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Limpopo valley fields"
+        },
+        {
+          "id": "chibuto",
+          "name": "Chibuto",
+          "lonLat": [
+            33.53,
+            -24.68
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lake-side farmers"
+        },
+        {
+          "id": "massingir",
+          "name": "Massingir",
+          "lonLat": [
+            32.15,
+            -23.89
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Elephant country"
+        },
+        {
+          "id": "chicualacuala",
+          "name": "Chicualacuala",
+          "lonLat": [
+            31.69,
+            -22.08
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Limpopo west"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "inhambane",
+      "name": "Inhambane",
+      "terrain": "plains",
+      "capital": "inhambane",
+      "towns": [
+        {
+          "id": "inhambane",
+          "name": "Inhambane",
+          "lonLat": [
+            35.38,
+            -23.86
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Swahili-linked bay with an old trade"
+        },
+        {
+          "id": "massinga",
+          "name": "Massinga",
+          "lonLat": [
+            35.37,
+            -23.33
+          ],
+          "pop": 19100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Coastal Tonga"
+        },
+        {
+          "id": "maxixe",
+          "name": "Maxixe",
+          "lonLat": [
+            35.35,
+            -23.86
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Bay of palm groves"
+        },
+        {
+          "id": "vilankulo",
+          "name": "Vilankulo",
+          "lonLat": [
+            35.31,
+            -22
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Bazaruto shore"
+        },
+        {
+          "id": "panda",
+          "name": "Panda",
+          "lonLat": [
+            34.72,
+            -24.04
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Inland hills"
+        },
+        {
+          "id": "mabote",
+          "name": "Mabote",
+          "lonLat": [
+            34.23,
+            -22.05
+          ],
+          "pop": 17000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Interior plain"
+        },
+        {
+          "id": "save-mouth",
+          "name": "Save",
+          "lonLat": [
+            34.98,
+            -21.16
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Save river mouth"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "maputo",
+      "name": "Maputo",
+      "terrain": "plains",
+      "capital": "maputo",
+      "towns": [
+        {
+          "id": "maputo",
+          "name": "Maputo",
+          "lonLat": [
+            32.58,
+            -25.965
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Tembe fishermen on a big bay"
+        },
+        {
+          "id": "matola",
+          "name": "Matola",
+          "lonLat": [
+            32.46,
+            -25.96
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Tsonga farmland"
+        },
+        {
+          "id": "namaacha",
+          "name": "Namaacha",
+          "lonLat": [
+            32,
+            -25.98
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lebombo hills"
+        },
+        {
+          "id": "marracuene",
+          "name": "Marracuene",
+          "lonLat": [
+            32.68,
+            -25.73
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Incomati"
+        },
+        {
+          "id": "bela-vista",
+          "name": "Bela Vista",
+          "lonLat": [
+            32.69,
+            -26.33
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Maputo bay south"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

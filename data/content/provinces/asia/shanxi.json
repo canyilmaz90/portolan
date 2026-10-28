@@ -1,0 +1,673 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "shanxi",
+  "name": "Shanxi",
+  "holder": "ming",
+  "capital": "changzhi",
+  "counties": [
+    {
+      "id": "changzhi",
+      "name": "Changzhi",
+      "terrain": "hills",
+      "capital": "changzhi",
+      "towns": [
+        {
+          "id": "changzhi",
+          "name": "Changzhi",
+          "lonLat": [
+            113.1,
+            36.2
+          ],
+          "pop": 221900,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Luzhou, rich plateau on the Zhang river"
+        },
+        {
+          "id": "jincheng",
+          "name": "Jincheng",
+          "lonLat": [
+            112.85,
+            35.5
+          ],
+          "pop": 201700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Zezhou, mountain basin"
+        },
+        {
+          "id": "gaoping",
+          "name": "Gaoping",
+          "lonLat": [
+            112.92,
+            35.8
+          ],
+          "pop": 141200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient battlefield of Changping"
+        },
+        {
+          "id": "lucheng",
+          "name": "Lucheng",
+          "lonLat": [
+            113.2,
+            36.34
+          ],
+          "pop": 121000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Zhang river valley"
+        },
+        {
+          "id": "pingshun",
+          "name": "Pingshun",
+          "lonLat": [
+            113.43,
+            36.2
+          ],
+          "pop": 121000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Taihang forests"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "datong",
+      "name": "Datong",
+      "terrain": "plateau",
+      "capital": "datong",
+      "towns": [
+        {
+          "id": "datong",
+          "name": "Datong",
+          "lonLat": [
+            113.3,
+            40.09
+          ],
+          "pop": 181500,
+          "slots": 8,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Xijing, the Liao dynasty's Western Capital"
+        },
+        {
+          "id": "hunyuan",
+          "name": "Hunyuan",
+          "lonLat": [
+            113.69,
+            39.7
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sanggan basin"
+        },
+        {
+          "id": "yanggao",
+          "name": "Yanggao",
+          "lonLat": [
+            113.75,
+            40.37
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Border county of the Great Wall"
+        },
+        {
+          "id": "yingxian",
+          "name": "Yingxian",
+          "lonLat": [
+            113.19,
+            39.55
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sanggan highlands"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "yungang-grottoes",
+          "name": "Yungang Grottoes",
+          "kind": "built",
+          "lonLat": [
+            113.13,
+            40.11
+          ],
+          "note": "Buddhist cave temples carved by the Northern Wei"
+        },
+        {
+          "id": "hanging-temple",
+          "name": "Hanging Temple",
+          "kind": "built",
+          "lonLat": [
+            113.69,
+            39.67
+          ],
+          "note": "Temple clinging to a cliff face"
+        }
+      ]
+    },
+    {
+      "id": "linfen",
+      "name": "Linfen",
+      "terrain": "plains",
+      "capital": "linfen",
+      "towns": [
+        {
+          "id": "linfen",
+          "name": "Linfen",
+          "lonLat": [
+            111.52,
+            36.09
+          ],
+          "pop": 302600,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ],
+          "note": "Jinzhou, cradle of Chinese civilization"
+        },
+        {
+          "id": "houma",
+          "name": "Houma",
+          "lonLat": [
+            111.37,
+            35.62
+          ],
+          "pop": 201700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Jin state's old capital Xintian"
+        },
+        {
+          "id": "hongdong",
+          "name": "Hongdong",
+          "lonLat": [
+            111.67,
+            36.26
+          ],
+          "pop": 161400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Fen river valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hukou-waterfall",
+          "name": "Hukou Waterfall",
+          "kind": "natural",
+          "lonLat": [
+            110.45,
+            36.135
+          ],
+          "note": "Yellow River thunders through a narrow gorge"
+        }
+      ]
+    },
+    {
+      "id": "lvliang",
+      "name": "Lüliang",
+      "terrain": "hills",
+      "capital": "fenyang",
+      "towns": [
+        {
+          "id": "fenyang",
+          "name": "Fenyang",
+          "lonLat": [
+            111.78,
+            37.26
+          ],
+          "pop": 141200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Wine of the Fen river"
+        },
+        {
+          "id": "luliang",
+          "name": "Lüliang",
+          "lonLat": [
+            111.14,
+            37.52
+          ],
+          "pop": 141200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Lüliang mountains"
+        },
+        {
+          "id": "jiexiu",
+          "name": "Jiexiu",
+          "lonLat": [
+            111.92,
+            37.03
+          ],
+          "pop": 121000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lüliang foothills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shuozhou",
+      "name": "Shuozhou",
+      "terrain": "plateau",
+      "capital": "shuozhou",
+      "towns": [
+        {
+          "id": "shuozhou",
+          "name": "Shuozhou",
+          "lonLat": [
+            112.43,
+            39.33
+          ],
+          "pop": 100900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Frontier garrison on the grasslands"
+        },
+        {
+          "id": "pinglu",
+          "name": "Pinglu",
+          "lonLat": [
+            112.29,
+            39.51
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Coal-rich plateau, unknown yet"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-wutai",
+          "name": "Mount Wutai",
+          "kind": "natural",
+          "lonLat": [
+            113.59,
+            39.04
+          ],
+          "note": "Five-terrace Buddhist holy mountain"
+        }
+      ]
+    },
+    {
+      "id": "taiyuan",
+      "name": "Taiyuan",
+      "terrain": "hills",
+      "capital": "taiyuan",
+      "towns": [
+        {
+          "id": "taiyuan",
+          "name": "Taiyuan",
+          "lonLat": [
+            112.55,
+            37.87
+          ],
+          "pop": 302600,
+          "slots": 8,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Bingzhou, Song's strategic fortress rebuilt as Taiyuan"
+        },
+        {
+          "id": "pingyao",
+          "name": "Pingyao",
+          "lonLat": [
+            112.17,
+            37.2
+          ],
+          "pop": 181500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ],
+          "note": "Jinzhong basin"
+        },
+        {
+          "id": "xinzhou",
+          "name": "Xinzhou",
+          "lonLat": [
+            112.73,
+            38.42
+          ],
+          "pop": 181500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Frontier county against Liao"
+        },
+        {
+          "id": "yuci",
+          "name": "Yuci",
+          "lonLat": [
+            112.73,
+            37.68
+          ],
+          "pop": 121000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Jin plain"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "jinci-temple",
+          "name": "Jinci Temple",
+          "kind": "built",
+          "lonLat": [
+            112.43,
+            37.71
+          ],
+          "note": "Song dynasty ancestral temple at the Jin spring"
+        }
+      ]
+    },
+    {
+      "id": "yuncheng",
+      "name": "Yuncheng",
+      "terrain": "plains",
+      "capital": "yuncheng",
+      "towns": [
+        {
+          "id": "yuncheng",
+          "name": "Yuncheng",
+          "lonLat": [
+            110.99,
+            35.03
+          ],
+          "pop": 242000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Hedong salt lake of Xiechi"
+        },
+        {
+          "id": "xiaxian",
+          "name": "Xiaxian",
+          "lonLat": [
+            111.2,
+            35.14
+          ],
+          "pop": 141200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Ancient Xia capital's plain"
+        },
+        {
+          "id": "hejin",
+          "name": "Hejin",
+          "lonLat": [
+            110.7,
+            35.6
+          ],
+          "pop": 121000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Yellow River crossing"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "xiechi-salt-lake",
+          "name": "Xiechi Salt Lake",
+          "kind": "natural",
+          "lonLat": [
+            110.95,
+            34.99
+          ],
+          "note": "Pink salt lake of the ancient Hedong"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "zazzau",
+  "name": "Kingdom of Zazzau",
+  "color": "#9d4edd",
+  "capital": "zazzau",
+  "playable": false,
+  "flag": {
+    "field": "#9d4edd",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f2c200"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#ffffff"
+    }
+  }
+}

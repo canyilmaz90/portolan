@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lombard-terraferma",
+  "name": "Lombard Terraferma",
+  "holder": "venice",
+  "capital": "brescia",
+  "counties": [
+    {
+      "id": "bergamo",
+      "name": "Bergamo",
+      "terrain": "hills",
+      "capital": "bergamo",
+      "towns": [
+        {
+          "id": "bergamo",
+          "name": "Bergamo",
+          "lonLat": [
+            9.67,
+            45.7
+          ],
+          "pop": 50300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Fortified Città Alta and Alpine iron"
+        },
+        {
+          "id": "lovere",
+          "name": "Lovere",
+          "lonLat": [
+            10.07,
+            45.81
+          ],
+          "pop": 12400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Iseo"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "brescia",
+      "name": "Brescia",
+      "terrain": "hills",
+      "capital": "brescia",
+      "towns": [
+        {
+          "id": "brescia",
+          "name": "Brescia",
+          "lonLat": [
+            10.22,
+            45.54
+          ],
+          "pop": 75100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Lombard ducal city"
+        },
+        {
+          "id": "chiari",
+          "name": "Chiari",
+          "lonLat": [
+            9.93,
+            45.54
+          ],
+          "pop": 12400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Oglio plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "crema",
+      "name": "Crema",
+      "terrain": "plains",
+      "capital": "crema",
+      "towns": [
+        {
+          "id": "crema",
+          "name": "Crema",
+          "lonLat": [
+            9.68,
+            45.36
+          ],
+          "pop": 21700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Serio crossing"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "garda",
+      "name": "Lake Garda",
+      "terrain": "hills",
+      "capital": "salo",
+      "towns": [
+        {
+          "id": "salo",
+          "name": "Salò",
+          "lonLat": [
+            10.52,
+            45.61
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Lake Garda western shore"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "valcamonica",
+      "name": "Valcamonica",
+      "terrain": "hills",
+      "capital": "breno",
+      "towns": [
+        {
+          "id": "breno",
+          "name": "Breno",
+          "lonLat": [
+            10.3,
+            45.96
+          ],
+          "pop": 9300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Val Camonica"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

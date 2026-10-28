@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "oirat",
+  "name": "Oirat Confederation",
+  "color": "#8a5f3f",
+  "capital": "khovd",
+  "playable": false,
+  "flag": {
+    "field": "#7a3b22",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#e8c36a"
+    },
+    "charge": {
+      "icon": "horseshoe",
+      "color": "#e8c36a"
+    }
+  }
+}

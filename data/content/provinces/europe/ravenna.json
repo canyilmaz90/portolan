@@ -1,0 +1,108 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ravenna",
+  "name": "Ravenna",
+  "holder": "venice",
+  "capital": "ravenna",
+  "counties": [
+    {
+      "id": "ravenna",
+      "name": "Ravenna",
+      "terrain": "plains",
+      "capital": "ravenna",
+      "towns": [
+        {
+          "id": "ravenna",
+          "name": "Ravenna",
+          "lonLat": [
+            12.2,
+            44.42
+          ],
+          "pop": 75100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Exarchate capital, archbishopric"
+        },
+        {
+          "id": "faenza",
+          "name": "Faenza",
+          "lonLat": [
+            11.88,
+            44.29
+          ],
+          "pop": 24800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Clay and potters of the Lamone"
+        },
+        {
+          "id": "cervia",
+          "name": "Cervia",
+          "lonLat": [
+            12.35,
+            44.26
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Saltpans on the Adriatic"
+        },
+        {
+          "id": "classe",
+          "name": "Classe",
+          "lonLat": [
+            12.24,
+            44.38
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ravenna's silting harbor"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

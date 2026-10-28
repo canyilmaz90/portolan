@@ -1,0 +1,424 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "khuzestan",
+  "name": "Khuzestan",
+  "holder": "aq-qoyunlu",
+  "capital": "dezful",
+  "counties": [
+    {
+      "id": "abadan",
+      "name": "Abadan",
+      "terrain": "marsh",
+      "capital": "abadan",
+      "towns": [
+        {
+          "id": "khorramshahr",
+          "name": "Khorramshahr",
+          "lonLat": [
+            48.18,
+            30.44
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Muhammarah, where the Karun joins the Shatt al-Arab"
+        },
+        {
+          "id": "shadegan",
+          "name": "Shadegan",
+          "lonLat": [
+            48.72,
+            30.765
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Marsh lagoon"
+        },
+        {
+          "id": "abadan",
+          "name": "Abadan",
+          "lonLat": [
+            48.3,
+            30.34
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "A fishing island at the head of the Gulf"
+        },
+        {
+          "id": "mahshahr",
+          "name": "Mahshahr",
+          "lonLat": [
+            49.17,
+            30.56
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Rish ruling the Jarrahi delta"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ahvaz",
+      "name": "Ahvaz",
+      "terrain": "plains",
+      "capital": "ahvaz",
+      "towns": [
+        {
+          "id": "ahvaz",
+          "name": "Ahvaz",
+          "lonLat": [
+            48.67,
+            31.32
+          ],
+          "pop": 44200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "sugar",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Suq al-Ahwaz, sugar-cane capital of Khuzistan"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "behbahan",
+      "name": "Behbahan",
+      "terrain": "hills",
+      "capital": "behbahan",
+      "towns": [
+        {
+          "id": "behbahan",
+          "name": "Behbahan",
+          "lonLat": [
+            50.24,
+            30.6
+          ],
+          "pop": 22100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Arrajan, the old provincial seat"
+        },
+        {
+          "id": "arrajan",
+          "name": "Arrajan",
+          "lonLat": [
+            50.18,
+            30.75
+          ],
+          "pop": 13300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Ruins of a Sasanian city"
+        },
+        {
+          "id": "omidiyeh",
+          "name": "Omidiyeh",
+          "lonLat": [
+            49.7,
+            30.74
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "agha-jari",
+          "name": "Agha Jari",
+          "lonLat": [
+            49.84,
+            30.7
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Oil lies under these hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dezful",
+      "name": "Dezful",
+      "terrain": "plains",
+      "capital": "dezful",
+      "towns": [
+        {
+          "id": "dezful",
+          "name": "Dezful",
+          "lonLat": [
+            48.4,
+            32.38
+          ],
+          "pop": 33100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Brick town of the Dez bridge"
+        },
+        {
+          "id": "andimeshk",
+          "name": "Andimeshk",
+          "lonLat": [
+            48.35,
+            32.46
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "susa-khuzestan",
+          "name": "Susa",
+          "lonLat": [
+            48.26,
+            32.19
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Shush, a faded Elamite and Persian capital"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chogha-zanbil",
+          "name": "Chogha Zanbil",
+          "kind": "built",
+          "lonLat": [
+            48.52,
+            32.01
+          ],
+          "note": "Elamite ziggurat of Dur Untash, long abandoned"
+        },
+        {
+          "id": "susa-palace",
+          "name": "Palace of Darius at Susa",
+          "kind": "built",
+          "lonLat": [
+            48.25,
+            32.19
+          ],
+          "note": "Persian royal residence, long ruined"
+        }
+      ]
+    },
+    {
+      "id": "izeh",
+      "name": "Izeh",
+      "terrain": "mountains",
+      "capital": "izeh-seat",
+      "towns": [
+        {
+          "id": "izeh-seat",
+          "name": "Izeh",
+          "lonLat": [
+            49.58,
+            32.22
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ramhormoz",
+      "name": "Ramhormoz",
+      "terrain": "plains",
+      "capital": "ramhormoz",
+      "towns": [
+        {
+          "id": "ramhormoz",
+          "name": "Ramhormoz",
+          "lonLat": [
+            49.6,
+            31.28
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shushtar",
+      "name": "Shushtar",
+      "terrain": "plains",
+      "capital": "shushtar",
+      "towns": [
+        {
+          "id": "shushtar",
+          "name": "Shushtar",
+          "lonLat": [
+            48.88,
+            31.915
+          ],
+          "pop": 33100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "sugar",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Weirs and canals of the Karun"
+        },
+        {
+          "id": "masjed-soleyman",
+          "name": "Masjed Soleyman",
+          "lonLat": [
+            49.3,
+            32
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Oil seeps at the foot of the Zagros"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "shushtar-hydraulic",
+          "name": "Shushtar waterworks",
+          "kind": "built",
+          "lonLat": [
+            48.88,
+            31.915
+          ],
+          "note": "Sasanian dams, canals and mills on the Karun"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "rivieres-du-sud",
+  "name": "Rivières du Sud",
+  "holder": null,
+  "capital": "conakry",
+  "counties": [
+    {
+      "id": "boke",
+      "name": "Boké",
+      "terrain": "plains",
+      "capital": "boke",
+      "towns": [
+        {
+          "id": "boke",
+          "name": "Boké",
+          "lonLat": [
+            -14.29,
+            10.94
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Baga and Nalu coast on the Rio Nunez"
+        },
+        {
+          "id": "boffa",
+          "name": "Boffa",
+          "lonLat": [
+            -14.04,
+            10.18
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kamsar",
+          "name": "Kamsar",
+          "lonLat": [
+            -14.6,
+            10.65
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sangaredi",
+          "name": "Sangarédi",
+          "lonLat": [
+            -13.8,
+            11.07
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "bauxite",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bauxite plateau, of no use for centuries yet"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "conakry",
+      "name": "Conakry",
+      "terrain": "plains",
+      "capital": "conakry",
+      "towns": [
+        {
+          "id": "dubreka",
+          "name": "Dubréka",
+          "lonLat": [
+            -13.52,
+            9.79
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "coyah",
+          "name": "Coyah",
+          "lonLat": [
+            -13.38,
+            9.7
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "forecariah",
+          "name": "Forécariah",
+          "lonLat": [
+            -13.09,
+            9.43
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "conakry",
+          "name": "Conakry",
+          "lonLat": [
+            -13.69,
+            9.52
+          ],
+          "pop": 8300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Soussou and Baga fishing villages on Tombo"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kakoulima",
+          "name": "Kakoulima",
+          "kind": "natural",
+          "lonLat": [
+            -13.45,
+            9.9
+          ],
+          "note": "Sacred mountain behind Conakry"
+        }
+      ]
+    },
+    {
+      "id": "kindia",
+      "name": "Kindia",
+      "terrain": "hills",
+      "capital": "kindia",
+      "towns": [
+        {
+          "id": "kindia",
+          "name": "Kindia",
+          "lonLat": [
+            -12.87,
+            10.06
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Soussou highland foothills"
+        },
+        {
+          "id": "kindia-gold",
+          "name": "Mambia",
+          "lonLat": [
+            -12.6,
+            10.1
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "quinara",
+      "name": "Quinara",
+      "terrain": "marsh",
+      "capital": "buba",
+      "towns": [
+        {
+          "id": "buba",
+          "name": "Buba",
+          "lonLat": [
+            -14.99,
+            11.59
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Mangrove rice country on the Rio Grande"
+        },
+        {
+          "id": "fulacunda",
+          "name": "Fulacunda",
+          "lonLat": [
+            -15.17,
+            11.78
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tite",
+          "name": "Tite",
+          "lonLat": [
+            -15.42,
+            11.505
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

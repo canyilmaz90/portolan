@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kartli",
+  "name": "Kingdom of Kartli",
+  "color": "#c8372d",
+  "capital": "tbilisi",
+  "playable": false,
+  "flag": {
+    "field": "#ffffff",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#c8102e"
+    }
+  }
+}

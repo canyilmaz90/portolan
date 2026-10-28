@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mamluks",
+  "name": "Mamluk Sultanate",
+  "color": "#b5835a",
+  "capital": "cairo",
+  "playable": true,
+  "flag": {
+    "field": "#f2c200",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#1a1a1a"
+    },
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#1a1a1a"
+    }
+  }
+}

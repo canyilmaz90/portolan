@@ -1,0 +1,152 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lucknow",
+  "name": "Lucknow",
+  "holder": "delhi",
+  "capital": "rae-bareli",
+  "counties": [
+    {
+      "id": "fatehpur",
+      "name": "Fatehpur",
+      "terrain": "plains",
+      "capital": "fatehpur-seat",
+      "towns": [
+        {
+          "id": "fatehpur-seat",
+          "name": "Fatehpur",
+          "lonLat": [
+            80.97,
+            25.85
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kheri",
+      "name": "Kheri",
+      "terrain": "plains",
+      "capital": "kheri-seat",
+      "towns": [
+        {
+          "id": "kheri-seat",
+          "name": "Kheri",
+          "lonLat": [
+            80.69,
+            28.12
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rae-bareli",
+      "name": "Rae Bareli",
+      "terrain": "plains",
+      "capital": "rae-bareli",
+      "towns": [
+        {
+          "id": "rae-bareli",
+          "name": "Rae Bareli",
+          "lonLat": [
+            81.24,
+            26.23
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Sai river farmland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sitapur",
+      "name": "Sitapur",
+      "terrain": "plains",
+      "capital": "sitapur",
+      "towns": [
+        {
+          "id": "sitapur",
+          "name": "Sitapur",
+          "lonLat": [
+            80.68,
+            27.57
+          ],
+          "pop": 193600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Naimisharanya forest region"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "naimisharanya",
+          "name": "Naimisharanya",
+          "kind": "natural",
+          "lonLat": [
+            80.5,
+            27.35
+          ],
+          "note": "Forest where the sages recited the Puranas"
+        }
+      ]
+    },
+    {
+      "id": "unnao",
+      "name": "Unnao",
+      "terrain": "plains",
+      "capital": "lucknow",
+      "towns": [
+        {
+          "id": "lucknow",
+          "name": "Lucknow",
+          "lonLat": [
+            80.95,
+            26.85
+          ],
+          "pop": 220000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Lakshmanpur on the Gomti, still a small town"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,778 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "alaska",
+  "name": "Alaska",
+  "holder": null,
+  "capital": "anchorage-alaska",
+  "counties": [
+    {
+      "id": "interior-alaska",
+      "name": "Interior Alaska",
+      "terrain": "forest",
+      "capital": "fairbanks",
+      "towns": [
+        {
+          "id": "fairbanks",
+          "name": "Fairbanks",
+          "lonLat": [
+            -147.72,
+            64.84
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Tanana Athabascan fishing and hunting land"
+        },
+        {
+          "id": "fort-yukon",
+          "name": "Fort Yukon",
+          "lonLat": [
+            -145.25,
+            66.57
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Gwich'in at the Yukon flats"
+        },
+        {
+          "id": "tanana-alaska",
+          "name": "Tanana",
+          "lonLat": [
+            -152.08,
+            65.17
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Yukon and Tanana confluence"
+        },
+        {
+          "id": "nenana",
+          "name": "Nenana",
+          "lonLat": [
+            -149.09,
+            64.56
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "delta-junction-alaska",
+          "name": "Delta Junction",
+          "lonLat": [
+            -145.73,
+            64.04
+          ],
+          "pop": 2300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Bison and caribou of the Tanana"
+        },
+        {
+          "id": "tok",
+          "name": "Tok",
+          "lonLat": [
+            -142.99,
+            63.34
+          ],
+          "pop": 1800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Tanana people"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "denali",
+          "name": "Denali",
+          "kind": "natural",
+          "lonLat": [
+            -151,
+            63.07
+          ],
+          "note": "Deenaalee, the high mountain"
+        }
+      ]
+    },
+    {
+      "id": "southcentral-alaska",
+      "name": "Southcentral Alaska",
+      "terrain": "tundra",
+      "capital": "anchorage-alaska",
+      "towns": [
+        {
+          "id": "kodiak",
+          "name": "Kodiak",
+          "lonLat": [
+            -152.41,
+            57.79
+          ],
+          "pop": 14900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Koniag of the Kodiak archipelago"
+        },
+        {
+          "id": "anchorage-alaska",
+          "name": "Anchorage",
+          "lonLat": [
+            -149.9,
+            61.22
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Dena'ina fishing camps on Cook Inlet"
+        },
+        {
+          "id": "kenai-alaska",
+          "name": "Kenai",
+          "lonLat": [
+            -151.26,
+            60.55
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Kenaitze salmon fishery"
+        },
+        {
+          "id": "unalaska",
+          "name": "Unalaska",
+          "lonLat": [
+            -166.535,
+            53.87
+          ],
+          "pop": 9700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Unangan villages of the eastern Aleutians"
+        },
+        {
+          "id": "seward-alaska",
+          "name": "Seward",
+          "lonLat": [
+            -149.44,
+            60.1
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Alutiiq coast of Resurrection Bay"
+        },
+        {
+          "id": "cordova-alaska",
+          "name": "Cordova",
+          "lonLat": [
+            -145.76,
+            60.54
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Eyak country"
+        },
+        {
+          "id": "valdez-alaska",
+          "name": "Valdez",
+          "lonLat": [
+            -146.35,
+            61.14
+          ],
+          "pop": 4100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Chugach Alutiiq of Prince William Sound"
+        },
+        {
+          "id": "sand-point",
+          "name": "Sand Point",
+          "lonLat": [
+            -160.5,
+            55.34
+          ],
+          "pop": 4100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "palmer-alaska",
+          "name": "Palmer",
+          "lonLat": [
+            -149.12,
+            61.6
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Matanuska valley"
+        },
+        {
+          "id": "cold-bay",
+          "name": "Cold Bay",
+          "lonLat": [
+            -162.72,
+            55.2
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "southeast-alaska",
+      "name": "Southeast Alaska",
+      "terrain": "forest",
+      "capital": "sitka",
+      "towns": [
+        {
+          "id": "sitka",
+          "name": "Sitka",
+          "lonLat": [
+            -135.325,
+            57.055
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tlingit Sheet'ká, a great Tlingit town"
+        },
+        {
+          "id": "ketchikan",
+          "name": "Ketchikan",
+          "lonLat": [
+            -131.64,
+            55.34
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tongass Tlingit salmon creek"
+        },
+        {
+          "id": "juneau",
+          "name": "Juneau",
+          "lonLat": [
+            -134.425,
+            58.3
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tlingit camps on Gastineau Channel"
+        },
+        {
+          "id": "wrangell",
+          "name": "Wrangell",
+          "lonLat": [
+            -132.375,
+            56.47
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Stikine river mouth"
+        },
+        {
+          "id": "hoonah",
+          "name": "Hoonah",
+          "lonLat": [
+            -135.44,
+            58.11
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Icy Strait Tlingit"
+        },
+        {
+          "id": "yakutat",
+          "name": "Yakutat",
+          "lonLat": [
+            -139.73,
+            59.55
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Tlingit at the Alsek delta"
+        },
+        {
+          "id": "haines-alaska",
+          "name": "Haines",
+          "lonLat": [
+            -135.45,
+            59.24
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Chilkat traders, with their trade road to the interior"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "western-alaska",
+      "name": "Western Alaska",
+      "terrain": "tundra",
+      "capital": "bethel-alaska",
+      "towns": [
+        {
+          "id": "bethel-alaska",
+          "name": "Bethel",
+          "lonLat": [
+            -161.76,
+            60.79
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Yup'ik villages of the Kuskokwim delta"
+        },
+        {
+          "id": "emmonak",
+          "name": "Emmonak",
+          "lonLat": [
+            -164.52,
+            62.78
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "ivory",
+              "richness": 1
+            }
+          ],
+          "note": "Yukon delta Yup'ik"
+        },
+        {
+          "id": "kotzebue",
+          "name": "Kotzebue",
+          "lonLat": [
+            -162.6,
+            66.9
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 3
+            }
+          ],
+          "note": "Qikiqtagruk, Iñupiat of Kotzebue Sound"
+        },
+        {
+          "id": "point-hope",
+          "name": "Point Hope",
+          "lonLat": [
+            -166.76,
+            68.35
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Tikiġaq, the ancient Ipiutak whaling town"
+        },
+        {
+          "id": "nome-alaska",
+          "name": "Nome",
+          "lonLat": [
+            -165.4,
+            64.505
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Iñupiat hunters of the Seward Peninsula"
+        },
+        {
+          "id": "utqiagvik",
+          "name": "Utqiaġvik",
+          "lonLat": [
+            -156.79,
+            71.29
+          ],
+          "pop": 11900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 1
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Ukpeaġvik, Birnirk and Thule whalers"
+        },
+        {
+          "id": "quinhagak",
+          "name": "Quinhagak",
+          "lonLat": [
+            -161.9,
+            59.75
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Yup'ik village on Kuskokwim Bay"
+        },
+        {
+          "id": "aniak",
+          "name": "Aniak",
+          "lonLat": [
+            -159.54,
+            61.58
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Kuskokwim river people"
+        },
+        {
+          "id": "shishmaref",
+          "name": "Shishmaref",
+          "lonLat": [
+            -166.185,
+            66.175
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Sarichef Island"
+        },
+        {
+          "id": "kivalina",
+          "name": "Kivalina",
+          "lonLat": [
+            -164.505,
+            67.74
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Whalers of the Chukchi coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ferrara",
+  "name": "Duchy of Ferrara",
+  "color": "#2f3f9f",
+  "capital": "ferrara",
+  "flag": {
+    "field": "#2f3f9f",
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#f5f0e6"
+    }
+  },
+  "playable": false
+}

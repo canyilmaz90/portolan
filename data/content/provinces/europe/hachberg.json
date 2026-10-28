@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hachberg",
+  "name": "Baden-Hachberg",
+  "holder": "hre",
+  "capital": "offenburg",
+  "counties": [
+    {
+      "id": "hochberg",
+      "name": "Hochberg",
+      "terrain": "mountains",
+      "capital": "todtnau",
+      "towns": [
+        {
+          "id": "todtnau",
+          "name": "Todtnau",
+          "lonLat": [
+            7.95,
+            47.84
+          ],
+          "pop": 24400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Black Forest silver and lead"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ortenau",
+      "name": "Ortenau",
+      "terrain": "mountains",
+      "capital": "offenburg",
+      "towns": [
+        {
+          "id": "offenburg",
+          "name": "Offenburg",
+          "lonLat": [
+            7.94,
+            48.47
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Kinzig valley gate"
+        },
+        {
+          "id": "lahr",
+          "name": "Lahr",
+          "lonLat": [
+            7.87,
+            48.34
+          ],
+          "pop": 33800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Ortenau"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

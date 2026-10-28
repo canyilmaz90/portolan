@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "podolia",
+  "name": "Podolia",
+  "holder": "poland",
+  "capital": "kamianets-podilskyi",
+  "counties": [
+    {
+      "id": "horodok",
+      "name": "Horodok",
+      "terrain": "plains",
+      "capital": "horodok-seat",
+      "towns": [
+        {
+          "id": "horodok-seat",
+          "name": "Horodok",
+          "lonLat": [
+            26.46,
+            49.45
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kamianets",
+      "name": "Kamianets-Podilskyi",
+      "terrain": "plains",
+      "capital": "kamianets-podilskyi",
+      "towns": [
+        {
+          "id": "kamianets-podilskyi",
+          "name": "Kamianets-Podilskyi",
+          "lonLat": [
+            26.58,
+            48.68
+          ],
+          "pop": 36500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress on a Smotrych loop"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mohyliv-podilskyi",
+      "name": "Mohyliv-Podilskyi",
+      "terrain": "plains",
+      "capital": "mohyliv-podilskyi",
+      "towns": [
+        {
+          "id": "mohyliv-podilskyi",
+          "name": "Mohyliv-Podilskyi",
+          "lonLat": [
+            27.79,
+            48.45
+          ],
+          "pop": 18200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Dniester crossing"
+        },
+        {
+          "id": "bar",
+          "name": "Bar",
+          "lonLat": [
+            27.67,
+            49.07
+          ],
+          "pop": 18200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

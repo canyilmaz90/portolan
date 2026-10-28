@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "abkhazia",
+  "name": "Principality of Abkhazia",
+  "color": "#e07a5f",
+  "capital": "abkhazia",
+  "playable": false,
+  "flag": {
+    "field": "#e07a5f",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#3a1f14"
+    }
+  }
+}

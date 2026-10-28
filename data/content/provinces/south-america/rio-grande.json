@@ -1,0 +1,677 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "rio-grande",
+  "name": "Rio Grande",
+  "holder": null,
+  "capital": "curitiba",
+  "counties": [
+    {
+      "id": "curitiba",
+      "name": "Curitiba",
+      "terrain": "plateau",
+      "capital": "curitiba",
+      "towns": [
+        {
+          "id": "curitiba",
+          "name": "Curitiba",
+          "lonLat": [
+            -49.27,
+            -25.43
+          ],
+          "pop": 9500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Araucaria plateau of the Kaingang and Xokleng"
+        },
+        {
+          "id": "paranagua",
+          "name": "Paranaguá",
+          "lonLat": [
+            -48.515,
+            -25.52
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "londrina",
+          "name": "Londrina",
+          "lonLat": [
+            -51.16,
+            -23.31
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Red-earth forest of the Guarani and Kaingang"
+        },
+        {
+          "id": "cascavel",
+          "name": "Cascavel",
+          "lonLat": [
+            -53.46,
+            -24.96
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Araucaria and Guarani plateau"
+        },
+        {
+          "id": "guarapuava",
+          "name": "Guarapuava",
+          "lonLat": [
+            -51.46,
+            -25.39
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Pine nuts and Kaingang fields"
+        },
+        {
+          "id": "ponta-grossa",
+          "name": "Ponta Grossa",
+          "lonLat": [
+            -50.16,
+            -25.09
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "maringa",
+          "name": "Maringá",
+          "lonLat": [
+            -51.94,
+            -23.42
+          ],
+          "pop": 11000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "foz-do-iguacu",
+          "name": "Foz do Iguaçu",
+          "lonLat": [
+            -54.59,
+            -25.52
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "toledo-brazil",
+          "name": "Toledo",
+          "lonLat": [
+            -53.74,
+            -24.72
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "guaratuba",
+          "name": "Guaratuba",
+          "lonLat": [
+            -48.57,
+            -25.88
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "passo-fundo",
+      "name": "Passo Fundo",
+      "terrain": "plains",
+      "capital": "passo-fundo",
+      "towns": [
+        {
+          "id": "passo-fundo",
+          "name": "Passo Fundo",
+          "lonLat": [
+            -52.41,
+            -28.26
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Kaingang pine uplands"
+        },
+        {
+          "id": "santa-maria-brazil",
+          "name": "Santa Maria",
+          "lonLat": [
+            -53.81,
+            -29.69
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "erechim",
+          "name": "Erechim",
+          "lonLat": [
+            -52.27,
+            -27.63
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cruz-alta",
+          "name": "Cruz Alta",
+          "lonLat": [
+            -53.61,
+            -28.64
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "uruguaiana",
+          "name": "Uruguaiana",
+          "lonLat": [
+            -57.09,
+            -29.75
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Charrúa and Minuano hunters of the pampa"
+        },
+        {
+          "id": "santana-do-livramento",
+          "name": "Santana do Livramento",
+          "lonLat": [
+            -55.53,
+            -30.89
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "alegrete",
+          "name": "Alegrete",
+          "lonLat": [
+            -55.79,
+            -29.78
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "porto-alegre",
+      "name": "Porto Alegre",
+      "terrain": "plains",
+      "capital": "porto-alegre",
+      "towns": [
+        {
+          "id": "porto-alegre",
+          "name": "Porto Alegre",
+          "lonLat": [
+            -51.23,
+            -30.03
+          ],
+          "pop": 7900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Guaíba shore, Guarani and Charrúa"
+        },
+        {
+          "id": "pelotas",
+          "name": "Pelotas",
+          "lonLat": [
+            -52.34,
+            -31.77
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "rio-grande-brazil",
+          "name": "Rio Grande",
+          "lonLat": [
+            -52.1,
+            -32.03
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Sandbar at the mouth of the Patos lagoon"
+        },
+        {
+          "id": "osorio",
+          "name": "Osório",
+          "lonLat": [
+            -50.27,
+            -29.89
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bage",
+          "name": "Bagé",
+          "lonLat": [
+            -54.11,
+            -31.33
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "tramandai",
+          "name": "Tramandaí",
+          "lonLat": [
+            -50.13,
+            -30
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "torres-brazil",
+          "name": "Torres",
+          "lonLat": [
+            -49.73,
+            -29.34
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "santa-catarina",
+      "name": "Santa Catarina",
+      "terrain": "forest",
+      "capital": "florianopolis",
+      "towns": [
+        {
+          "id": "florianopolis",
+          "name": "Florianópolis",
+          "lonLat": [
+            -48.54,
+            -27.59
+          ],
+          "pop": 9500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Carijó villages on the island"
+        },
+        {
+          "id": "laguna-brazil",
+          "name": "Laguna",
+          "lonLat": [
+            -48.78,
+            -28.48
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Shell-mound builders (sambaqui)"
+        },
+        {
+          "id": "joinville-brazil",
+          "name": "Joinville",
+          "lonLat": [
+            -48.85,
+            -26.3
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "blumenau",
+          "name": "Blumenau",
+          "lonLat": [
+            -49.07,
+            -26.92
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "lages",
+          "name": "Lages",
+          "lonLat": [
+            -50.33,
+            -27.82
+          ],
+          "pop": 4700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "chapeco",
+          "name": "Chapecó",
+          "lonLat": [
+            -52.62,
+            -27.1
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sambaqui-jabuticabeira",
+          "name": "Jabuticabeira Sambaqui",
+          "kind": "built",
+          "lonLat": [
+            -48.77,
+            -28.46
+          ],
+          "note": "Giant shell mound with burials"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "scotland",
+  "name": "Kingdom of Scotland",
+  "color": "#5b5fa8",
+  "capital": "lothian",
+  "playable": true,
+  "flag": {
+    "field": "#2f3f8f",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#f4efe0"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#e0b43a"
+    }
+  }
+}

@@ -1,0 +1,542 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "amasya-rum",
+  "name": "Amasya and Rûm",
+  "holder": "ottomans",
+  "capital": "tokat",
+  "counties": [
+    {
+      "id": "amasya",
+      "name": "Amasya",
+      "terrain": "hills",
+      "capital": "amasya",
+      "towns": [
+        {
+          "id": "amasya",
+          "name": "Amasya",
+          "lonLat": [
+            35.83,
+            40.65
+          ],
+          "pop": 26200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Amaseia, in its gorge below rock tombs"
+        },
+        {
+          "id": "merzifon",
+          "name": "Merzifon",
+          "lonLat": [
+            35.46,
+            40.87
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gumushacikoy",
+          "name": "Gümüşhacıköy",
+          "lonLat": [
+            35.21,
+            40.87
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Silver-lead mines"
+        },
+        {
+          "id": "tasova",
+          "name": "Taşova",
+          "lonLat": [
+            36.31,
+            40.76
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pontic-kings-tombs",
+          "name": "Tombs of the Pontic Kings",
+          "kind": "built",
+          "lonLat": [
+            35.83,
+            40.65
+          ],
+          "note": "Rock-cut royal tombs above the Yeşilırmak"
+        }
+      ]
+    },
+    {
+      "id": "corum",
+      "name": "Çorum",
+      "terrain": "plateau",
+      "capital": "corum",
+      "towns": [
+        {
+          "id": "corum",
+          "name": "Çorum",
+          "lonLat": [
+            34.95,
+            40.55
+          ],
+          "pop": 18000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sungurlu",
+          "name": "Sungurlu",
+          "lonLat": [
+            34.37,
+            40.17
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "alaca",
+          "name": "Alaca",
+          "lonLat": [
+            34.84,
+            40.17
+          ],
+          "pop": 10700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "osmancik",
+          "name": "Osmancık",
+          "lonLat": [
+            34.81,
+            40.98
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "A crossing of the Kızılırmak"
+        },
+        {
+          "id": "iskilip",
+          "name": "İskilip",
+          "lonLat": [
+            34.47,
+            40.74
+          ],
+          "pop": 9200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hattusa",
+          "name": "Hattusa",
+          "kind": "built",
+          "lonLat": [
+            34.615,
+            40.02
+          ],
+          "note": "The Hittite capital, ruins on a hill above Boğazkale"
+        },
+        {
+          "id": "alacahoyuk",
+          "name": "Alacahöyük",
+          "kind": "built",
+          "lonLat": [
+            35.02,
+            40.24
+          ],
+          "note": "A Bronze Age mound with sphinx gates"
+        }
+      ]
+    },
+    {
+      "id": "divrigi",
+      "name": "Divriği",
+      "terrain": "plateau",
+      "capital": "divrigi",
+      "towns": [
+        {
+          "id": "divrigi",
+          "name": "Divriği",
+          "lonLat": [
+            38.12,
+            39.37
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tephrike, a Paulician stronghold of ironworkers"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gurun",
+      "name": "Gürün",
+      "terrain": "plateau",
+      "capital": "gurun",
+      "towns": [
+        {
+          "id": "gurun",
+          "name": "Gürün",
+          "lonLat": [
+            37.28,
+            38.72
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kangal",
+          "name": "Kangal",
+          "lonLat": [
+            37.39,
+            39.24
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Hot fish springs"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sarkisla",
+      "name": "Şarkışla",
+      "terrain": "plateau",
+      "capital": "sarkisla",
+      "towns": [
+        {
+          "id": "sarkisla",
+          "name": "Şarkışla",
+          "lonLat": [
+            36.4,
+            39.35
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sivas",
+      "name": "Sivas",
+      "terrain": "plateau",
+      "capital": "sivas",
+      "towns": [
+        {
+          "id": "sivas",
+          "name": "Sivas",
+          "lonLat": [
+            37.02,
+            39.75
+          ],
+          "pop": 42000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sebasteia, Byzantine city given by Vaspurakan's Artsruni lords in 1021"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tokat",
+      "name": "Tokat",
+      "terrain": "hills",
+      "capital": "tokat",
+      "towns": [
+        {
+          "id": "tokat",
+          "name": "Tokat",
+          "lonLat": [
+            36.55,
+            40.31
+          ],
+          "pop": 26200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Dokeia, a copper-smelting town"
+        },
+        {
+          "id": "niksar",
+          "name": "Niksar",
+          "lonLat": [
+            36.97,
+            40.59
+          ],
+          "pop": 18900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Neocaesarea"
+        },
+        {
+          "id": "zile",
+          "name": "Zile",
+          "lonLat": [
+            35.89,
+            40.3
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Zela, where Caesar came, saw and conquered"
+        },
+        {
+          "id": "erbaa",
+          "name": "Erbaa",
+          "lonLat": [
+            36.57,
+            40.7
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "turhal",
+          "name": "Turhal",
+          "lonLat": [
+            36.08,
+            40.39
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zara",
+      "name": "Zara",
+      "terrain": "plateau",
+      "capital": "zara",
+      "towns": [
+        {
+          "id": "zara",
+          "name": "Zara",
+          "lonLat": [
+            37.75,
+            39.9
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "susehri",
+          "name": "Şuşehri",
+          "lonLat": [
+            38.2,
+            40.16
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

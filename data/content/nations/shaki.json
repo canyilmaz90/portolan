@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "shaki",
+  "name": "Principality of Shaki",
+  "color": "#8b6b2e",
+  "capital": "sheki",
+  "playable": false,
+  "flag": {
+    "field": "#8b6b2e",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "crescent-blade",
+      "color": "#ffffff"
+    }
+  }
+}

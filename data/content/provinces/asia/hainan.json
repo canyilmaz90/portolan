@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hainan",
+  "name": "Hainan",
+  "holder": "ming",
+  "capital": "haikou",
+  "counties": [
+    {
+      "id": "hainan",
+      "name": "Hainan",
+      "terrain": "jungle",
+      "capital": "haikou",
+      "towns": [
+        {
+          "id": "haikou",
+          "name": "Haikou",
+          "lonLat": [
+            110.33,
+            20.04
+          ],
+          "pop": 60500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Qiongzhou, the island's capital"
+        },
+        {
+          "id": "wenchang",
+          "name": "Wenchang",
+          "lonLat": [
+            110.75,
+            19.61
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "East coast fishing port"
+        },
+        {
+          "id": "danzhou",
+          "name": "Danzhou",
+          "lonLat": [
+            109.58,
+            19.52
+          ],
+          "pop": 24200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Danzhou, farmers and salt on the northwest coast"
+        },
+        {
+          "id": "qionghai",
+          "name": "Qionghai",
+          "lonLat": [
+            110.47,
+            19.25
+          ],
+          "pop": 24200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Wanquan River paddy"
+        },
+        {
+          "id": "wanning",
+          "name": "Wanning",
+          "lonLat": [
+            110.39,
+            18.8
+          ],
+          "pop": 20200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Southeast coast harbor"
+        },
+        {
+          "id": "sanya",
+          "name": "Sanya",
+          "lonLat": [
+            109.51,
+            18.25
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Yazhou, the Li coast port"
+        },
+        {
+          "id": "dongfang",
+          "name": "Dongfang",
+          "lonLat": [
+            108.65,
+            19.1
+          ],
+          "pop": 16100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Ganen, salt and iron"
+        },
+        {
+          "id": "wuzhishan",
+          "name": "Wuzhishan",
+          "lonLat": [
+            109.52,
+            18.78
+          ],
+          "pop": 14100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "incense",
+              "richness": 4
+            }
+          ],
+          "note": "Li hills with fragrant agarwood"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wuzhi-mountain",
+          "name": "Wuzhishan",
+          "kind": "natural",
+          "lonLat": [
+            109.68,
+            18.9
+          ],
+          "note": "Five-fingered peak of the Li highlands"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kham",
+  "name": "Kham",
+  "holder": null,
+  "capital": "chamdo",
+  "counties": [
+    {
+      "id": "chamdo",
+      "name": "Chamdo",
+      "terrain": "mountains",
+      "capital": "chamdo",
+      "towns": [
+        {
+          "id": "chamdo",
+          "name": "Chamdo",
+          "lonLat": [
+            97.17,
+            31.14
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Confluence of the Mekong's two headstreams"
+        },
+        {
+          "id": "markam",
+          "name": "Markam",
+          "lonLat": [
+            98.59,
+            29.68
+          ],
+          "pop": 18200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Salt wells on the Mekong"
+        },
+        {
+          "id": "riwoche",
+          "name": "Riwoche",
+          "lonLat": [
+            96.5,
+            31.28
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Pastures of the Kham plateau"
+        },
+        {
+          "id": "jomda",
+          "name": "Jomda",
+          "lonLat": [
+            98.22,
+            31.5
+          ],
+          "pop": 16100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Kham horse country on the Yangtze"
+        },
+        {
+          "id": "dengqen",
+          "name": "Dêngqên",
+          "lonLat": [
+            95.6,
+            31.4
+          ],
+          "pop": 14100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Valleys of the upper Salween"
+        },
+        {
+          "id": "baxoi",
+          "name": "Baxoi",
+          "lonLat": [
+            96.92,
+            30.05
+          ],
+          "pop": 14100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Forest and pasture between mountain ranges"
+        },
+        {
+          "id": "zogang",
+          "name": "Zogang",
+          "lonLat": [
+            98.97,
+            29.68
+          ],
+          "pop": 14100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Warm gorge on the Salween"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

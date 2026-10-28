@@ -1,0 +1,152 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "aden",
+  "name": "Aden",
+  "holder": "tahirids",
+  "capital": "aden",
+  "counties": [
+    {
+      "id": "abyan",
+      "name": "Abyan",
+      "terrain": "desert",
+      "capital": "zinjibar",
+      "towns": [
+        {
+          "id": "zinjibar",
+          "name": "Zinjibar",
+          "lonLat": [
+            45.38,
+            13.13
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal Abyan village"
+        },
+        {
+          "id": "abyan",
+          "name": "Mudiyah",
+          "lonLat": [
+            46.07,
+            13.97
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "aden",
+      "name": "Aden",
+      "terrain": "desert",
+      "capital": "aden",
+      "towns": [
+        {
+          "id": "aden",
+          "name": "Aden",
+          "lonLat": [
+            45.03,
+            12.78
+          ],
+          "pop": 33100,
+          "slots": 7,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Entrepôt of the Indies trade, wedged in a volcanic crater"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "aden-tanks",
+          "name": "Cisterns of Aden",
+          "kind": "built",
+          "lonLat": [
+            45.03,
+            12.79
+          ],
+          "note": "Great stone water tanks beneath Crater"
+        }
+      ]
+    },
+    {
+      "id": "lahij",
+      "name": "Lahij",
+      "terrain": "desert",
+      "capital": "lahij",
+      "towns": [
+        {
+          "id": "lahij",
+          "name": "Lahij",
+          "lonLat": [
+            44.88,
+            13.06
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis town of Abyan"
+        },
+        {
+          "id": "dhale",
+          "name": "Dhale",
+          "lonLat": [
+            44.78,
+            13.595
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

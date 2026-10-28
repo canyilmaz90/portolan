@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mccarthy-mor",
+  "name": "MacCarthy Mór's Desmond",
+  "color": "#1d6b45",
+  "capital": "killarney",
+  "flag": {
+    "field": "#1d6b45",
+    "charge": {
+      "icon": "stag-head",
+      "color": "#e0b43a"
+    }
+  },
+  "playable": false
+}

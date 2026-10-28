@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bacata",
+  "name": "Bacatá",
+  "holder": "muisca",
+  "capital": "bogota-colombia",
+  "counties": [
+    {
+      "id": "bogota",
+      "name": "Bogotá",
+      "terrain": "plateau",
+      "capital": "bogota-colombia",
+      "towns": [
+        {
+          "id": "bogota-colombia",
+          "name": "Bogotá",
+          "lonLat": [
+            -74.07,
+            4.71
+          ],
+          "pop": 94900,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Bacatá, the Muisca \"Zipa\" heartland on the savanna"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gacheta",
+      "name": "Gachetá",
+      "terrain": "mountains",
+      "capital": "gacheta-seat",
+      "towns": [
+        {
+          "id": "gacheta-seat",
+          "name": "Gachetá",
+          "lonLat": [
+            -73.37,
+            4.52
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sabana-de-bogota",
+      "name": "Sabana de Bogotá",
+      "terrain": "plateau",
+      "capital": "zipaquira",
+      "towns": [
+        {
+          "id": "zipaquira",
+          "name": "Zipaquirá",
+          "lonLat": [
+            -74,
+            5.02
+          ],
+          "pop": 63300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Muisca salt springs, a prime trade good"
+        },
+        {
+          "id": "funza-colombia",
+          "name": "Funza",
+          "lonLat": [
+            -74.21,
+            4.72
+          ],
+          "pop": 47500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Bacatá, seat of the Zipa"
+        },
+        {
+          "id": "facatativa",
+          "name": "Facatativá",
+          "lonLat": [
+            -74.36,
+            4.82
+          ],
+          "pop": 39500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 1
+            }
+          ],
+          "note": "Western border of the Muisca savanna"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ubate",
+      "name": "Ubaté",
+      "terrain": "plateau",
+      "capital": "guatavita",
+      "towns": [
+        {
+          "id": "guatavita",
+          "name": "Guatavita",
+          "lonLat": [
+            -73.83,
+            4.94
+          ],
+          "pop": 39500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Muisca town near the sacred lake"
+        },
+        {
+          "id": "nemocon",
+          "name": "Nemocón",
+          "lonLat": [
+            -73.88,
+            5.07
+          ],
+          "pop": 31600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Salt caves worked since long before"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-guatavita",
+          "name": "Lake Guatavita",
+          "kind": "natural",
+          "lonLat": [
+            -73.77,
+            4.97
+          ],
+          "note": "Sacred crater lake, source of the El Dorado legend"
+        }
+      ]
+    }
+  ]
+}

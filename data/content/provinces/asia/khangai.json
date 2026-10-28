@@ -1,0 +1,741 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "khangai",
+  "name": "Khangai",
+  "holder": "northern-yuan",
+  "capital": "murun",
+  "counties": [
+    {
+      "id": "arkhangai",
+      "name": "Arkhangai",
+      "terrain": "mountains",
+      "capital": "tsetserleg",
+      "towns": [
+        {
+          "id": "tsetserleg",
+          "name": "Tsetserleg",
+          "lonLat": [
+            101.45,
+            47.47
+          ],
+          "pop": 12100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Khangai uplands where Uyghurs once reigned"
+        },
+        {
+          "id": "tariat",
+          "name": "Tariat",
+          "lonLat": [
+            99.87,
+            48.15
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "White Lake valley"
+        },
+        {
+          "id": "ikh-tamir",
+          "name": "Ikh Tamir",
+          "lonLat": [
+            101.1,
+            47.62
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Tamir river herders"
+        },
+        {
+          "id": "tsenkher",
+          "name": "Tsenkher",
+          "lonLat": [
+            101.75,
+            47.35
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Hot springs in the Khangai"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kul-tigin-monument",
+          "name": "Kul Tigin Monument",
+          "kind": "built",
+          "lonLat": [
+            102.83,
+            47.56
+          ],
+          "note": "Göktürk inscription at Khöshöö Tsaidam"
+        }
+      ]
+    },
+    {
+      "id": "bayankhongor",
+      "name": "Bayankhongor",
+      "terrain": "steppe",
+      "capital": "bayankhongor",
+      "towns": [
+        {
+          "id": "bayankhongor",
+          "name": "Bayankhongor",
+          "lonLat": [
+            100.72,
+            46.19
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Tuin valley pastures"
+        },
+        {
+          "id": "galuut",
+          "name": "Galuut",
+          "lonLat": [
+            100.2,
+            46.7
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Khangai southern slopes"
+        },
+        {
+          "id": "bogd",
+          "name": "Bogd",
+          "lonLat": [
+            100.45,
+            45.2
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Gobi steppe edge"
+        },
+        {
+          "id": "jinst",
+          "name": "Jinst",
+          "lonLat": [
+            99.4,
+            45.5
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Southern Khangai"
+        },
+        {
+          "id": "shinejinst",
+          "name": "Shinejinst",
+          "lonLat": [
+            99.3,
+            44.6
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Gobi-Altai desert steppe"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bulgan",
+      "name": "Bulgan",
+      "terrain": "plateau",
+      "capital": "bulgan-seat",
+      "towns": [
+        {
+          "id": "bulgan-seat",
+          "name": "Bulgan",
+          "lonLat": [
+            103.3,
+            48.93
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "govi-altai",
+      "name": "Govi-Altai",
+      "terrain": "desert",
+      "capital": "altai",
+      "towns": [
+        {
+          "id": "altai",
+          "name": "Altai",
+          "lonLat": [
+            96.25,
+            46.37
+          ],
+          "pop": 5000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Gobi-Altai steppe basin"
+        },
+        {
+          "id": "delger",
+          "name": "Delger",
+          "lonLat": [
+            97.64,
+            46.595
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Hovd river headwaters"
+        },
+        {
+          "id": "biger",
+          "name": "Biger",
+          "lonLat": [
+            97.2,
+            45.1
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Gobi-Altai spurs"
+        },
+        {
+          "id": "darvi",
+          "name": "Darvi",
+          "lonLat": [
+            94,
+            46
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Altai high pastures"
+        },
+        {
+          "id": "bugat",
+          "name": "Bugat",
+          "lonLat": [
+            94.8,
+            45.5
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Gobi foothills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "khovsgol",
+      "name": "Khövsgöl",
+      "terrain": "forest",
+      "capital": "murun",
+      "towns": [
+        {
+          "id": "murun",
+          "name": "Murun",
+          "lonLat": [
+            100.16,
+            49.64
+          ],
+          "pop": 8100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Ider river steppe"
+        },
+        {
+          "id": "khatgal",
+          "name": "Khatgal",
+          "lonLat": [
+            100.16,
+            50.44
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Dukha reindeer-herders at the great lake"
+        },
+        {
+          "id": "tarialan",
+          "name": "Tarialan",
+          "lonLat": [
+            99,
+            49.6
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ider valley farms"
+        },
+        {
+          "id": "tsagaannuur",
+          "name": "Tsagaannuur",
+          "lonLat": [
+            99.9,
+            51.5
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dukha taiga"
+        },
+        {
+          "id": "alag-erdene",
+          "name": "Alag-Erdene",
+          "lonLat": [
+            100.6,
+            50.5
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Khövsgöl shore"
+        },
+        {
+          "id": "rinchinlkhumbe",
+          "name": "Rinchinlkhümbe",
+          "lonLat": [
+            99.7,
+            51.1
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Taiga hunters"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-khovsgol",
+          "name": "Lake Khövsgöl",
+          "kind": "natural",
+          "lonLat": [
+            100.5,
+            51
+          ],
+          "note": "Mongolia's deep blue pearl, near the Siberian border"
+        }
+      ]
+    },
+    {
+      "id": "ovorkhangai",
+      "name": "Övörkhangai",
+      "terrain": "mountains",
+      "capital": "kharkhorin",
+      "towns": [
+        {
+          "id": "kharkhorin",
+          "name": "Kharkhorin",
+          "lonLat": [
+            102.83,
+            47.2
+          ],
+          "pop": 16100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ordu-Baliq, the old Uyghur capital in the Orkhon valley"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "orkhon-waterfall",
+          "name": "Orkhon Waterfall",
+          "kind": "natural",
+          "lonLat": [
+            101.95,
+            46.78
+          ],
+          "note": "Falls in a lava gorge"
+        }
+      ]
+    },
+    {
+      "id": "uvs",
+      "name": "Uvs",
+      "terrain": "steppe",
+      "capital": "ulaangom",
+      "towns": [
+        {
+          "id": "ulaangom",
+          "name": "Ulaangom",
+          "lonLat": [
+            92.07,
+            49.97
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Uvs lake hollow"
+        },
+        {
+          "id": "baruunturuun",
+          "name": "Baruunturuun",
+          "lonLat": [
+            94.4,
+            49.6
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Altai foothills pastures"
+        },
+        {
+          "id": "sagil",
+          "name": "Sagil",
+          "lonLat": [
+            91.3,
+            50.4
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Tuvan frontier"
+        },
+        {
+          "id": "khyargas",
+          "name": "Khyargas",
+          "lonLat": [
+            93.7,
+            49.2
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lakes of the Great Lakes Depression"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "uvs-nuur",
+          "name": "Uvs Nuur",
+          "kind": "natural",
+          "lonLat": [
+            92.8,
+            50.3
+          ],
+          "note": "Vast salt lake of the Great Lakes Depression"
+        }
+      ]
+    },
+    {
+      "id": "zavkhan",
+      "name": "Zavkhan",
+      "terrain": "steppe",
+      "capital": "uliastai",
+      "towns": [
+        {
+          "id": "uliastai",
+          "name": "Uliastai",
+          "lonLat": [
+            96.85,
+            47.75
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Khangai upland valley"
+        },
+        {
+          "id": "tosontsengel",
+          "name": "Tosontsengel",
+          "lonLat": [
+            98.3,
+            48.78
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Zavkhan river headwaters"
+        },
+        {
+          "id": "otgon",
+          "name": "Otgon",
+          "lonLat": [
+            97.6,
+            47.6
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Beneath sacred Otgontenger"
+        },
+        {
+          "id": "santmargats",
+          "name": "Santmargats",
+          "lonLat": [
+            95,
+            48
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Altai steppe"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "otgontenger",
+          "name": "Otgontenger",
+          "kind": "natural",
+          "lonLat": [
+            97.55,
+            47.8
+          ],
+          "note": "Sacred mountain of the Mongols, highest in the Khangai"
+        }
+      ]
+    }
+  ]
+}

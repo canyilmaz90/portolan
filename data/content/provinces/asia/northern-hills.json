@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "northern-hills",
+  "name": "Northern Hills",
+  "holder": null,
+  "capital": "hkamti",
+  "counties": [
+    {
+      "id": "hkamti",
+      "name": "Hkamti",
+      "terrain": "jungle",
+      "capital": "hkamti",
+      "towns": [
+        {
+          "id": "homalin",
+          "name": "Homalin",
+          "lonLat": [
+            94.91,
+            24.87
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Chindwin forest clans"
+        },
+        {
+          "id": "hkamti",
+          "name": "Hkamti",
+          "lonLat": [
+            95.69,
+            26
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ],
+          "note": "Shan frontier of the upper Chindwin"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "putao",
+      "name": "Putao",
+      "terrain": "mountains",
+      "capital": "putao",
+      "towns": [
+        {
+          "id": "putao",
+          "name": "Putao",
+          "lonLat": [
+            97.4,
+            27.33
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Remote Hkamti Long plain"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

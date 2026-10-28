@@ -1,0 +1,179 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "northern-togo",
+  "name": "Northern Togo",
+  "holder": null,
+  "capital": "kara",
+  "counties": [
+    {
+      "id": "kara",
+      "name": "Kara",
+      "terrain": "hills",
+      "capital": "kara",
+      "towns": [
+        {
+          "id": "bassar",
+          "name": "Bassar",
+          "lonLat": [
+            0.78,
+            9.25
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 5
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ancient West African ironworking center"
+        },
+        {
+          "id": "kara",
+          "name": "Kara",
+          "lonLat": [
+            1.19,
+            9.55
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sokode",
+          "name": "Sokodé",
+          "lonLat": [
+            1.15,
+            8.98
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "niamtougou",
+          "name": "Niamtougou",
+          "lonLat": [
+            1.1,
+            9.77
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "koutammakou",
+          "name": "Koutammakou",
+          "kind": "built",
+          "lonLat": [
+            1.2,
+            10
+          ],
+          "note": "Batammariba earthen tower-houses"
+        }
+      ]
+    },
+    {
+      "id": "savanes-togo",
+      "name": "Savanes (Togo)",
+      "terrain": "plains",
+      "capital": "dapaong",
+      "towns": [
+        {
+          "id": "dapaong",
+          "name": "Dapaong",
+          "lonLat": [
+            0.2,
+            10.87
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "mango",
+          "name": "Mango",
+          "lonLat": [
+            0.47,
+            10.35
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "cinkasse",
+          "name": "Cinkassé",
+          "lonLat": [
+            0.02,
+            11
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

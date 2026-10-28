@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "shabelle",
+  "name": "Shabelle",
+  "holder": "ajuran",
+  "capital": "beledweyne",
+  "counties": [
+    {
+      "id": "galguduud",
+      "name": "Galguduud",
+      "terrain": "plains",
+      "capital": "galguduud-seat",
+      "towns": [
+        {
+          "id": "galguduud-seat",
+          "name": "Galguduud",
+          "lonLat": [
+            46.82,
+            4.67
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hiran",
+      "name": "Hiran",
+      "terrain": "plains",
+      "capital": "beledweyne",
+      "towns": [
+        {
+          "id": "beledweyne",
+          "name": "Beledweyne",
+          "lonLat": [
+            45.2,
+            4.74
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Hawiye of the Shabelle"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hobyo",
+      "name": "Hobyo",
+      "terrain": "steppe",
+      "capital": "hobyo",
+      "towns": [
+        {
+          "id": "hobyo",
+          "name": "Hobyo",
+          "lonLat": [
+            48.53,
+            5.35
+          ],
+          "pop": 17000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "harardhere",
+          "name": "Harardhere",
+          "lonLat": [
+            47.75,
+            4.65
+          ],
+          "pop": 10600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shabelle",
+      "name": "Shabelle",
+      "terrain": "plains",
+      "capital": "mogadishu",
+      "towns": [
+        {
+          "id": "mogadishu",
+          "name": "Mogadishu",
+          "lonLat": [
+            45.34,
+            2.04
+          ],
+          "pop": 85100,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "incense",
+              "richness": 1
+            }
+          ],
+          "note": "Maqdishu, Indian Ocean emporium and Muslim city"
+        },
+        {
+          "id": "merca",
+          "name": "Merca",
+          "lonLat": [
+            44.77,
+            1.71
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "afgooye",
+          "name": "Afgooye",
+          "lonLat": [
+            45.12,
+            2.14
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "jowhar",
+          "name": "Jowhar",
+          "lonLat": [
+            45.5,
+            2.78
+          ],
+          "pop": 31900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "sugar",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "brava",
+          "name": "Brava",
+          "lonLat": [
+            44.045,
+            1.11
+          ],
+          "pop": 25500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Baraawe"
+        },
+        {
+          "id": "adale",
+          "name": "Adale",
+          "lonLat": [
+            46.425,
+            2.845
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "warsheikh",
+          "name": "Warsheikh",
+          "lonLat": [
+            45.79,
+            2.29
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "incense",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

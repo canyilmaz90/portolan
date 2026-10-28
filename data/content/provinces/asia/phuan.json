@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "phuan",
+  "name": "Phuan",
+  "holder": "lan-xang",
+  "capital": "xiangkhouang",
+  "counties": [
+    {
+      "id": "houaphanh",
+      "name": "Houaphanh",
+      "terrain": "plateau",
+      "capital": "sam-neua",
+      "towns": [
+        {
+          "id": "sam-neua",
+          "name": "Sam Neua",
+          "lonLat": [
+            104.05,
+            20.42
+          ],
+          "pop": 20900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Highland salt wells"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "xiangkhouang",
+      "name": "Xiangkhouang",
+      "terrain": "plateau",
+      "capital": "xiangkhouang",
+      "towns": [
+        {
+          "id": "xiangkhouang",
+          "name": "Xiangkhouang",
+          "lonLat": [
+            103.38,
+            19.45
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Muang Phuan on the plateau"
+        },
+        {
+          "id": "phonsavan",
+          "name": "Phonsavan",
+          "lonLat": [
+            103.37,
+            19.45
+          ],
+          "pop": 17400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "muang-kham",
+          "name": "Muang Kham",
+          "lonLat": [
+            103.6,
+            19.58
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "plain-of-jars",
+          "name": "Plain of Jars",
+          "kind": "built",
+          "lonLat": [
+            103.16,
+            19.43
+          ],
+          "note": "Megalithic stone jars of unknown makers"
+        }
+      ]
+    }
+  ]
+}

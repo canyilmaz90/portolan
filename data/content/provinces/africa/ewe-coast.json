@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ewe-coast",
+  "name": "Ewe Lands",
+  "holder": null,
+  "capital": "ho",
+  "counties": [
+    {
+      "id": "maritime-togo",
+      "name": "Maritime",
+      "terrain": "plains",
+      "capital": "lome",
+      "towns": [
+        {
+          "id": "lome",
+          "name": "Lomé",
+          "lonLat": [
+            1.22,
+            6.13
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Ewe fishing coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "plateaux-togo",
+      "name": "Plateaux",
+      "terrain": "hills",
+      "capital": "atakpame",
+      "towns": [
+        {
+          "id": "notse",
+          "name": "Notsé",
+          "lonLat": [
+            1.17,
+            6.95
+          ],
+          "pop": 41300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Ewe origin city"
+        },
+        {
+          "id": "atakpame",
+          "name": "Atakpamé",
+          "lonLat": [
+            1.13,
+            7.53
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Ewe and Akposso highlands"
+        },
+        {
+          "id": "kpalime",
+          "name": "Kpalimé",
+          "lonLat": [
+            0.63,
+            6.9
+          ],
+          "pop": 36100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "badou",
+          "name": "Badou",
+          "lonLat": [
+            0.6,
+            7.58
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-agou",
+          "name": "Mount Agou",
+          "kind": "natural",
+          "lonLat": [
+            0.75,
+            6.85
+          ],
+          "note": "Togo's highest peak"
+        }
+      ]
+    },
+    {
+      "id": "volta",
+      "name": "Volta",
+      "terrain": "hills",
+      "capital": "ho",
+      "towns": [
+        {
+          "id": "ho",
+          "name": "Ho",
+          "lonLat": [
+            0.47,
+            6.6
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Ewe highlands"
+        },
+        {
+          "id": "hohoe",
+          "name": "Hohoe",
+          "lonLat": [
+            0.47,
+            7.15
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "keta",
+          "name": "Keta",
+          "lonLat": [
+            1,
+            5.92
+          ],
+          "pop": 25800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 4
+            }
+          ],
+          "note": "Lagoon and salt coast"
+        },
+        {
+          "id": "kete-krachi",
+          "name": "Kete-Krachi",
+          "lonLat": [
+            0,
+            7.8
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Volta river trading town"
+        },
+        {
+          "id": "ada",
+          "name": "Ada Foah",
+          "lonLat": [
+            0.68,
+            5.76
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wli-falls",
+          "name": "Wli Falls",
+          "kind": "natural",
+          "lonLat": [
+            0.58,
+            7.1
+          ],
+          "note": "West Africa's tallest cascade"
+        }
+      ]
+    }
+  ]
+}

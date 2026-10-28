@@ -1,0 +1,280 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "maine",
+  "name": "Maine",
+  "holder": "france",
+  "capital": "le-mans",
+  "counties": [
+    {
+      "id": "la-fleche",
+      "name": "La Flèche",
+      "terrain": "plains",
+      "capital": "la-fleche",
+      "towns": [
+        {
+          "id": "la-fleche",
+          "name": "La Flèche",
+          "lonLat": [
+            -0.08,
+            47.7
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Loir town"
+        },
+        {
+          "id": "sable-sur-sarthe",
+          "name": "Sablé-sur-Sarthe",
+          "lonLat": [
+            -0.34,
+            47.84
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Sarthe market"
+        },
+        {
+          "id": "chateau-du-loir",
+          "name": "Château-du-Loir",
+          "lonLat": [
+            0.42,
+            47.69
+          ],
+          "pop": 19700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Loir valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "laval",
+      "name": "Laval",
+      "terrain": "hills",
+      "capital": "laval",
+      "towns": [
+        {
+          "id": "laval",
+          "name": "Laval",
+          "lonLat": [
+            -0.77,
+            48.07
+          ],
+          "pop": 39400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 3
+            }
+          ],
+          "note": "Mayenne river fortress"
+        },
+        {
+          "id": "chateau-gontier",
+          "name": "Château-Gontier",
+          "lonLat": [
+            -0.7,
+            47.83
+          ],
+          "pop": 31800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Mayenne market"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "le-mans",
+      "name": "Le Mans",
+      "terrain": "plains",
+      "capital": "le-mans",
+      "towns": [
+        {
+          "id": "le-mans",
+          "name": "Le Mans",
+          "lonLat": [
+            0.2,
+            48
+          ],
+          "pop": 94200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Bishop's city and Maine's capital"
+        },
+        {
+          "id": "mamers",
+          "name": "Mamers",
+          "lonLat": [
+            0.37,
+            48.35
+          ],
+          "pop": 19700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Alpes mancelles market"
+        },
+        {
+          "id": "saint-calais",
+          "name": "Saint-Calais",
+          "lonLat": [
+            0.74,
+            47.92
+          ],
+          "pop": 19700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Abbey town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mayenne",
+      "name": "Mayenne",
+      "terrain": "hills",
+      "capital": "mayenne",
+      "towns": [
+        {
+          "id": "mayenne",
+          "name": "Mayenne",
+          "lonLat": [
+            -0.62,
+            48.3
+          ],
+          "pop": 31800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "flax",
+              "richness": 2
+            }
+          ],
+          "note": "Castle commanding the river"
+        },
+        {
+          "id": "evron",
+          "name": "Évron",
+          "lonLat": [
+            -0.4,
+            48.15
+          ],
+          "pop": 19700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Abbey with the Holy Milk relic"
+        },
+        {
+          "id": "ernee",
+          "name": "Ernée",
+          "lonLat": [
+            -0.93,
+            48.3
+          ],
+          "pop": 19700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Bocage"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

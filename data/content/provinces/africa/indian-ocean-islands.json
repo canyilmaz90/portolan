@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "indian-ocean-islands",
+  "name": "Indian Ocean Islands",
+  "holder": null,
+  "capital": "kerguelen-seat",
+  "counties": [
+    {
+      "id": "kerguelen",
+      "name": "Kerguelen and the Southern Islands",
+      "terrain": "hills",
+      "capital": "kerguelen-seat",
+      "towns": [
+        {
+          "id": "kerguelen-seat",
+          "name": "Kerguelen and the Southern Islands",
+          "lonLat": [
+            69.13,
+            -49.29
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

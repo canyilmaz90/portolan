@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "banjar",
+  "name": "Kingdom of Banjar",
+  "color": "#7cb342",
+  "capital": "south-kalimantan",
+  "playable": false,
+  "flag": {
+    "field": "#7cb342",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#1b5e20"
+    },
+    "charge": {
+      "icon": "tower-flag",
+      "color": "#ffffff"
+    }
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "herzegovina",
+  "name": "Herzegovina",
+  "holder": "ottomans",
+  "capital": "foca-bosnia",
+  "counties": [
+    {
+      "id": "cetina",
+      "name": "Cetina",
+      "terrain": "mountains",
+      "capital": "sinj",
+      "towns": [
+        {
+          "id": "sinj",
+          "name": "Sinj",
+          "lonLat": [
+            16.64,
+            43.7
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Cetina field"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "foca",
+      "name": "Foča",
+      "terrain": "mountains",
+      "capital": "foca-bosnia",
+      "towns": [
+        {
+          "id": "foca-bosnia",
+          "name": "Foča",
+          "lonLat": [
+            18.78,
+            43.51
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Drina upland"
+        },
+        {
+          "id": "gorazde",
+          "name": "Goražde",
+          "lonLat": [
+            18.98,
+            43.67
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Drina valley"
+        },
+        {
+          "id": "visegrad",
+          "name": "Višegrad",
+          "lonLat": [
+            19.29,
+            43.78
+          ],
+          "pop": 9700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 1
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Drina crossing"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "livno",
+      "name": "Livno",
+      "terrain": "mountains",
+      "capital": "livno",
+      "towns": [
+        {
+          "id": "livno",
+          "name": "Livno",
+          "lonLat": [
+            17.01,
+            43.83
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Livanjsko polje"
+        },
+        {
+          "id": "tomislavgrad",
+          "name": "Tomislavgrad",
+          "lonLat": [
+            17.23,
+            43.72
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Duvno, seat of Croatian kings"
+        },
+        {
+          "id": "kupres",
+          "name": "Kupres",
+          "lonLat": [
+            17.28,
+            44
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "High plateau"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "makarska",
+      "name": "Makarska",
+      "terrain": "mountains",
+      "capital": "makarska",
+      "towns": [
+        {
+          "id": "makarska",
+          "name": "Makarska",
+          "lonLat": [
+            17.02,
+            43.3
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 1
+            }
+          ],
+          "note": "Paganija, the Narentine coast"
+        },
+        {
+          "id": "metkovic",
+          "name": "Metković",
+          "lonLat": [
+            17.63,
+            43.04
+          ],
+          "pop": 6700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Neretva delta; Narentine lands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mostar",
+      "name": "Mostar",
+      "terrain": "mountains",
+      "capital": "mostar",
+      "towns": [
+        {
+          "id": "mostar",
+          "name": "Mostar",
+          "lonLat": [
+            17.81,
+            43.34
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 1
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Neretva crossing; Zahumlje"
+        },
+        {
+          "id": "stolac",
+          "name": "Stolac",
+          "lonLat": [
+            17.96,
+            43.08
+          ],
+          "pop": 9700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bregava valley"
+        },
+        {
+          "id": "neum",
+          "name": "Neum",
+          "lonLat": [
+            17.61,
+            42.92
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Slano coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "trebinje",
+      "name": "Trebinje",
+      "terrain": "mountains",
+      "capital": "trebinje",
+      "towns": [
+        {
+          "id": "trebinje",
+          "name": "Trebinje",
+          "lonLat": [
+            18.34,
+            42.71
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Travunija"
+        },
+        {
+          "id": "gacko",
+          "name": "Gacko",
+          "lonLat": [
+            18.54,
+            43.17
+          ],
+          "pop": 9700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Upland plains"
+        },
+        {
+          "id": "nevesinje",
+          "name": "Nevesinje",
+          "lonLat": [
+            18.11,
+            43.26
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Karst plateau"
+        },
+        {
+          "id": "herceg-novi",
+          "name": "Herceg Novi",
+          "lonLat": [
+            18.53,
+            42.455
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Bay of Kotor shore"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "west-herzegovina",
+      "name": "West Herzegovina",
+      "terrain": "mountains",
+      "capital": "posusje",
+      "towns": [
+        {
+          "id": "posusje",
+          "name": "Posušje",
+          "lonLat": [
+            17.32,
+            43.47
+          ],
+          "pop": 9700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Karst lowlands"
+        },
+        {
+          "id": "siroki-brijeg",
+          "name": "Široki Brijeg",
+          "lonLat": [
+            17.59,
+            43.38
+          ],
+          "pop": 9700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Western Hum"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

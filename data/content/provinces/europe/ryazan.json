@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "ryazan",
+  "name": "Ryazan",
+  "holder": "ryazan",
+  "capital": "ryazan",
+  "counties": [
+    {
+      "id": "lipetsk",
+      "name": "Lipetsk",
+      "terrain": "plains",
+      "capital": "lipetsk",
+      "towns": [
+        {
+          "id": "lipetsk",
+          "name": "Lipetsk",
+          "lonLat": [
+            39.6,
+            52.6
+          ],
+          "pop": 28700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Iron worked on the Voronezh river"
+        },
+        {
+          "id": "michurinsk",
+          "name": "Michurinsk",
+          "lonLat": [
+            40.5,
+            52.89
+          ],
+          "pop": 19200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dankov",
+          "name": "Dankov",
+          "lonLat": [
+            39.15,
+            53.25
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "zadonsk",
+          "name": "Zadonsk",
+          "lonLat": [
+            38.92,
+            52.4
+          ],
+          "pop": 19200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ryazan",
+      "name": "Ryazan",
+      "terrain": "plains",
+      "capital": "ryazan",
+      "towns": [
+        {
+          "id": "ryazan",
+          "name": "Old Ryazan",
+          "lonLat": [
+            40.05,
+            54.38
+          ],
+          "pop": 71900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Pereyaslavl Ryazansky's ancestor on the Oka"
+        },
+        {
+          "id": "zaraysk",
+          "name": "Zaraysk",
+          "lonLat": [
+            38.88,
+            54.77
+          ],
+          "pop": 15100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "skopin",
+      "name": "Skopin",
+      "terrain": "plains",
+      "capital": "skopin",
+      "towns": [
+        {
+          "id": "skopin",
+          "name": "Skopin",
+          "lonLat": [
+            39.53,
+            53.82
+          ],
+          "pop": 24000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "pronsk",
+          "name": "Pronsk",
+          "lonLat": [
+            39.7,
+            53.95
+          ],
+          "pop": 24000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Pronsk on the Pronya"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

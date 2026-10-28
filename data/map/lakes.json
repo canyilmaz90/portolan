@@ -1,0 +1,16 @@
+{
+  "naturalReservoirs": [
+    "Lake Zaysan",
+    "Oulujärvi",
+    "Lac Saint-Jean",
+    "Lac Seul",
+    "Southern Indian Lake",
+    "Cedar Lake",
+    "Lake Abitibi",
+    "Lake Kovdozero"
+  ],
+  "rename": {},
+  "ignore": [
+    "Whitefish Bay"
+  ]
+}

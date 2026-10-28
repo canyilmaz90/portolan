@@ -1,0 +1,359 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "northumbria",
+  "name": "Northumberland and Durham",
+  "holder": "england",
+  "capital": "bamburgh",
+  "counties": [
+    {
+      "id": "durham",
+      "name": "Durham",
+      "terrain": "hills",
+      "capital": "durham",
+      "towns": [
+        {
+          "id": "durham",
+          "name": "Durham",
+          "lonLat": [
+            -1.57,
+            54.78
+          ],
+          "pop": 15500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Peninsula where Cuthbert's body found rest in 995"
+        },
+        {
+          "id": "hartlepool",
+          "name": "Hartlepool",
+          "lonLat": [
+            -1.21,
+            54.69
+          ],
+          "pop": 9800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Heruteu, Hild's early abbey"
+        },
+        {
+          "id": "darlington",
+          "name": "Darlington",
+          "lonLat": [
+            -1.55,
+            54.52
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Skerne farms"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "durham-cathedral",
+          "name": "Durham",
+          "kind": "built",
+          "lonLat": [
+            -1.575,
+            54.773
+          ],
+          "note": "Cuthbert's resting place on the Wear"
+        }
+      ]
+    },
+    {
+      "id": "northumberland",
+      "name": "Northumberland",
+      "terrain": "hills",
+      "capital": "bamburgh",
+      "towns": [
+        {
+          "id": "bamburgh",
+          "name": "Bamburgh",
+          "lonLat": [
+            -1.71,
+            55.61
+          ],
+          "pop": 13600,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Royal fortress of the earls of Bernicia"
+        },
+        {
+          "id": "alnwick",
+          "name": "Alnwick",
+          "lonLat": [
+            -1.71,
+            55.41
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Aln valley"
+        },
+        {
+          "id": "hexham",
+          "name": "Hexham",
+          "lonLat": [
+            -2.1,
+            54.97
+          ],
+          "pop": 9800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Wilfrid's minster, burned by Danes"
+        },
+        {
+          "id": "morpeth",
+          "name": "Morpeth",
+          "lonLat": [
+            -1.69,
+            55.17
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Wansbeck"
+        },
+        {
+          "id": "lindisfarne",
+          "name": "Lindisfarne",
+          "lonLat": [
+            -1.79,
+            55.645
+          ],
+          "pop": 5800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Holy Island of St Cuthbert, now abandoned by monks"
+        },
+        {
+          "id": "yeavering",
+          "name": "Yeavering",
+          "lonLat": [
+            -2.1,
+            55.57
+          ],
+          "pop": 5800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Ad Gefrin, once a royal hall"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hadrians-wall",
+          "name": "Hadrian's Wall",
+          "kind": "built",
+          "lonLat": [
+            -2.3,
+            55
+          ],
+          "note": "Roman frontier wall still used as a quarry"
+        },
+        {
+          "id": "lindisfarne-priory",
+          "name": "Lindisfarne Priory",
+          "kind": "built",
+          "lonLat": [
+            -1.795,
+            55.644
+          ],
+          "note": "Where the Gospels were made"
+        }
+      ]
+    },
+    {
+      "id": "tyneside",
+      "name": "Tyneside",
+      "terrain": "hills",
+      "capital": "newcastle-northumbria",
+      "towns": [
+        {
+          "id": "newcastle-northumbria",
+          "name": "Newcastle upon Tyne",
+          "lonLat": [
+            -1.61,
+            54.97
+          ],
+          "pop": 9800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Monkchester, Tyne crossing, ahead of the new castle"
+        },
+        {
+          "id": "sunderland",
+          "name": "Sunderland",
+          "lonLat": [
+            -1.38,
+            54.9
+          ],
+          "pop": 9800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Monkwearmouth, birthplace of the Venerable Bede"
+        },
+        {
+          "id": "jarrow",
+          "name": "Jarrow",
+          "lonLat": [
+            -1.49,
+            54.98
+          ],
+          "pop": 9800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Monastery of Bede"
+        },
+        {
+          "id": "tynemouth",
+          "name": "Tynemouth",
+          "lonLat": [
+            -1.425,
+            55.02
+          ],
+          "pop": 5800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Priory by the Tyne mouth"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

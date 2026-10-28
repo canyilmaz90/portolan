@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ayutthaya",
+  "name": "Kingdom of Ayutthaya",
+  "color": "#e08a1e",
+  "capital": "ayutthaya",
+  "playable": true,
+  "flag": {
+    "field": "#e08a1e",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#7a3b0a"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#fff1c9"
+    }
+  }
+}

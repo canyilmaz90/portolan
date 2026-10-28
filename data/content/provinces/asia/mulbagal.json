@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mulbagal",
+  "name": "Mulbagal",
+  "holder": "vijayanagara",
+  "capital": "kolar",
+  "counties": [
+    {
+      "id": "bangalore",
+      "name": "Bangalore",
+      "terrain": "plateau",
+      "capital": "bengaluru",
+      "towns": [
+        {
+          "id": "bengaluru",
+          "name": "Bengaluru",
+          "lonLat": [
+            77.59,
+            12.97
+          ],
+          "pop": 176000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Benga-ooru, Ganga and Chola country"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kolar",
+      "name": "Kolar",
+      "terrain": "plateau",
+      "capital": "kolar",
+      "towns": [
+        {
+          "id": "kolar",
+          "name": "Kolar",
+          "lonLat": [
+            78.13,
+            13.14
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Kolar, whose reefs were worked for gold"
+        },
+        {
+          "id": "nandi",
+          "name": "Nandi Hills",
+          "lonLat": [
+            77.68,
+            13.37
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Nandi Durga"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nandi-hills-temple",
+          "name": "Bhoganandishwara Temple",
+          "kind": "built",
+          "lonLat": [
+            77.69,
+            13.4
+          ],
+          "note": "Nolamba-Chola temple below Nandi hills"
+        }
+      ]
+    },
+    {
+      "id": "tumkur",
+      "name": "Tumkur",
+      "terrain": "plateau",
+      "capital": "tumakuru",
+      "towns": [
+        {
+          "id": "tumakuru",
+          "name": "Tumakuru",
+          "lonLat": [
+            77.1,
+            13.34
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

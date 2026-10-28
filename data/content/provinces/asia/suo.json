@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "suo",
+  "name": "Suō",
+  "holder": "ouchi",
+  "capital": "yamaguchi",
+  "counties": [
+    {
+      "id": "nagato",
+      "name": "Nagato",
+      "terrain": "hills",
+      "capital": "shimonoseki",
+      "towns": [
+        {
+          "id": "shimonoseki",
+          "name": "Shimonoseki",
+          "lonLat": [
+            130.94,
+            33.96
+          ],
+          "pop": 108800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Akama-ga-seki, the straits between Honshu and Kyushu"
+        },
+        {
+          "id": "ube",
+          "name": "Ube",
+          "lonLat": [
+            131.25,
+            33.95
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Coalfield, unknown to them"
+        },
+        {
+          "id": "hagi",
+          "name": "Hagi",
+          "lonLat": [
+            131.4,
+            34.41
+          ],
+          "pop": 52200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Nagato coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "suo",
+      "name": "Suō",
+      "terrain": "hills",
+      "capital": "yamaguchi",
+      "towns": [
+        {
+          "id": "yamaguchi",
+          "name": "Yamaguchi",
+          "lonLat": [
+            131.47,
+            34.18
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Suo's provincial seat"
+        },
+        {
+          "id": "iwakuni",
+          "name": "Iwakuni",
+          "lonLat": [
+            132.22,
+            34.17
+          ],
+          "pop": 65300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

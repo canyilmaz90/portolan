@@ -1,0 +1,149 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "southeast-sulawesi",
+  "name": "Southeast Sulawesi",
+  "holder": null,
+  "capital": "kendari",
+  "counties": [
+    {
+      "id": "southeast-sulawesi",
+      "name": "Southeast Sulawesi",
+      "terrain": "hills",
+      "capital": "kendari",
+      "towns": [
+        {
+          "id": "baubau",
+          "name": "Baubau",
+          "lonLat": [
+            122.62,
+            -5.47
+          ],
+          "pop": 17000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Buton"
+        },
+        {
+          "id": "kendari",
+          "name": "Kendari",
+          "lonLat": [
+            122.51,
+            -3.97
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Kendari Bay"
+        },
+        {
+          "id": "kolaka",
+          "name": "Kolaka",
+          "lonLat": [
+            121.585,
+            -4.035
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Nickel"
+        },
+        {
+          "id": "raha",
+          "name": "Raha",
+          "lonLat": [
+            122.72,
+            -4.84
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Muna"
+        },
+        {
+          "id": "wangi-wangi",
+          "name": "Wangi-Wangi",
+          "lonLat": [
+            123.54,
+            -5.31
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Wakatobi"
+        },
+        {
+          "id": "unaaha",
+          "name": "Unaaha",
+          "lonLat": [
+            122.05,
+            -3.85
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Konawe"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

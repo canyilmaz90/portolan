@@ -1,0 +1,243 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "allada",
+  "name": "Allada",
+  "holder": "allada",
+  "capital": "cotonou",
+  "counties": [
+    {
+      "id": "abomey",
+      "name": "Abomey",
+      "terrain": "plains",
+      "capital": "abomey",
+      "towns": [
+        {
+          "id": "abomey",
+          "name": "Abomey",
+          "lonLat": [
+            1.99,
+            7.19
+          ],
+          "pop": 41300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Heart of Fon country"
+        },
+        {
+          "id": "bohicon",
+          "name": "Bohicon",
+          "lonLat": [
+            2.07,
+            7.18
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "allada",
+      "name": "Allada",
+      "terrain": "plains",
+      "capital": "cotonou",
+      "towns": [
+        {
+          "id": "allada",
+          "name": "Allada",
+          "lonLat": [
+            2.15,
+            6.67
+          ],
+          "pop": 46400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Aja kingdom, mother of Dahomey"
+        },
+        {
+          "id": "ouidah",
+          "name": "Ouidah",
+          "lonLat": [
+            2.09,
+            6.36
+          ],
+          "pop": 36100,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Hweda, kingdom of the coast"
+        },
+        {
+          "id": "abomey-calavi",
+          "name": "Abomey-Calavi",
+          "lonLat": [
+            2.35,
+            6.45
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "cotonou",
+          "name": "Cotonou",
+          "lonLat": [
+            2.43,
+            6.37
+          ],
+          "pop": 12400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing villages between lagoon and sea"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kouffo",
+      "name": "Kouffo",
+      "terrain": "plains",
+      "capital": "lokossa",
+      "towns": [
+        {
+          "id": "lokossa",
+          "name": "Lokossa",
+          "lonLat": [
+            1.72,
+            6.64
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "aplahoue",
+          "name": "Aplahoué",
+          "lonLat": [
+            1.68,
+            6.93
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "come",
+          "name": "Comé",
+          "lonLat": [
+            1.88,
+            6.4
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "grand-popo",
+          "name": "Grand-Popo",
+          "lonLat": [
+            1.82,
+            6.28
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

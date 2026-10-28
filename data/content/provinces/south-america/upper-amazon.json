@@ -1,0 +1,880 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "upper-amazon",
+  "name": "Upper Amazon",
+  "holder": null,
+  "capital": "moyobamba",
+  "counties": [
+    {
+      "id": "acre",
+      "name": "Acre",
+      "terrain": "jungle",
+      "capital": "rio-branco-acre",
+      "towns": [
+        {
+          "id": "rio-branco-acre",
+          "name": "Rio Branco",
+          "lonLat": [
+            -67.81,
+            -9.97
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Geoglyph builders of the upper Acre"
+        },
+        {
+          "id": "cruzeiro-do-sul",
+          "name": "Cruzeiro do Sul",
+          "lonLat": [
+            -72.67,
+            -7.63
+          ],
+          "pop": 19000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Upper Juruá peoples"
+        },
+        {
+          "id": "sena-madureira",
+          "name": "Sena Madureira",
+          "lonLat": [
+            -68.66,
+            -9.07
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 3
+            }
+          ],
+          "note": "Iaco river forest"
+        },
+        {
+          "id": "tarauaca",
+          "name": "Tarauacá",
+          "lonLat": [
+            -70.76,
+            -8.16
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 3
+            }
+          ],
+          "note": "Tarauacá river forest"
+        },
+        {
+          "id": "xapuri",
+          "name": "Xapuri",
+          "lonLat": [
+            -68.5,
+            -10.65
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rubber",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Rubber-rich forest"
+        },
+        {
+          "id": "brasileia",
+          "name": "Brasiléia",
+          "lonLat": [
+            -68.75,
+            -11
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Acre river terraces"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "acre-geoglyphs",
+          "name": "Acre Geoglyphs",
+          "kind": "built",
+          "lonLat": [
+            -67.2,
+            -9.85
+          ],
+          "note": "Hundreds of earthworks in circles and squares carved into the forest soil"
+        }
+      ]
+    },
+    {
+      "id": "alto-amazonas",
+      "name": "Alto Amazonas",
+      "terrain": "jungle",
+      "capital": "yurimaguas",
+      "towns": [
+        {
+          "id": "yurimaguas",
+          "name": "Yurimaguas",
+          "lonLat": [
+            -76.09,
+            -5.9
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Cocama and Aguano on the Huallaga"
+        },
+        {
+          "id": "requena-peru",
+          "name": "Requena",
+          "lonLat": [
+            -73.85,
+            -5.05
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Ucayali river forest"
+        },
+        {
+          "id": "lagunas-peru",
+          "name": "Lagunas",
+          "lonLat": [
+            -75.68,
+            -5.23
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Huallaga lowland lakes"
+        },
+        {
+          "id": "balsapuerto",
+          "name": "Balsapuerto",
+          "lonLat": [
+            -76.57,
+            -5.83
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Shawi foothill farms"
+        },
+        {
+          "id": "barranca-loreto",
+          "name": "Barranca",
+          "lonLat": [
+            -76.57,
+            -4.83
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Marañón valley forest"
+        },
+        {
+          "id": "san-lorenzo-peru",
+          "name": "San Lorenzo",
+          "lonLat": [
+            -77.55,
+            -4.83
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            }
+          ],
+          "note": "Awajún and Wampis forest"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "condorcanqui",
+      "name": "Condorcanqui",
+      "terrain": "mountains",
+      "capital": "nieva",
+      "towns": [
+        {
+          "id": "nieva",
+          "name": "Nieva",
+          "lonLat": [
+            -77.87,
+            -4.6
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Awajún lands on the Marañón"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "iquitos",
+      "name": "Iquitos",
+      "terrain": "jungle",
+      "capital": "iquitos-peru",
+      "towns": [
+        {
+          "id": "iquitos-peru",
+          "name": "Iquitos",
+          "lonLat": [
+            -73.25,
+            -3.75
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "rubber",
+              "richness": 2
+            }
+          ],
+          "note": "Iquito and Omagua river country"
+        },
+        {
+          "id": "nauta-peru",
+          "name": "Nauta",
+          "lonLat": [
+            -73.58,
+            -4.5
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Cocama on the Marañón-Ucayali meeting"
+        },
+        {
+          "id": "caballococha",
+          "name": "Caballococha",
+          "lonLat": [
+            -70.52,
+            -3.9
+          ],
+          "pop": 19000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Ticuna lake shore"
+        },
+        {
+          "id": "pebas-peru",
+          "name": "Pebas",
+          "lonLat": [
+            -71.8,
+            -3.32
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Yagua and Omagua on the Amazon"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "madre-de-dios",
+      "name": "Madre de Dios",
+      "terrain": "jungle",
+      "capital": "puerto-maldonado",
+      "towns": [
+        {
+          "id": "puerto-maldonado",
+          "name": "Puerto Maldonado",
+          "lonLat": [
+            -69.19,
+            -12.6
+          ],
+          "pop": 12700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Madre de Dios river peoples"
+        },
+        {
+          "id": "boca-manu",
+          "name": "Boca Manu",
+          "lonLat": [
+            -71.3,
+            -12.27
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Machiguenga river forest"
+        },
+        {
+          "id": "inapari",
+          "name": "Iñapari",
+          "lonLat": [
+            -69.58,
+            -10.955
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Upper Purús forest"
+        },
+        {
+          "id": "laberinto",
+          "name": "Laberinto",
+          "lonLat": [
+            -69.52,
+            -12.73
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gold-bearing river gravels"
+        },
+        {
+          "id": "mazuko",
+          "name": "Mazuko",
+          "lonLat": [
+            -70.37,
+            -13.02
+          ],
+          "pop": 6300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Gold terraces of the Inambari"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "san-martin",
+      "name": "San Martín",
+      "terrain": "jungle",
+      "capital": "moyobamba",
+      "towns": [
+        {
+          "id": "moyobamba",
+          "name": "Moyobamba",
+          "lonLat": [
+            -76.97,
+            -6.04
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Lamista and Chachapoya lands"
+        },
+        {
+          "id": "tarapoto",
+          "name": "Tarapoto",
+          "lonLat": [
+            -76.37,
+            -6.49
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Lamista foothills"
+        },
+        {
+          "id": "lamas-peru",
+          "name": "Lamas",
+          "lonLat": [
+            -76.52,
+            -6.42
+          ],
+          "pop": 23700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Chanka hill farmers"
+        },
+        {
+          "id": "rioja-peru",
+          "name": "Rioja",
+          "lonLat": [
+            -77.17,
+            -6.06
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Cloud-forest valley"
+        },
+        {
+          "id": "juanjui",
+          "name": "Juanjuí",
+          "lonLat": [
+            -76.76,
+            -7.18
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Huallaga valley"
+        },
+        {
+          "id": "tocache-peru",
+          "name": "Tocache",
+          "lonLat": [
+            -76.51,
+            -8.19
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Upper Huallaga forest"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gran-pajaten",
+          "name": "Gran Pajatén",
+          "kind": "built",
+          "lonLat": [
+            -77.35,
+            -7.9
+          ],
+          "note": "Cloud-forest citadel of the Chachapoya, with carved stone friezes"
+        }
+      ]
+    },
+    {
+      "id": "selva-central",
+      "name": "Selva Central",
+      "terrain": "mountains",
+      "capital": "satipo-peru",
+      "towns": [
+        {
+          "id": "satipo-peru",
+          "name": "Satipo",
+          "lonLat": [
+            -74.64,
+            -11.25
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Asháninka forest lowlands"
+        },
+        {
+          "id": "tingo-maria",
+          "name": "Tingo María",
+          "lonLat": [
+            -76,
+            -9.3
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Huallaga forest edge"
+        },
+        {
+          "id": "oxapampa",
+          "name": "Oxapampa",
+          "lonLat": [
+            -75.4,
+            -10.57
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coffee",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Yanesha cloud forest"
+        },
+        {
+          "id": "villa-rica-peru",
+          "name": "Villa Rica",
+          "lonLat": [
+            -75.27,
+            -10.74
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coffee",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Yanesha slope farms"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ucayali",
+      "name": "Ucayali",
+      "terrain": "jungle",
+      "capital": "pucallpa",
+      "towns": [
+        {
+          "id": "pucallpa",
+          "name": "Pucallpa",
+          "lonLat": [
+            -74.55,
+            -8.38
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Shipibo-Conibo on the Ucayali"
+        },
+        {
+          "id": "atalaya-peru",
+          "name": "Atalaya",
+          "lonLat": [
+            -73.76,
+            -10.73
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Asháninka at the Urubamba junction"
+        },
+        {
+          "id": "aguaytia",
+          "name": "Aguaytía",
+          "lonLat": [
+            -75.51,
+            -9.03
+          ],
+          "pop": 12700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Foothill valley"
+        },
+        {
+          "id": "sepahua",
+          "name": "Sepahua",
+          "lonLat": [
+            -73.05,
+            -11.14
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Urubamba forest"
+        },
+        {
+          "id": "puerto-esperanza-peru",
+          "name": "Puerto Esperanza",
+          "lonLat": [
+            -70.7,
+            -9.77
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 2
+            }
+          ],
+          "note": "Upper Purús forest"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

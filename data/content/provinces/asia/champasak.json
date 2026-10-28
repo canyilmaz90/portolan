@@ -1,0 +1,182 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "champasak",
+  "name": "Champasak",
+  "holder": "lan-xang",
+  "capital": "champasak",
+  "counties": [
+    {
+      "id": "attapeu",
+      "name": "Attapeu and Sekong",
+      "terrain": "mountains",
+      "capital": "attapeu",
+      "towns": [
+        {
+          "id": "attapeu",
+          "name": "Attapeu",
+          "lonLat": [
+            106.83,
+            14.8
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Where the Xe Kong meets the Xe Kaman"
+        },
+        {
+          "id": "sanamxai",
+          "name": "Sanamxai",
+          "lonLat": [
+            106.345,
+            14.45
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "saysettha",
+          "name": "Saysettha",
+          "lonLat": [
+            106.8,
+            14.8
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 1
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "champasak",
+      "name": "Champasak",
+      "terrain": "plains",
+      "capital": "champasak",
+      "towns": [
+        {
+          "id": "champasak",
+          "name": "Champasak",
+          "lonLat": [
+            105.82,
+            14.88
+          ],
+          "pop": 60900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Khmer Shrestapura"
+        },
+        {
+          "id": "pakse",
+          "name": "Pakse",
+          "lonLat": [
+            105.78,
+            15.12
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "paksong",
+          "name": "Paksong",
+          "lonLat": [
+            106.23,
+            15.18
+          ],
+          "pop": 17400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "coffee",
+              "richness": 1
+            }
+          ],
+          "note": "Bolaven uplands"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wat-phou",
+          "name": "Wat Phou",
+          "kind": "built",
+          "lonLat": [
+            105.83,
+            14.85
+          ],
+          "note": "Khmer temple of Shiva on the mountainside"
+        }
+      ]
+    },
+    {
+      "id": "salavan",
+      "name": "Salavan",
+      "terrain": "hills",
+      "capital": "salavan-seat",
+      "towns": [
+        {
+          "id": "salavan-seat",
+          "name": "Salavan",
+          "lonLat": [
+            106.14,
+            15.72
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

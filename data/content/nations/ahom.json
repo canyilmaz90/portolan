@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ahom",
+  "name": "Ahom Kingdom",
+  "color": "#8b4513",
+  "capital": "sivasagar",
+  "playable": false,
+  "flag": {
+    "field": "#8b4513",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#e8b04a"
+    },
+    "charge": {
+      "icon": "dragon-head",
+      "color": "#f5d27a"
+    }
+  }
+}

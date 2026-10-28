@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mutsu",
+  "name": "Mutsu",
+  "holder": "nanbu",
+  "capital": "hachinohe",
+  "counties": [
+    {
+      "id": "hachinohe",
+      "name": "Hachinohe",
+      "terrain": "hills",
+      "capital": "hachinohe",
+      "towns": [
+        {
+          "id": "hachinohe",
+          "name": "Hachinohe",
+          "lonLat": [
+            141.49,
+            40.51
+          ],
+          "pop": 52200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Nanbu horses and fisheries"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shimokita",
+      "name": "Shimokita",
+      "terrain": "plains",
+      "capital": "shimokita-seat",
+      "towns": [
+        {
+          "id": "shimokita-seat",
+          "name": "Shimokita",
+          "lonLat": [
+            141.03,
+            41.35
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

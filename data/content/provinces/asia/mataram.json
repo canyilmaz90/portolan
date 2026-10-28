@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mataram",
+  "name": "Mataram",
+  "holder": "majapahit",
+  "capital": "yogyakarta",
+  "counties": [
+    {
+      "id": "kedu",
+      "name": "Kedu",
+      "terrain": "plains",
+      "capital": "magelang",
+      "towns": [
+        {
+          "id": "magelang",
+          "name": "Magelang",
+          "lonLat": [
+            110.22,
+            -7.47
+          ],
+          "pop": 152800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Kedu plain, heart of the Sailendras' temple builders"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "borobudur",
+          "name": "Borobudur",
+          "kind": "built",
+          "lonLat": [
+            110.2,
+            -7.608
+          ],
+          "note": "Great Buddhist stupa, abandoned in the jungle's ash"
+        }
+      ]
+    },
+    {
+      "id": "surakarta",
+      "name": "Surakarta",
+      "terrain": "plains",
+      "capital": "surakarta",
+      "towns": [
+        {
+          "id": "surakarta",
+          "name": "Surakarta",
+          "lonLat": [
+            110.82,
+            -7.56
+          ],
+          "pop": 152800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Rice basin of the Solo river"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yogyakarta",
+      "name": "Yogyakarta",
+      "terrain": "plains",
+      "capital": "yogyakarta",
+      "towns": [
+        {
+          "id": "yogyakarta",
+          "name": "Yogyakarta",
+          "lonLat": [
+            110.36,
+            -7.8
+          ],
+          "pop": 152800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Mataram heartland between Merapi and the sea"
+        },
+        {
+          "id": "prambanan",
+          "name": "Prambanan",
+          "lonLat": [
+            110.485,
+            -7.75
+          ],
+          "pop": 118800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Temples of the Shiva dynasty"
+        },
+        {
+          "id": "bantul",
+          "name": "Bantul",
+          "lonLat": [
+            110.33,
+            -7.89
+          ],
+          "pop": 101800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "South Yogyakarta ricelands"
+        },
+        {
+          "id": "wates",
+          "name": "Wates",
+          "lonLat": [
+            110.16,
+            -7.86
+          ],
+          "pop": 67900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kulon Progo coast"
+        },
+        {
+          "id": "wonosari",
+          "name": "Wonosari",
+          "lonLat": [
+            110.6,
+            -7.96
+          ],
+          "pop": 50900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Limestone hills of Gunung Kidul"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "prambanan-temples",
+          "name": "Prambanan temples",
+          "kind": "built",
+          "lonLat": [
+            110.486,
+            -7.752
+          ],
+          "note": "Shiva temple complex built in the 9th century"
+        }
+      ]
+    }
+  ]
+}

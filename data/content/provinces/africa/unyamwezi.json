@@ -1,0 +1,430 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "unyamwezi",
+  "name": "Unyamwezi",
+  "holder": null,
+  "capital": "tabora",
+  "counties": [
+    {
+      "id": "kigoma",
+      "name": "Kigoma",
+      "terrain": "hills",
+      "capital": "ujiji",
+      "towns": [
+        {
+          "id": "ujiji",
+          "name": "Ujiji",
+          "lonLat": [
+            29.68,
+            -4.97
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Lakeshore landing for Tanganyika trade"
+        },
+        {
+          "id": "kasulu",
+          "name": "Kasulu",
+          "lonLat": [
+            30.1,
+            -4.58
+          ],
+          "pop": 29800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ha farmers of the Buha uplands"
+        },
+        {
+          "id": "uvinza",
+          "name": "Uvinza",
+          "lonLat": [
+            30.4,
+            -5.1
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Salt works of the Malagarasi, traded far and wide"
+        },
+        {
+          "id": "kibondo",
+          "name": "Kibondo",
+          "lonLat": [
+            30.7,
+            -3.58
+          ],
+          "pop": 19100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Forest-edge villages"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gombe-forest",
+          "name": "Gombe Forest",
+          "kind": "natural",
+          "lonLat": [
+            29.63,
+            -4.67
+          ],
+          "note": "Chimpanzee woods by the lake"
+        }
+      ]
+    },
+    {
+      "id": "rukwa",
+      "name": "Rukwa",
+      "terrain": "plateau",
+      "capital": "mpanda",
+      "towns": [
+        {
+          "id": "sumbawanga",
+          "name": "Sumbawanga",
+          "lonLat": [
+            31.62,
+            -7.96
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fipa plateau farmers and smiths"
+        },
+        {
+          "id": "mpanda",
+          "name": "Mpanda",
+          "lonLat": [
+            31.07,
+            -6.34
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Miombo woodland and ironworking"
+        },
+        {
+          "id": "lake-rukwa",
+          "name": "Rukwa",
+          "lonLat": [
+            32,
+            -7.8
+          ],
+          "pop": 19100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing villages on a shallow lake"
+        },
+        {
+          "id": "katavi",
+          "name": "Katavi",
+          "lonLat": [
+            31.2,
+            -6.9
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plains where hippo and elephant gather"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ntemba-fipa-kingdom",
+          "name": "Fipa Plateau",
+          "kind": "natural",
+          "lonLat": [
+            31.5,
+            -7.7
+          ],
+          "note": "Highlands of the old Fipa chiefdom"
+        }
+      ]
+    },
+    {
+      "id": "tabora",
+      "name": "Tabora",
+      "terrain": "plateau",
+      "capital": "tabora",
+      "towns": [
+        {
+          "id": "tabora",
+          "name": "Tabora",
+          "lonLat": [
+            32.8,
+            -5.02
+          ],
+          "pop": 63800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Kazeh, the Nyamwezi caravans' crossroads"
+        },
+        {
+          "id": "singida",
+          "name": "Singida",
+          "lonLat": [
+            34.76,
+            -4.82
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Nyaturu and Nyiramba herdsmen"
+        },
+        {
+          "id": "urambo",
+          "name": "Urambo",
+          "lonLat": [
+            32.07,
+            -5.07
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Nyamwezi smiths in the miombo"
+        },
+        {
+          "id": "nzega",
+          "name": "Nzega",
+          "lonLat": [
+            33.18,
+            -4.21
+          ],
+          "pop": 34000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Sukuma-bordering cattle and millet villages"
+        },
+        {
+          "id": "iramba",
+          "name": "Iramba",
+          "lonLat": [
+            34.4,
+            -4.3
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ironworking farm villages"
+        },
+        {
+          "id": "manyoni",
+          "name": "Manyoni",
+          "lonLat": [
+            34.83,
+            -5.76
+          ],
+          "pop": 21300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Dry thornland and salt pans"
+        },
+        {
+          "id": "sikonge",
+          "name": "Sikonge",
+          "lonLat": [
+            32.77,
+            -5.63
+          ],
+          "pop": 21300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Hunters and beekeepers of the woodland"
+        },
+        {
+          "id": "igunga",
+          "name": "Igunga",
+          "lonLat": [
+            33.88,
+            -4.28
+          ],
+          "pop": 21300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dry plain farms"
+        },
+        {
+          "id": "kiomboi",
+          "name": "Kiomboi",
+          "lonLat": [
+            34.35,
+            -4.2
+          ],
+          "pop": 14900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Village of the Iramba plateau"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ugalla-river",
+          "name": "Ugalla River Wilderness",
+          "kind": "natural",
+          "lonLat": [
+            32.3,
+            -5.8
+          ],
+          "note": "Game-rich floodplain woodland"
+        }
+      ]
+    }
+  ]
+}

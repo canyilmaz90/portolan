@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "abu-dhabi",
+  "name": "Liwa and Abu Dhabi",
+  "holder": null,
+  "capital": "al-ain",
+  "counties": [
+    {
+      "id": "abu-dhabi",
+      "name": "Abu Dhabi",
+      "terrain": "desert",
+      "capital": "abu-dhabi",
+      "towns": [
+        {
+          "id": "abu-dhabi",
+          "name": "Abu Dhabi",
+          "lonLat": [
+            54.37,
+            24.47
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "A fishing island on the pearl banks"
+        },
+        {
+          "id": "ghantoot",
+          "name": "Ghantoot",
+          "lonLat": [
+            54.9,
+            24.82
+          ],
+          "pop": 1000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal villages"
+        },
+        {
+          "id": "umm-al-nar",
+          "name": "Umm al-Nar",
+          "lonLat": [
+            54.51,
+            24.43
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Island with Bronze Age tombs"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "al-ain",
+      "name": "Al Ain",
+      "terrain": "desert",
+      "capital": "al-ain",
+      "towns": [
+        {
+          "id": "al-ain",
+          "name": "Al Ain",
+          "lonLat": [
+            55.76,
+            24.21
+          ],
+          "pop": 3500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 1
+            }
+          ],
+          "note": "Tawam, oasis at the foot of Jebel Hafeet"
+        },
+        {
+          "id": "hili",
+          "name": "Hili",
+          "lonLat": [
+            55.77,
+            24.28
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "al-jimi",
+          "name": "Al Jimi",
+          "lonLat": [
+            55.74,
+            24.24
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "jebel-hafeet-tombs",
+          "name": "Jebel Hafeet tombs",
+          "kind": "built",
+          "lonLat": [
+            55.78,
+            24.06
+          ],
+          "note": "Beehive tombs of the Bronze Age"
+        },
+        {
+          "id": "hili-grand-tomb",
+          "name": "Hili Grand Tomb",
+          "kind": "built",
+          "lonLat": [
+            55.77,
+            24.29
+          ],
+          "note": "A monument of the third millennium BC"
+        }
+      ]
+    },
+    {
+      "id": "liwa",
+      "name": "Liwa",
+      "terrain": "desert",
+      "capital": "madinat-zayed",
+      "towns": [
+        {
+          "id": "liwa-oasis",
+          "name": "Liwa Oasis",
+          "lonLat": [
+            53.77,
+            23.12
+          ],
+          "pop": 1400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Date groves at the edge of the Empty Quarter"
+        },
+        {
+          "id": "ghayathi",
+          "name": "Ghayathi",
+          "lonLat": [
+            52.8,
+            23.84
+          ],
+          "pop": 600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ruwais-trucial-coast",
+          "name": "Ruwais",
+          "lonLat": [
+            52.73,
+            24.11
+          ],
+          "pop": 600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Fishing hamlet with oil far below"
+        },
+        {
+          "id": "madinat-zayed",
+          "name": "Madinat Zayed",
+          "lonLat": [
+            53.635,
+            23.62
+          ],
+          "pop": 300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Tracks of Bedouin herders"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sir-bani-yas-monastery",
+          "name": "Sir Bani Yas monastery",
+          "kind": "built",
+          "lonLat": [
+            52.59,
+            24.33
+          ],
+          "note": "A Nestorian monastery of the seventh century"
+        }
+      ]
+    }
+  ]
+}

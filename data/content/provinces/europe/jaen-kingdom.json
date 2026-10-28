@@ -1,0 +1,187 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "jaen-kingdom",
+  "name": "Kingdom of Jaén",
+  "holder": "castile",
+  "capital": "baeza",
+  "counties": [
+    {
+      "id": "andujar",
+      "name": "Andújar",
+      "terrain": "hills",
+      "capital": "andujar",
+      "towns": [
+        {
+          "id": "andujar",
+          "name": "Andújar",
+          "lonLat": [
+            -4.05,
+            38.04
+          ],
+          "pop": 29900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Anduxar"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jaen",
+      "name": "Jaén",
+      "terrain": "hills",
+      "capital": "jaen",
+      "towns": [
+        {
+          "id": "jaen",
+          "name": "Jaén",
+          "lonLat": [
+            -3.79,
+            37.77
+          ],
+          "pop": 33000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 4
+            },
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Jayyan, a mountain fortress of silk"
+        },
+        {
+          "id": "alcala-la-real",
+          "name": "Alcalá la Real",
+          "lonLat": [
+            -3.92,
+            37.46
+          ],
+          "pop": 29900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Frontier"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ubeda",
+      "name": "Úbeda",
+      "terrain": "hills",
+      "capital": "baeza",
+      "towns": [
+        {
+          "id": "baeza",
+          "name": "Baeza",
+          "lonLat": [
+            -3.47,
+            37.99
+          ],
+          "pop": 78800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Bayyasa"
+        },
+        {
+          "id": "ubeda",
+          "name": "Úbeda",
+          "lonLat": [
+            -3.37,
+            38.01
+          ],
+          "pop": 59100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ubbadat al-Arab"
+        },
+        {
+          "id": "linares",
+          "name": "Linares",
+          "lonLat": [
+            -3.64,
+            38.09
+          ],
+          "pop": 29900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Lead and silver mines of Castulo"
+        },
+        {
+          "id": "cazorla",
+          "name": "Cazorla",
+          "lonLat": [
+            -3,
+            37.91
+          ],
+          "pop": 19700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pine forests"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

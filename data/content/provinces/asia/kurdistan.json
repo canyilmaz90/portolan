@@ -1,0 +1,880 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kurdistan",
+  "name": "Kurdistan",
+  "holder": "aq-qoyunlu",
+  "capital": "elazig",
+  "counties": [
+    {
+      "id": "bingol",
+      "name": "Bingöl",
+      "terrain": "mountains",
+      "capital": "genc",
+      "towns": [
+        {
+          "id": "genc",
+          "name": "Genç",
+          "lonLat": [
+            40.56,
+            38.75
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "solhan",
+          "name": "Solhan",
+          "lonLat": [
+            41.07,
+            38.96
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bitlis",
+      "name": "Bitlis",
+      "terrain": "mountains",
+      "capital": "bitlis",
+      "towns": [
+        {
+          "id": "bitlis",
+          "name": "Bitlis",
+          "lonLat": [
+            42.11,
+            38.4
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Baghesh, a fortress town of the Armenian passes"
+        },
+        {
+          "id": "ahlat",
+          "name": "Ahlat",
+          "lonLat": [
+            42.49,
+            38.75
+          ],
+          "pop": 14500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Khlat, Armenian-Arab lakeside city of stone tombs"
+        },
+        {
+          "id": "adilcevaz",
+          "name": "Adilcevaz",
+          "lonLat": [
+            42.73,
+            38.8
+          ],
+          "pop": 9800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Aljawaz"
+        },
+        {
+          "id": "tatvan",
+          "name": "Tatvan",
+          "lonLat": [
+            42.28,
+            38.5
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "On the west shore of Lake Van"
+        },
+        {
+          "id": "hizan",
+          "name": "Hizan",
+          "lonLat": [
+            42.43,
+            38.22
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nemrut-crater-lake",
+          "name": "Nemrut crater lake",
+          "kind": "natural",
+          "lonLat": [
+            42.23,
+            38.65
+          ],
+          "note": "A crater lake high on a dormant volcano"
+        },
+        {
+          "id": "ahlat-cemetery",
+          "name": "Ahlat stone cemetery",
+          "kind": "built",
+          "lonLat": [
+            42.49,
+            38.75
+          ],
+          "note": "Rows of carved gravestones"
+        }
+      ]
+    },
+    {
+      "id": "catak",
+      "name": "Çatak",
+      "terrain": "plateau",
+      "capital": "gevas",
+      "towns": [
+        {
+          "id": "gevas",
+          "name": "Gevaş",
+          "lonLat": [
+            43.1,
+            38.3
+          ],
+          "pop": 11700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Gabash, facing the island of Akdamar"
+        },
+        {
+          "id": "baskale",
+          "name": "Başkale",
+          "lonLat": [
+            44.02,
+            38.05
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "akdamar-church",
+          "name": "Holy Cross Church on Akdamar",
+          "kind": "built",
+          "lonLat": [
+            43.03,
+            38.34
+          ],
+          "note": "Built 915-921 by King Gagik Artsruni, covered in carved reliefs"
+        }
+      ]
+    },
+    {
+      "id": "elazig",
+      "name": "Elazığ",
+      "terrain": "mountains",
+      "capital": "elazig",
+      "towns": [
+        {
+          "id": "elazig",
+          "name": "Elazığ",
+          "lonLat": [
+            39.22,
+            38.67
+          ],
+          "pop": 30600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Harput, the Armenian fortress of Kharberd"
+        },
+        {
+          "id": "maden",
+          "name": "Maden",
+          "lonLat": [
+            39.67,
+            38.39
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "palu",
+          "name": "Palu",
+          "lonLat": [
+            39.93,
+            38.69
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "sivrice",
+          "name": "Sivrice",
+          "lonLat": [
+            39.31,
+            38.45
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-hazar",
+          "name": "Lake Hazar",
+          "kind": "natural",
+          "lonLat": [
+            39.4,
+            38.48
+          ],
+          "note": "The source of the Tigris, with the Holy Cross monastery"
+        }
+      ]
+    },
+    {
+      "id": "ercis",
+      "name": "Erciş",
+      "terrain": "plateau",
+      "capital": "ercis",
+      "towns": [
+        {
+          "id": "ercis",
+          "name": "Erciş",
+          "lonLat": [
+            43.35,
+            39.02
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Arjesh, a lakeside city"
+        },
+        {
+          "id": "muradiye",
+          "name": "Muradiye",
+          "lonLat": [
+            43.76,
+            38.99
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hakkari",
+      "name": "Hakkâri",
+      "terrain": "mountains",
+      "capital": "hakkari",
+      "towns": [
+        {
+          "id": "hakkari",
+          "name": "Hakkari",
+          "lonLat": [
+            43.74,
+            37.57
+          ],
+          "pop": 11700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Heartland of the Assyrian Church of the East"
+        },
+        {
+          "id": "yuksekova",
+          "name": "Yüksekova",
+          "lonLat": [
+            44.28,
+            37.57
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Gawar, a high basin of herds"
+        },
+        {
+          "id": "semdinli",
+          "name": "Şemdinli",
+          "lonLat": [
+            44.57,
+            37.3
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cukurca",
+          "name": "Çukurca",
+          "lonLat": [
+            43.62,
+            37.24
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mus",
+      "name": "Muş",
+      "terrain": "plains",
+      "capital": "mus",
+      "towns": [
+        {
+          "id": "mus",
+          "name": "Muş",
+          "lonLat": [
+            41.49,
+            38.75
+          ],
+          "pop": 14800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Taron, Armenian plain of monasteries"
+        },
+        {
+          "id": "malazgirt",
+          "name": "Malazgirt",
+          "lonLat": [
+            42.54,
+            39.14
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Manzikert, a fortress on the Murat"
+        },
+        {
+          "id": "bulanik",
+          "name": "Bulanık",
+          "lonLat": [
+            42.25,
+            39.09
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "varto",
+          "name": "Varto",
+          "lonLat": [
+            41.46,
+            39.17
+          ],
+          "pop": 5400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "siirt",
+      "name": "Siirt",
+      "terrain": "hills",
+      "capital": "siirt",
+      "towns": [
+        {
+          "id": "siirt",
+          "name": "Siirt",
+          "lonLat": [
+            41.94,
+            37.93
+          ],
+          "pop": 21100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sa'ird, a Tigris-side town of wool blankets"
+        },
+        {
+          "id": "kurtalan",
+          "name": "Kurtalan",
+          "lonLat": [
+            41.7,
+            37.93
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "baykan",
+          "name": "Baykan",
+          "lonLat": [
+            41.79,
+            38.16
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "pervari",
+          "name": "Pervari",
+          "lonLat": [
+            42.55,
+            38
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "eruh",
+          "name": "Eruh",
+          "lonLat": [
+            42.18,
+            37.74
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sirnak",
+      "name": "Şırnak",
+      "terrain": "mountains",
+      "capital": "sirnak",
+      "towns": [
+        {
+          "id": "cizre",
+          "name": "Cizre",
+          "lonLat": [
+            42.19,
+            37.33
+          ],
+          "pop": 24300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Jazirat ibn Umar, an island city on the Tigris"
+        },
+        {
+          "id": "silopi",
+          "name": "Silopi",
+          "lonLat": [
+            42.47,
+            37.25
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "idil",
+          "name": "İdil",
+          "lonLat": [
+            41.89,
+            37.34
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Azakh, in the Tur Abdin"
+        },
+        {
+          "id": "sirnak",
+          "name": "Şırnak",
+          "lonLat": [
+            42.46,
+            37.52
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Asphaltite beds under the hills"
+        },
+        {
+          "id": "uludere",
+          "name": "Uludere",
+          "lonLat": [
+            42.85,
+            37.49
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-judi",
+          "name": "Mount Judi",
+          "kind": "natural",
+          "lonLat": [
+            42.36,
+            37.38
+          ],
+          "note": "Where, by tradition, Noah's ark came to rest"
+        }
+      ]
+    },
+    {
+      "id": "van",
+      "name": "Van",
+      "terrain": "plateau",
+      "capital": "van",
+      "towns": [
+        {
+          "id": "van",
+          "name": "Van",
+          "lonLat": [
+            43.38,
+            38.5
+          ],
+          "pop": 38500,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tosp, capital of the Armenian kingdom of Vaspurakan on Lake Van"
+        },
+        {
+          "id": "ozalp",
+          "name": "Özalp",
+          "lonLat": [
+            43.98,
+            38.65
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "van-fortress",
+          "name": "Van Fortress",
+          "kind": "built",
+          "lonLat": [
+            43.34,
+            38.5
+          ],
+          "note": "Urartian citadel rock above the lake"
+        }
+      ]
+    }
+  ]
+}

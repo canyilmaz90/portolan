@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "dhundhar",
+  "name": "Dhundhar",
+  "holder": "delhi",
+  "capital": "jaipur",
+  "counties": [
+    {
+      "id": "jaipur",
+      "name": "Jaipur",
+      "terrain": "plains",
+      "capital": "jaipur",
+      "towns": [
+        {
+          "id": "jaipur",
+          "name": "Jaipur",
+          "lonLat": [
+            75.79,
+            26.91
+          ],
+          "pop": 176000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Dhundhar, land of the Kachwaha at Amer"
+        },
+        {
+          "id": "amer",
+          "name": "Amer",
+          "lonLat": [
+            75.85,
+            26.99
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Hill fort and Meena capital"
+        },
+        {
+          "id": "sambhar",
+          "name": "Sambhar",
+          "lonLat": [
+            75.19,
+            26.91
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 5
+            }
+          ],
+          "note": "Lakeside Chauhan capital and salt works"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chand-baori",
+          "name": "Chand Baori",
+          "kind": "built",
+          "lonLat": [
+            76.61,
+            27
+          ],
+          "note": "The great stepwell of Abhaneri, built in the 9th century"
+        }
+      ]
+    },
+    {
+      "id": "ranthambore",
+      "name": "Ranthambore",
+      "terrain": "plains",
+      "capital": "ranthambore",
+      "towns": [
+        {
+          "id": "ranthambore",
+          "name": "Ranthambore",
+          "lonLat": [
+            76.46,
+            26.02
+          ],
+          "pop": 158400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ranastambhapura fort, Chauhan stronghold"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shekhawati",
+      "name": "Shekhawati",
+      "terrain": "plains",
+      "capital": "shekhawati-seat",
+      "towns": [
+        {
+          "id": "shekhawati-seat",
+          "name": "Shekhawati",
+          "lonLat": [
+            75.4,
+            27.84
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

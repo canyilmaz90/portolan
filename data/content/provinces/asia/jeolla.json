@@ -1,0 +1,388 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "jeolla",
+  "name": "Jeolla",
+  "holder": "joseon",
+  "capital": "naju",
+  "counties": [
+    {
+      "id": "gwangju",
+      "name": "Gwangju",
+      "terrain": "hills",
+      "capital": "naju",
+      "towns": [
+        {
+          "id": "naju",
+          "name": "Naju",
+          "lonLat": [
+            126.71,
+            35.02
+          ],
+          "pop": 261100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Jeonnam's chief town on the Yeongsan"
+        },
+        {
+          "id": "gwangju",
+          "name": "Gwangju",
+          "lonLat": [
+            126.85,
+            35.16
+          ],
+          "pop": 217600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Muju plain"
+        },
+        {
+          "id": "gangjin",
+          "name": "Gangjin",
+          "lonLat": [
+            126.77,
+            34.64
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Celadon kilns"
+        },
+        {
+          "id": "haenam",
+          "name": "Haenam",
+          "lonLat": [
+            126.6,
+            34.57
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "mokpo",
+          "name": "Mokpo",
+          "lonLat": [
+            126.39,
+            34.81
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Port of the south-west"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gangjin-kilns",
+          "name": "Gangjin Celadon Kilns",
+          "kind": "built",
+          "lonLat": [
+            126.76,
+            34.62
+          ],
+          "note": "Goryeo celadon, grey-green and famed"
+        }
+      ]
+    },
+    {
+      "id": "jeju",
+      "name": "Jeju",
+      "terrain": "plateau",
+      "capital": "jeju",
+      "towns": [
+        {
+          "id": "jeju",
+          "name": "Jeju",
+          "lonLat": [
+            126.53,
+            33.51
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Tamna, island of horses"
+        },
+        {
+          "id": "seogwipo",
+          "name": "Seogwipo",
+          "lonLat": [
+            126.56,
+            33.25
+          ],
+          "pop": 65300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "South coast of Jeju"
+        },
+        {
+          "id": "hallasan-pastures",
+          "name": "Hallasan foothills",
+          "lonLat": [
+            126.54,
+            33.36
+          ],
+          "pop": 34800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Volcano pastures"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hallasan",
+          "name": "Hallasan",
+          "kind": "natural",
+          "lonLat": [
+            126.53,
+            33.36
+          ],
+          "note": "Volcano and highest peak of Korea"
+        }
+      ]
+    },
+    {
+      "id": "jeonju",
+      "name": "Jeonju",
+      "terrain": "plains",
+      "capital": "jeonju",
+      "towns": [
+        {
+          "id": "jeonju",
+          "name": "Jeonju",
+          "lonLat": [
+            127.15,
+            35.82
+          ],
+          "pop": 304600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Wansan, Hubaekje's old capital and rice basket"
+        },
+        {
+          "id": "iksan",
+          "name": "Iksan",
+          "lonLat": [
+            126.96,
+            35.95
+          ],
+          "pop": 174100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Miruksa temple's land"
+        },
+        {
+          "id": "gunsan",
+          "name": "Gunsan",
+          "lonLat": [
+            126.71,
+            35.97
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Geum river mouth"
+        },
+        {
+          "id": "buan",
+          "name": "Buan",
+          "lonLat": [
+            126.73,
+            35.73
+          ],
+          "pop": 87000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Pine forests for shipbuilding"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mireuksa",
+          "name": "Mireuksa",
+          "kind": "built",
+          "lonLat": [
+            127.03,
+            36.01
+          ],
+          "note": "Largest Baekje-era temple site"
+        }
+      ]
+    },
+    {
+      "id": "namwon",
+      "name": "Namwon",
+      "terrain": "plains",
+      "capital": "namwon",
+      "towns": [
+        {
+          "id": "namwon",
+          "name": "Namwon",
+          "lonLat": [
+            127.39,
+            35.41
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Jirisan foothills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "suncheon",
+      "name": "Suncheon",
+      "terrain": "hills",
+      "capital": "suncheon",
+      "towns": [
+        {
+          "id": "suncheon",
+          "name": "Suncheon",
+          "lonLat": [
+            127.49,
+            34.95
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Bay of Suncheon"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

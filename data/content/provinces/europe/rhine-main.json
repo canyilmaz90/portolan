@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "rhine-main",
+  "name": "Rhine-Main",
+  "holder": "hre",
+  "capital": "lorsch",
+  "counties": [
+    {
+      "id": "frankfurt",
+      "name": "Frankfurt",
+      "terrain": "hills",
+      "capital": "frankfurt",
+      "towns": [
+        {
+          "id": "frankfurt",
+          "name": "Frankfurt",
+          "lonLat": [
+            8.68,
+            50.11
+          ],
+          "pop": 107100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Franconofurd, Carolingian palace"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hanau",
+      "name": "Hanau",
+      "terrain": "hills",
+      "capital": "gelnhausen",
+      "towns": [
+        {
+          "id": "gelnhausen",
+          "name": "Gelnhausen",
+          "lonLat": [
+            9.19,
+            50.2
+          ],
+          "pop": 28600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "heppenheim",
+      "name": "Heppenheim",
+      "terrain": "hills",
+      "capital": "lorsch",
+      "towns": [
+        {
+          "id": "lorsch",
+          "name": "Lorsch",
+          "lonLat": [
+            8.57,
+            49.65
+          ],
+          "pop": 107100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Carolingian abbey"
+        },
+        {
+          "id": "worms",
+          "name": "Worms",
+          "lonLat": [
+            8.385,
+            49.63
+          ],
+          "pop": 29300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 4
+            }
+          ],
+          "note": "Bishopric on the Rhine"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mainz",
+      "name": "Mainz",
+      "terrain": "hills",
+      "capital": "bingen",
+      "towns": [
+        {
+          "id": "bingen",
+          "name": "Bingen",
+          "lonLat": [
+            7.9,
+            49.97
+          ],
+          "pop": 42800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Nahe mouth"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rheingau",
+      "name": "Rheingau",
+      "terrain": "plains",
+      "capital": "rheingau-seat",
+      "towns": [
+        {
+          "id": "rheingau-seat",
+          "name": "Rheingau",
+          "lonLat": [
+            8,
+            50.07
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "wetterau",
+      "name": "Wetterau",
+      "terrain": "plains",
+      "capital": "wetterau-seat",
+      "towns": [
+        {
+          "id": "wetterau-seat",
+          "name": "Wetterau",
+          "lonLat": [
+            8.73,
+            50.35
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

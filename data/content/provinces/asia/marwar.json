@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "marwar",
+  "name": "Marwar",
+  "holder": "delhi",
+  "capital": "jodhpur",
+  "counties": [
+    {
+      "id": "ajmer",
+      "name": "Ajmer",
+      "terrain": "plains",
+      "capital": "ajmer",
+      "towns": [
+        {
+          "id": "ajmer",
+          "name": "Ajmer",
+          "lonLat": [
+            74.64,
+            26.45
+          ],
+          "pop": 220000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ajayameru, Chauhan fort town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "barmer",
+      "name": "Barmer",
+      "terrain": "desert",
+      "capital": "barmer",
+      "towns": [
+        {
+          "id": "barmer",
+          "name": "Barmer",
+          "lonLat": [
+            71.4,
+            25.75
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Mallani desert border town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jodhpur",
+      "name": "Jodhpur",
+      "terrain": "desert",
+      "capital": "jodhpur",
+      "towns": [
+        {
+          "id": "osian",
+          "name": "Osian",
+          "lonLat": [
+            72.92,
+            26.72
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Upakeshapura, Jain trading city of the Pratiharas"
+        },
+        {
+          "id": "jodhpur",
+          "name": "Jodhpur",
+          "lonLat": [
+            73.04,
+            26.35
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Mandore, capital of the Pratiharas, and later Rathore land"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "osian-temples",
+          "name": "Osian Temples",
+          "kind": "built",
+          "lonLat": [
+            72.92,
+            26.72
+          ],
+          "note": "Group of 8th to 12th century Hindu and Jain temples"
+        }
+      ]
+    },
+    {
+      "id": "nagaur",
+      "name": "Nagaur",
+      "terrain": "desert",
+      "capital": "nagaur",
+      "towns": [
+        {
+          "id": "nagaur",
+          "name": "Nagaur",
+          "lonLat": [
+            73.715,
+            27.07
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 1
+            }
+          ],
+          "note": "Ahichchhatrapur, Chauhan outpost"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pali",
+      "name": "Pali",
+      "terrain": "desert",
+      "capital": "pali",
+      "towns": [
+        {
+          "id": "pali",
+          "name": "Pali",
+          "lonLat": [
+            73.32,
+            25.77
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Bangar belt caravan town"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

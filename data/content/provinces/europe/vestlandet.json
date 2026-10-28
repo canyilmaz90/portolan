@@ -1,0 +1,688 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "vestlandet",
+  "name": "Vestlandet",
+  "holder": "denmark",
+  "capital": "bergen",
+  "counties": [
+    {
+      "id": "hordaland",
+      "name": "Hordaland",
+      "terrain": "mountains",
+      "capital": "bergen",
+      "towns": [
+        {
+          "id": "voss",
+          "name": "Voss",
+          "lonLat": [
+            6.42,
+            60.63
+          ],
+          "pop": 4900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Vangr, a mountain valley and thing site"
+        },
+        {
+          "id": "ullensvang",
+          "name": "Ullensvang",
+          "lonLat": [
+            6.65,
+            60.32
+          ],
+          "pop": 4900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Orchards of the Hardangerfjord"
+        },
+        {
+          "id": "os",
+          "name": "Os",
+          "lonLat": [
+            5.47,
+            60.19
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Fjord farms south of Bergen"
+        },
+        {
+          "id": "bergen",
+          "name": "Bergen",
+          "lonLat": [
+            5.32,
+            60.39
+          ],
+          "pop": 3400,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Bjørgvin, \"meadow between the mountains\", founded about 1070 on older farms"
+        },
+        {
+          "id": "fitjar",
+          "name": "Fitjar",
+          "lonLat": [
+            5.32,
+            59.91
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fitjar on Stord, Hákon the Good's battleground"
+        },
+        {
+          "id": "odda",
+          "name": "Odda",
+          "lonLat": [
+            6.55,
+            60.07
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sørfjorden at the foot of the Folgefonna"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hardangervidda",
+          "name": "Hardangervidda",
+          "kind": "natural",
+          "lonLat": [
+            7.5,
+            60.2
+          ],
+          "note": "Europe's largest mountain plateau"
+        }
+      ]
+    },
+    {
+      "id": "rogaland",
+      "name": "Rogaland",
+      "terrain": "hills",
+      "capital": "stavanger",
+      "towns": [
+        {
+          "id": "bryne",
+          "name": "Bryne",
+          "lonLat": [
+            5.65,
+            58.74
+          ],
+          "pop": 5600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Jæren's farmland"
+        },
+        {
+          "id": "avaldsnes",
+          "name": "Avaldsnes",
+          "lonLat": [
+            5.255,
+            59.345
+          ],
+          "pop": 4900,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Kingly seat on Karmøy, guarding the Karmsund"
+        },
+        {
+          "id": "stavanger",
+          "name": "Stavanger",
+          "lonLat": [
+            5.71,
+            58.97
+          ],
+          "pop": 3400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fjord shore with the old Jæren farms"
+        },
+        {
+          "id": "haugesund",
+          "name": "Haugesund",
+          "lonLat": [
+            5.27,
+            59.41
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Herring coast"
+        },
+        {
+          "id": "egersund",
+          "name": "Egersund",
+          "lonLat": [
+            6,
+            58.45
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Bog iron and fishing"
+        },
+        {
+          "id": "sauda",
+          "name": "Sauda",
+          "lonLat": [
+            6.35,
+            59.65
+          ],
+          "pop": 2100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fjordhead farms"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "haraldshaugen",
+          "name": "Haraldshaugen",
+          "kind": "built",
+          "lonLat": [
+            5.23,
+            59.37
+          ],
+          "note": "Memorial mound traditionally of Harald Fairhair"
+        }
+      ]
+    },
+    {
+      "id": "romsdal",
+      "name": "Romsdal",
+      "terrain": "mountains",
+      "capital": "molde",
+      "towns": [
+        {
+          "id": "molde",
+          "name": "Molde",
+          "lonLat": [
+            7.16,
+            62.74
+          ],
+          "pop": 3400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Romsdalsfjord shore"
+        },
+        {
+          "id": "veoy",
+          "name": "Veøy",
+          "lonLat": [
+            7.1,
+            62.8
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Island trading place"
+        },
+        {
+          "id": "kristiansund",
+          "name": "Kristiansund",
+          "lonLat": [
+            7.73,
+            63.09
+          ],
+          "pop": 2100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Nordmøre islands fishing the Atlantic"
+        },
+        {
+          "id": "sunndalsora",
+          "name": "Sunndalsøra",
+          "lonLat": [
+            8.56,
+            62.67
+          ],
+          "pop": 2100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Valley at the fjordhead"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sogn-og-fjordane",
+      "name": "Sogn og Fjordane",
+      "terrain": "mountains",
+      "capital": "forde",
+      "towns": [
+        {
+          "id": "kaupanger",
+          "name": "Kaupanger",
+          "lonLat": [
+            7.24,
+            61.18
+          ],
+          "pop": 4900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Sogn's trading place on the Sognefjord"
+        },
+        {
+          "id": "forde",
+          "name": "Førde",
+          "lonLat": [
+            5.85,
+            61.45
+          ],
+          "pop": 4200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sunnfjord's valley farms"
+        },
+        {
+          "id": "sogndal",
+          "name": "Sogndal",
+          "lonLat": [
+            7.1,
+            61.23
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Sogn farms"
+        },
+        {
+          "id": "nordfjordeid",
+          "name": "Nordfjordeid",
+          "lonLat": [
+            6.07,
+            61.9
+          ],
+          "pop": 4200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Eid, with the Nordfjord horses"
+        },
+        {
+          "id": "floro",
+          "name": "Florø",
+          "lonLat": [
+            5.03,
+            61.635
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Outer coast fisheries"
+        },
+        {
+          "id": "laerdal",
+          "name": "Lærdal",
+          "lonLat": [
+            7.48,
+            61.1
+          ],
+          "pop": 2800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Lærdalsøyri and its salmon river"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "urnes",
+          "name": "Urnes",
+          "kind": "built",
+          "lonLat": [
+            7.315,
+            61.3
+          ],
+          "note": "Sogn's stave church site with carved timber"
+        },
+        {
+          "id": "jostedalsbreen",
+          "name": "Jostedalsbreen",
+          "kind": "natural",
+          "lonLat": [
+            6.9,
+            61.7
+          ],
+          "note": "Continental Europe's largest glacier"
+        }
+      ]
+    },
+    {
+      "id": "sunnmore",
+      "name": "Sunnmøre",
+      "terrain": "mountains",
+      "capital": "alesund",
+      "towns": [
+        {
+          "id": "giske",
+          "name": "Giske",
+          "lonLat": [
+            6.085,
+            62.44
+          ],
+          "pop": 4900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Home of the Giske chiefs, Rollo's coast"
+        },
+        {
+          "id": "volda",
+          "name": "Volda",
+          "lonLat": [
+            6.15,
+            62.15
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sunnmøre fjord farms"
+        },
+        {
+          "id": "alesund",
+          "name": "Ålesund",
+          "lonLat": [
+            6.15,
+            62.44
+          ],
+          "pop": 2800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Sunnmøre's outer islands"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

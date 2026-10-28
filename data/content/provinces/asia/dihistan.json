@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "dihistan",
+  "name": "Dihistan",
+  "holder": "timurids",
+  "capital": "gonbad-e-kavus",
+  "counties": [
+    {
+      "id": "gonbad",
+      "name": "Gonbad-e Kavus",
+      "terrain": "plains",
+      "capital": "gonbad-e-kavus",
+      "towns": [
+        {
+          "id": "gonbad-e-kavus",
+          "name": "Gonbad-e Kavus",
+          "lonLat": [
+            55.17,
+            37.25
+          ],
+          "pop": 49700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Jurjaniyya's tower city and a steppe border market"
+        },
+        {
+          "id": "minudasht",
+          "name": "Minudasht",
+          "lonLat": [
+            55.37,
+            37.23
+          ],
+          "pop": 19900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kalaleh",
+          "name": "Kalaleh",
+          "lonLat": [
+            55.49,
+            37.38
+          ],
+          "pop": 16600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gonbad-e-qabus",
+          "name": "Gonbad-e Qabus",
+          "kind": "built",
+          "lonLat": [
+            55.17,
+            37.25
+          ],
+          "note": "Brick tower of 1006, the tallest of its time"
+        },
+        {
+          "id": "gorgan-wall",
+          "name": "Great Wall of Gorgan",
+          "kind": "built",
+          "lonLat": [
+            54.8,
+            37.1
+          ],
+          "note": "Sasanian frontier wall against the steppe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "lithuania",
+  "name": "Grand Duchy of Lithuania",
+  "color": "#8aa14a",
+  "capital": "vilnius",
+  "playable": true,
+  "flag": {
+    "field": "#a8201a",
+    "charge": {
+      "icon": "crossed-swords",
+      "color": "#f2efe6"
+    }
+  }
+}

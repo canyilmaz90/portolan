@@ -1,0 +1,668 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chihuahuan-desert",
+  "name": "Chihuahuan Desert",
+  "holder": null,
+  "capital": "chihuahua",
+  "counties": [
+    {
+      "id": "casas-grandes",
+      "name": "Casas Grandes",
+      "terrain": "plateau",
+      "capital": "ciudad-juarez",
+      "towns": [
+        {
+          "id": "casas-grandes",
+          "name": "Casas Grandes",
+          "lonLat": [
+            -107.95,
+            30.37
+          ],
+          "pop": 22900,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 2
+            }
+          ],
+          "note": "Paquimé, the great adobe trade city of turquoise and macaws"
+        },
+        {
+          "id": "nuevo-casas-grandes",
+          "name": "Nuevo Casas Grandes",
+          "lonLat": [
+            -107.91,
+            30.42
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Farm villages of the Casas Grandes valley"
+        },
+        {
+          "id": "ciudad-juarez",
+          "name": "Ciudad Juárez",
+          "lonLat": [
+            -106.49,
+            31.69
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Jornada Mogollon and Manso peoples at the river pass"
+        },
+        {
+          "id": "ascension",
+          "name": "Ascensión",
+          "lonLat": [
+            -107.99,
+            31.1
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Lakes and marshes of the northern valleys"
+        },
+        {
+          "id": "janos",
+          "name": "Janos",
+          "lonLat": [
+            -108.2,
+            30.89
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Grasslands of the Janos valley"
+        },
+        {
+          "id": "madera-chihuahua",
+          "name": "Madera",
+          "lonLat": [
+            -108.15,
+            29.19
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Pine forests of the western sierra"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "paquime",
+          "name": "Paquimé",
+          "kind": "built",
+          "lonLat": [
+            -107.95,
+            30.37
+          ],
+          "note": "Multi-storeyed adobe city with ball courts and macaw pens"
+        }
+      ]
+    },
+    {
+      "id": "chihuahua",
+      "name": "Chihuahua",
+      "terrain": "steppe",
+      "capital": "chihuahua",
+      "towns": [
+        {
+          "id": "chihuahua",
+          "name": "Chihuahua",
+          "lonLat": [
+            -106.09,
+            28.63
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Conchos river hunters and Jova farmers"
+        },
+        {
+          "id": "cuauhtemoc",
+          "name": "Cuauhtémoc",
+          "lonLat": [
+            -106.87,
+            28.41
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "High valleys at the foot of the sierra"
+        },
+        {
+          "id": "ojinaga",
+          "name": "Ojinaga",
+          "lonLat": [
+            -104.41,
+            29.56
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "La Junta de los Ríos farmers"
+        },
+        {
+          "id": "creel-chihuahua",
+          "name": "Creel",
+          "lonLat": [
+            -107.63,
+            27.75
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Rarámuri homesteads on the high plateau"
+        },
+        {
+          "id": "guachochi-chihuahua",
+          "name": "Guachochi",
+          "lonLat": [
+            -107.07,
+            26.82
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tarahumara forests"
+        },
+        {
+          "id": "delicias",
+          "name": "Delicias",
+          "lonLat": [
+            -105.47,
+            28.19
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Conchos farmland"
+        },
+        {
+          "id": "guerrero-chihuahua",
+          "name": "Ciudad Guerrero",
+          "lonLat": [
+            -107.535,
+            28.525
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Rarámuri mountain valleys"
+        },
+        {
+          "id": "parral",
+          "name": "Hidalgo del Parral",
+          "lonLat": [
+            -105.67,
+            26.93
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Silver mountains, unfound for six centuries"
+        },
+        {
+          "id": "camargo-mexico",
+          "name": "Camargo",
+          "lonLat": [
+            -105.17,
+            27.69
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Conchos valley farms"
+        },
+        {
+          "id": "urique-chihuahua",
+          "name": "Urique",
+          "lonLat": [
+            -107.92,
+            27.22
+          ],
+          "pop": 8000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 4
+            }
+          ],
+          "note": "Deep warm canyon of fruit and maize"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "copper-canyon",
+          "name": "Copper Canyon",
+          "kind": "natural",
+          "lonLat": [
+            -107.92,
+            27.52
+          ],
+          "note": "A system of canyons deeper than the Grand Canyon"
+        }
+      ]
+    },
+    {
+      "id": "coahuila",
+      "name": "Coahuila",
+      "terrain": "desert",
+      "capital": "saltillo-mexico",
+      "towns": [
+        {
+          "id": "saltillo-mexico",
+          "name": "Saltillo",
+          "lonLat": [
+            -101,
+            25.42
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Highland valley of hunter-gatherers"
+        },
+        {
+          "id": "torreon-mexico",
+          "name": "Torreón",
+          "lonLat": [
+            -103.43,
+            25.54
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "La Laguna oasis of the Irritila"
+        },
+        {
+          "id": "monclova",
+          "name": "Monclova",
+          "lonLat": [
+            -101.42,
+            26.9
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Cuatro Ciénegas basin country; iron ore nearby"
+        },
+        {
+          "id": "piedras-negras-coahuila",
+          "name": "Piedras Negras",
+          "lonLat": [
+            -100.52,
+            28.7
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Rio Grande crossing of the Coahuiltecans"
+        },
+        {
+          "id": "parras-coahuila",
+          "name": "Parras",
+          "lonLat": [
+            -102.18,
+            25.44
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 1
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Springs and grapevines in the desert"
+        },
+        {
+          "id": "cuatrocienegas",
+          "name": "Cuatrociénegas",
+          "lonLat": [
+            -102.07,
+            26.99
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Spring-fed pools in the desert"
+        },
+        {
+          "id": "sabinas-coahuila",
+          "name": "Sabinas",
+          "lonLat": [
+            -101.12,
+            27.85
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Coal basin under desert plains"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "durango",
+      "name": "Durango",
+      "terrain": "steppe",
+      "capital": "durango-mexico",
+      "towns": [
+        {
+          "id": "durango-mexico",
+          "name": "Durango",
+          "lonLat": [
+            -104.67,
+            24.02
+          ],
+          "pop": 11500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Tepehuan and Acaxee uplands"
+        },
+        {
+          "id": "gomez-palacio",
+          "name": "Gómez Palacio",
+          "lonLat": [
+            -103.5,
+            25.56
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "La Laguna oasis"
+        },
+        {
+          "id": "santiago-papasquiaro",
+          "name": "Santiago Papasquiaro",
+          "lonLat": [
+            -105.42,
+            25.05
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tepehuan highland farms"
+        },
+        {
+          "id": "el-salto",
+          "name": "El Salto",
+          "lonLat": [
+            -105.36,
+            23.78
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Pine forests of the Sierra Madre"
+        },
+        {
+          "id": "cuencame",
+          "name": "Cuencamé",
+          "lonLat": [
+            -103.7,
+            24.87
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Dry basin, the Chichimeca borderland"
+        },
+        {
+          "id": "mapimi",
+          "name": "Mapimí",
+          "lonLat": [
+            -103.85,
+            25.83
+          ],
+          "pop": 3400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Bolsón de Mapimí desert, with silver beneath"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

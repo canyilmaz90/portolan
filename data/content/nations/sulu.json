@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "sulu",
+  "name": "Sultanate of Sulu",
+  "color": "#43a047",
+  "capital": "sulu",
+  "playable": false,
+  "flag": {
+    "field": "#43a047",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#fbc02d"
+    }
+  }
+}

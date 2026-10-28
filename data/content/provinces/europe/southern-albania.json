@@ -1,0 +1,345 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "southern-albania",
+  "name": "Southern Albania",
+  "holder": "ottomans",
+  "capital": "vlore",
+  "counties": [
+    {
+      "id": "gjirokaster",
+      "name": "Gjirokastër",
+      "terrain": "mountains",
+      "capital": "gjirokaster",
+      "towns": [
+        {
+          "id": "gjirokaster",
+          "name": "Gjirokastër",
+          "lonLat": [
+            20.14,
+            40.08
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Argyrokastron, stone town under its citadel"
+        },
+        {
+          "id": "tepelene",
+          "name": "Tepelenë",
+          "lonLat": [
+            20.02,
+            40.3
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Vjosa gorge"
+        },
+        {
+          "id": "permet",
+          "name": "Përmet",
+          "lonLat": [
+            20.35,
+            40.23
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Vjosa valley"
+        },
+        {
+          "id": "libohove",
+          "name": "Libohovë",
+          "lonLat": [
+            20.02,
+            40.055
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Drino plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "korce",
+      "name": "Korçë",
+      "terrain": "mountains",
+      "capital": "korce",
+      "towns": [
+        {
+          "id": "korce",
+          "name": "Korçë",
+          "lonLat": [
+            20.78,
+            40.62
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Highland plain"
+        },
+        {
+          "id": "pogradec",
+          "name": "Pogradec",
+          "lonLat": [
+            20.65,
+            40.9
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ],
+          "note": "Lake Ohrid shore"
+        },
+        {
+          "id": "maliq",
+          "name": "Maliq",
+          "lonLat": [
+            20.69,
+            40.7
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Reedy lake plain"
+        },
+        {
+          "id": "bilisht",
+          "name": "Bilisht",
+          "lonLat": [
+            20.99,
+            40.62
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Devoll valley"
+        },
+        {
+          "id": "erseke",
+          "name": "Ersekë",
+          "lonLat": [
+            20.68,
+            40.34
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Grammos pastures"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vlore",
+      "name": "Vlorë",
+      "terrain": "hills",
+      "capital": "vlore",
+      "towns": [
+        {
+          "id": "vlore",
+          "name": "Vlorë",
+          "lonLat": [
+            19.49,
+            40.47
+          ],
+          "pop": 15200,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Aulon, a Byzantine harbor on the Adriatic"
+        },
+        {
+          "id": "sarande",
+          "name": "Sarandë",
+          "lonLat": [
+            20.005,
+            39.87
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Onchesmos, Epirus coast"
+        },
+        {
+          "id": "himare",
+          "name": "Himarë",
+          "lonLat": [
+            19.745,
+            40.1
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ceraunian coast"
+        },
+        {
+          "id": "delvine",
+          "name": "Delvinë",
+          "lonLat": [
+            20.1,
+            39.95
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pavla valley"
+        },
+        {
+          "id": "orikum",
+          "name": "Orikum",
+          "lonLat": [
+            19.42,
+            40.33
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Oricum"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "butrint",
+          "name": "Butrint",
+          "kind": "built",
+          "lonLat": [
+            20.02,
+            39.75
+          ],
+          "note": "Roman and Byzantine city on the Vivari channel"
+        }
+      ]
+    }
+  ]
+}

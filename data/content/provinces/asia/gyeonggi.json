@@ -1,0 +1,172 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gyeonggi",
+  "name": "Gyeonggi",
+  "holder": "joseon",
+  "capital": "hanyang",
+  "counties": [
+    {
+      "id": "hanseong",
+      "name": "Hanseong",
+      "terrain": "plains",
+      "capital": "hanyang",
+      "towns": [
+        {
+          "id": "hanyang",
+          "name": "Hanyang",
+          "lonLat": [
+            126.98,
+            37.57
+          ],
+          "pop": 174100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Nanggyeong, a southern capital village on the Han"
+        },
+        {
+          "id": "incheon",
+          "name": "Incheon",
+          "lonLat": [
+            126.7,
+            37.46
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Michuhol, gateway for the Yellow Sea trade"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "suwon",
+      "name": "Suwon",
+      "terrain": "plains",
+      "capital": "suwon",
+      "towns": [
+        {
+          "id": "suwon",
+          "name": "Suwon",
+          "lonLat": [
+            127.01,
+            37.26
+          ],
+          "pop": 195800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Plains south of the Han"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yangju",
+      "name": "Yangju",
+      "terrain": "plains",
+      "capital": "paju",
+      "towns": [
+        {
+          "id": "paju",
+          "name": "Paju",
+          "lonLat": [
+            126.78,
+            37.76
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ganghwa",
+          "name": "Ganghwa",
+          "lonLat": [
+            126.48,
+            37.75
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Island commanding the Han estuary"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yeoju",
+      "name": "Yeoju",
+      "terrain": "plains",
+      "capital": "icheon",
+      "towns": [
+        {
+          "id": "icheon",
+          "name": "Icheon",
+          "lonLat": [
+            127.44,
+            37.27
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Ceramic region"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

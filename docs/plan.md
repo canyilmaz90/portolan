@@ -30,6 +30,22 @@ Done on 28 October: `docs/design.md`, and the roadmap below from step 3 on.
 
 The repo's skeleton (the Godot project; a Rust sim crate with no Godot in it and a bridge crate; learn-cc's pipeline ported), the deterministic core in Rust (randomness, fixed-point, hashing, the calendar, saves) with golden tests, and automatic checks.
 
+Result (28 October):
+- **The pipeline:** learn-cc's map, terrain and content pipeline and its data now live here. They rebuild learn-cc's terrain tiles and map byte for byte, and Godot's map data unchanged.
+- **Content** is compiled by `crates/content` into `godot/data/content.bin` (1.2 MB). Its serde types are the format, with learn-cc's checks; the TypeScript side checks it against the map. Content now says towns (learn-cc's sites) and holder (owner).
+- **The sim** has its deterministic core:
+  - seeded random streams, fixed point, hashing and the calendar;
+  - content and state kept apart;
+  - commands with `validate` and `apply` (provinces drawn by their holder, and a debug conquest until war exists);
+  - the day's step with systems on cadences;
+  - sessions, saves and replays.
+- **Tests:**
+  - a golden hash;
+  - saves that reload and replays that play back to the same hash, on a tiny world and on a year of the real one with 6,000 conquests (0.06 s);
+  - the content file up to date, and the map numbering counties as the sim does.
+- **The bridge** runs a session on its thread; Godot starts the game from the content file and sends the conquest button as an order. The bench is unchanged: 2.2 ms a frame on the server, and a batch of 500 applies in 0.05 ms.
+- **Checks:** `scripts/check.sh` runs every check in about 35 s. The Android build runs on the emulator, conquests included.
+
 ## Step 4: The world of 1483 in Godot
 
 The political map at learn-cc's level (country-first selection, subject bands, names on the land, tooltips, the side panel); from afar the portolan chart, up close the terrain of the reference pictures with real heights and painted ground (land colors baked from the vector shapes into a texture, borders following the heights), the camera with tilt; desktop and Android builds.

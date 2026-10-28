@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "nakhon-si-thammarat",
+  "name": "Nakhon Si Thammarat",
+  "holder": "ayutthaya",
+  "capital": "nakhon-si-thammarat",
+  "counties": [
+    {
+      "id": "chumphon",
+      "name": "Chumphon",
+      "terrain": "jungle",
+      "capital": "chumphon",
+      "towns": [
+        {
+          "id": "chumphon",
+          "name": "Chumphon",
+          "lonLat": [
+            99.18,
+            10.5
+          ],
+          "pop": 26100,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Kra isthmus portage"
+        },
+        {
+          "id": "ranong",
+          "name": "Ranong",
+          "lonLat": [
+            98.635,
+            9.96
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "lang-suan",
+          "name": "Lang Suan",
+          "lonLat": [
+            99.08,
+            9.95
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nakhon-si-thammarat",
+      "name": "Nakhon Si Thammarat",
+      "terrain": "plains",
+      "capital": "nakhon-si-thammarat",
+      "towns": [
+        {
+          "id": "nakhon-si-thammarat",
+          "name": "Nakhon Si Thammarat",
+          "lonLat": [
+            99.96,
+            8.43
+          ],
+          "pop": 86900,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 3
+            }
+          ],
+          "note": "Tambralinga, Theravada and Hindu-Buddhist city"
+        },
+        {
+          "id": "pak-phanang",
+          "name": "Pak Phanang",
+          "lonLat": [
+            100.2,
+            8.35
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sichon",
+          "name": "Sichon",
+          "lonLat": [
+            99.9,
+            9
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tha-sala",
+          "name": "Tha Sala",
+          "lonLat": [
+            99.93,
+            8.67
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wat-phra-mahathat",
+          "name": "Wat Phra Mahathat Woramahawihan",
+          "kind": "built",
+          "lonLat": [
+            99.96,
+            8.41
+          ],
+          "note": "Great stupa of Tambralinga"
+        }
+      ]
+    },
+    {
+      "id": "phatthalung",
+      "name": "Phatthalung",
+      "terrain": "jungle",
+      "capital": "phatthalung",
+      "towns": [
+        {
+          "id": "phatthalung",
+          "name": "Phatthalung",
+          "lonLat": [
+            100.08,
+            7.62
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lakeside town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "surat-thani",
+      "name": "Surat Thani",
+      "terrain": "jungle",
+      "capital": "chaiya",
+      "towns": [
+        {
+          "id": "chaiya",
+          "name": "Chaiya",
+          "lonLat": [
+            99.17,
+            9.38
+          ],
+          "pop": 52200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Srivijaya's northern centre on the Bandon Bay"
+        },
+        {
+          "id": "surat-thani",
+          "name": "Surat Thani",
+          "lonLat": [
+            99.33,
+            9.14
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "khiri-ratthanikhom",
+          "name": "Khiri Rat Nikhom",
+          "lonLat": [
+            98.95,
+            8.98
+          ],
+          "pop": 13900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "tin",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ko-samui",
+          "name": "Ko Samui",
+          "lonLat": [
+            100,
+            9.5
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

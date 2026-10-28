@@ -1,0 +1,175 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "hadramawt",
+  "name": "Hadramawt",
+  "holder": "kathiri",
+  "capital": "seiyun",
+  "counties": [
+    {
+      "id": "mukalla",
+      "name": "Mukalla",
+      "terrain": "desert",
+      "capital": "mukalla",
+      "towns": [
+        {
+          "id": "shihr",
+          "name": "Ash Shihr",
+          "lonLat": [
+            49.61,
+            14.76
+          ],
+          "pop": 11000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "incense",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Frankincense and fish port of Hadramawt"
+        },
+        {
+          "id": "mukalla",
+          "name": "Mukalla",
+          "lonLat": [
+            49.13,
+            14.54
+          ],
+          "pop": 5500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "incense",
+              "richness": 1
+            }
+          ],
+          "note": "Fishing port of Hadramawt"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "seiyun",
+      "name": "Seiyun",
+      "terrain": "desert",
+      "capital": "seiyun",
+      "towns": [
+        {
+          "id": "seiyun",
+          "name": "Seiyun",
+          "lonLat": [
+            48.79,
+            15.94
+          ],
+          "pop": 13300,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Hadramawt's inland capital of mud-brick towers"
+        },
+        {
+          "id": "shibam",
+          "name": "Shibam",
+          "lonLat": [
+            48.63,
+            15.93
+          ],
+          "pop": 8800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Mud-brick skyscraper city of the wadi"
+        },
+        {
+          "id": "tarim",
+          "name": "Tarim",
+          "lonLat": [
+            49,
+            16.05
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "incense",
+              "richness": 1
+            }
+          ],
+          "note": "City of scholars and mud-brick mosques"
+        },
+        {
+          "id": "tarim-sayun",
+          "name": "Sah",
+          "lonLat": [
+            48.9,
+            15.98
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "shibam-hadramawt",
+          "name": "Shibam Hadramawt",
+          "kind": "built",
+          "lonLat": [
+            48.63,
+            15.93
+          ],
+          "note": "Mud-brick tower houses, Manhattan of the Desert"
+        },
+        {
+          "id": "sultan-palace",
+          "name": "Seiyun Sultan's Palace",
+          "kind": "built",
+          "lonLat": [
+            48.79,
+            15.94
+          ],
+          "note": "Mud palace of the Kathiri sultans"
+        }
+      ]
+    }
+  ]
+}

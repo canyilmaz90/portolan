@@ -1,0 +1,405 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kerman",
+  "name": "Kerman",
+  "holder": "aq-qoyunlu",
+  "capital": "kerman",
+  "counties": [
+    {
+      "id": "bam",
+      "name": "Bam",
+      "terrain": "plains",
+      "capital": "bam",
+      "towns": [
+        {
+          "id": "bam",
+          "name": "Bam",
+          "lonLat": [
+            58.36,
+            29.1
+          ],
+          "pop": 28000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 3
+            }
+          ],
+          "note": "Bam, a citadel city of the Kerman road"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "arg-e-bam",
+          "name": "Arg-e Bam",
+          "kind": "built",
+          "lonLat": [
+            58.37,
+            29.12
+          ],
+          "note": "Mud-brick citadel, a Silk Road fortress"
+        }
+      ]
+    },
+    {
+      "id": "jiroft",
+      "name": "Jiroft",
+      "terrain": "plains",
+      "capital": "jiroft",
+      "towns": [
+        {
+          "id": "jiroft",
+          "name": "Jiroft",
+          "lonLat": [
+            57.74,
+            28.67
+          ],
+          "pop": 24500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Jiruft, rich in dates and sugar"
+        },
+        {
+          "id": "kahnuj",
+          "name": "Kahnuj",
+          "lonLat": [
+            57.7,
+            27.97
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "anbarabad",
+          "name": "Anbarabad",
+          "lonLat": [
+            57.87,
+            28.47
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "manujan",
+          "name": "Manujan",
+          "lonLat": [
+            57.5,
+            27.45
+          ],
+          "pop": 8400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "konar-sandal",
+          "name": "Konar Sandal",
+          "kind": "built",
+          "lonLat": [
+            57.79,
+            28.5
+          ],
+          "note": "Bronze Age mounds, the ancient Jiroft culture"
+        }
+      ]
+    },
+    {
+      "id": "kerman",
+      "name": "Kerman",
+      "terrain": "desert",
+      "capital": "kerman",
+      "towns": [
+        {
+          "id": "kerman",
+          "name": "Kerman",
+          "lonLat": [
+            57.08,
+            30.29
+          ],
+          "pop": 35000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Kirman, the Buyid city of carpets and shawls"
+        },
+        {
+          "id": "mahan",
+          "name": "Mahan",
+          "lonLat": [
+            57.28,
+            30.06
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bardsir",
+          "name": "Bardsir",
+          "lonLat": [
+            56.425,
+            29.82
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "rayen",
+          "name": "Rayen",
+          "lonLat": [
+            57.43,
+            29.6
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "shahdad",
+          "name": "Shahdad",
+          "lonLat": [
+            57.7,
+            30.42
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kaluts-of-shahdad",
+          "name": "Kaluts of Shahdad",
+          "kind": "natural",
+          "lonLat": [
+            57.78,
+            30.55
+          ],
+          "note": "Wind-carved ridges in the Lut"
+        }
+      ]
+    },
+    {
+      "id": "rafsanjan",
+      "name": "Rafsanjan",
+      "terrain": "desert",
+      "capital": "rafsanjan",
+      "towns": [
+        {
+          "id": "rafsanjan",
+          "name": "Rafsanjan",
+          "lonLat": [
+            56,
+            30.4
+          ],
+          "pop": 14000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Rafsanjan, pistachio groves and mines"
+        },
+        {
+          "id": "zarand",
+          "name": "Zarand",
+          "lonLat": [
+            56.57,
+            30.81
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "shahr-e-babak",
+          "name": "Shahr-e Babak",
+          "lonLat": [
+            55.12,
+            30.12
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Copper from the Sarcheshmeh hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sirjan",
+      "name": "Sirjan",
+      "terrain": "plateau",
+      "capital": "sirjan",
+      "towns": [
+        {
+          "id": "sirjan",
+          "name": "Sirjan",
+          "lonLat": [
+            55.68,
+            29.45
+          ],
+          "pop": 21000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Sirjan, a major city of the Kerman highlands"
+        },
+        {
+          "id": "baft",
+          "name": "Baft",
+          "lonLat": [
+            56.6,
+            29.23
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

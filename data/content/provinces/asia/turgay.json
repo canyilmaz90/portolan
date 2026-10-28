@@ -1,0 +1,203 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "turgay",
+  "name": "Turgay",
+  "holder": "kazakh",
+  "capital": "kostanay",
+  "counties": [
+    {
+      "id": "arkalyk",
+      "name": "Arkalyk",
+      "terrain": "steppe",
+      "capital": "arkalyk",
+      "towns": [
+        {
+          "id": "arkalyk",
+          "name": "Arkalyk",
+          "lonLat": [
+            66.92,
+            50.25
+          ],
+          "pop": 8700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Turgay hollow pastures"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kostanay",
+      "name": "Kostanay",
+      "terrain": "steppe",
+      "capital": "kostanay",
+      "towns": [
+        {
+          "id": "kostanay",
+          "name": "Kostanay",
+          "lonLat": [
+            63.63,
+            53.21
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 1
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Nomad pastures on the Tobol"
+        },
+        {
+          "id": "rudny",
+          "name": "Rudny",
+          "lonLat": [
+            63.13,
+            52.97
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Iron ore under the steppe, unused for centuries"
+        },
+        {
+          "id": "zharkol",
+          "name": "Zharkol",
+          "lonLat": [
+            63,
+            52.45
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Herds of Kipchak horses"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "taiynsha",
+      "name": "Taiynsha",
+      "terrain": "steppe",
+      "capital": "sergeyevka",
+      "towns": [
+        {
+          "id": "sergeyevka",
+          "name": "Sergeyevka",
+          "lonLat": [
+            67.42,
+            53.88
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Lakes and birch groves"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "turgay",
+      "name": "Turgay",
+      "terrain": "steppe",
+      "capital": "amangeldi",
+      "towns": [
+        {
+          "id": "amangeldi",
+          "name": "Amangeldi",
+          "lonLat": [
+            65.2,
+            50.15
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Winter camps by the lakes"
+        },
+        {
+          "id": "zhangeldin",
+          "name": "Zhangeldin",
+          "lonLat": [
+            65.5,
+            51.13
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 1
+            }
+          ],
+          "note": "Open steppe grazing"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "turgay-hollow",
+          "name": "Turgay hollow",
+          "kind": "natural",
+          "lonLat": [
+            64.5,
+            50
+          ],
+          "note": "The grassy corridor between the Urals and Kazakh uplands, a path for nomad armies"
+        }
+      ]
+    }
+  ]
+}

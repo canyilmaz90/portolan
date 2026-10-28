@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "naga-hills",
+  "name": "Naga Hills",
+  "holder": null,
+  "capital": "kohima",
+  "counties": [
+    {
+      "id": "nagaland",
+      "name": "Nagaland",
+      "terrain": "mountains",
+      "capital": "kohima",
+      "towns": [
+        {
+          "id": "kohima",
+          "name": "Kohima",
+          "lonLat": [
+            94.11,
+            25.67
+          ],
+          "pop": 52800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Angami terraces"
+        },
+        {
+          "id": "mokokchung",
+          "name": "Mokokchung",
+          "lonLat": [
+            94.52,
+            26.32
+          ],
+          "pop": 52800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ao Naga villages"
+        },
+        {
+          "id": "wokha",
+          "name": "Wokha",
+          "lonLat": [
+            94.26,
+            26.1
+          ],
+          "pop": 44000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lotha Naga hills"
+        },
+        {
+          "id": "mon",
+          "name": "Mon",
+          "lonLat": [
+            95.03,
+            26.73
+          ],
+          "pop": 44000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 1
+            }
+          ],
+          "note": "Konyak villages of the east"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

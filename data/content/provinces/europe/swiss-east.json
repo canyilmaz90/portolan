@@ -1,0 +1,173 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "swiss-east",
+  "name": "Eastern Switzerland",
+  "holder": "swiss",
+  "capital": "st-gallen",
+  "counties": [
+    {
+      "id": "st-gallen",
+      "name": "St. Gallen",
+      "terrain": "hills",
+      "capital": "st-gallen",
+      "towns": [
+        {
+          "id": "st-gallen",
+          "name": "St. Gallen",
+          "lonLat": [
+            9.38,
+            47.42
+          ],
+          "pop": 33800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Abbey of Saint Gall, scriptorium of the age"
+        },
+        {
+          "id": "rapperswil",
+          "name": "Rapperswil",
+          "lonLat": [
+            8.82,
+            47.23
+          ],
+          "pop": 16900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Zürichsee shore"
+        },
+        {
+          "id": "wil",
+          "name": "Wil",
+          "lonLat": [
+            9.05,
+            47.47
+          ],
+          "pop": 16900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Abbey's farmland"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "abbey-of-st-gall",
+          "name": "Abbey of St Gall",
+          "kind": "built",
+          "lonLat": [
+            9.377,
+            47.423
+          ],
+          "note": "Library and scriptorium of the age"
+        }
+      ]
+    },
+    {
+      "id": "thurgau",
+      "name": "Thurgau",
+      "terrain": "hills",
+      "capital": "frauenfeld",
+      "towns": [
+        {
+          "id": "frauenfeld",
+          "name": "Frauenfeld",
+          "lonLat": [
+            8.9,
+            47.56
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Thurgau plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zurich",
+      "name": "Zürich",
+      "terrain": "hills",
+      "capital": "zurich",
+      "towns": [
+        {
+          "id": "zurich",
+          "name": "Zürich",
+          "lonLat": [
+            8.54,
+            47.37
+          ],
+          "pop": 28200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Turicum, Carolingian imperial abbey"
+        },
+        {
+          "id": "winterthur",
+          "name": "Winterthur",
+          "lonLat": [
+            8.73,
+            47.5
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Roman Vitudurum"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

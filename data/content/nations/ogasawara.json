@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ogasawara",
+  "name": "Ogasawara",
+  "color": "#8730cf",
+  "capital": "chushin",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#8730cf",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#e8c04a"
+    },
+    "charge": {
+      "icon": "crossed-axes",
+      "color": "#f4efe0"
+    }
+  }
+}

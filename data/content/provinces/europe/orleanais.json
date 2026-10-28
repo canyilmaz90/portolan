@@ -1,0 +1,414 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "orleanais",
+  "name": "Orléanais",
+  "holder": "france",
+  "capital": "chartres",
+  "counties": [
+    {
+      "id": "blois",
+      "name": "Blois",
+      "terrain": "plains",
+      "capital": "blois",
+      "towns": [
+        {
+          "id": "blois",
+          "name": "Blois",
+          "lonLat": [
+            1.34,
+            47.59
+          ],
+          "pop": 54800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "County seat"
+        },
+        {
+          "id": "romorantin",
+          "name": "Romorantin",
+          "lonLat": [
+            1.75,
+            47.36
+          ],
+          "pop": 24100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sologne's pond country"
+        },
+        {
+          "id": "montrichard",
+          "name": "Montrichard",
+          "lonLat": [
+            1.18,
+            47.34
+          ],
+          "pop": 19700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Cher donjon"
+        },
+        {
+          "id": "selles-sur-cher",
+          "name": "Selles-sur-Cher",
+          "lonLat": [
+            1.55,
+            47.27
+          ],
+          "pop": 19700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sologne herds and monastery"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "chateau-de-blois",
+          "name": "Château de Blois",
+          "kind": "built",
+          "lonLat": [
+            1.33,
+            47.59
+          ],
+          "note": "Counts of Blois' fortress"
+        }
+      ]
+    },
+    {
+      "id": "chartres",
+      "name": "Chartres",
+      "terrain": "plains",
+      "capital": "chartres",
+      "towns": [
+        {
+          "id": "chartres",
+          "name": "Chartres",
+          "lonLat": [
+            1.49,
+            48.45
+          ],
+          "pop": 62400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Cathedral city"
+        },
+        {
+          "id": "chateaudun",
+          "name": "Chateaudun",
+          "lonLat": [
+            1.34,
+            48.07
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Castle above the Loir"
+        },
+        {
+          "id": "nogent-le-rotrou",
+          "name": "Nogent-le-Rotrou",
+          "lonLat": [
+            0.82,
+            48.32
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Perche, famed for its horses"
+        },
+        {
+          "id": "illiers",
+          "name": "Illiers",
+          "lonLat": [
+            1.24,
+            48.3
+          ],
+          "pop": 15300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Beauce farming village"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dreux",
+      "name": "Dreux",
+      "terrain": "plains",
+      "capital": "dreux",
+      "towns": [
+        {
+          "id": "dreux",
+          "name": "Dreux",
+          "lonLat": [
+            1.37,
+            48.74
+          ],
+          "pop": 31800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 1
+            }
+          ],
+          "note": "Counts' fortress on the Norman frontier"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "montargis",
+      "name": "Montargis",
+      "terrain": "plains",
+      "capital": "montargis",
+      "towns": [
+        {
+          "id": "montargis",
+          "name": "Montargis",
+          "lonLat": [
+            2.73,
+            47.99
+          ],
+          "pop": 26300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Gâtinais forest and canals"
+        },
+        {
+          "id": "gien",
+          "name": "Gien",
+          "lonLat": [
+            2.63,
+            47.69
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Loire crossing"
+        },
+        {
+          "id": "sully-sur-loire",
+          "name": "Sully-sur-Loire",
+          "lonLat": [
+            2.37,
+            47.77
+          ],
+          "pop": 15300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Castle of the lords of Sully"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "orleans",
+      "name": "Orléans",
+      "terrain": "plains",
+      "capital": "orleans",
+      "towns": [
+        {
+          "id": "orleans",
+          "name": "Orleans",
+          "lonLat": [
+            1.91,
+            47.9
+          ],
+          "pop": 73400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Loire port city of the Capetians"
+        },
+        {
+          "id": "pithiviers",
+          "name": "Pithiviers",
+          "lonLat": [
+            2.25,
+            48.17
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Beauce market"
+        },
+        {
+          "id": "saint-benoit-sur-loire",
+          "name": "Saint-Benoit-sur-Loire",
+          "lonLat": [
+            2.31,
+            47.81
+          ],
+          "pop": 20800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Fleury, the great abbey with St Benedict's relics"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vendome",
+      "name": "Vendôme",
+      "terrain": "plains",
+      "capital": "vendome",
+      "towns": [
+        {
+          "id": "vendome",
+          "name": "Vendôme",
+          "lonLat": [
+            1.07,
+            47.79
+          ],
+          "pop": 39400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Loir fortress and Abbaye de la Trinité"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

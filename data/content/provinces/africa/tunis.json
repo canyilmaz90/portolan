@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tunis",
+  "name": "Tunis",
+  "holder": "hafsids",
+  "capital": "tunis-tunisia",
+  "counties": [
+    {
+      "id": "bizerte",
+      "name": "Bizerte",
+      "terrain": "plains",
+      "capital": "bizerte",
+      "towns": [
+        {
+          "id": "bizerte",
+          "name": "Bizerte",
+          "lonLat": [
+            9.86,
+            37.27
+          ],
+          "pop": 26800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Binzart, a lagoon port"
+        },
+        {
+          "id": "utique",
+          "name": "Utique",
+          "lonLat": [
+            10.06,
+            37.06
+          ],
+          "pop": 14400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Silted-up ruins of Utica"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "cap-bon",
+      "name": "Cap Bon",
+      "terrain": "plains",
+      "capital": "nabeul",
+      "towns": [
+        {
+          "id": "nabeul",
+          "name": "Nabeul",
+          "lonLat": [
+            10.74,
+            36.45
+          ],
+          "pop": 35600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Cap Bon's orchards and pottery"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tunis",
+      "name": "Tunis",
+      "terrain": "plains",
+      "capital": "tunis-tunisia",
+      "towns": [
+        {
+          "id": "tunis-tunisia",
+          "name": "Tunis",
+          "lonLat": [
+            10.18,
+            36.81
+          ],
+          "pop": 107300,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Zirid-ruled Tunis beside the ruins of Carthage"
+        },
+        {
+          "id": "zaghouan",
+          "name": "Zaghouan",
+          "lonLat": [
+            10.14,
+            36.4
+          ],
+          "pop": 18100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Below the Roman aqueduct's spring"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "carthage-tunisia",
+          "name": "Ruins of Carthage",
+          "kind": "built",
+          "lonLat": [
+            10.32,
+            36.855
+          ],
+          "note": "Punic and Roman metropolis, a quarry for Tunis"
+        },
+        {
+          "id": "zaghouan-aqueduct",
+          "name": "Zaghouan aqueduct",
+          "kind": "built",
+          "lonLat": [
+            10.12,
+            36.38
+          ],
+          "note": "Roman aqueduct that watered Carthage"
+        }
+      ]
+    }
+  ]
+}

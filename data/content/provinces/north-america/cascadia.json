@@ -1,0 +1,727 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "cascadia",
+  "name": "Cascadia",
+  "holder": null,
+  "capital": "spokane-washington",
+  "counties": [
+    {
+      "id": "columbia-plateau",
+      "name": "Columbia Plateau",
+      "terrain": "steppe",
+      "capital": "spokane-washington",
+      "towns": [
+        {
+          "id": "spokane-washington",
+          "name": "Spokane",
+          "lonLat": [
+            -117.42,
+            47.66
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Spokane people at the falls"
+        },
+        {
+          "id": "yakima-washington",
+          "name": "Yakima",
+          "lonLat": [
+            -120.51,
+            46.6
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Yakama villages on the river"
+        },
+        {
+          "id": "walla-walla",
+          "name": "Walla Walla",
+          "lonLat": [
+            -118.34,
+            46.06
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Walla Walla people, horse-poor but salmon-rich"
+        },
+        {
+          "id": "lewiston-idaho",
+          "name": "Lewiston",
+          "lonLat": [
+            -117.04,
+            46.42
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Nez Perce villages at the Snake and Clearwater"
+        },
+        {
+          "id": "tri-cities",
+          "name": "Kennewick",
+          "lonLat": [
+            -119.14,
+            46.21
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Fishing grounds at the Columbia and Snake confluence"
+        },
+        {
+          "id": "wenatchee-washington",
+          "name": "Wenatchee",
+          "lonLat": [
+            -120.31,
+            47.42
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Wenatchi salmon fishers at the Columbia"
+        },
+        {
+          "id": "pendleton-oregon",
+          "name": "Pendleton",
+          "lonLat": [
+            -118.79,
+            45.67
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Umatilla bands on the river"
+        },
+        {
+          "id": "la-grande-oregon",
+          "name": "La Grande",
+          "lonLat": [
+            -118.1,
+            45.32
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Cayuse and Nez Perce valley"
+        },
+        {
+          "id": "bend-oregon",
+          "name": "Bend",
+          "lonLat": [
+            -121.31,
+            44.06
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Obsidian and hunting camps by the Deschutes"
+        },
+        {
+          "id": "john-day",
+          "name": "John Day",
+          "lonLat": [
+            -118.95,
+            44.42
+          ],
+          "pop": 6800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 1
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Valley of Northern Paiute and Tenino hunters"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "celilo-falls",
+          "name": "Celilo Falls",
+          "kind": "natural",
+          "lonLat": [
+            -120.955,
+            45.65
+          ],
+          "note": "The great Columbia trading fishery"
+        },
+        {
+          "id": "newberry-obsidian",
+          "name": "Newberry Volcano",
+          "kind": "natural",
+          "lonLat": [
+            -121.23,
+            43.72
+          ],
+          "note": "Obsidian flows traded across the Northwest"
+        }
+      ]
+    },
+    {
+      "id": "puget-sound",
+      "name": "Puget Sound",
+      "terrain": "forest",
+      "capital": "seattle-washington",
+      "towns": [
+        {
+          "id": "vancouver-washington",
+          "name": "Vancouver",
+          "lonLat": [
+            -122.67,
+            45.64
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Chinookan villages on the lower Columbia"
+        },
+        {
+          "id": "seattle-washington",
+          "name": "Seattle",
+          "lonLat": [
+            -122.33,
+            47.61
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Duwamish villages on Elliott Bay"
+        },
+        {
+          "id": "astoria-oregon",
+          "name": "Astoria",
+          "lonLat": [
+            -123.87,
+            46.245
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Clatsop traders at the Columbia's mouth"
+        },
+        {
+          "id": "tacoma-washington",
+          "name": "Tacoma",
+          "lonLat": [
+            -122.44,
+            47.25
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Puyallup people at the head of Commencement Bay"
+        },
+        {
+          "id": "bellingham-washington",
+          "name": "Bellingham",
+          "lonLat": [
+            -122.48,
+            48.75
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Lummi and Nooksack fishing grounds"
+        },
+        {
+          "id": "olympia-washington",
+          "name": "Olympia",
+          "lonLat": [
+            -122.9,
+            47.04
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Squaxin shellfish beds at the south Sound"
+        },
+        {
+          "id": "port-angeles",
+          "name": "Port Angeles",
+          "lonLat": [
+            -123.43,
+            48.12
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 4
+            }
+          ],
+          "note": "Klallam villages on the strait"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-rainier",
+          "name": "Mount Rainier",
+          "kind": "natural",
+          "lonLat": [
+            -121.76,
+            46.85
+          ],
+          "note": "Tahoma, sacred peak above the Sound"
+        },
+        {
+          "id": "olympic-peninsula-rainforest",
+          "name": "Hoh Rainforest",
+          "kind": "natural",
+          "lonLat": [
+            -123.93,
+            47.86
+          ],
+          "note": "Temperate rainforest of the Olympic coast"
+        }
+      ]
+    },
+    {
+      "id": "southern-oregon",
+      "name": "Southern Oregon",
+      "terrain": "mountains",
+      "capital": "medford-oregon",
+      "towns": [
+        {
+          "id": "klamath-falls",
+          "name": "Klamath Falls",
+          "lonLat": [
+            -121.78,
+            42.22
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Klamath and Modoc by the marshes"
+        },
+        {
+          "id": "medford-oregon",
+          "name": "Medford",
+          "lonLat": [
+            -122.87,
+            42.33
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Takelma villages on the Rogue"
+        },
+        {
+          "id": "roseburg-oregon",
+          "name": "Roseburg",
+          "lonLat": [
+            -123.34,
+            43.22
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Umpqua valley people"
+        },
+        {
+          "id": "coos-bay",
+          "name": "Coos Bay",
+          "lonLat": [
+            -124.22,
+            43.37
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Coos villages around the bay"
+        },
+        {
+          "id": "grants-pass",
+          "name": "Grants Pass",
+          "lonLat": [
+            -123.33,
+            42.44
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Takelma along the Rogue"
+        },
+        {
+          "id": "brookings",
+          "name": "Brookings",
+          "lonLat": [
+            -124.28,
+            42.05
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tolowa and Chetco on the coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "crater-lake",
+          "name": "Crater Lake",
+          "kind": "natural",
+          "lonLat": [
+            -122.11,
+            42.94
+          ],
+          "note": "Sacred lake in the caldera of Mount Mazama"
+        }
+      ]
+    },
+    {
+      "id": "willamette-valley",
+      "name": "Willamette Valley",
+      "terrain": "plains",
+      "capital": "portland-oregon",
+      "towns": [
+        {
+          "id": "portland-oregon",
+          "name": "Portland",
+          "lonLat": [
+            -122.68,
+            45.52
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Multnomah and Clackamas villages at the river confluence"
+        },
+        {
+          "id": "salem-oregon",
+          "name": "Salem",
+          "lonLat": [
+            -123.04,
+            44.94
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Kalapuya camas prairies"
+        },
+        {
+          "id": "the-dalles-oregon",
+          "name": "The Dalles",
+          "lonLat": [
+            -121.18,
+            45.6
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Wasco traders at Wishram and Celilo"
+        },
+        {
+          "id": "eugene-oregon",
+          "name": "Eugene",
+          "lonLat": [
+            -123.09,
+            44.05
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Kalapuya people of the upper valley"
+        },
+        {
+          "id": "oregon-city",
+          "name": "Oregon City",
+          "lonLat": [
+            -122.61,
+            45.36
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            }
+          ],
+          "note": "Salmon at Willamette Falls, a great fishery and trading place"
+        },
+        {
+          "id": "newport-oregon",
+          "name": "Newport",
+          "lonLat": [
+            -124.05,
+            44.64
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Yaquina shellfishers on the coast"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "willamette-falls",
+          "name": "Willamette Falls",
+          "kind": "natural",
+          "lonLat": [
+            -122.62,
+            45.35
+          ],
+          "note": "Falls where tribes gathered for salmon and lamprey"
+        }
+      ]
+    }
+  ]
+}

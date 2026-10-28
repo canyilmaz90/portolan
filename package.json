@@ -2,12 +2,40 @@
   "name": "portolan",
   "version": "0.1.0",
   "private": true,
-  "description": "Portolan's tools: the map export (step 3 ports learn-cc's whole pipeline here).",
+  "description": "Portolan's tools: the map, terrain and content pipeline, ported from learn-cc.",
   "type": "module",
   "scripts": {
-    "map:export": "node scripts/map/export.ts --from ../learn-cc"
+    "typecheck": "tsc --noEmit -p scripts",
+    "test": "vitest run",
+    "map:download": "node scripts/map/download.ts",
+    "map:draft": "node scripts/map/draft.ts",
+    "map:units": "node scripts/map/units.ts",
+    "map:districts": "node scripts/map/districts.ts",
+    "map:groups": "node scripts/map/check-groups.ts",
+    "map:apply": "node scripts/map/apply-groups.ts",
+    "map:build": "node scripts/map/build.ts",
+    "map:check": "node scripts/map/check.ts",
+    "map:export": "node scripts/map/export.ts",
+    "terrain:download": "node scripts/map/download.ts scripts/terrain/sources.json data/raw/terrain",
+    "terrain:build": "node --max-old-space-size=8192 scripts/terrain/build.ts",
+    "content:build": "cargo run -q --release -p portolan-content -- build",
+    "content:check": "cargo run -q --release -p portolan-content -- check && node scripts/content/check.ts",
+    "content:schemas": "cargo run -q --release -p portolan-content -- schemas"
   },
   "devDependencies": {
-    "mapshaper": "0.7.88"
+    "@types/d3-delaunay": "6.0.4",
+    "@types/geojson": "7946.0.16",
+    "@types/node": "24.19.2",
+    "@types/topojson-client": "3.1.5",
+    "@types/topojson-specification": "1.0.5",
+    "d3-delaunay": "6.0.4",
+    "geotiff": "3.0.5",
+    "mapshaper": "0.7.88",
+    "polylabel": "2.1.0",
+    "sharp": "0.35.5",
+    "topojson-client": "3.1.0",
+    "typescript": "6.0.3",
+    "vitest": "5.0.5",
+    "zod": "4.6.7"
   }
 }

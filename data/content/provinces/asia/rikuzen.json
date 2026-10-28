@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "rikuzen",
+  "name": "Rikuzen",
+  "holder": "date",
+  "capital": "tagajo",
+  "counties": [
+    {
+      "id": "ishinomaki",
+      "name": "Ishinomaki",
+      "terrain": "plains",
+      "capital": "ishinomaki",
+      "towns": [
+        {
+          "id": "ishinomaki",
+          "name": "Ishinomaki",
+          "lonLat": [
+            141.3,
+            38.43
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 3
+            }
+          ],
+          "note": "Gold from Kinkazan"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sendai",
+      "name": "Sendai",
+      "terrain": "plains",
+      "capital": "tagajo",
+      "towns": [
+        {
+          "id": "tagajo",
+          "name": "Tagajō",
+          "lonLat": [
+            141,
+            38.3
+          ],
+          "pop": 174100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Mutsu's provincial seat and bulwark against the Emishi"
+        },
+        {
+          "id": "sendai",
+          "name": "Sendai",
+          "lonLat": [
+            140.87,
+            38.27
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Future city of the north"
+        },
+        {
+          "id": "matsushima",
+          "name": "Matsushima",
+          "lonLat": [
+            141.07,
+            38.37
+          ],
+          "pop": 34800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 1
+            }
+          ],
+          "note": "Island-dotted bay"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

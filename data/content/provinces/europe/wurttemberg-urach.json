@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "wurttemberg-urach",
+  "name": "Württemberg-Urach",
+  "holder": "hre",
+  "capital": "blaubeuren",
+  "counties": [
+    {
+      "id": "alb",
+      "name": "Swabian Alb",
+      "terrain": "hills",
+      "capital": "blaubeuren",
+      "towns": [
+        {
+          "id": "blaubeuren",
+          "name": "Blaubeuren",
+          "lonLat": [
+            9.79,
+            48.41
+          ],
+          "pop": 24400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Benedictine monastery by the Blautopf spring"
+        },
+        {
+          "id": "laichingen",
+          "name": "Laichingen",
+          "lonLat": [
+            9.69,
+            48.48
+          ],
+          "pop": 24400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "High Alb plateau"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rottweil",
+      "name": "Rottweil",
+      "terrain": "plains",
+      "capital": "rottweil-seat",
+      "towns": [
+        {
+          "id": "rottweil-seat",
+          "name": "Rottweil",
+          "lonLat": [
+            8.5,
+            48.37
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "urach",
+      "name": "Urach",
+      "terrain": "hills",
+      "capital": "tubingen",
+      "towns": [
+        {
+          "id": "tubingen",
+          "name": "Tübingen",
+          "lonLat": [
+            9.06,
+            48.52
+          ],
+          "pop": 48800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Counts' castle above the Neckar"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zollern",
+      "name": "Zollern",
+      "terrain": "plains",
+      "capital": "zollern-seat",
+      "towns": [
+        {
+          "id": "zollern-seat",
+          "name": "Zollern",
+          "lonLat": [
+            8.94,
+            48.26
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "darfur",
+  "name": "Sultanate of Darfur",
+  "color": "#e76f51",
+  "capital": "el-fasher",
+  "playable": false,
+  "flag": {
+    "field": "#e76f51",
+    "parted": {
+      "kind": "pale",
+      "color": "#1a1a1a"
+    },
+    "charge": {
+      "icon": "sun",
+      "color": "#ffffff"
+    }
+  }
+}

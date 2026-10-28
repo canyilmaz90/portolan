@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "terra-dotranto",
+  "name": "Terra d'Otranto",
+  "holder": "naples",
+  "capital": "lecce",
+  "counties": [
+    {
+      "id": "brindisi",
+      "name": "Brindisi",
+      "terrain": "plains",
+      "capital": "brindisi",
+      "towns": [
+        {
+          "id": "brindisi",
+          "name": "Brindisi",
+          "lonLat": [
+            17.94,
+            40.64
+          ],
+          "pop": 56500,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Brundisium, Appian Way terminus"
+        },
+        {
+          "id": "ostuni",
+          "name": "Ostuni",
+          "lonLat": [
+            17.58,
+            40.73
+          ],
+          "pop": 20900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "White hill town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "lecce",
+      "name": "Lecce",
+      "terrain": "plains",
+      "capital": "lecce",
+      "towns": [
+        {
+          "id": "lecce",
+          "name": "Lecce",
+          "lonLat": [
+            18.17,
+            40.35
+          ],
+          "pop": 56500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Lupiae"
+        },
+        {
+          "id": "otranto",
+          "name": "Otranto",
+          "lonLat": [
+            18.49,
+            40.15
+          ],
+          "pop": 42600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Easternmost Byzantine port"
+        },
+        {
+          "id": "gallipoli",
+          "name": "Gallipoli",
+          "lonLat": [
+            17.99,
+            40.06
+          ],
+          "pop": 35600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Kallipolis"
+        },
+        {
+          "id": "nardo",
+          "name": "Nardò",
+          "lonLat": [
+            18.03,
+            40.18
+          ],
+          "pop": 27900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Neretum"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "taranto",
+      "name": "Taranto",
+      "terrain": "plains",
+      "capital": "taranto",
+      "towns": [
+        {
+          "id": "taranto",
+          "name": "Taranto",
+          "lonLat": [
+            17.24,
+            40.47
+          ],
+          "pop": 42600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Resettled Greek Taras, Byzantine naval base"
+        },
+        {
+          "id": "massafra",
+          "name": "Massafra",
+          "lonLat": [
+            17.12,
+            40.59
+          ],
+          "pop": 20900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Rock-church ravine"
+        },
+        {
+          "id": "castellaneta",
+          "name": "Castellaneta",
+          "lonLat": [
+            16.94,
+            40.63
+          ],
+          "pop": 20900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Murge"
+        },
+        {
+          "id": "grottaglie",
+          "name": "Grottaglie",
+          "lonLat": [
+            17.43,
+            40.54
+          ],
+          "pop": 20900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Potters' town"
+        },
+        {
+          "id": "manduria",
+          "name": "Manduria",
+          "lonLat": [
+            17.64,
+            40.4
+          ],
+          "pop": 20900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Primitivo vines"
+        },
+        {
+          "id": "martina-franca",
+          "name": "Martina Franca",
+          "lonLat": [
+            17.34,
+            40.7
+          ],
+          "pop": 17800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Murgia dei Trulli"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

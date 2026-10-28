@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tututepec",
+  "name": "Kingdom of Tututepec",
+  "color": "#2e86ab",
+  "capital": "tututepec",
+  "playable": false,
+  "flag": {
+    "field": "#2e86ab",
+    "ordinary": {
+      "kind": "bend",
+      "color": "#f2c94c"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#f2c94c"
+    }
+  }
+}

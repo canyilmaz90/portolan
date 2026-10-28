@@ -1,0 +1,388 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kamarupa",
+  "name": "Kamarupa",
+  "holder": null,
+  "capital": "guwahati",
+  "counties": [
+    {
+      "id": "barpeta",
+      "name": "Barpeta",
+      "terrain": "plains",
+      "capital": "barpeta",
+      "towns": [
+        {
+          "id": "barpeta",
+          "name": "Barpeta",
+          "lonLat": [
+            91,
+            26.32
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Muga and eri silk weavers"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "cachar",
+      "name": "Cachar",
+      "terrain": "hills",
+      "capital": "cachar-seat",
+      "towns": [
+        {
+          "id": "cachar-seat",
+          "name": "Cachar",
+          "lonLat": [
+            92.78,
+            24.77
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dima-hasao",
+      "name": "Dima Hasao",
+      "terrain": "hills",
+      "capital": "dima-hasao-seat",
+      "towns": [
+        {
+          "id": "dima-hasao-seat",
+          "name": "Dima Hasao",
+          "lonLat": [
+            93.14,
+            25.32
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dimapur",
+      "name": "Dimapur",
+      "terrain": "mountains",
+      "capital": "dimapur",
+      "towns": [
+        {
+          "id": "dimapur",
+          "name": "Dimapur",
+          "lonLat": [
+            93.73,
+            25.91
+          ],
+          "pop": 105600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Kachari kingdom's city on the Dhansiri"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "goalpara",
+      "name": "Goalpara",
+      "terrain": "plains",
+      "capital": "goalpara",
+      "towns": [
+        {
+          "id": "goalpara",
+          "name": "Goalpara",
+          "lonLat": [
+            90.62,
+            26.17
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Brahmaputra riverine plains"
+        },
+        {
+          "id": "dhubri",
+          "name": "Dhubri",
+          "lonLat": [
+            89.98,
+            26.02
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Western Brahmaputra port town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kamrup",
+      "name": "Kamrup",
+      "terrain": "plains",
+      "capital": "guwahati",
+      "towns": [
+        {
+          "id": "guwahati",
+          "name": "Guwahati",
+          "lonLat": [
+            91.74,
+            26.14
+          ],
+          "pop": 308000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Pragjyotishpura, Kamarupa's capital beside Kamakhya"
+        },
+        {
+          "id": "hajo",
+          "name": "Hajo",
+          "lonLat": [
+            91.52,
+            26.24
+          ],
+          "pop": 132000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Hayagriva Madhava, pilgrim site"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kamakhya-temple",
+          "name": "Kamakhya Temple",
+          "kind": "built",
+          "lonLat": [
+            91.71,
+            26.17
+          ],
+          "note": "Shakti shrine on Nilachal hill, a great tantric center"
+        }
+      ]
+    },
+    {
+      "id": "karbi-anglong",
+      "name": "Karbi Anglong",
+      "terrain": "hills",
+      "capital": "karbi-anglong-seat",
+      "towns": [
+        {
+          "id": "karbi-anglong-seat",
+          "name": "Karbi Anglong",
+          "lonLat": [
+            93.45,
+            26.21
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kokrajhar",
+      "name": "Kokrajhar",
+      "terrain": "plains",
+      "capital": "kokrajhar-seat",
+      "towns": [
+        {
+          "id": "kokrajhar-seat",
+          "name": "Kokrajhar",
+          "lonLat": [
+            90.53,
+            26.57
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nagaon",
+      "name": "Nagaon",
+      "terrain": "plains",
+      "capital": "nagaon",
+      "towns": [
+        {
+          "id": "nagaon",
+          "name": "Nagaon",
+          "lonLat": [
+            92.71,
+            26.35
+          ],
+          "pop": 158400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Kopili valley farmland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sadiya",
+      "name": "Sadiya",
+      "terrain": "plains",
+      "capital": "sadiya",
+      "towns": [
+        {
+          "id": "sadiya",
+          "name": "Sadiya",
+          "lonLat": [
+            95.65,
+            27.83
+          ],
+          "pop": 88000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Chutia capital where gold dust washed from the Luhit"
+        },
+        {
+          "id": "digboi",
+          "name": "Digboi",
+          "lonLat": [
+            95.62,
+            27.39
+          ],
+          "pop": 26400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Seeps of black oil in the jungle"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sonitpur",
+      "name": "Sonitpur",
+      "terrain": "plains",
+      "capital": "tezpur",
+      "towns": [
+        {
+          "id": "tezpur",
+          "name": "Tezpur",
+          "lonLat": [
+            92.8,
+            26.63
+          ],
+          "pop": 176000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Sonitpur, Banasura's city"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "da-parbatia",
+          "name": "Da Parbatia",
+          "kind": "built",
+          "lonLat": [
+            92.8,
+            26.6
+          ],
+          "note": "Gupta-era doorframe from a ruined temple near Tezpur"
+        }
+      ]
+    }
+  ]
+}

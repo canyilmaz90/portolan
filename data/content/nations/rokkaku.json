@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "rokkaku",
+  "name": "Rokkaku",
+  "color": "#a5279a",
+  "capital": "omi",
+  "playable": false,
+  "overlord": "japan",
+  "flag": {
+    "field": "#a5279a",
+    "ordinary": {
+      "kind": "bordure",
+      "color": "#e8c04a"
+    },
+    "charge": {
+      "icon": "raven",
+      "color": "#f4efe0"
+    }
+  }
+}

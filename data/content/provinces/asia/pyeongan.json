@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pyeongan",
+  "name": "Pyeongan",
+  "holder": "joseon",
+  "capital": "uiju",
+  "counties": [
+    {
+      "id": "anju",
+      "name": "Anju",
+      "terrain": "plains",
+      "capital": "sunchon",
+      "towns": [
+        {
+          "id": "sunchon",
+          "name": "Sunchon",
+          "lonLat": [
+            125.89,
+            39.41
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nampo",
+          "name": "Nampo",
+          "lonLat": [
+            125.4,
+            38.74
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Taedong estuary harbor"
+        },
+        {
+          "id": "songchon",
+          "name": "Songchon",
+          "lonLat": [
+            126.18,
+            39.37
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kanggye",
+      "name": "Kanggye",
+      "terrain": "hills",
+      "capital": "kanggye-seat",
+      "towns": [
+        {
+          "id": "kanggye-seat",
+          "name": "Kanggye",
+          "lonLat": [
+            126.37,
+            40.55
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pyongyang",
+      "name": "Pyongyang",
+      "terrain": "plains",
+      "capital": "pyongyang",
+      "towns": [
+        {
+          "id": "pyongyang",
+          "name": "Pyongyang",
+          "lonLat": [
+            125.75,
+            39.02
+          ],
+          "pop": 348200,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Seogyeong, Goryeo's Western Capital"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "uiju",
+      "name": "Uiju",
+      "terrain": "hills",
+      "capital": "uiju",
+      "towns": [
+        {
+          "id": "anju",
+          "name": "Anju",
+          "lonLat": [
+            125.66,
+            39.635
+          ],
+          "pop": 174100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress against Liao armies"
+        },
+        {
+          "id": "uiju",
+          "name": "Uiju",
+          "lonLat": [
+            124.54,
+            40.2
+          ],
+          "pop": 152300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Frontier on the Yalu against the Khitan Liao"
+        },
+        {
+          "id": "kusong",
+          "name": "Kusong",
+          "lonLat": [
+            125.2,
+            39.99
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Site of the 1019 victory"
+        },
+        {
+          "id": "taechon",
+          "name": "Taechon",
+          "lonLat": [
+            125.55,
+            39.92
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sinuiju",
+          "name": "Sinuiju",
+          "lonLat": [
+            124.4,
+            40.1
+          ],
+          "pop": 43500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Yalu mouth"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kuju-fortress",
+          "name": "Kuju Fortress",
+          "kind": "built",
+          "lonLat": [
+            125.2,
+            39.99
+          ],
+          "note": "Where Gang Gam-chan crushed the Khitan in 1019"
+        }
+      ]
+    },
+    {
+      "id": "yangdeok",
+      "name": "Yangdeok",
+      "terrain": "hills",
+      "capital": "yangdeok-seat",
+      "towns": [
+        {
+          "id": "yangdeok-seat",
+          "name": "Yangdeok",
+          "lonLat": [
+            126.84,
+            40.02
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

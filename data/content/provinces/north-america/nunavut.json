@@ -1,0 +1,435 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "nunavut",
+  "name": "Nunavut",
+  "holder": null,
+  "capital": "cambridge-bay",
+  "counties": [
+    {
+      "id": "baffin",
+      "name": "Baffin",
+      "terrain": "tundra",
+      "capital": "iqaluit",
+      "towns": [
+        {
+          "id": "kinngait",
+          "name": "Kinngait",
+          "lonLat": [
+            -76.48,
+            64.275
+          ],
+          "pop": 1100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Cape Dorset, type site of the Dorset culture"
+        },
+        {
+          "id": "igloolik",
+          "name": "Igloolik",
+          "lonLat": [
+            -81.8,
+            69.38
+          ],
+          "pop": 1100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Walrus grounds of the Foxe Basin"
+        },
+        {
+          "id": "iqaluit",
+          "name": "Iqaluit",
+          "lonLat": [
+            -68.52,
+            63.75
+          ],
+          "pop": 900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Dorset hunters of Frobisher Bay"
+        },
+        {
+          "id": "pond-inlet",
+          "name": "Pond Inlet",
+          "lonLat": [
+            -77.96,
+            72.695
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Mittimatalik"
+        },
+        {
+          "id": "pangnirtung",
+          "name": "Pangnirtung",
+          "lonLat": [
+            -65.71,
+            66.15
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "clyde-river",
+          "name": "Clyde River",
+          "lonLat": [
+            -68.59,
+            70.47
+          ],
+          "pop": 600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mary-river-iron",
+          "name": "Mary River Iron",
+          "kind": "natural",
+          "lonLat": [
+            -79.4,
+            71.3
+          ],
+          "note": "A mountain of iron ore on Baffin Island"
+        }
+      ]
+    },
+    {
+      "id": "ellesmere",
+      "name": "Ellesmere",
+      "terrain": "tundra",
+      "capital": "grise-fiord",
+      "towns": [
+        {
+          "id": "grise-fiord",
+          "name": "Grise Fiord",
+          "lonLat": [
+            -82.895,
+            76.42
+          ],
+          "pop": 200,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Aujuittuq, the last Arctic hunters' coast"
+        },
+        {
+          "id": "resolute-nunavut",
+          "name": "Resolute",
+          "lonLat": [
+            -94.83,
+            74.7
+          ],
+          "pop": 200,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "eureka-nunavut",
+          "name": "Eureka",
+          "lonLat": [
+            -85.94,
+            79.99
+          ],
+          "pop": 100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Muskox plains"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kivalliq",
+      "name": "Kivalliq",
+      "terrain": "tundra",
+      "capital": "cambridge-bay",
+      "towns": [
+        {
+          "id": "cambridge-bay",
+          "name": "Cambridge Bay",
+          "lonLat": [
+            -105.06,
+            69.12
+          ],
+          "pop": 800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Iqaluktuuttiaq, Dorset char fishery"
+        },
+        {
+          "id": "rankin-inlet",
+          "name": "Rankin Inlet",
+          "lonLat": [
+            -92.095,
+            62.81
+          ],
+          "pop": 800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Dorset camps on Hudson Bay"
+        },
+        {
+          "id": "kugluktuk",
+          "name": "Kugluktuk",
+          "lonLat": [
+            -115.125,
+            67.81
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Copper of the Coppermine River"
+        },
+        {
+          "id": "baker-lake-nunavut",
+          "name": "Baker Lake",
+          "lonLat": [
+            -96.02,
+            64.32
+          ],
+          "pop": 700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "uranium",
+              "richness": 3
+            }
+          ],
+          "note": "Caribou crossing at the center of the Barren Lands"
+        },
+        {
+          "id": "arviat",
+          "name": "Arviat",
+          "lonLat": [
+            -94.06,
+            61.11
+          ],
+          "pop": 700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Paalirmiut caribou people"
+        },
+        {
+          "id": "gjoa-haven",
+          "name": "Gjoa Haven",
+          "lonLat": [
+            -95.88,
+            68.63
+          ],
+          "pop": 600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "coral-harbour",
+          "name": "Coral Harbour",
+          "lonLat": [
+            -83.185,
+            64.14
+          ],
+          "pop": 600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Southampton Island Sadlermiut"
+        },
+        {
+          "id": "taloyoak",
+          "name": "Taloyoak",
+          "lonLat": [
+            -93.53,
+            69.54
+          ],
+          "pop": 500,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "ivory",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "chesterfield-inlet",
+          "name": "Chesterfield Inlet",
+          "lonLat": [
+            -90.7,
+            63.34
+          ],
+          "pop": 500,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "gilan",
+  "name": "Kar-Kiya Gilan",
+  "color": "#2a9d8f",
+  "capital": "lahijan",
+  "overlord": "aq-qoyunlu",
+  "playable": false,
+  "flag": {
+    "field": "#2a9d8f",
+    "ordinary": {
+      "kind": "saltire",
+      "color": "#f4f1de"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#f2c230"
+    }
+  }
+}

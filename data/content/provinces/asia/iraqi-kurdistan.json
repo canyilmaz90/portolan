@@ -1,0 +1,537 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "iraqi-kurdistan",
+  "name": "Shahrizor",
+  "holder": "aq-qoyunlu",
+  "capital": "erbil",
+  "counties": [
+    {
+      "id": "dihok",
+      "name": "Dihok",
+      "terrain": "mountains",
+      "capital": "dohuk",
+      "towns": [
+        {
+          "id": "dohuk",
+          "name": "Dohuk",
+          "lonLat": [
+            43,
+            36.87
+          ],
+          "pop": 27600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Nohadra, in the Zagros foothills"
+        },
+        {
+          "id": "amedi",
+          "name": "Amedi",
+          "lonLat": [
+            43.49,
+            37.09
+          ],
+          "pop": 24800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Amedia, mountain citadel town"
+        },
+        {
+          "id": "zakho",
+          "name": "Zakho",
+          "lonLat": [
+            42.68,
+            37.14
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Bridge town over the Khabur"
+        },
+        {
+          "id": "zawita",
+          "name": "Zawita",
+          "lonLat": [
+            43.2,
+            37
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lalish",
+          "name": "Lalish",
+          "kind": "built",
+          "lonLat": [
+            43.2,
+            36.79
+          ],
+          "note": "Valley sanctuary of the Yazidis"
+        }
+      ]
+    },
+    {
+      "id": "erbil",
+      "name": "Erbil",
+      "terrain": "hills",
+      "capital": "erbil",
+      "towns": [
+        {
+          "id": "erbil",
+          "name": "Erbil",
+          "lonLat": [
+            44.01,
+            36.19
+          ],
+          "pop": 82800,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Arbil, an ancient citadel city on the plain"
+        },
+        {
+          "id": "koya",
+          "name": "Koya",
+          "lonLat": [
+            44.63,
+            36.08
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "shaqlawa",
+          "name": "Shaqlawa",
+          "lonLat": [
+            44.34,
+            36.4
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "makhmur",
+          "name": "Makhmur",
+          "lonLat": [
+            43.58,
+            35.78
+          ],
+          "pop": 19300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "altun-kupri",
+          "name": "Altun Kupri",
+          "lonLat": [
+            44.115,
+            35.785
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Prde, a Zab ford"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "erbil-citadel",
+          "name": "Erbil Citadel",
+          "kind": "built",
+          "lonLat": [
+            44.01,
+            36.19
+          ],
+          "note": "Ancient mound under a living town"
+        }
+      ]
+    },
+    {
+      "id": "kalar",
+      "name": "Kalar",
+      "terrain": "hills",
+      "capital": "kalar-seat",
+      "towns": [
+        {
+          "id": "kalar-seat",
+          "name": "Kalar",
+          "lonLat": [
+            45.32,
+            34.9
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kirkuk",
+      "name": "Kirkuk",
+      "terrain": "plains",
+      "capital": "kirkuk",
+      "towns": [
+        {
+          "id": "kirkuk",
+          "name": "Kirkuk",
+          "lonLat": [
+            44.39,
+            35.47
+          ],
+          "pop": 55200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 5
+            }
+          ],
+          "note": "Karkha d-Bet Slokh, with its burning gas seeps"
+        },
+        {
+          "id": "daquq",
+          "name": "Daquq",
+          "lonLat": [
+            44.45,
+            35.14
+          ],
+          "pop": 24800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "tuz-khurmatu",
+          "name": "Tuz Khurmatu",
+          "lonLat": [
+            44.525,
+            35.005
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "chamchamal",
+          "name": "Chamchamal",
+          "lonLat": [
+            44.775,
+            35.495
+          ],
+          "pop": 19300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "hawija",
+          "name": "Hawija",
+          "lonLat": [
+            43.77,
+            35.32
+          ],
+          "pop": 19300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "baba-gurgur",
+          "name": "Baba Gurgur",
+          "kind": "natural",
+          "lonLat": [
+            44.3,
+            35.54
+          ],
+          "note": "Perpetual flames from natural gas seeps"
+        }
+      ]
+    },
+    {
+      "id": "soran",
+      "name": "Soran",
+      "terrain": "hills",
+      "capital": "soran",
+      "towns": [
+        {
+          "id": "soran",
+          "name": "Soran",
+          "lonLat": [
+            44.54,
+            36.65
+          ],
+          "pop": 16600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Rawanduz gorge"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sulaymaniyah",
+      "name": "Sulaymaniyah",
+      "terrain": "mountains",
+      "capital": "sulaymaniyah",
+      "towns": [
+        {
+          "id": "sulaymaniyah",
+          "name": "Sulaymaniyah",
+          "lonLat": [
+            45.43,
+            35.56
+          ],
+          "pop": 41400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Shahrazur lands, the fertile plain of the Kurdish emirs"
+        },
+        {
+          "id": "halabja",
+          "name": "Halabja",
+          "lonLat": [
+            45.99,
+            35.18
+          ],
+          "pop": 24800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "ranya",
+          "name": "Ranya",
+          "lonLat": [
+            44.88,
+            36.25
+          ],
+          "pop": 22100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "darbandikhan",
+          "name": "Darbandikhan",
+          "lonLat": [
+            45.7,
+            35.11
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Diyala gorge"
+        },
+        {
+          "id": "qala-diza",
+          "name": "Qala Diza",
+          "lonLat": [
+            45.12,
+            36.18
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "penjwen",
+          "name": "Penjwen",
+          "lonLat": [
+            45.95,
+            35.62
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

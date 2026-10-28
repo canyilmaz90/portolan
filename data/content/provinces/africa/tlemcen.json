@@ -1,0 +1,237 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tlemcen",
+  "name": "Tlemcen",
+  "holder": "tlemcen",
+  "capital": "tlemcen",
+  "counties": [
+    {
+      "id": "oujda",
+      "name": "Oujda",
+      "terrain": "plateau",
+      "capital": "oujda",
+      "towns": [
+        {
+          "id": "oujda",
+          "name": "Oujda",
+          "lonLat": [
+            -1.91,
+            34.68
+          ],
+          "pop": 27300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Wajda, founded 944 against the Fatimids"
+        },
+        {
+          "id": "berkane",
+          "name": "Berkane",
+          "lonLat": [
+            -2.32,
+            34.92
+          ],
+          "pop": 13400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Beni Snassen foothills"
+        },
+        {
+          "id": "jerada",
+          "name": "Jerada",
+          "lonLat": [
+            -2.16,
+            34.31
+          ],
+          "pop": 8300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Coal beneath the high plateau, of no use for centuries"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sidi-bel-abbes",
+      "name": "Sidi Bel Abbès",
+      "terrain": "plains",
+      "capital": "sidi-bel-abbes",
+      "towns": [
+        {
+          "id": "sidi-bel-abbes",
+          "name": "Sidi Bel Abbès",
+          "lonLat": [
+            -0.64,
+            35.19
+          ],
+          "pop": 20100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "The Mekerra plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tlemcen",
+      "name": "Tlemcen",
+      "terrain": "hills",
+      "capital": "tlemcen",
+      "towns": [
+        {
+          "id": "tlemcen",
+          "name": "Tlemcen",
+          "lonLat": [
+            -1.32,
+            34.88
+          ],
+          "pop": 54200,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Agadir-Tagrart, the Zenata capital of the central Maghreb"
+        },
+        {
+          "id": "nedroma",
+          "name": "Nedroma",
+          "lonLat": [
+            -1.75,
+            35
+          ],
+          "pop": 16500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Hill town of the Trara"
+        },
+        {
+          "id": "honaine",
+          "name": "Honaine",
+          "lonLat": [
+            -1.65,
+            35.17
+          ],
+          "pop": 13400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Andalusi port of Tlemcen"
+        },
+        {
+          "id": "maghnia",
+          "name": "Maghnia",
+          "lonLat": [
+            -1.73,
+            34.85
+          ],
+          "pop": 13400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Border plain toward Oujda"
+        },
+        {
+          "id": "ghazaouet",
+          "name": "Ghazaouet",
+          "lonLat": [
+            -1.86,
+            35.1
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mansourah-tlemcen",
+          "name": "Agadir-Tagrart walls",
+          "kind": "built",
+          "lonLat": [
+            -1.32,
+            34.88
+          ],
+          "note": "Old fortified quarter of Tlemcen"
+        }
+      ]
+    }
+  ]
+}

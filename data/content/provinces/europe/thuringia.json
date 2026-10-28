@@ -1,0 +1,327 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "thuringia",
+  "name": "Landgraviate of Thuringia",
+  "holder": "hre",
+  "capital": "nordhausen",
+  "counties": [
+    {
+      "id": "eichsfeld",
+      "name": "Eichsfeld",
+      "terrain": "plains",
+      "capital": "eichsfeld-seat",
+      "towns": [
+        {
+          "id": "eichsfeld-seat",
+          "name": "Eichsfeld",
+          "lonLat": [
+            10.25,
+            51.38
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "eisenach",
+      "name": "Eisenach",
+      "terrain": "hills",
+      "capital": "eisenach",
+      "towns": [
+        {
+          "id": "eisenach",
+          "name": "Eisenach",
+          "lonLat": [
+            10.32,
+            50.98
+          ],
+          "pop": 31200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Wartburg valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "erfurt",
+      "name": "Erfurt",
+      "terrain": "hills",
+      "capital": "erfurt",
+      "towns": [
+        {
+          "id": "erfurt",
+          "name": "Erfurt",
+          "lonLat": [
+            11.03,
+            50.98
+          ],
+          "pop": 24400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "dyes",
+              "richness": 4
+            }
+          ],
+          "note": "Woad capital of Thuringia"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "gotha",
+      "name": "Gotha",
+      "terrain": "hills",
+      "capital": "gotha",
+      "towns": [
+        {
+          "id": "gotha",
+          "name": "Gotha",
+          "lonLat": [
+            10.7,
+            50.95
+          ],
+          "pop": 31200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "hildburghausen",
+      "name": "Hildburghausen",
+      "terrain": "plains",
+      "capital": "hildburghausen-seat",
+      "towns": [
+        {
+          "id": "hildburghausen-seat",
+          "name": "Hildburghausen",
+          "lonLat": [
+            10.73,
+            50.49
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "jena",
+      "name": "Jena",
+      "terrain": "hills",
+      "capital": "jena",
+      "towns": [
+        {
+          "id": "jena",
+          "name": "Jena",
+          "lonLat": [
+            11.59,
+            50.93
+          ],
+          "pop": 20700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "meiningen",
+      "name": "Meiningen",
+      "terrain": "hills",
+      "capital": "meiningen",
+      "towns": [
+        {
+          "id": "meiningen",
+          "name": "Meiningen",
+          "lonLat": [
+            10.42,
+            50.58
+          ],
+          "pop": 20700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "fulda-rhon",
+          "name": "Fulda Rhön",
+          "lonLat": [
+            10.045,
+            50.52
+          ],
+          "pop": 12800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "muhlhausen",
+      "name": "Mühlhausen",
+      "terrain": "hills",
+      "capital": "muhlhausen",
+      "towns": [
+        {
+          "id": "muhlhausen",
+          "name": "Mühlhausen",
+          "lonLat": [
+            10.46,
+            51.21
+          ],
+          "pop": 51800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "dyes",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nordhausen",
+      "name": "Nordhausen",
+      "terrain": "hills",
+      "capital": "nordhausen",
+      "towns": [
+        {
+          "id": "nordhausen",
+          "name": "Nordhausen",
+          "lonLat": [
+            10.79,
+            51.5
+          ],
+          "pop": 64600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Royal palace"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "saalfeld",
+      "name": "Saalfeld",
+      "terrain": "plains",
+      "capital": "saalfeld-seat",
+      "towns": [
+        {
+          "id": "saalfeld-seat",
+          "name": "Saalfeld",
+          "lonLat": [
+            11.31,
+            50.64
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "weimar",
+      "name": "Weimar",
+      "terrain": "hills",
+      "capital": "weimar",
+      "towns": [
+        {
+          "id": "weimar",
+          "name": "Weimar",
+          "lonLat": [
+            11.33,
+            50.98
+          ],
+          "pop": 38700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

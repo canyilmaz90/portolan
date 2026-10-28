@@ -1,0 +1,397 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "primorye",
+  "name": "Primorye",
+  "holder": null,
+  "capital": "ussuriysk",
+  "counties": [
+    {
+      "id": "dalnegorsk",
+      "name": "Dalnegorsk",
+      "terrain": "mountains",
+      "capital": "dalnegorsk",
+      "towns": [
+        {
+          "id": "dalnegorsk",
+          "name": "Dalnegorsk",
+          "lonLat": [
+            135.57,
+            44.55
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sikhote-Alin ranges with lead-silver ore"
+        },
+        {
+          "id": "kavalerovo",
+          "name": "Kavalerovo",
+          "lonLat": [
+            135.05,
+            44.27
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "tin",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tin hills of the Sikhote-Alin"
+        },
+        {
+          "id": "olga",
+          "name": "Olga",
+          "lonLat": [
+            135.28,
+            43.74
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Coastal bay"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "dalnerechensk",
+      "name": "Dalnerechensk",
+      "terrain": "forest",
+      "capital": "dalnerechensk",
+      "towns": [
+        {
+          "id": "lesozavodsk",
+          "name": "Lesozavodsk",
+          "lonLat": [
+            133.4,
+            45.47
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ussuri river forests"
+        },
+        {
+          "id": "dalnerechensk",
+          "name": "Dalnerechensk",
+          "lonLat": [
+            133.73,
+            45.93
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Udege hunters on the Ussuri"
+        },
+        {
+          "id": "luchegorsk",
+          "name": "Luchegorsk",
+          "lonLat": [
+            134.33,
+            46.48
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Brown coal under the taiga"
+        },
+        {
+          "id": "terney",
+          "name": "Terney",
+          "lonLat": [
+            136.6,
+            45.05
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Japan Sea coast, Udege hunters"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ussuriysk",
+      "name": "Ussuriysk",
+      "terrain": "plains",
+      "capital": "ussuriysk",
+      "towns": [
+        {
+          "id": "ussuriysk",
+          "name": "Ussuriysk",
+          "lonLat": [
+            132,
+            43.8
+          ],
+          "pop": 13100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bohai-era farms of the Razdolnaya"
+        },
+        {
+          "id": "spassk-dalny",
+          "name": "Spassk-Dalny",
+          "lonLat": [
+            132.8,
+            44.6
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Khanka plain"
+        },
+        {
+          "id": "khorol",
+          "name": "Khorol",
+          "lonLat": [
+            132.07,
+            44.4
+          ],
+          "pop": 8700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Black soil of the Khanka plain"
+        },
+        {
+          "id": "chernigovka",
+          "name": "Chernigovka",
+          "lonLat": [
+            132.6,
+            44.4
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Khanka south shore"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vladivostok",
+      "name": "Vladivostok",
+      "terrain": "hills",
+      "capital": "vladivostok",
+      "towns": [
+        {
+          "id": "vladivostok",
+          "name": "Vladivostok",
+          "lonLat": [
+            131.89,
+            43.12
+          ],
+          "pop": 8700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Bohai coast, bay of the Golden Horn"
+        },
+        {
+          "id": "nakhodka",
+          "name": "Nakhodka",
+          "lonLat": [
+            132.88,
+            42.81
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Bay with sheltered shores"
+        },
+        {
+          "id": "artyom",
+          "name": "Artyom",
+          "lonLat": [
+            132.19,
+            43.36
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Amur Bay plain"
+        },
+        {
+          "id": "partizansk",
+          "name": "Partizansk",
+          "lonLat": [
+            133,
+            43.13
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Coastal river valley"
+        },
+        {
+          "id": "slavyanka",
+          "name": "Slavyanka",
+          "lonLat": [
+            131.4,
+            42.87
+          ],
+          "pop": 4400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Southern bay"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kraskino",
+          "name": "Krasnoyarovo Fortress",
+          "kind": "built",
+          "lonLat": [
+            130.82,
+            42.7
+          ],
+          "note": "A Bohai fortress-port, Yanzhou, trading with Japan"
+        }
+      ]
+    }
+  ]
+}

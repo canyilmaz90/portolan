@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "baraba",
+  "name": "Baraba",
+  "holder": "sibir",
+  "capital": "omsk",
+  "counties": [
+    {
+      "id": "novosibirsk",
+      "name": "Novosibirsk",
+      "terrain": "steppe",
+      "capital": "novosibirsk",
+      "towns": [
+        {
+          "id": "novosibirsk",
+          "name": "Novosibirsk",
+          "lonLat": [
+            82.93,
+            55.03
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Ob river crossing"
+        },
+        {
+          "id": "barabinsk",
+          "name": "Barabinsk",
+          "lonLat": [
+            78.36,
+            55.36
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Barabinsk Tatars on lakeshores"
+        },
+        {
+          "id": "iskitim",
+          "name": "Iskitim",
+          "lonLat": [
+            83.3,
+            54.63
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Ob prairie"
+        },
+        {
+          "id": "kupino",
+          "name": "Kupino",
+          "lonLat": [
+            77.3,
+            54.37
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Lake and salt steppe"
+        },
+        {
+          "id": "karasuk",
+          "name": "Karasuk",
+          "lonLat": [
+            78.04,
+            53.73
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Kulunda steppe lakes"
+        },
+        {
+          "id": "kuybyshev",
+          "name": "Kuybyshev",
+          "lonLat": [
+            78.33,
+            55.45
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Chany lake shore"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "omsk",
+      "name": "Omsk",
+      "terrain": "steppe",
+      "capital": "omsk",
+      "towns": [
+        {
+          "id": "omsk",
+          "name": "Omsk",
+          "lonLat": [
+            73.37,
+            54.99
+          ],
+          "pop": 10100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Irtysh and Om, Kimak and Kipchak pasture"
+        },
+        {
+          "id": "tara",
+          "name": "Tara",
+          "lonLat": [
+            74.37,
+            56.9
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Northern Irtysh forests"
+        },
+        {
+          "id": "isilkul",
+          "name": "Isilkul",
+          "lonLat": [
+            71.28,
+            54.91
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Steppe herders"
+        },
+        {
+          "id": "kalachinsk",
+          "name": "Kalachinsk",
+          "lonLat": [
+            74.57,
+            55.05
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fertile black earth"
+        },
+        {
+          "id": "cherlak",
+          "name": "Cherlak",
+          "lonLat": [
+            74.8,
+            54.17
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Irtysh grazing"
+        },
+        {
+          "id": "bolsherechye",
+          "name": "Bolsherechye",
+          "lonLat": [
+            74.65,
+            56.07
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lake country"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "wallachia",
+  "name": "Principality of Wallachia",
+  "color": "#d9a441",
+  "capital": "targoviste",
+  "overlord": "ottomans",
+  "playable": false,
+  "flag": {
+    "field": "#d9a441",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#b8312f"
+    },
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#2b2b2b"
+    }
+  }
+}

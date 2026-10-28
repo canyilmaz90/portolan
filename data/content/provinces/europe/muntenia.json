@@ -1,0 +1,557 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "muntenia",
+  "name": "Muntenia",
+  "holder": "wallachia",
+  "capital": "targoviste",
+  "counties": [
+    {
+      "id": "arges",
+      "name": "Argeș",
+      "terrain": "hills",
+      "capital": "pitesti",
+      "towns": [
+        {
+          "id": "pitesti",
+          "name": "Pitești",
+          "lonLat": [
+            24.87,
+            44.86
+          ],
+          "pop": 17600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Subcarpathian orchards"
+        },
+        {
+          "id": "campulung",
+          "name": "Câmpulung",
+          "lonLat": [
+            25.05,
+            45.27
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Muscel mountain pastures"
+        },
+        {
+          "id": "curtea-de-arges",
+          "name": "Curtea de Argeș",
+          "lonLat": [
+            24.68,
+            45.14
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Argeș river"
+        },
+        {
+          "id": "rucar",
+          "name": "Rucăr",
+          "lonLat": [
+            25.15,
+            45.4
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Pass to Transylvania"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "braila",
+      "name": "Brăila",
+      "terrain": "steppe",
+      "capital": "braila",
+      "towns": [
+        {
+          "id": "braila",
+          "name": "Brăila",
+          "lonLat": [
+            27.97,
+            45.27
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Danube river port below the Siret"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bucharest",
+      "name": "Bucharest",
+      "terrain": "plains",
+      "capital": "bucharest",
+      "towns": [
+        {
+          "id": "bucharest",
+          "name": "Bucharest",
+          "lonLat": [
+            26.1,
+            44.43
+          ],
+          "pop": 23100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Vlach village on the Dâmbovița, not yet a city"
+        },
+        {
+          "id": "snagov",
+          "name": "Snagov",
+          "lonLat": [
+            26.17,
+            44.7
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Forest and lake"
+        },
+        {
+          "id": "comana",
+          "name": "Comana",
+          "lonLat": [
+            26.15,
+            44.26
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Vlașca plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "buzau",
+      "name": "Buzău",
+      "terrain": "hills",
+      "capital": "buzau",
+      "towns": [
+        {
+          "id": "buzau",
+          "name": "Buzău",
+          "lonLat": [
+            26.82,
+            45.15
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Subcarpathian town on the Cuman and Pecheneg routes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "calarasi",
+      "name": "Călărași",
+      "terrain": "steppe",
+      "capital": "calarasi",
+      "towns": [
+        {
+          "id": "calarasi",
+          "name": "Călărași",
+          "lonLat": [
+            27.33,
+            44.2
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Danube meadows"
+        },
+        {
+          "id": "fetesti",
+          "name": "Fetești",
+          "lonLat": [
+            27.83,
+            44.39
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Borcea branch"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "giurgiu",
+      "name": "Giurgiu",
+      "terrain": "plains",
+      "capital": "giurgiu",
+      "towns": [
+        {
+          "id": "giurgiu",
+          "name": "Giurgiu",
+          "lonLat": [
+            25.97,
+            43.9
+          ],
+          "pop": 17600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Danube crossing to Rousse"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ialomita",
+      "name": "Ialomița",
+      "terrain": "steppe",
+      "capital": "slobozia",
+      "towns": [
+        {
+          "id": "slobozia",
+          "name": "Slobozia",
+          "lonLat": [
+            27.37,
+            44.57
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ialomița"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "prahova",
+      "name": "Prahova",
+      "terrain": "hills",
+      "capital": "ploiesti",
+      "towns": [
+        {
+          "id": "ploiesti",
+          "name": "Ploiești",
+          "lonLat": [
+            26.02,
+            44.94
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Subcarpathian plain"
+        },
+        {
+          "id": "campina",
+          "name": "Câmpina",
+          "lonLat": [
+            25.74,
+            45.13
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Oil seeps in the Subcarpathians"
+        },
+        {
+          "id": "slanic",
+          "name": "Slănic",
+          "lonLat": [
+            25.94,
+            45.24
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            }
+          ],
+          "note": "Salt mountain"
+        },
+        {
+          "id": "sinaia",
+          "name": "Sinaia",
+          "lonLat": [
+            25.55,
+            45.35
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Carpathian passes"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "targoviste",
+      "name": "Târgoviște",
+      "terrain": "plains",
+      "capital": "targoviste",
+      "towns": [
+        {
+          "id": "targoviste",
+          "name": "Târgoviște",
+          "lonLat": [
+            25.46,
+            44.93
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pasture and crossing on the Ialomița"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "teleorman",
+      "name": "Teleorman",
+      "terrain": "plains",
+      "capital": "alexandria",
+      "towns": [
+        {
+          "id": "turnu-magurele",
+          "name": "Turnu Măgurele",
+          "lonLat": [
+            24.87,
+            43.75
+          ],
+          "pop": 14600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Danube port by Nicopolis"
+        },
+        {
+          "id": "alexandria",
+          "name": "Alexandria",
+          "lonLat": [
+            25.33,
+            43.98
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Vlașca plain"
+        },
+        {
+          "id": "zimnicea",
+          "name": "Zimnicea",
+          "lonLat": [
+            25.37,
+            43.66
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Danube crossing to Svishtov"
+        },
+        {
+          "id": "rosiori-de-vede",
+          "name": "Roșiori de Vede",
+          "lonLat": [
+            24.99,
+            44.11
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 1
+            }
+          ],
+          "note": "Plain"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

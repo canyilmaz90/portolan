@@ -1,0 +1,250 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mzab-ouargla",
+  "name": "Mzab and Ouargla",
+  "holder": null,
+  "capital": "ouargla",
+  "counties": [
+    {
+      "id": "ghardaia",
+      "name": "Ghardaïa",
+      "terrain": "plateau",
+      "capital": "el-atteuf",
+      "towns": [
+        {
+          "id": "el-atteuf",
+          "name": "El Atteuf",
+          "lonLat": [
+            3.74,
+            32.46
+          ],
+          "pop": 8800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Founded 1012 by Ibadi exiles in the M'zab"
+        },
+        {
+          "id": "ghardaia",
+          "name": "Ghardaïa",
+          "lonLat": [
+            3.67,
+            32.49
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Dry hills where Ibadi cities rise soon"
+        },
+        {
+          "id": "metlili",
+          "name": "Metlili",
+          "lonLat": [
+            3.64,
+            32.27
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Chaamba country"
+        },
+        {
+          "id": "berriane",
+          "name": "Berriane",
+          "lonLat": [
+            3.78,
+            32.84
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "guerrara",
+          "name": "Guerrara",
+          "lonLat": [
+            4.5,
+            32.78
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "el-menia",
+          "name": "El Menia",
+          "lonLat": [
+            2.88,
+            30.58
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "ouargla",
+      "name": "Ouargla",
+      "terrain": "desert",
+      "capital": "ouargla",
+      "towns": [
+        {
+          "id": "ouargla",
+          "name": "Ouargla",
+          "lonLat": [
+            5.32,
+            31.95
+          ],
+          "pop": 14400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Wargla, Saharan terminus of the trans-Saharan gold road"
+        },
+        {
+          "id": "sedrata",
+          "name": "Sedrata",
+          "lonLat": [
+            5.35,
+            31.86
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Ibadi refuge city, abandoned about 1075"
+        },
+        {
+          "id": "touggourt",
+          "name": "Touggourt",
+          "lonLat": [
+            6.06,
+            33.1
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Oued Righ date oases"
+        },
+        {
+          "id": "temacine",
+          "name": "Temacine",
+          "lonLat": [
+            6.02,
+            33
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "hassi-messaoud",
+          "name": "Hassi Messaoud",
+          "lonLat": [
+            6.07,
+            31.68
+          ],
+          "pop": 1500,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 5
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Oil under the sands, of no use for centuries"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

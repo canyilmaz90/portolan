@@ -1,0 +1,151 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kildare",
+  "name": "Earldom of Kildare",
+  "holder": "kildare",
+  "capital": "kildare",
+  "counties": [
+    {
+      "id": "carlow",
+      "name": "Carlow",
+      "terrain": "plains",
+      "capital": "carlow-seat",
+      "towns": [
+        {
+          "id": "carlow-seat",
+          "name": "Carlow",
+          "lonLat": [
+            -6.85,
+            52.72
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kildare",
+      "name": "Kildare",
+      "terrain": "plains",
+      "capital": "kildare",
+      "towns": [
+        {
+          "id": "kildare",
+          "name": "Kildare",
+          "lonLat": [
+            -6.91,
+            53.16
+          ],
+          "pop": 9000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Cill Dara, St Brigid's monastic city by the Curragh"
+        },
+        {
+          "id": "naas",
+          "name": "Naas",
+          "lonLat": [
+            -6.66,
+            53.22
+          ],
+          "pop": 6100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Seat of the Uí Dúnlainge kings"
+        },
+        {
+          "id": "castledermot",
+          "name": "Castledermot",
+          "lonLat": [
+            -6.84,
+            52.91
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Monastery of high crosses"
+        },
+        {
+          "id": "athy",
+          "name": "Athy",
+          "lonLat": [
+            -6.98,
+            52.99
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Ford on the Barrow"
+        },
+        {
+          "id": "maynooth",
+          "name": "Maynooth",
+          "lonLat": [
+            -6.59,
+            53.38
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Fertile lowland farms"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "curragh",
+          "name": "Curragh",
+          "kind": "natural",
+          "lonLat": [
+            -6.83,
+            53.15
+          ],
+          "note": "Great limestone grassland where horses were bred"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nation",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "capital": {
+      "description": "The county of its capital in 1483; the county's capital town is the nation's.",
+      "type": "string"
+    },
+    "color": {
+      "description": "Lowercase #rrggbb.",
+      "type": "string"
+    },
+    "flag": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Flag"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "overlord": {
+      "description": "The nation it was subject to in 1483: a vassal, a tributary that was truly subject (Wallachia to the\nOttomans), a member of the Holy Roman Empire, a daimyo of the shogunate.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "playable": {
+      "description": "A major country a player may choose; never a subject.",
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "color",
+    "capital"
+  ],
+  "$defs": {
+    "Band": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "color"
+      ]
+    },
+    "Charge": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "icon",
+        "color"
+      ]
+    },
+    "Flag": {
+      "description": "A nation's banner, 3 wide by 2 high: a picture of the real one (`image`, \"flags/<nation>.png\"), or drawn as\nheraldry is: a field, parted in two colors or not; an ordinary, a band across it (a cross, a fess...); and a\ncharge in the middle, a game-icons.net icon.",
+      "type": "object",
+      "properties": {
+        "charge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Charge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "field": {
+          "type": "string"
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ordinary": {
+          "description": "cross, saltire, pale, fess, bend, chevron, chief or bordure.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parted": {
+          "description": "The field's second color, and where: the right half (pale), the lower half (fess), below the diagonal (bend),\nor the second and third quarters (quarterly).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "field"
+      ]
+    }
+  }
+}

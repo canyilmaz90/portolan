@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "vorarlberg",
+  "name": "Vorarlberg",
+  "holder": "austria",
+  "capital": "bregenz",
+  "counties": [
+    {
+      "id": "bludenz",
+      "name": "Bludenz",
+      "terrain": "mountains",
+      "capital": "feldkirch",
+      "towns": [
+        {
+          "id": "feldkirch",
+          "name": "Feldkirch",
+          "lonLat": [
+            9.6,
+            47.24
+          ],
+          "pop": 16900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Count of Montfort's crossing"
+        },
+        {
+          "id": "bludenz",
+          "name": "Bludenz",
+          "lonLat": [
+            9.82,
+            47.15
+          ],
+          "pop": 15000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Walgau gateway to Arlberg"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "bregenz",
+      "name": "Bregenz",
+      "terrain": "mountains",
+      "capital": "bregenz",
+      "towns": [
+        {
+          "id": "bregenz",
+          "name": "Bregenz",
+          "lonLat": [
+            9.75,
+            47.5
+          ],
+          "pop": 18800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Brigantium on Lake Constance"
+        },
+        {
+          "id": "dornbirn",
+          "name": "Dornbirn",
+          "lonLat": [
+            9.74,
+            47.41
+          ],
+          "pop": 15000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "flax",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Rhine valley farmland"
+        },
+        {
+          "id": "bezau",
+          "name": "Bezau",
+          "lonLat": [
+            9.9,
+            47.38
+          ],
+          "pop": 9400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Bregenzerwald dairy valley"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

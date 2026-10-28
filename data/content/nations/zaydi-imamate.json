@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "zaydi-imamate",
+  "name": "Zaydi Imamate of Sa'dah",
+  "color": "#a63d78",
+  "capital": "sadah",
+  "playable": false,
+  "flag": {
+    "field": "#a63d78",
+    "ordinary": {
+      "kind": "cross",
+      "color": "#f4e6ee"
+    },
+    "charge": {
+      "icon": "sword-brandish",
+      "color": "#f4e6ee"
+    }
+  }
+}

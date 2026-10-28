@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lang-son",
+  "name": "Lạng Sơn",
+  "holder": "dai-viet",
+  "capital": "ha-long",
+  "counties": [
+    {
+      "id": "lang-son",
+      "name": "Lạng Sơn",
+      "terrain": "plains",
+      "capital": "lang-son-seat",
+      "towns": [
+        {
+          "id": "lang-son-seat",
+          "name": "Lạng Sơn",
+          "lonLat": [
+            106.38,
+            21.96
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "quang-ninh",
+      "name": "Quảng Ninh",
+      "terrain": "mountains",
+      "capital": "ha-long",
+      "towns": [
+        {
+          "id": "ha-long",
+          "name": "Hạ Long",
+          "lonLat": [
+            107.08,
+            20.955
+          ],
+          "pop": 34800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Bay of limestone islands; coal beneath"
+        },
+        {
+          "id": "van-don",
+          "name": "Vân Đồn",
+          "lonLat": [
+            107.445,
+            21.085
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Trading harbour founded soon after"
+        },
+        {
+          "id": "cam-pha",
+          "name": "Cẩm Phả",
+          "lonLat": [
+            107.27,
+            21.01
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 4
+            }
+          ]
+        },
+        {
+          "id": "mong-cai",
+          "name": "Móng Cái",
+          "lonLat": [
+            107.955,
+            21.52
+          ],
+          "pop": 26100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ha-long-bay",
+          "name": "Hạ Long Bay",
+          "kind": "natural",
+          "lonLat": [
+            107.08,
+            20.955
+          ],
+          "note": "Thousands of limestone islands"
+        }
+      ]
+    }
+  ]
+}

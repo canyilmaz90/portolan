@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "bone",
+  "name": "Kingdom of Bone",
+  "color": "#5d4037",
+  "capital": "bone",
+  "playable": false,
+  "flag": {
+    "field": "#5d4037",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#d32f2f"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#ffffff"
+    }
+  }
+}

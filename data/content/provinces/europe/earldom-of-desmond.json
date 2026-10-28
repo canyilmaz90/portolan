@@ -1,0 +1,368 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "earldom-of-desmond",
+  "name": "Earldom of Desmond",
+  "holder": "desmond",
+  "capital": "limerick",
+  "counties": [
+    {
+      "id": "cork",
+      "name": "Cork",
+      "terrain": "hills",
+      "capital": "cork",
+      "towns": [
+        {
+          "id": "cork",
+          "name": "Cork",
+          "lonLat": [
+            -8.47,
+            51.9
+          ],
+          "pop": 14200,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Corcach, Saint Finbarr's monastery on the Lee marshes"
+        },
+        {
+          "id": "cloyne",
+          "name": "Cloyne",
+          "lonLat": [
+            -8.12,
+            51.86
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Monastery of Saint Colman"
+        },
+        {
+          "id": "mallow",
+          "name": "Mallow",
+          "lonLat": [
+            -8.65,
+            52.13
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Blackwater valley farms"
+        },
+        {
+          "id": "youghal",
+          "name": "Youghal",
+          "lonLat": [
+            -7.855,
+            51.95
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Eochaill, Blackwater harbor"
+        },
+        {
+          "id": "kinsale",
+          "name": "Kinsale",
+          "lonLat": [
+            -8.52,
+            51.71
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Deep natural harbor"
+        },
+        {
+          "id": "bandon",
+          "name": "Bandon",
+          "lonLat": [
+            -8.74,
+            51.75
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Bandon valley farmland"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kerry",
+      "name": "Kerry",
+      "terrain": "mountains",
+      "capital": "tralee",
+      "towns": [
+        {
+          "id": "tralee",
+          "name": "Tralee",
+          "lonLat": [
+            -9.7,
+            52.27
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Tráigh Lí on Tralee Bay"
+        },
+        {
+          "id": "listowel",
+          "name": "Listowel",
+          "lonLat": [
+            -9.48,
+            52.45
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "North Kerry pasture"
+        },
+        {
+          "id": "dingle",
+          "name": "Dingle",
+          "lonLat": [
+            -10.27,
+            52.14
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Westernmost harbor of Europe"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gallarus-oratory",
+          "name": "Gallarus Oratory",
+          "kind": "built",
+          "lonLat": [
+            -10.35,
+            52.18
+          ],
+          "note": "Early stone chapel"
+        }
+      ]
+    },
+    {
+      "id": "limerick",
+      "name": "Limerick",
+      "terrain": "plains",
+      "capital": "limerick",
+      "towns": [
+        {
+          "id": "limerick",
+          "name": "Limerick",
+          "lonLat": [
+            -8.63,
+            52.66
+          ],
+          "pop": 16600,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Luimneach, Norse longphort on the Shannon"
+        },
+        {
+          "id": "kilmallock",
+          "name": "Kilmallock",
+          "lonLat": [
+            -8.58,
+            52.4
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Monastery founded by Saint Mochelloc"
+        },
+        {
+          "id": "lough-gur",
+          "name": "Lough Gur",
+          "lonLat": [
+            -8.52,
+            52.52
+          ],
+          "pop": 7100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Lake settlement under old stones"
+        },
+        {
+          "id": "adare",
+          "name": "Adare",
+          "lonLat": [
+            -8.79,
+            52.57
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fertile Maigue valley"
+        },
+        {
+          "id": "newcastle-west",
+          "name": "Newcastle West",
+          "lonLat": [
+            -9.06,
+            52.45
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Hill country pasture"
+        },
+        {
+          "id": "askeaton",
+          "name": "Askeaton",
+          "lonLat": [
+            -9.05,
+            52.6
+          ],
+          "pop": 3900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Shannon estuary river crossing"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lough-gur-stone-circle",
+          "name": "Lough Gur stone circle",
+          "kind": "built",
+          "lonLat": [
+            -8.52,
+            52.52
+          ],
+          "note": "Largest stone circle in Ireland"
+        }
+      ]
+    }
+  ]
+}

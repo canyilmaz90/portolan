@@ -1,0 +1,943 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "guangdong",
+  "name": "Guangdong",
+  "holder": "ming",
+  "capital": "guangzhou",
+  "counties": [
+    {
+      "id": "guangzhou",
+      "name": "Guangzhou",
+      "terrain": "plains",
+      "capital": "guangzhou",
+      "towns": [
+        {
+          "id": "guangzhou",
+          "name": "Guangzhou",
+          "lonLat": [
+            113.26,
+            23.13
+          ],
+          "pop": 302600,
+          "slots": 9,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Panyu, China's greatest port with Arab and Southeast Asian merchants"
+        },
+        {
+          "id": "foshan",
+          "name": "Foshan",
+          "lonLat": [
+            113.12,
+            23.02
+          ],
+          "pop": 141200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 4
+            }
+          ],
+          "note": "Smiths of the Pearl River delta"
+        },
+        {
+          "id": "xinhui",
+          "name": "Xinhui",
+          "lonLat": [
+            113.03,
+            22.46
+          ],
+          "pop": 100900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Fruit orchards of the West River delta"
+        },
+        {
+          "id": "zhongshan",
+          "name": "Zhongshan",
+          "lonLat": [
+            113.43,
+            22.52
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Xiangshan island and its fisheries"
+        },
+        {
+          "id": "tuen-mun",
+          "name": "Tuen Mun",
+          "lonLat": [
+            113.97,
+            22.39
+          ],
+          "pop": 4000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Pearl River garrison port"
+        },
+        {
+          "id": "tai-po",
+          "name": "Tai Po",
+          "lonLat": [
+            114.17,
+            22.45
+          ],
+          "pop": 3000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "pearls",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Pearl divers' bay"
+        },
+        {
+          "id": "lantau",
+          "name": "Lantau",
+          "lonLat": [
+            113.94,
+            22.26
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Salt pans on the island"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "guangxiao-temple",
+          "name": "Guangxiao Temple",
+          "kind": "built",
+          "lonLat": [
+            113.26,
+            23.14
+          ],
+          "note": "Ancient Buddhist temple in Guangzhou"
+        }
+      ]
+    },
+    {
+      "id": "huizhou",
+      "name": "Huizhou",
+      "terrain": "plains",
+      "capital": "huizhou",
+      "towns": [
+        {
+          "id": "huizhou",
+          "name": "Huizhou",
+          "lonLat": [
+            114.42,
+            23.08
+          ],
+          "pop": 110900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Dong River's town beneath Luofu Mountain"
+        },
+        {
+          "id": "dongguan",
+          "name": "Dongguan",
+          "lonLat": [
+            113.75,
+            23.02
+          ],
+          "pop": 100900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Salt works and fields of the Pearl estuary"
+        },
+        {
+          "id": "heyuan",
+          "name": "Heyuan",
+          "lonLat": [
+            114.7,
+            23.74
+          ],
+          "pop": 80700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Eastern uplands with timber"
+        },
+        {
+          "id": "haifeng",
+          "name": "Haifeng",
+          "lonLat": [
+            115.34,
+            22.97
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Coastal salt pans"
+        },
+        {
+          "id": "shenzhen",
+          "name": "Shenzhen",
+          "lonLat": [
+            113.93,
+            22.54
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Salt works of Nantou across the bay"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-luofu",
+          "name": "Mount Luofu",
+          "kind": "natural",
+          "lonLat": [
+            114.18,
+            23.27
+          ],
+          "note": "Taoist sacred mountain"
+        }
+      ]
+    },
+    {
+      "id": "maoming",
+      "name": "Maoming",
+      "terrain": "plains",
+      "capital": "yangjiang",
+      "towns": [
+        {
+          "id": "yangjiang",
+          "name": "Yangjiang",
+          "lonLat": [
+            111.98,
+            21.77
+          ],
+          "pop": 100900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Coastal city of the Nanhai trade routes"
+        },
+        {
+          "id": "gaozhou",
+          "name": "Gaozhou",
+          "lonLat": [
+            110.85,
+            21.92
+          ],
+          "pop": 80700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 4
+            }
+          ],
+          "note": "Lychee orchards of Lady Xian"
+        },
+        {
+          "id": "maoming",
+          "name": "Maoming",
+          "lonLat": [
+            110.92,
+            21.66
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ],
+          "note": "Oil shale hills under the paddies"
+        },
+        {
+          "id": "yangchun",
+          "name": "Yangchun",
+          "lonLat": [
+            111.79,
+            22.17
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Copper hills"
+        },
+        {
+          "id": "wuchuan-guangdong",
+          "name": "Wuchuan",
+          "lonLat": [
+            110.77,
+            21.43
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Port of the Jianjiang"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "meizhou",
+      "name": "Meizhou",
+      "terrain": "hills",
+      "capital": "meizhou",
+      "towns": [
+        {
+          "id": "meizhou",
+          "name": "Meizhou",
+          "lonLat": [
+            116.12,
+            24.29
+          ],
+          "pop": 90800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "tea",
+              "richness": 2
+            }
+          ],
+          "note": "Hakka migrant hills"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "shantou",
+      "name": "Shantou",
+      "terrain": "hills",
+      "capital": "chaozhou",
+      "towns": [
+        {
+          "id": "chaozhou",
+          "name": "Chaozhou",
+          "lonLat": [
+            116.62,
+            23.66
+          ],
+          "pop": 141200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Han River city, Teochew kilns"
+        },
+        {
+          "id": "jieyang",
+          "name": "Jieyang",
+          "lonLat": [
+            116.37,
+            23.55
+          ],
+          "pop": 100900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ],
+          "note": "Rich Rong River plain"
+        },
+        {
+          "id": "puning",
+          "name": "Puning",
+          "lonLat": [
+            116.17,
+            23.3
+          ],
+          "pop": 80700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Plain south of Jieyang"
+        },
+        {
+          "id": "raoping",
+          "name": "Raoping",
+          "lonLat": [
+            117,
+            23.67
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Eastern Guangdong's coast"
+        },
+        {
+          "id": "shantou",
+          "name": "Shantou",
+          "lonLat": [
+            116.68,
+            23.36
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Fishing mouth of the Han"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kaiyuan-temple",
+          "name": "Kaiyuan Temple",
+          "kind": "built",
+          "lonLat": [
+            116.63,
+            23.66
+          ],
+          "note": "Tang Buddhist temple at Chaozhou"
+        }
+      ]
+    },
+    {
+      "id": "shaoguan",
+      "name": "Shaoguan",
+      "terrain": "mountains",
+      "capital": "shaoguan",
+      "towns": [
+        {
+          "id": "shaoguan",
+          "name": "Shaoguan",
+          "lonLat": [
+            113.6,
+            24.81
+          ],
+          "pop": 121000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Shaozhou, the Lingnan highlands' gateway at the Bei River"
+        },
+        {
+          "id": "lechang",
+          "name": "Lechang",
+          "lonLat": [
+            113.35,
+            25.13
+          ],
+          "pop": 80700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 3
+            }
+          ],
+          "note": "Silver and lead valleys at the Hunan border"
+        },
+        {
+          "id": "nanxiong",
+          "name": "Nanxiong",
+          "lonLat": [
+            114.31,
+            25.12
+          ],
+          "pop": 70600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Meiling Pass, the main road to the north"
+        },
+        {
+          "id": "renhua",
+          "name": "Renhua",
+          "lonLat": [
+            113.75,
+            25.09
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Red sandstone hills with Danxia"
+        },
+        {
+          "id": "wengyuan",
+          "name": "Wengyuan",
+          "lonLat": [
+            114.13,
+            24.35
+          ],
+          "pop": 50400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tea and orchard hills"
+        },
+        {
+          "id": "ruyuan",
+          "name": "Ruyuan",
+          "lonLat": [
+            113.27,
+            24.78
+          ],
+          "pop": 40300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Yao mountain forests"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nanhua-temple",
+          "name": "Nanhua Temple",
+          "kind": "built",
+          "lonLat": [
+            113.65,
+            24.65
+          ],
+          "note": "Where the Sixth Patriarch Huineng taught"
+        },
+        {
+          "id": "meiguan-road",
+          "name": "Meiguan Pass",
+          "kind": "built",
+          "lonLat": [
+            114.3,
+            25.2
+          ],
+          "note": "Road cut through the Dayu mountains in 716"
+        },
+        {
+          "id": "danxia-mountain",
+          "name": "Danxia Mountain",
+          "kind": "natural",
+          "lonLat": [
+            113.73,
+            25.03
+          ],
+          "note": "Red sandstone peaks"
+        }
+      ]
+    },
+    {
+      "id": "zhanjiang",
+      "name": "Zhanjiang",
+      "terrain": "plains",
+      "capital": "leizhou",
+      "towns": [
+        {
+          "id": "leizhou",
+          "name": "Leizhou",
+          "lonLat": [
+            110.09,
+            20.91
+          ],
+          "pop": 121000,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 3
+            }
+          ],
+          "note": "Peninsula capital with rice and sugar"
+        },
+        {
+          "id": "lianjiang",
+          "name": "Lianjiang",
+          "lonLat": [
+            110.28,
+            21.62
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Fields and orchards"
+        },
+        {
+          "id": "xuwen",
+          "name": "Xuwen",
+          "lonLat": [
+            110.18,
+            20.33
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Ferry port to Hainan"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "zhaoqing",
+      "name": "Zhaoqing",
+      "terrain": "hills",
+      "capital": "zhaoqing",
+      "towns": [
+        {
+          "id": "zhaoqing",
+          "name": "Zhaoqing",
+          "lonLat": [
+            112.47,
+            23.05
+          ],
+          "pop": 121000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 4
+            }
+          ],
+          "note": "Duanzhou, inkstones from the Duan River"
+        },
+        {
+          "id": "yunfu",
+          "name": "Yunfu",
+          "lonLat": [
+            112.04,
+            22.92
+          ],
+          "pop": 80700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Stone cutters of West River"
+        },
+        {
+          "id": "guangning",
+          "name": "Guangning",
+          "lonLat": [
+            112.44,
+            23.63
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Bamboo and tea hills"
+        },
+        {
+          "id": "deqing",
+          "name": "Deqing",
+          "lonLat": [
+            111.77,
+            23.31
+          ],
+          "pop": 70600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "West River's mid-valley"
+        },
+        {
+          "id": "huaiji",
+          "name": "Huaiji",
+          "lonLat": [
+            112.17,
+            23.92
+          ],
+          "pop": 60500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Fields of the Sui River"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "seven-star-crags",
+          "name": "Seven Star Crags",
+          "kind": "natural",
+          "lonLat": [
+            112.47,
+            23.1
+          ],
+          "note": "Seven limestone hills above lakes"
+        }
+      ]
+    }
+  ]
+}

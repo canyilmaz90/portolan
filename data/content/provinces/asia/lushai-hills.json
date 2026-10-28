@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lushai-hills",
+  "name": "Lushai Hills",
+  "holder": null,
+  "capital": "mizoram-seat",
+  "counties": [
+    {
+      "id": "mizoram",
+      "name": "Mizoram",
+      "terrain": "hills",
+      "capital": "mizoram-seat",
+      "towns": [
+        {
+          "id": "mizoram-seat",
+          "name": "Mizoram",
+          "lonLat": [
+            92.82,
+            23.64
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

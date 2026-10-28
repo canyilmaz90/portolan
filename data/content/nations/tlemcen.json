@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tlemcen",
+  "name": "Zayyanid Kingdom of Tlemcen",
+  "color": "#e08e0b",
+  "capital": "tlemcen",
+  "playable": false,
+  "flag": {
+    "field": "#e08e0b",
+    "ordinary": {
+      "kind": "fess",
+      "color": "#ffffff"
+    },
+    "charge": {
+      "icon": "crown",
+      "color": "#1b3a6b"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "poland",
+  "name": "Kingdom of Poland",
+  "color": "#c94f6d",
+  "capital": "krakow",
+  "playable": true,
+  "flag": {
+    "field": "#c8202f",
+    "charge": {
+      "icon": "eagle-emblem",
+      "color": "#f2efe6"
+    }
+  }
+}

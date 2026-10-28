@@ -1,0 +1,335 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sierra-leone-coast",
+  "name": "Sierra Leone",
+  "holder": null,
+  "capital": "makeni",
+  "counties": [
+    {
+      "id": "kenema",
+      "name": "Kenema",
+      "terrain": "hills",
+      "capital": "kenema",
+      "towns": [
+        {
+          "id": "kenema",
+          "name": "Kenema",
+          "lonLat": [
+            -11.19,
+            7.88
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "gems",
+              "richness": 3
+            }
+          ],
+          "note": "Mende farmland and alluvial diamonds"
+        },
+        {
+          "id": "kailahun",
+          "name": "Kailahun",
+          "lonLat": [
+            -10.57,
+            8.28
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "segbwema",
+          "name": "Segbwema",
+          "lonLat": [
+            -11,
+            8
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "daru",
+          "name": "Daru",
+          "lonLat": [
+            -10.84,
+            7.99
+          ],
+          "pop": 15500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "northern-sierra-leone",
+      "name": "Northern Sierra Leone",
+      "terrain": "hills",
+      "capital": "makeni",
+      "towns": [
+        {
+          "id": "makeni",
+          "name": "Makeni",
+          "lonLat": [
+            -12.04,
+            8.89
+          ],
+          "pop": 36100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Temne lands"
+        },
+        {
+          "id": "kabala",
+          "name": "Kabala",
+          "lonLat": [
+            -11.55,
+            9.59
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "port-loko",
+          "name": "Port Loko",
+          "lonLat": [
+            -12.79,
+            8.77
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kambia",
+          "name": "Kambia",
+          "lonLat": [
+            -12.92,
+            9.12
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Scarcies estuary salt coast"
+        },
+        {
+          "id": "lunsar",
+          "name": "Lunsar",
+          "lonLat": [
+            -12.53,
+            8.69
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bintumani",
+          "name": "Bintumani",
+          "kind": "natural",
+          "lonLat": [
+            -11.12,
+            9.2
+          ],
+          "note": "Highest peak of the Loma range"
+        }
+      ]
+    },
+    {
+      "id": "sherbro",
+      "name": "Sherbro",
+      "terrain": "jungle",
+      "capital": "freetown",
+      "towns": [
+        {
+          "id": "bo",
+          "name": "Bo",
+          "lonLat": [
+            -11.74,
+            7.96
+          ],
+          "pop": 30900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "moyamba",
+          "name": "Moyamba",
+          "lonLat": [
+            -12.43,
+            8.16
+          ],
+          "pop": 25800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bonthe",
+          "name": "Bonthe",
+          "lonLat": [
+            -12.505,
+            7.53
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Sherbro Island coast"
+        },
+        {
+          "id": "freetown",
+          "name": "Freetown",
+          "lonLat": [
+            -13.23,
+            8.48
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Lion Mountains, a harbor with fishing villages"
+        },
+        {
+          "id": "shenge",
+          "name": "Shenge",
+          "lonLat": [
+            -12.955,
+            7.91
+          ],
+          "pop": 10300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bratslav",
+  "name": "Bratslav",
+  "holder": "lithuania",
+  "capital": "vinnytsia",
+  "counties": [
+    {
+      "id": "khmelnytskyi",
+      "name": "Khmelnytskyi",
+      "terrain": "plains",
+      "capital": "khmelnytskyi",
+      "towns": [
+        {
+          "id": "khmelnytskyi",
+          "name": "Khmelnytskyi",
+          "lonLat": [
+            26.99,
+            49.42
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "starokostiantyniv",
+          "name": "Starokostiantyniv",
+          "lonLat": [
+            27.22,
+            49.76
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "transnistria",
+      "name": "Transnistria",
+      "terrain": "hills",
+      "capital": "ribnita",
+      "towns": [
+        {
+          "id": "ribnita",
+          "name": "Rîbnița",
+          "lonLat": [
+            29,
+            47.77
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "camenca",
+          "name": "Camenca",
+          "lonLat": [
+            28.7,
+            48.03
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dubasari",
+          "name": "Dubăsari",
+          "lonLat": [
+            29.16,
+            47.26
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "grigoriopol",
+          "name": "Grigoriopol",
+          "lonLat": [
+            29.3,
+            47.15
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tulchyn",
+      "name": "Tulchyn",
+      "terrain": "plains",
+      "capital": "shargorod",
+      "towns": [
+        {
+          "id": "shargorod",
+          "name": "Shargorod",
+          "lonLat": [
+            28.08,
+            48.74
+          ],
+          "pop": 24300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "yampil",
+          "name": "Yampil",
+          "lonLat": [
+            28.27,
+            48.23
+          ],
+          "pop": 15200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tomashpil",
+          "name": "Tomashpil",
+          "lonLat": [
+            28.51,
+            48.55
+          ],
+          "pop": 15200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "uman",
+      "name": "Uman",
+      "terrain": "plains",
+      "capital": "uman",
+      "towns": [
+        {
+          "id": "uman",
+          "name": "Uman",
+          "lonLat": [
+            30.22,
+            48.75
+          ],
+          "pop": 18200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vinnytsia",
+      "name": "Vinnytsia",
+      "terrain": "plains",
+      "capital": "vinnytsia",
+      "towns": [
+        {
+          "id": "vinnytsia",
+          "name": "Vinnytsia",
+          "lonLat": [
+            28.47,
+            49.23
+          ],
+          "pop": 27300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bratslav",
+          "name": "Bratslav",
+          "lonLat": [
+            28.85,
+            48.81
+          ],
+          "pop": 27300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Fortress on the Southern Bug"
+        },
+        {
+          "id": "khmilnyk",
+          "name": "Khmilnyk",
+          "lonLat": [
+            27.96,
+            49.56
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "haisyn",
+          "name": "Haisyn",
+          "lonLat": [
+            29.39,
+            48.81
+          ],
+          "pop": 18200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "zhmerynka",
+          "name": "Zhmerynka",
+          "lonLat": [
+            28.11,
+            49.04
+          ],
+          "pop": 15200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

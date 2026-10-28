@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "aragon",
+  "name": "Crown of Aragon",
+  "color": "#c4572b",
+  "capital": "zaragoza",
+  "playable": true,
+  "flag": {
+    "field": "#e8c23a",
+    "ordinary": {
+      "kind": "pale",
+      "color": "#b8312f"
+    }
+  }
+}

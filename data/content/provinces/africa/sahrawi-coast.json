@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sahrawi-coast",
+  "name": "Sahrawi Coast",
+  "holder": null,
+  "capital": "rosso",
+  "counties": [
+    {
+      "id": "inchiri",
+      "name": "Inchiri",
+      "terrain": "desert",
+      "capital": "akjoujt",
+      "towns": [
+        {
+          "id": "akjoujt",
+          "name": "Akjoujt",
+          "lonLat": [
+            -14.39,
+            19.75
+          ],
+          "pop": 6200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 4
+            },
+            {
+              "id": "gold",
+              "richness": 2
+            }
+          ],
+          "note": "Copper-bearing hills worked since antiquity"
+        },
+        {
+          "id": "benichab",
+          "name": "Benichab",
+          "lonLat": [
+            -15,
+            19.5
+          ],
+          "pop": 4600,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "cap-timiris",
+          "name": "Cap Timiris",
+          "lonLat": [
+            -16.5,
+            19.38
+          ],
+          "pop": 3100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rio-de-oro",
+      "name": "Río de Oro",
+      "terrain": "desert",
+      "capital": "dakhla",
+      "towns": [
+        {
+          "id": "dakhla",
+          "name": "Dakhla",
+          "lonLat": [
+            -15.96,
+            23.68
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 5
+            }
+          ]
+        },
+        {
+          "id": "aousserd",
+          "name": "Aousserd",
+          "lonLat": [
+            -14.33,
+            22.55
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bir-anzarane",
+          "name": "Bir Anzarane",
+          "lonLat": [
+            -14.9,
+            23.9
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "lagouira",
+          "name": "Lagouira",
+          "lonLat": [
+            -17.07,
+            20.935
+          ],
+          "pop": 2100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "saguia-el-hamra",
+      "name": "Saguia el-Hamra",
+      "terrain": "desert",
+      "capital": "laayoune",
+      "towns": [
+        {
+          "id": "laayoune",
+          "name": "Laayoune",
+          "lonLat": [
+            -13.42,
+            27.09
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Saguia el-Hamra's coastal plain"
+        },
+        {
+          "id": "boujdour",
+          "name": "Boujdour",
+          "lonLat": [
+            -14.49,
+            26.13
+          ],
+          "pop": 3100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ]
+        },
+        {
+          "id": "tarfaya",
+          "name": "Tarfaya",
+          "lonLat": [
+            -12.925,
+            27.94
+          ],
+          "pop": 3100,
+          "slots": 1,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "trarza",
+      "name": "Trarza",
+      "terrain": "desert",
+      "capital": "rosso",
+      "towns": [
+        {
+          "id": "rosso",
+          "name": "Rosso",
+          "lonLat": [
+            -15.8,
+            16.51
+          ],
+          "pop": 20600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ferry crossing of the Senegal"
+        },
+        {
+          "id": "mederdra",
+          "name": "Mederdra",
+          "lonLat": [
+            -15.67,
+            16.92
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "boutilimit",
+          "name": "Boutilimit",
+          "lonLat": [
+            -14.7,
+            17.53
+          ],
+          "pop": 15500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Wells of the Sanhaja Zenaga herders"
+        },
+        {
+          "id": "nouakchott",
+          "name": "Nouakchott",
+          "lonLat": [
+            -15.98,
+            18.09
+          ],
+          "pop": 3100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Imraguen fishing camps on the Atlantic shore"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

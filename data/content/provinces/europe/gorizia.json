@@ -1,0 +1,105 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gorizia",
+  "name": "Gorizia and Trieste",
+  "holder": "austria",
+  "capital": "grado",
+  "counties": [
+    {
+      "id": "gorizia",
+      "name": "Gorizia",
+      "terrain": "plains",
+      "capital": "grado",
+      "towns": [
+        {
+          "id": "grado",
+          "name": "Grado",
+          "lonLat": [
+            13.39,
+            45.68
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Lagoon island, patriarchate"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "pordenone",
+      "name": "Pordenone",
+      "terrain": "plains",
+      "capital": "pordenone",
+      "towns": [
+        {
+          "id": "pordenone",
+          "name": "Pordenone",
+          "lonLat": [
+            12.66,
+            45.96
+          ],
+          "pop": 7700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Noncello river town"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "trieste",
+      "name": "Trieste",
+      "terrain": "plains",
+      "capital": "trieste",
+      "towns": [
+        {
+          "id": "trieste",
+          "name": "Trieste",
+          "lonLat": [
+            13.77,
+            45.65
+          ],
+          "pop": 11600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Roman Tergeste, port of the head of the Adriatic"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

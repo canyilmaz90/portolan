@@ -1,0 +1,161 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "west-bohemia",
+  "name": "West Bohemia",
+  "holder": "bohemia",
+  "capital": "plzen",
+  "counties": [
+    {
+      "id": "cheb",
+      "name": "Cheb",
+      "terrain": "hills",
+      "capital": "cheb",
+      "towns": [
+        {
+          "id": "cheb",
+          "name": "Cheb",
+          "lonLat": [
+            12.37,
+            50.08
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "karlovy-vary",
+      "name": "Karlovy Vary",
+      "terrain": "plains",
+      "capital": "karlovy-vary-seat",
+      "towns": [
+        {
+          "id": "karlovy-vary-seat",
+          "name": "Karlovy Vary",
+          "lonLat": [
+            12.86,
+            50.24
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "klatovy",
+      "name": "Klatovy",
+      "terrain": "hills",
+      "capital": "klatovy-seat",
+      "towns": [
+        {
+          "id": "klatovy-seat",
+          "name": "Klatovy",
+          "lonLat": [
+            13.4,
+            49.27
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "plzen",
+      "name": "Plzeň",
+      "terrain": "hills",
+      "capital": "plzen",
+      "towns": [
+        {
+          "id": "stary-plzenec",
+          "name": "Starý Plzenec",
+          "lonLat": [
+            13.47,
+            49.67
+          ],
+          "pop": 30100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ],
+          "note": "Older Plzeň"
+        },
+        {
+          "id": "plzen",
+          "name": "Plzeň",
+          "lonLat": [
+            13.37,
+            49.75
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Settlement near Starý Plzenec"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tachov",
+      "name": "Tachov",
+      "terrain": "hills",
+      "capital": "domazlice",
+      "towns": [
+        {
+          "id": "domazlice",
+          "name": "Domažlice",
+          "lonLat": [
+            12.93,
+            49.44
+          ],
+          "pop": 22500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Border gate to Bavaria"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

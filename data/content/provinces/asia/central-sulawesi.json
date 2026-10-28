@@ -1,0 +1,361 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "central-sulawesi",
+  "name": "Central Sulawesi",
+  "holder": null,
+  "capital": "palu-minahasa",
+  "counties": [
+    {
+      "id": "banggai",
+      "name": "Banggai",
+      "terrain": "hills",
+      "capital": "luwuk",
+      "towns": [
+        {
+          "id": "luwuk",
+          "name": "Luwuk",
+          "lonLat": [
+            122.79,
+            -0.95
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Port"
+        },
+        {
+          "id": "banggai-town",
+          "name": "Banggai",
+          "lonLat": [
+            123.5,
+            -1.58
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Island"
+        },
+        {
+          "id": "ampana",
+          "name": "Ampana",
+          "lonLat": [
+            121.58,
+            -0.87
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Tojo"
+        },
+        {
+          "id": "toili",
+          "name": "Toili",
+          "lonLat": [
+            122.1,
+            -1.3
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Plain"
+        },
+        {
+          "id": "pagimana",
+          "name": "Pagimana",
+          "lonLat": [
+            122.86,
+            -1.24
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "palu",
+      "name": "Palu",
+      "terrain": "mountains",
+      "capital": "palu-minahasa",
+      "towns": [
+        {
+          "id": "palu-minahasa",
+          "name": "Palu",
+          "lonLat": [
+            119.87,
+            -0.9
+          ],
+          "pop": 13600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Valley"
+        },
+        {
+          "id": "donggala",
+          "name": "Donggala",
+          "lonLat": [
+            119.74,
+            -0.67
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Old port"
+        },
+        {
+          "id": "parigi",
+          "name": "Parigi",
+          "lonLat": [
+            120.18,
+            -0.8
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Bay"
+        },
+        {
+          "id": "tolitoli",
+          "name": "Tolitoli",
+          "lonLat": [
+            120.8,
+            1.04
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Cloves"
+        },
+        {
+          "id": "sigi",
+          "name": "Sigi",
+          "lonLat": [
+            119.97,
+            -1.02
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Valley"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "poso",
+      "name": "Poso",
+      "terrain": "mountains",
+      "capital": "poso",
+      "towns": [
+        {
+          "id": "poso",
+          "name": "Poso",
+          "lonLat": [
+            120.75,
+            -1.4
+          ],
+          "pop": 10200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Poso Bay"
+        },
+        {
+          "id": "tentena",
+          "name": "Tentena",
+          "lonLat": [
+            120.65,
+            -1.77
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Lake"
+        },
+        {
+          "id": "kolonodale",
+          "name": "Kolonodale",
+          "lonLat": [
+            121.33,
+            -2
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Morowali"
+        },
+        {
+          "id": "bungku",
+          "name": "Bungku",
+          "lonLat": [
+            121.93,
+            -2.55
+          ],
+          "pop": 6800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Nickel"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-poso",
+          "name": "Lake Poso",
+          "kind": "natural",
+          "lonLat": [
+            120.62,
+            -1.85
+          ],
+          "note": "Lake"
+        },
+        {
+          "id": "lore-lindu",
+          "name": "Lore Lindu Megaliths",
+          "kind": "built",
+          "lonLat": [
+            120.25,
+            -1.8
+          ],
+          "note": "Megalith statues"
+        }
+      ]
+    }
+  ]
+}

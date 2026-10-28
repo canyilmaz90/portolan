@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ceh-pech",
+  "name": "Ceh Pech",
+  "color": "#e07a3f",
+  "capital": "ceh-pech",
+  "playable": false,
+  "flag": {
+    "field": "#e07a3f",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#3b2a1e"
+    },
+    "charge": {
+      "icon": "lion",
+      "color": "#3b2a1e"
+    }
+  }
+}

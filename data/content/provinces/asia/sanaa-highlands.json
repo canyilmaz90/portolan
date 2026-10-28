@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sanaa-highlands",
+  "name": "Sana'a Highlands",
+  "holder": "tahirids",
+  "capital": "sanaa",
+  "counties": [
+    {
+      "id": "dhamar",
+      "name": "Dhamar",
+      "terrain": "mountains",
+      "capital": "dhamar",
+      "towns": [
+        {
+          "id": "dhamar",
+          "name": "Dhamar",
+          "lonLat": [
+            44.4,
+            14.54
+          ],
+          "pop": 16600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Grain and horse-breeding plateau"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "mahwit",
+      "name": "Mahwit",
+      "terrain": "mountains",
+      "capital": "mahwit-seat",
+      "towns": [
+        {
+          "id": "mahwit-seat",
+          "name": "Mahwit",
+          "lonLat": [
+            43.57,
+            15.38
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "raymah",
+      "name": "Raymah",
+      "terrain": "mountains",
+      "capital": "raymah-seat",
+      "towns": [
+        {
+          "id": "raymah-seat",
+          "name": "Raymah",
+          "lonLat": [
+            43.73,
+            14.62
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sanaa",
+      "name": "Sana'a",
+      "terrain": "mountains",
+      "capital": "sanaa",
+      "towns": [
+        {
+          "id": "sanaa",
+          "name": "Sana'a",
+          "lonLat": [
+            44.21,
+            15.35
+          ],
+          "pop": 44200,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "The highland capital of Yemen, tower houses in the mountains"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dar-al-hajar",
+          "name": "Dar al-Hajar",
+          "kind": "built",
+          "lonLat": [
+            44.14,
+            15.46
+          ],
+          "note": "Rock palace perched on a pinnacle"
+        },
+        {
+          "id": "great-mosque-sanaa",
+          "name": "Great Mosque of Sana'a",
+          "kind": "built",
+          "lonLat": [
+            44.21,
+            15.35
+          ],
+          "note": "One of Islam's oldest mosques"
+        }
+      ]
+    }
+  ]
+}

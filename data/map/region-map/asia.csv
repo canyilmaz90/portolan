@@ -1,0 +1,1151 @@
+adm1_code,adm1_name,country,region_id,region_name,subregion_id,subregion_name
+AFG-1750,Hilmand,Afghanistan,arachosia,Kandahar and Zamindawar,split,split
+AFG-1752,Uruzgan,Afghanistan,arachosia,Kandahar and Zamindawar,uruzgan,Uruzgan
+AFG-1753,Uruzgan,Afghanistan,arachosia,Kandahar and Zamindawar,uruzgan,Uruzgan
+AFG-1754,Kandahar,Afghanistan,arachosia,Kandahar and Zamindawar,split,split
+AFG-1755,Zabul,Afghanistan,arachosia,Kandahar and Zamindawar,zabul,Zabul
+AFG-1744,Balkh,Afghanistan,bactria,Balkh,balkh,Balkh
+AFG-1745,Faryab,Afghanistan,bactria,Balkh,faryab,Faryab
+AFG-1746,Jawzjan,Afghanistan,bactria,Balkh,jowzjan,Jowzjan
+AFG-1748,Sari Pul,Afghanistan,bactria,Balkh,sar-e-pol,Sar-e Pol
+AFG-1773,Samangan,Afghanistan,bactria,Balkh,samangan,Samangan
+AFG-1760,Badakhshan,Afghanistan,badakhshan,Badakhshan,split,split
+AFG-1757,Ghazni,Afghanistan,ghazni,Ghazni and Paktia,ghazni,Ghazni
+AFG-1758,Khost,Afghanistan,ghazni,Ghazni and Paktia,paktia,Paktia
+AFG-1759,Paktika,Afghanistan,ghazni,Ghazni and Paktia,paktia,Paktia
+AFG-3413,Paktya,Afghanistan,ghazni,Ghazni and Paktia,paktia,Paktia
+AFG-1741,Badghis,Afghanistan,herat,Herat,badghis,Badghis
+AFG-1742,Hirat,Afghanistan,herat,Herat,split,split
+AFG-1747,Ghor,Afghanistan,herat,Herat,ghor,Ghor
+AFG-1749,Farah,Afghanistan,herat,Herat,farah,Farah
+AFG-1743,Bamyan,Afghanistan,kabulistan,Kabulistan,bamyan,Bamyan
+AFG-1762,Kunar,Afghanistan,kabulistan,Kabulistan,nangarhar,Nangarhar
+AFG-1764,Nangarhar,Afghanistan,kabulistan,Kabulistan,nangarhar,Nangarhar
+AFG-1767,Kabul,Afghanistan,kabulistan,Kabulistan,kabul,Kabul
+AFG-1768,Kapisa,Afghanistan,kabulistan,Kabulistan,parwan,Parwan
+AFG-1769,Parwan,Afghanistan,kabulistan,Kabulistan,parwan,Parwan
+AFG-1770,Laghman,Afghanistan,kabulistan,Kabulistan,nangarhar,Nangarhar
+AFG-1771,Logar,Afghanistan,kabulistan,Kabulistan,kabul,Kabul
+AFG-1772,Parwan,Afghanistan,kabulistan,Kabulistan,parwan,Parwan
+AFG-1774,Wardak,Afghanistan,kabulistan,Kabulistan,wardak,Wardak
+AFG-1761,Nuristan,Afghanistan,kafiristan,Kafiristan,nuristan,Nuristan
+AFG-1751,Nimroz,Afghanistan,sistan,Sistan,split,split
+AFG-1763,Kunduz,Afghanistan,tokharistan,Hisar and Tokharistan,kunduz,Kunduz
+AFG-1765,Takhar,Afghanistan,tokharistan,Hisar and Tokharistan,takhar,Takhar
+AFG-1766,Baghlan,Afghanistan,tokharistan,Hisar and Tokharistan,baghlan,Baghlan
+WSB-5133,Akrotiri,Akrotiri Sovereign Base Area,cyprus,Cyprus,limassol,Limassol
+ARM-1553,Aragatsotn,Armenia,erivan,Erivan,shirak,Shirak
+ARM-1554,Armavir,Armenia,erivan,Erivan,ararat,Ararat
+ARM-1671,Ararat,Armenia,erivan,Erivan,ararat,Ararat
+ARM-1672,Gegharkunik,Armenia,erivan,Erivan,gegharkunik,Gegharkunik
+ARM-1673,Kotayk,Armenia,erivan,Erivan,yerevan,Yerevan
+ARM-1675,Erevan,Armenia,erivan,Erivan,yerevan,Yerevan
+ARM-1555,Shirak,Armenia,kartli,Kartli,split,split
+ARM-1670,Tavush,Armenia,kartli,Kartli,lori,Lori
+ARM-1674,Lori,Armenia,kartli,Kartli,lori,Lori
+ARM-1732,Syunik,Armenia,syunik,Syunik and Nakhchivan,syunik,Syunik
+ARM-1733,Vayots Dzor,Armenia,syunik,Syunik and Nakhchivan,vayots-dzor,Vayots Dzor
+AZE-1677,Daşkəsən,Azerbaijan,arran,Arran,ganja,Ganja
+AZE-1678,Gədəbəy,Azerbaijan,arran,Arran,ganja,Ganja
+AZE-1679,Gəncə,Azerbaijan,arran,Arran,ganja,Ganja
+AZE-1680,Xanlar,Azerbaijan,arran,Arran,ganja,Ganja
+AZE-1681,Goranboy,Azerbaijan,arran,Arran,ganja,Ganja
+AZE-1682,Kəlbəcər,Azerbaijan,arran,Arran,kalbajar,Kalbajar
+AZE-1683,Mingəçevir,Azerbaijan,arran,Arran,barda,Barda
+AZE-1685,Şəmkir,Azerbaijan,arran,Arran,ganja,Ganja
+AZE-1686,Samux,Azerbaijan,arran,Arran,ganja,Ganja
+AZE-1688,Yevlakh Rayon,Azerbaijan,arran,Arran,barda,Barda
+AZE-1691,Ağdam,Azerbaijan,arran,Arran,karabakh,Karabakh
+AZE-1692,Ağdaş,Azerbaijan,arran,Arran,barda,Barda
+AZE-1695,Astara,Azerbaijan,arran,Arran,talysh,Talysh
+AZE-1696,Bərdə,Azerbaijan,arran,Arran,barda,Barda
+AZE-1697,Beyləqan,Azerbaijan,arran,Arran,mughan,Mughan
+AZE-1698,Biləsuvar,Azerbaijan,arran,Arran,mughan,Mughan
+AZE-1699,Cəbrayıl,Azerbaijan,arran,Arran,jabrayil,Jabrayil
+AZE-1700,Cəlilabad,Azerbaijan,arran,Arran,mughan,Mughan
+AZE-1702,Füzuli,Azerbaijan,arran,Arran,jabrayil,Jabrayil
+AZE-1704,İmişli,Azerbaijan,arran,Arran,mughan,Mughan
+AZE-1707,Lankaran,Azerbaijan,arran,Arran,talysh,Talysh
+AZE-1708,Masallı,Azerbaijan,arran,Arran,talysh,Talysh
+AZE-1709,Lerik,Azerbaijan,arran,Arran,talysh,Talysh
+AZE-1710,Neftçala,Azerbaijan,arran,Arran,mughan,Mughan
+AZE-1713,Saatlı,Azerbaijan,arran,Arran,sabirabad,Sabirabad
+AZE-1714,Sabirabad,Azerbaijan,arran,Arran,sabirabad,Sabirabad
+AZE-1718,Ucar,Azerbaijan,arran,Arran,barda,Barda
+AZE-1720,Yardımlı,Azerbaijan,arran,Arran,talysh,Talysh
+AZE-1721,Zərdab,Azerbaijan,arran,Arran,barda,Barda
+AZE-1722,Ağcabədi,Azerbaijan,arran,Arran,jabrayil,Jabrayil
+AZE-1734,Xocavənd,Azerbaijan,arran,Arran,karabakh,Karabakh
+AZE-1735,Lankaran,Azerbaijan,arran,Arran,lachin,Lachin
+AZE-1736,Qubadli,Azerbaijan,arran,Arran,lachin,Lachin
+AZE-1737,Şuşa,Azerbaijan,arran,Arran,karabakh,Karabakh
+AZE-1738,Tərtər,Azerbaijan,arran,Arran,kalbajar,Kalbajar
+AZE-1739,Xocalı,Azerbaijan,arran,Arran,karabakh,Karabakh
+AZE-1740,Zəngilan,Azerbaijan,arran,Arran,lachin,Lachin
+AZE-4838,Stepanakert,Azerbaijan,arran,Arran,karabakh,Karabakh
+AZE-5561,Naftalan,Azerbaijan,arran,Arran,ganja,Ganja
+AZE-5562,Lankaran,Azerbaijan,arran,Arran,talysh,Talysh
+AZE-5565,Şuşa,Azerbaijan,arran,Arran,karabakh,Karabakh
+AZE-5566,Yevlakh,Azerbaijan,arran,Arran,barda,Barda
+AZE-1723,Balakən,Azerbaijan,kakheti,Kakheti,hereti,Hereti
+AZE-1726,Qax,Azerbaijan,kakheti,Kakheti,hereti,Hereti
+AZE-1731,Zaqatala,Azerbaijan,kakheti,Kakheti,hereti,Hereti
+AZE-1676,Ağstafa,Azerbaijan,kartli,Kartli,gazakh,Gazakh
+AZE-1684,Qazax,Azerbaijan,kartli,Kartli,gazakh,Gazakh
+AZE-1687,Tovuz,Azerbaijan,kartli,Kartli,gazakh,Gazakh
+AZE-1724,Qəbələ,Azerbaijan,shaki,Shaki,sheki,Shaki
+AZE-1725,Oğuz,Azerbaijan,shaki,Shaki,sheki,Shaki
+AZE-1727,Şəki,Azerbaijan,shaki,Shaki,sheki,Shaki
+AZE-5564,Şəki,Azerbaijan,shaki,Shaki,sheki,Shaki
+AZE-1689,Bakı,Azerbaijan,shirvan,Shirvan,baku,Baku
+AZE-1690,Abşeron,Azerbaijan,shirvan,Shirvan,baku,Baku
+AZE-1693,Ağsu,Azerbaijan,shirvan,Shirvan,kurdamir,Kurdamir
+AZE-1694,Hajigabul,Azerbaijan,shirvan,Shirvan,gobustan,Gobustan
+AZE-1701,Dəvəçi,Azerbaijan,shirvan,Shirvan,shabran,Shabran
+AZE-1703,Göyçay,Azerbaijan,shirvan,Shirvan,kurdamir,Kurdamir
+AZE-1705,İsmayıllı,Azerbaijan,shirvan,Shirvan,shamakhi,Shamakhi
+AZE-1706,Kürdəmir,Azerbaijan,shirvan,Shirvan,kurdamir,Kurdamir
+AZE-1711,Qobustan,Azerbaijan,shirvan,Shirvan,gobustan,Gobustan
+AZE-1712,Siyəzən,Azerbaijan,shirvan,Shirvan,shabran,Shabran
+AZE-1715,Salyan,Azerbaijan,shirvan,Shirvan,salyan,Salyan
+AZE-1716,Şamaxı,Azerbaijan,shirvan,Shirvan,shamakhi,Shamakhi
+AZE-1717,Sumqayıt,Azerbaijan,shirvan,Shirvan,baku,Baku
+AZE-1719,Xizı,Azerbaijan,shirvan,Shirvan,gobustan,Gobustan
+AZE-1728,Quba,Azerbaijan,shirvan,Shirvan,quba,Quba
+AZE-1729,Qusar,Azerbaijan,shirvan,Shirvan,quba,Quba
+AZE-1730,Xaçmaz,Azerbaijan,shirvan,Shirvan,shabran,Shabran
+AZE-5563,Shirvan,Azerbaijan,shirvan,Shirvan,salyan,Salyan
+AZE-2415,Sədərək,Azerbaijan,syunik,Syunik and Nakhchivan,nakhchivan,Nakhchivan
+AZE-2418,Ordubad,Azerbaijan,syunik,Syunik and Nakhchivan,nakhchivan,Nakhchivan
+AZE-2419,Şərur,Azerbaijan,syunik,Syunik and Nakhchivan,nakhchivan,Nakhchivan
+AZE-2420,Babək,Azerbaijan,syunik,Syunik and Nakhchivan,nakhchivan,Nakhchivan
+AZE-2421,Culfa,Azerbaijan,syunik,Syunik and Nakhchivan,nakhchivan,Nakhchivan
+AZE-2422,Naxçıvan,Azerbaijan,syunik,Syunik and Nakhchivan,nakhchivan,Nakhchivan
+AZE-2423,Şahbuz,Azerbaijan,syunik,Syunik and Nakhchivan,nakhchivan,Nakhchivan
+AZE-5567,Kangarli,Azerbaijan,syunik,Syunik and Nakhchivan,nakhchivan,Nakhchivan
+BHR-4926,Al Janūbīyah,Bahrain,al-hasa,Al-Hasa,bahrain,Bahrain
+BHR-4927,Ash Shamālīyah,Bahrain,al-hasa,Al-Hasa,bahrain,Bahrain
+BHR-4928,Al Wusţá,Bahrain,al-hasa,Al-Hasa,bahrain,Bahrain
+BHR-4929,Al Manāmah,Bahrain,al-hasa,Al-Hasa,bahrain,Bahrain
+BHR-4930,Al Muḩarraq,Bahrain,al-hasa,Al-Hasa,bahrain,Bahrain
+BGD-1806,Dhaka,Bangladesh,bhati,Bhati,split,split
+BGD-2476,Chittagong,Bangladesh,hill-tracts,Chittagong Hill Tracts,split,split
+BGD-5492,Rangpur,Bangladesh,kamata-prov,Kamata,split,split
+BGD-2432,Khulna,Bangladesh,khalifatabad,Khalifatabad,split,split
+BGD-2475,Barisal,Bangladesh,khalifatabad,Khalifatabad,barisal,Barisal
+BGD-2488,Sylhet,Bangladesh,sylhet-prov,Sylhet,sylhet,Sylhet
+BGD-3255,Rajshahi,Bangladesh,varendra,Varendra,split,split
+KAB+00?,Baykonur lease in Qyzylorda,Baykonur Cosmodrome,syr-darya,Syr Darya,kyzylorda,Kyzylorda
+BTN-2433,Chhukha,Bhutan,bhutan,Bhutan,paro,Paro
+BTN-2434,Daga,Bhutan,bhutan,Bhutan,bumthang,Bumthang
+BTN-2435,Ha,Bhutan,bhutan,Bhutan,paro,Paro
+BTN-2436,Paro,Bhutan,bhutan,Bhutan,paro,Paro
+BTN-2437,Gasa,Bhutan,bhutan,Bhutan,thimphu,Thimphu
+BTN-2438,Samchi,Bhutan,bhutan,Bhutan,paro,Paro
+BTN-2439,Thimphu,Bhutan,bhutan,Bhutan,thimphu,Thimphu
+BTN-2440,Punakha,Bhutan,bhutan,Bhutan,thimphu,Thimphu
+BTN-2480,Bumthang,Bhutan,bhutan,Bhutan,bumthang,Bumthang
+BTN-2481,Chirang,Bhutan,bhutan,Bhutan,bumthang,Bumthang
+BTN-2482,Geylegphug,Bhutan,bhutan,Bhutan,bumthang,Bumthang
+BTN-2483,Lhuntshi,Bhutan,bhutan,Bhutan,trashigang,Trashigang
+BTN-2484,Tashi Yangtse,Bhutan,bhutan,Bhutan,trashigang,Trashigang
+BTN-2485,Shemgang,Bhutan,bhutan,Bhutan,bumthang,Bumthang
+BTN-2486,Tongsa,Bhutan,bhutan,Bhutan,bumthang,Bumthang
+BTN-2487,Wangdi Phodrang,Bhutan,bhutan,Bhutan,thimphu,Thimphu
+BTN-2490,Mongar,Bhutan,bhutan,Bhutan,trashigang,Trashigang
+BTN-2491,Pemagatsel,Bhutan,bhutan,Bhutan,trashigang,Trashigang
+BTN-2492,Samdrup Jongkhar,Bhutan,bhutan,Bhutan,trashigang,Trashigang
+BTN-2493,Tashigang,Bhutan,bhutan,Bhutan,trashigang,Trashigang
+IOT+00?,British Indian Ocean Territory,British Indian Ocean Territory,chagos,Chagos,chagos,Chagos
+BRN-1181,Belait,Brunei,brunei,Brunei,brunei,Brunei
+BRN-1182,Brunei and Muara,Brunei,brunei,Brunei,brunei,Brunei
+BRN-1183,Temburong,Brunei,brunei,Brunei,brunei,Brunei
+BRN-1184,Tutong,Brunei,brunei,Brunei,brunei,Brunei
+KHM-1777,Bântéay Méanchey,Cambodia,angkor,Angkor,banteay-meanchey,Banteay Meanchey
+KHM-1781,Siemréab,Cambodia,angkor,Angkor,siem-reap,Siem Reap
+KHM-1782,Otdar Mean Chey,Cambodia,angkor,Angkor,oddar-meanchey,Oddar Meanchey
+KHM-1791,Preah Vihéar,Cambodia,angkor,Angkor,preah-vihear,Preah Vihear
+KHM-1778,Batdâmbâng,Cambodia,battambang,Battambang,battambang,Battambang
+KHM-1779,Kaôh Kong,Cambodia,battambang,Battambang,koh-kong,Koh Kong
+KHM-1780,Pouthisat,Cambodia,battambang,Battambang,pursat,Pursat
+KHM-1783,Krong Pailin,Cambodia,battambang,Battambang,battambang,Battambang
+KHM-1785,Kâmpóng Chhnang,Cambodia,battambang,Battambang,kampong-chhnang,Kampong Chhnang
+KHM-1784,Kâmpóng Cham,Cambodia,chaktomuk,Chaktomuk,kampong-cham,Kampong Cham
+KHM-1786,Kândal,Cambodia,chaktomuk,Chaktomuk,phnom-penh,Phnom Penh
+KHM-1787,Kâmpóng Spœ,Cambodia,chaktomuk,Chaktomuk,kampong-speu,Kampong Speu
+KHM-1788,Kâmpóng Thum,Cambodia,chaktomuk,Chaktomuk,kampong-thom,Kampong Thom
+KHM-1789,Phnom Penh,Cambodia,chaktomuk,Chaktomuk,phnom-penh,Phnom Penh
+KHM-1790,Prey Vêng,Cambodia,chaktomuk,Chaktomuk,prey-veng,Prey Veng
+KHM-1792,Stœng Trêng,Cambodia,chaktomuk,Chaktomuk,kratie,Kratié
+KHM-1793,Krâchéh,Cambodia,chaktomuk,Chaktomuk,kratie,Kratié
+KHM-1794,Môndól Kiri,Cambodia,northeast-cambodia,Northeast Cambodia,mondulkiri,Mondulkiri
+KHM-1795,Rôtânôkiri,Cambodia,northeast-cambodia,Northeast Cambodia,ratanakiri,Ratanakiri
+KHM-1801,Svay Rieng,Cambodia,prey-nokor,Prey Nokor,svay-rieng,Svay Rieng
+KHM-1797,Kâmpôt,Cambodia,southern-cambodia,Takéo and Kampot,kampot,Kampot
+KHM-1798,Kep,Cambodia,southern-cambodia,Takéo and Kampot,kampot,Kampot
+KHM-1800,Krong Preah Sihanouk,Cambodia,southern-cambodia,Takéo and Kampot,kampot,Kampot
+KHM-1802,Takêv,Cambodia,southern-cambodia,Takéo and Kampot,takeo,Takéo
+CHN-1179,Anhui,China,anhui,Anhui,split,split
+CHN-1155,Beijing,China,beijing,Beijing,split,split
+CHN-1816,Tianjin,China,beijing,Beijing,tianjin,Tianjin
+CHN-1154,Chongqing,China,chongqing,Chongqing,split,split
+CHN-1178,Fujian,China,fujian,Fujian,split,split
+CHN-1150,Gansu,China,gansu,Gansu,split,split
+CHN-1803,Ningxia,China,gansu,Gansu,split,split
+CHN-1180,Guangdong,China,guangdong,Guangdong,split,split
+CHN-1152,Guangxi,China,guangxi,Guangxi,split,split
+CHN-1153,Guizhou,China,guizhou,Guizhou,split,split
+CHN-1775,Hainan,China,hainan,Hainan,hainan,Hainan
+PFA+00?,Paracel Islands,China,hainan,Hainan,hainan,Hainan
+CHN-1811,Hebei,China,hebei,Hebei,split,split
+CHN-1839,Heilongjiang,China,heilongjiang,Heilongjiang,split,split
+CHN-1812,Henan,China,henan,Henan,split,split
+CHN-1807,Hubei,China,hubei,Hubei,split,split
+CHN-1808,Hunan,China,hunan,Hunan,split,split
+CHN-1838,Inner Mongol,China,inner-mongolia,Inner Mongolia,split,split
+CHN-1817,Jiangxi,China,jiangxi,Jiangxi,split,split
+CHN-1828,Jilin,China,jilin,Jilin,split,split
+CHN-1813,Liaoning,China,liaodong,Liaodong,split,split
+CHN-1818,Jiangsu,China,nanzhili,Nanzhili,split,split
+CHN-1819,Shanghai,China,nanzhili,Nanzhili,shanghai,Shanghai
+CHN-1151,Qinghai,China,qinghai,Qinghai,split,split
+CHN-1804,Shaanxi,China,shaanxi,Shaanxi,split,split
+CHN-1814,Shandong,China,shandong,Shandong,split,split
+CHN-1805,Shanxi,China,shanxi,Shanxi,split,split
+CHN-1809,Sichuan,China,sichuan,Sichuan,split,split
+CHN-1662,Xizang,China,tibet,Tibet,split,split
+CHN-1756,Xinjiang,China,xinjiang,Xinjiang,split,split
+CHN-1810,Yunnan,China,yunnan,Yunnan,split,split
+CHN-1820,Zhejiang,China,zhejiang,Zhejiang,split,split
+CYP-3463,Larnaca,Cyprus,cyprus,Cyprus,larnaca,Larnaca
+CYP-3464,Nicosia,Cyprus,cyprus,Cyprus,nicosia,Nicosia
+CYP-3465,Paphos,Cyprus,cyprus,Cyprus,paphos,Paphos
+CYP-3466,Famagusta,Cyprus,cyprus,Cyprus,famagusta,Famagusta
+CYP-3489,Limassol,Cyprus,cyprus,Cyprus,limassol,Limassol
+ESB-5132,Dhekelia,Dhekelia Sovereign Base Area,cyprus,Cyprus,famagusta,Famagusta
+TLS-541,Dili,East Timor,lesser-sundas,Lesser Sundas,dili,Dili
+TLS-542,Liquica,East Timor,lesser-sundas,Lesser Sundas,dili,Dili
+TLS-543,Ambeno,East Timor,lesser-sundas,Lesser Sundas,dili,Dili
+TLS-544,Aileu,East Timor,lesser-sundas,Lesser Sundas,dili,Dili
+TLS-545,Ainaro,East Timor,lesser-sundas,Lesser Sundas,dili,Dili
+TLS-546,Baucau,East Timor,lesser-sundas,Lesser Sundas,baucau,Baucau
+TLS-547,Bobonaro,East Timor,lesser-sundas,Lesser Sundas,dili,Dili
+TLS-548,Cova Lima,East Timor,lesser-sundas,Lesser Sundas,dili,Dili
+TLS-549,Ermera,East Timor,lesser-sundas,Lesser Sundas,dili,Dili
+TLS-550,Manatuto,East Timor,lesser-sundas,Lesser Sundas,baucau,Baucau
+TLS-551,Manufahi,East Timor,lesser-sundas,Lesser Sundas,dili,Dili
+TLS-552,Viqueque,East Timor,lesser-sundas,Lesser Sundas,baucau,Baucau
+TLS-553,Lautém,East Timor,lesser-sundas,Lesser Sundas,baucau,Baucau
+GAZ+00?,Gaza Strip,Gaza Strip,gaza,Gaza,gaza-palestine,Gaza
+GEO-3015,Abkhazia,Georgia,abkhazia,Abkhazia,split,split
+GEO-3028,Guria,Georgia,guria,Guria,guria,Guria
+GEO-3029,Samegrelo-Zemo Svaneti,Georgia,imereti,Imereti,split,split
+GEO-3030,Imereti,Georgia,imereti,Imereti,imereti,Imereti
+GEO-3035,Racha-Lechkhumi-Kvemo Svaneti,Georgia,imereti,Imereti,racha,Racha-Lechkhumi
+GEO-3033,Kakheti,Georgia,kakheti,Kakheti,split,split
+GEO-3034,Mtskheta-Mtianeti,Georgia,kartli,Kartli,split,split
+GEO-3036,Tbilisi,Georgia,kartli,Kartli,tbilisi,Tbilisi
+GEO-3037,Kvemo Kartli,Georgia,kartli,Kartli,split,split
+GEO-3039,Shida Kartli,Georgia,kartli,Kartli,shida-kartli,Shida Kartli
+GEO-3027,Ajaria,Georgia,samtskhe,Samtskhe,split,split
+GEO-3038,Samtskhe-Javakheti,Georgia,samtskhe,Samtskhe,split,split
+HKG-5153,Central and Western,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5154,Wan Chai,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5155,Eastern,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5156,Southern,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5157,Yau Tsim Mong,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5158,Kowloon City,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5159,Sham Shui Po,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5160,Wong Tai Sin,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5161,Kwun Tong,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5162,Sai Kung,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5163,Sha Tin,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5164,Kwai Tsing,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5165,Tsuen Wan,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5166,Tuen Mun,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5167,Yuen Long,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5168,North,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5169,Tai Po,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+HKG-5170,Islands,Hong Kong S.A.R.,guangdong,Guangdong,guangzhou,Guangzhou
+IND-2474,Andaman and Nicobar,India,andaman-islands,Andaman Islands,andaman-nicobar,Andaman and Nicobar
+IND-2441,Andhra Pradesh,India,andhra,Andhra,split,split
+IND-3299,Arunachal Pradesh,India,arunachal,Arunachal Hills,split,split
+IND-3258,Bihar,India,bihar,Bihar,split,split
+IND-2447,Maharashtra,India,daulatabad,Daulatabad,split,split
+IND-2428,Delhi,India,delhi,Delhi,delhi,Delhi
+IND-3253,Uttar Pradesh,India,doab,Doab,split,split
+IND-3254,Uttarakhand,India,garhwal-prov,Garhwal,split,split
+IND-3257,West Bengal,India,gauda,Gauda,split,split
+IND-2430,Haryana,India,hariana,Hariana,split,split
+IND-2429,Himachal Pradesh,India,hill-states,Hill States,split,split
+IND-3256,Jharkhand,India,jharkhand,Jharkhand,split,split
+IND-2477,Assam,India,kamarupa,Kamarupa,split,split
+IND-2431,Jammu and Kashmir,India,kashmir,Kashmir Valley,split,split
+IND-2489,Meghalaya,India,khasi-hills,Meghalaya Hills,meghalaya,Meghalaya
+IND-2443,Lakshadweep,India,kolathunadu-prov,Kolathunadu,kolathunadu,Kolathunadu
+IND-3263,Tamil Nadu,India,kongu,Kongu,split,split
+IND-3265,Goa,India,konkan,Konkan,goa,Goa
+IND-20012,Ladakh,India,ladakh,Ladakh,ladakh,Ladakh
+IND-2445,Dadra and Nagar Haveli and Daman and Diu,India,lata,Lata,valsad,Valsad
+IND-3300,Mizoram,India,lushai-hills,Lushai Hills,mizoram,Mizoram
+IND-3261,Madhya Pradesh,India,malwa,Malwa,split,split
+IND-2478,Manipur,India,manipur-prov,Manipur,manipur,Manipur
+IND-3250,Rajasthan,India,marwar,Marwar,split,split
+IND-2479,Nagaland,India,naga-hills,Naga Hills,split,split
+IND-3259,Sikkim,India,sikkim,Sikkim,sikkim,Sikkim
+IND-2427,Chandigarh,India,sirhind,Sirhind,ambala,Ambala
+IND-3249,Punjab,India,sirhind,Sirhind,split,split
+IND-3264,Gujarat,India,sorath,Sorath,split,split
+IND-3260,Chhattisgarh,India,surguja-bastar,Surguja and Bastar,split,split
+IND-20011,Telangana,India,telangana,Telangana,split,split
+IND-3262,Puducherry,India,tondaimandalam,Tondaimandalam,cuddalore,Cuddalore
+IND-3301,Tripura,India,tripura-prov,Tripura,tripura,Tripura
+IND-2446,Karnataka,India,tungabhadra,Tungabhadra,split,split
+IND-2444,Odisha,India,utkala,Utkala,split,split
+IND-2442,Kerala,India,venad-prov,Venad,split,split
+IOA-1928,Cocos (Keeling) Islands,Indian Ocean Territories,cocos-christmas,Cocos and Christmas Islands,cocos-christmas,Cocos and Christmas Islands
+IOA-2652,Christmas Island,Indian Ocean Territories,cocos-christmas,Cocos and Christmas Islands,cocos-christmas,Cocos and Christmas Islands
+IDN-381,Sumatera Utara,Indonesia,aru,Aru,split,split
+IDN-1232,Bali,Indonesia,bali,Bali,split,split
+IDN-1234,Kalimantan Selatan,Indonesia,banjar,Banjar,south-kalimantan,South Kalimantan
+IDN-1226,Banten,Indonesia,banten,Banten,banten,Banten
+IDN-557,Sulawesi Tengah,Indonesia,central-sulawesi,Central Sulawesi,split,split
+IDN-1224,Jawa Tengah,Indonesia,demak,Demak,split,split
+IDN-1233,Jawa Timur,Indonesia,kediri,Kediri,split,split
+IDN-1235,Nusa Tenggara Timur,Indonesia,lesser-sundas,Lesser Sundas,split,split
+IDN-555,Nusa Tenggara Barat,Indonesia,lesser-sundas,Lesser Sundas,split,split
+IDN-1236,Sulawesi Selatan,Indonesia,luwu,Luwu,split,split
+IDN-492,Riau,Indonesia,malay-sumatra,Malay Sumatra,split,split
+IDN-540,Yogyakarta,Indonesia,mataram,Mataram,yogyakarta,Yogyakarta
+IDN-1837,Gorontalo,Indonesia,minahasa,Minahasa,gorontalo,Gorontalo
+IDN-513,Sulawesi Utara,Indonesia,minahasa,Minahasa,minahasa,Minahasa
+IDN-539,Sumatera Barat,Indonesia,minangkabau,Minangkabau,split,split
+IDN-554,Maluku,Indonesia,moluccas,Moluccas,split,split
+IDN-1185,Kalimantan Timur,Indonesia,north-borneo,North Borneo,split,split
+IDN-1136,Aceh,Indonesia,pasai,Samudera Pasai,split,split
+IDN-1237,Sulawesi Barat,Indonesia,south-sulawesi,South Sulawesi Highlands,mandar,Mandar
+IDN-1225,Bengkulu,Indonesia,south-sumatra,South Sumatra,bengkulu,Bengkulu
+IDN-1229,Lampung,Indonesia,south-sumatra,South Sumatra,lampung,Lampung
+IDN-1230,Sumatera Selatan,Indonesia,south-sumatra,South Sumatra,split,split
+IDN-1231,Bangka-Belitung,Indonesia,south-sumatra,South Sumatra,bangka-belitung,Bangka Belitung
+IDN-1930,Jambi,Indonesia,south-sumatra,South Sumatra,jambi,Jambi
+IDN-556,Sulawesi Tenggara,Indonesia,southeast-sulawesi,Southeast Sulawesi,southeast-sulawesi,Southeast Sulawesi
+IDN-1223,Jawa Barat,Indonesia,sunda,Sunda,split,split
+IDN-1227,Jakarta Raya,Indonesia,sunda,Sunda,jakarta,Jakarta
+IDN-538,Maluku Utara,Indonesia,ternate,Ternate,split,split
+IDN-1228,Kalimantan Barat,Indonesia,west-borneo,West Borneo,split,split
+IDN-1796,Kepulauan Riau,Indonesia,west-borneo,West Borneo,split,split
+IDN-1931,Kalimantan Tengah,Indonesia,west-borneo,West Borneo,split,split
+IDN-1933,Papua Barat,Indonesia,western-new-guinea,Western New Guinea,split,split
+IDN-558,Papua,Indonesia,western-new-guinea,Western New Guinea,split,split
+IRN-3230,Ardebil,Iran,ardabil,Ardabil,split,split
+IRN-3241,Kordestan,Iran,ardalan,Ardalan,split,split
+IRN-3213,Golestan,Iran,astarabad,Astarabad,split,split
+IRN-3238,East Azarbaijan,Iran,azerbaijan,Azerbaijan,split,split
+IRN-3247,Sistan and Baluchestan,Iran,baluchestan,Baluchistan,split,split
+IRN-3210,Bushehr,Iran,bushehr,Bushehr,split,split
+IRN-3211,Esfahan,Iran,esfahan,Isfahan,split,split
+IRN-3218,Chahar Mahall and Bakhtiari,Iran,esfahan,Isfahan,bakhtiari,Bakhtiari
+IRN-3212,Fars,Iran,fars,Fars,split,split
+IRN-3240,Gilan,Iran,gilan,Gilan,split,split
+IRN-3233,Hamadan,Iran,hamadan,Hamadan,split,split
+IRN-3228,Hormozgan,Iran,hormozgan,Hormuz and Moghistan,split,split
+IRN-3248,Kerman,Iran,kerman,Kerman,split,split
+IRN-3239,Kermanshah,Iran,kermanshah,Kermanshah,split,split
+IRN-3245,Razavi Khorasan,Iran,khorasan,Khorasan,split,split
+IRN-3246,North Khorasan,Iran,khorasan,Khorasan,north-khorasan,North Khorasan
+IRN-3219,Khuzestan,Iran,khuzestan,Khuzestan,split,split
+IRN-3209,Kohgiluyeh and Buyer Ahmad,Iran,kohgiluyeh,Kohgiluyeh,split,split
+IRN-3220,Lorestan,Iran,lorestan,Lorestan,split,split
+IRN-3221,Ilam,Iran,pushtkuh,Pusht-i Kuh,split,split
+IRN-3244,South Khorasan,Iran,quhistan,Quhistan,split,split
+IRN-3214,Mazandaran,Iran,tabaristan,Tabaristan,split,split
+IRN-3215,Semnan,Iran,tehran,Rayy and Tehran,split,split
+IRN-3216,Tehran,Iran,tehran,Rayy and Tehran,tehran,Tehran
+IRN-3231,Markazi,Iran,tehran,Rayy and Tehran,split,split
+IRN-3232,Qom,Iran,tehran,Rayy and Tehran,qom,Qom
+IRN-3235,Qazvin,Iran,tehran,Rayy and Tehran,qazvin,Qazvin
+IRN-5490,Alborz,Iran,tehran,Rayy and Tehran,tehran,Tehran
+IRN-3237,West Azarbaijan,Iran,urmia,Urmia,split,split
+IRN-3217,Yazd,Iran,yazd,Yazd,split,split
+IRN-3234,Zanjan,Iran,zanjan,Zanjan,split,split
+IRQ-3222,Al-Basrah,Iraq,chaldea,Chaldea,split,split
+IRQ-3223,Al-Muthannia,Iraq,chaldea,Chaldea,split,split
+IRQ-3225,Dhi-Qar,Iraq,chaldea,Chaldea,nasiriyah,Nasiriyah
+IRQ-3226,Maysan,Iraq,chaldea,Chaldea,maysan,Maysan
+IRQ-3227,Wasit,Iraq,chaldea,Chaldea,split,split
+IRQ-3061,An-Najaf,Iraq,iraq-arab,Iraq-i Arab,najaf,Najaf
+IRQ-3062,Karbala',Iraq,iraq-arab,Iraq-i Arab,karbala,Karbala
+IRQ-3063,Baghdad,Iraq,iraq-arab,Iraq-i Arab,baghdad,Baghdad
+IRQ-3224,Al-Qādisiyyah,Iraq,iraq-arab,Iraq-i Arab,diwaniyah,Diwaniyah
+IRQ-3471,Al-Anbar,Iraq,iraq-arab,Iraq-i Arab,split,split
+IRQ-3472,Babil,Iraq,iraq-arab,Iraq-i Arab,hillah,Hillah
+IRQ-3046,Dihok,Iraq,iraqi-kurdistan,Shahrizor,dihok,Dihok
+IRQ-3049,At-Ta'mim,Iraq,iraqi-kurdistan,Shahrizor,kirkuk,Kirkuk
+IRQ-3050,Arbil,Iraq,iraqi-kurdistan,Shahrizor,split,split
+IRQ-3242,As-Sulaymaniyah,Iraq,iraqi-kurdistan,Shahrizor,split,split
+IRQ-3051,Ninawa,Iraq,jazira,Jazira,split,split
+IRQ-3052,Sala ad-Din,Iraq,tigris-valley,Tigris Valley,split,split
+IRQ-3243,Diyala,Iraq,tigris-valley,Tigris Valley,split,split
+ISR-3053,HaDarom,Israel,gaza,Gaza,split,split
+ISR-3058,Jerusalem,Israel,gaza,Gaza,judea-samaria,Judea and Samaria
+ISR-3054,Haifa,Israel,safed,Safed,sharon,Sharon
+ISR-3055,HaMerkaz,Israel,safed,Safed,sharon,Sharon
+ISR-3056,HaZafon,Israel,safed,Safed,galilee,Galilee
+ISR-3057,Tel Aviv,Israel,safed,Safed,sharon,Sharon
+JPN-1821,Hiroshima,Japan,aki,Aki,split,split
+JPN-1862,Akita,Japan,akita,Akita,split,split
+JPN-1822,Okayama,Japan,bizen,Bizen,split,split
+JPN-1855,Chiba,Japan,boso,Bōsō,split,split
+JPN-1835,Ōita,Japan,bungo,Bungo,split,split
+JPN-1829,Fukuoka,Japan,chikuzen,Chikuzen,split,split
+JPN-1867,Niigata,Japan,echigo,Echigo,split,split
+JPN-1848,Fukui,Japan,echizen,Echizen,split,split
+JPN-1846,Toyama,Japan,etchu,Etchū,split,split
+JPN-1849,Hyōgo,Japan,harima,Harima,split,split
+JPN-1830,Kumamoto,Japan,higo,Higo,split,split
+JPN-1827,Saga,Japan,hizen,Hizen,saga,Saga
+JPN-3500,Nagasaki,Japan,hizen,Hizen,split,split
+JPN-1847,Hokkaidō,Japan,hokkaido,Hokkaido,split,split
+JPN-1831,Miyazaki,Japan,hyuga,Hyūga,split,split
+JPN-1825,Tottori,Japan,inaba,Inaba,split,split
+JPN-1843,Mie,Japan,ise,Ise,split,split
+JPN-1864,Fukushima,Japan,iwashiro,Iwashiro,split,split
+JPN-1824,Shimane,Japan,izumo,Izumo,split,split
+JPN-1842,Ishikawa,Japan,kaga,Kaga,split,split
+JPN-1861,Yamanashi,Japan,kai,Kai,split,split
+JPN-1852,Ōsaka,Japan,kii,Kii,osaka,Osaka
+JPN-1854,Wakayama,Japan,kii,Kii,split,split
+JPN-1850,Kyōto,Japan,kinai,Kinai,split,split
+JPN-1851,Nara,Japan,kinai,Kinai,yamato,Yamato
+JPN-3503,Gunma,Japan,kozuke,Kōzuke,split,split
+JPN-1841,Gifu,Japan,mino,Mino,split,split
+JPN-1868,Yamagata,Japan,mogami,Mogami,split,split
+JPN-1857,Kanagawa,Japan,musashi,Musashi and Sagami,split,split
+JPN-1858,Saitama,Japan,musashi,Musashi and Sagami,split,split
+JPN-1860,Tokyo,Japan,musashi,Musashi and Sagami,split,split
+JPN-1863,Aomori,Japan,mutsu,Mutsu,split,split
+JPN-3502,Okinawa,Japan,okinawa,Okinawa,split,split
+JPN-1853,Shiga,Japan,omi,Ōmi,split,split
+JPN-1840,Aichi,Japan,owari,Owari,split,split
+JPN-1865,Iwate,Japan,rikuchu,Rikuchū,split,split
+JPN-1866,Miyagi,Japan,rikuzen,Rikuzen,split,split
+JPN-3501,Kagoshima,Japan,satsuma,Satsuma,split,split
+JPN-1832,Ehime,Japan,shikoku,Shikoku,split,split
+JPN-1833,Kagawa,Japan,shikoku,Shikoku,sanuki,Sanuki
+JPN-1834,Kōchi,Japan,shikoku,Shikoku,split,split
+JPN-1836,Tokushima,Japan,shikoku,Shikoku,awa,Awa
+JPN-1856,Ibaraki,Japan,shimotsuke,Hitachi and Shimotsuke,split,split
+JPN-1859,Tochigi,Japan,shimotsuke,Hitachi and Shimotsuke,split,split
+JPN-1844,Nagano,Japan,shinano,Shinano,split,split
+JPN-1826,Yamaguchi,Japan,suo,Suō,split,split
+JPN-1845,Shizuoka,Japan,suruga,Suruga,split,split
+JOR-850,Mafraq,Jordan,hauran,Hauran,mafraq,Mafraq
+JOR-854,Irbid,Jordan,hauran,Hauran,ajloun,Ajloun
+JOR-855,Ajlun,Jordan,hauran,Hauran,ajloun,Ajloun
+JOR-856,Jarash,Jordan,hauran,Hauran,ajloun,Ajloun
+JOR-849,Aqaba,Jordan,karak,Karak,aqaba,Aqaba
+JOR-851,Amman,Jordan,karak,Karak,amman,Amman
+JOR-852,Tafilah,Jordan,karak,Karak,karak,Karak
+JOR-853,Ma`an,Jordan,karak,Karak,split,split
+JOR-857,Balqa,Jordan,karak,Karak,balqa,Balqa
+JOR-858,Madaba,Jordan,karak,Karak,balqa,Balqa
+JOR-859,Karak,Jordan,karak,Karak,karak,Karak
+JOR-860,Zarqa,Jordan,karak,Karak,amman,Amman
+KAZ-3252,Zhambyl,Kazakhstan,chu-talas,Chu and Talas,split,split
+KAZ-3205,Pavlodar,Kazakhstan,irtysh,Irtysh,split,split
+KAZ-3206,East Kazakhstan,Kazakhstan,irtysh,Irtysh,split,split
+KAZ-3195,Aqtöbe,Kazakhstan,kipchak-steppe,Nogai Steppe,split,split
+KAZ-3198,Atyrau,Kazakhstan,kipchak-steppe,Nogai Steppe,split,split
+KAZ-3201,West Kazakhstan,Kazakhstan,kipchak-steppe,Nogai Steppe,split,split
+KAZ-3236,Mangghystau,Kazakhstan,kipchak-steppe,Nogai Steppe,mangystau,Mangystau
+KAZ-3202,Aqmola,Kazakhstan,saryarka,Saryarka,split,split
+KAZ-3203,Qaraghandy,Kazakhstan,saryarka,Saryarka,split,split
+KAZ-4830,Astana,Kazakhstan,saryarka,Saryarka,akmola,Akmola
+KAZ-3207,Almaty,Kazakhstan,semirechye,Ili and Semirechye,split,split
+KAZ-4829,Almaty City,Kazakhstan,semirechye,Ili and Semirechye,almaty,Almaty
+KAZ-3197,Qyzylorda,Kazakhstan,syr-darya,Syr Darya,split,split
+KAZ-3251,South Kazakhstan,Kazakhstan,syr-darya,Syr Darya,split,split
+KAZ-3196,Qostanay,Kazakhstan,turgay,Turgay,split,split
+KAZ-3204,North Kazakhstan,Kazakhstan,turgay,Turgay,split,split
+KWT-1663,Al Asimah,Kuwait,kuwait,Kuwait,kuwait,Kuwait
+KWT-1664,Al Farwaniyah,Kuwait,kuwait,Kuwait,kuwait,Kuwait
+KWT-1665,Al Ahmadi,Kuwait,kuwait,Kuwait,kuwait,Kuwait
+KWT-1666,Mubarak Al-Kabeer,Kuwait,kuwait,Kuwait,kuwait,Kuwait
+KWT-1667,Al Jahrah,Kuwait,kuwait,Kuwait,kuwait,Kuwait
+KWT-3506,Hawalli,Kuwait,kuwait,Kuwait,kuwait,Kuwait
+KGZ-1115,Bishkek,Kyrgyzstan,chu-talas,Chu and Talas,chuy,Chuy
+KGZ-1116,Chuy,Kyrgyzstan,chu-talas,Chu and Talas,split,split
+KGZ-1121,Talas,Kyrgyzstan,chu-talas,Chu and Talas,talas,Talas
+KGZ-1119,Batken,Kyrgyzstan,osh,Osh and Alay,batken,Batken
+KGZ-1120,Jalal-Abad,Kyrgyzstan,osh,Osh and Alay,split,split
+KGZ-1122,Osh,Kyrgyzstan,osh,Osh and Alay,osh,Osh
+KGZ-1117,Ysyk-Köl,Kyrgyzstan,tian-shan,Tian Shan,split,split
+KGZ-1118,Naryn,Kyrgyzstan,tian-shan,Tian Shan,split,split
+LAO-3280,Champasak,Laos,champasak,Champasak,champasak,Champasak
+LAO-3281,Saravan,Laos,champasak,Champasak,salavan,Salavan
+LAO-3294,Attapu,Laos,champasak,Champasak,attapeu,Attapeu and Sekong
+LAO-3295,Xékong,Laos,champasak,Champasak,attapeu,Attapeu and Sekong
+LAO-3282,Savannakhét,Laos,khammouane,Khammouane,savannakhet,Savannakhet
+LAO-3292,Bolikhamxai,Laos,khammouane,Khammouane,bolikhamsai,Bolikhamsai
+LAO-3293,Khammouan,Laos,khammouane,Khammouane,khammouane,Khammouane
+LAO-3271,Bokeo,Laos,luang-namtha,Luang Namtha,bokeo,Bokeo
+LAO-3272,Louang Namtha,Laos,luang-namtha,Luang Namtha,luang-namtha,Luang Namtha
+LAO-3278,Xaignabouri,Laos,luang-prabang,Luang Prabang,sainyabuli,Sainyabuli
+LAO-3289,Louangphrabang,Laos,luang-prabang,Luang Prabang,luang-prabang,Luang Prabang
+LAO-3290,Oudômxai,Laos,luang-prabang,Luang Prabang,oudomxay,Oudomxay
+LAO-3291,Phôngsali,Laos,phongsaly,Phongsaly,phongsaly,Phongsaly
+LAO-3286,Xiangkhoang,Laos,phuan,Phuan,xiangkhouang,Xiangkhouang
+LAO-3288,Houaphan,Laos,phuan,Phuan,houaphanh,Houaphanh
+LAO-3283,Vientiane [prefecture],Laos,vientiane,Vientiane,vientiane,Vientiane
+LAO-3284,Vientiane,Laos,vientiane,Vientiane,vientiane,Vientiane
+LBN-3022,Beqaa,Lebanon,damascus,Damascus,beqaa,Beqaa
+LBN-3024,Beirut,Lebanon,lebanon,Lebanon,mount-lebanon,Mount Lebanon
+LBN-3025,Mount Lebanon,Lebanon,lebanon,Lebanon,mount-lebanon,Mount Lebanon
+LBN-3059,An Nabatiyah,Lebanon,lebanon,Lebanon,south-lebanon,South Lebanon
+LBN-3060,South Lebanon,Lebanon,lebanon,Lebanon,south-lebanon,South Lebanon
+LBN-3023,North Lebanon,Lebanon,tripoli,Tripoli,tripoli-lebanon,Tripoli
+MAC+00?,Macau,Macau S.A.R,guangdong,Guangdong,guangzhou,Guangzhou
+MYS-1186,Sabah,Malaysia,brunei,Brunei,split,split
+MYS-4833,Labuan,Malaysia,brunei,Brunei,brunei,Brunei
+MYS-1143,Johor,Malaysia,johor,Johor,johor-and-singapore,Johor and Singapore
+MYS-1139,Pulau Pinang,Malaysia,kedah,Kedah,kedah,Kedah
+MYS-1140,Kedah,Malaysia,kedah,Kedah,kedah,Kedah
+MYS-1141,Perlis,Malaysia,kedah,Kedah,kedah,Kedah
+MYS-1144,Kelantan,Malaysia,kelantan,Kelantan,kelantan,Kelantan
+MYS-1145,Melaka,Malaysia,malacca,Malacca,melaka,Melaka
+MYS-1146,Negeri Sembilan,Malaysia,malacca,Malacca,melaka,Melaka
+MYS-1148,Selangor,Malaysia,malacca,Malacca,selangor,Selangor
+MYS-4831,Kuala Lumpur,Malaysia,malacca,Malacca,selangor,Selangor
+MYS-4832,Putrajaya,Malaysia,malacca,Malacca,selangor,Selangor
+MYS-1147,Pahang,Malaysia,pahang,Pahang,pahang,Pahang
+MYS-1149,Terengganu,Malaysia,pahang,Pahang,terengganu,Terengganu
+MYS-1137,Perak,Malaysia,perak,Perak,perak,Perak
+MYS-1187,Sarawak,Malaysia,sarawak,Sarawak,split,split
+MDV-5223,Haa Alifu,Maldives,maldives-prov,Maldives,northern-atolls,Northern Atolls
+MDV-5224,Haa Dhaalu,Maldives,maldives-prov,Maldives,northern-atolls,Northern Atolls
+MDV-5225,Shaviyani,Maldives,maldives-prov,Maldives,northern-atolls,Northern Atolls
+MDV-5226,Raa,Maldives,maldives-prov,Maldives,northern-atolls,Northern Atolls
+MDV-5227,Noonu,Maldives,maldives-prov,Maldives,northern-atolls,Northern Atolls
+MDV-5228,Baa,Maldives,maldives-prov,Maldives,northern-atolls,Northern Atolls
+MDV-5229,Lhaviyani,Maldives,maldives-prov,Maldives,northern-atolls,Northern Atolls
+MDV-5230,Kaafu,Maldives,maldives-prov,Maldives,male,Malé Atolls
+MDV-5231,Alifu Alifu,Maldives,maldives-prov,Maldives,male,Malé Atolls
+MDV-5232,Alifu Dhaalu,Maldives,maldives-prov,Maldives,male,Malé Atolls
+MDV-5233,Faafu,Maldives,maldives-prov,Maldives,male,Malé Atolls
+MDV-5234,Malé,Maldives,maldives-prov,Maldives,male,Malé Atolls
+MDV-5235,Vaavu,Maldives,maldives-prov,Maldives,male,Malé Atolls
+MDV-5236,Meemu,Maldives,maldives-prov,Maldives,southern-atolls,Southern Atolls
+MDV-5237,Dhaalu,Maldives,maldives-prov,Maldives,southern-atolls,Southern Atolls
+MDV-5238,Thaa,Maldives,maldives-prov,Maldives,southern-atolls,Southern Atolls
+MDV-5239,Laamu,Maldives,maldives-prov,Maldives,southern-atolls,Southern Atolls
+MDV-5240,Gaafu Alifu,Maldives,maldives-prov,Maldives,southern-atolls,Southern Atolls
+MDV-5241,Gaafu Dhaalu,Maldives,maldives-prov,Maldives,southern-atolls,Southern Atolls
+MDV-5242,Gnaviyani,Maldives,maldives-prov,Maldives,southern-atolls,Southern Atolls
+MDV-5243,Addu,Maldives,maldives-prov,Maldives,southern-atolls,Southern Atolls
+MNG-3297,Dornogovi,Mongolia,khalkha,Khalkha,dornogovi,Dornogovi
+MNG-3298,Ömnögovi,Mongolia,khalkha,Khalkha,omnogovi,Ömnögovi
+MNG-3315,Hentiy,Mongolia,khalkha,Khalkha,khentii,Khentii
+MNG-3325,Dundgovi,Mongolia,khalkha,Khalkha,dundgovi,Dundgovi
+MNG-3326,Selenge,Mongolia,khalkha,Khalkha,selenge,Selenge
+MNG-3328,Darhan-Uul,Mongolia,khalkha,Khalkha,selenge,Selenge
+MNG-3329,Töv,Mongolia,khalkha,Khalkha,tov,Töv
+MNG-3330,Govĭ-Sümber,Mongolia,khalkha,Khalkha,tov,Töv
+MNG-3331,Ulaanbaatar,Mongolia,khalkha,Khalkha,tov,Töv
+MNG-3332,Dornod,Mongolia,khalkha,Khalkha,dornod,Dornod
+MNG-3333,Sühbaatar,Mongolia,khalkha,Khalkha,sukhbaatar,Sükhbaatar
+MNG-3316,Arhangay,Mongolia,khangai,Khangai,arkhangai,Arkhangai
+MNG-3317,Bayanhongor,Mongolia,khangai,Khangai,bayankhongor,Bayankhongor
+MNG-3318,Dzavhan,Mongolia,khangai,Khangai,zavkhan,Zavkhan
+MNG-3319,Govi-Altay,Mongolia,khangai,Khangai,govi-altai,Govi-Altai
+MNG-3321,Hövsgöl,Mongolia,khangai,Khangai,khovsgol,Khövsgöl
+MNG-3322,Uvs,Mongolia,khangai,Khangai,uvs,Uvs
+MNG-3323,Bulgan,Mongolia,khangai,Khangai,bulgan,Bulgan
+MNG-3324,Orhon,Mongolia,khangai,Khangai,bulgan,Bulgan
+MNG-3327,Övörhangay,Mongolia,khangai,Khangai,ovorkhangai,Övörkhangai
+MNG-3208,Bayan-Ölgiy,Mongolia,oirat,Oirat Lands,bayan-olgii,Bayan-Ölgii
+MNG-3320,Hovd,Mongolia,oirat,Oirat Lands,khovd,Khovd
+MMR-3273,Rakhine,Myanmar,arakan,Arakan,split,split
+MMR-3267,Mandalay,Myanmar,ava,Ava,split,split
+MMR-3302,Sagaing,Myanmar,ava,Ava,split,split
+MMR-3274,Chin,Myanmar,chin-hills,Chin Hills,chin,Chin
+MMR-3277,Shan,Myanmar,hsenwi,Hsenwi,split,split
+MMR-3275,Ayeyarwady,Myanmar,irrawaddy-delta,Irrawaddy Delta,split,split
+MMR-2473,Kayah,Myanmar,karenni,Karenni,kayah,Kayah
+MMR-3266,Kayin,Myanmar,martaban,Martaban,kayin,Kayin
+MMR-3270,Mon,Myanmar,martaban,Martaban,mon,Mon
+MMR-3276,Magway,Myanmar,minbu,Minbu and Pakokku,split,split
+MMR-3296,Kachin,Myanmar,mohnyin,Mohnyin,split,split
+MMR-3268,Bago,Myanmar,pegu,Pegu,split,split
+MMR-3269,Yangon,Myanmar,pegu,Pegu,yangon,Yangon
+MMR-3279,Tanintharyi,Myanmar,tenasserim,Tenasserim,split,split
+NPL-1124,Bheri,Nepal,doti-prov,Doti,bheri,Bheri
+NPL-1126,Karnali,Nepal,doti-prov,Doti,karnali,Karnali
+NPL-1128,Mahakali,Nepal,doti-prov,Doti,doti,Doti
+NPL-1129,Seti,Nepal,doti-prov,Doti,doti,Doti
+NPL-1095,Gandaki,Nepal,gandaki-hills,Gandaki Hills,gandaki,Gandaki
+NPL-1125,Dhawalagiri,Nepal,gandaki-hills,Gandaki Hills,gandaki,Gandaki
+NPL-1127,Lumbini,Nepal,gandaki-hills,Gandaki Hills,lumbini,Lumbini
+NPL-1132,Narayani,Nepal,gandaki-hills,Gandaki Hills,narayani,Narayani
+NPL-373,Rapti,Nepal,gandaki-hills,Gandaki Hills,lumbini,Lumbini
+NPL-1131,Janakpur,Nepal,kirat,Kirat,janakpur,Janakpur
+NPL-1133,Sagarmatha,Nepal,kirat,Kirat,sagarmatha,Sagarmatha
+NPL-1134,Bhojpur,Nepal,kirat,Kirat,sagarmatha,Sagarmatha
+NPL-1135,Mechi,Nepal,kirat,Kirat,sagarmatha,Sagarmatha
+NPL-1130,Bagmati,Nepal,nepal-valley,Nepal Valley,kathmandu,Kathmandu
+PRK-3308,Kangwŏn-do,North Korea,gangwon,Gangwon,cheorwon,Cheorwon
+PRK-3307,Hamgyŏng-bukto,North Korea,hamgyeong,Hamgyeong,split,split
+PRK-3311,Hamgyŏng-namdo,North Korea,hamgyeong,Hamgyeong,split,split
+PRK-3314,Ryanggang,North Korea,hamgyeong,Hamgyeong,hyesan,Hyesan
+PRK-5495,Rasŏn,North Korea,hamgyeong,Hamgyeong,hoeryong,Hoeryong
+PRK-3303,Hwanghae-bukto,North Korea,hwanghae,Hwanghae,split,split
+PRK-3304,Hwanghae-namdo,North Korea,hwanghae,Hwanghae,haeju,Haeju
+PRK-3305,P'yŏngyang,North Korea,pyeongan,Pyeongan,pyongyang,Pyongyang
+PRK-3310,Chagang-do,North Korea,pyeongan,Pyeongan,kanggye,Kanggye
+PRK-3312,P'yŏngan-bukto,North Korea,pyeongan,Pyeongan,uiju,Uiju
+PRK-3313,P'yŏngan-namdo,North Korea,pyeongan,Pyeongan,split,split
+CYN+00?,Northern Cyprus,Northern Cyprus,cyprus,Cyprus,split,split
+OMN-2424,Al Batnah North,Oman,batinah,Batinah,al-batinah,Al Batinah
+OMN-2426,Muscat,Oman,batinah,Batinah,muscat,Muscat
+OMN-5497,Al Batnah South,Oman,batinah,Batinah,muscat,Muscat
+OMN-2405,Al Wusta,Oman,dhofar,Dhofar,al-wusta,Al Wusta
+OMN-2411,Dhofar,Oman,dhofar,Dhofar,split,split
+OMN-2404,Ad Dakhliyah,Oman,oman,Oman,ad-dakhiliyah,Ad Dakhiliyah
+OMN-2414,Al Dhahira,Oman,oman,Oman,ad-dhahirah,Ad Dhahirah
+OMN-4836,Al Buraymi,Oman,oman,Oman,ad-dhahirah,Ad Dhahirah
+OMN-5496,Ash Sharqiyah North,Oman,oman,Oman,ash-sharqiyah,Ash Sharqiyah
+OMN-2406,Ash Sharqiyah South,Oman,qalhat,Qalhat,sur,Sur
+OMN-2425,Musandam,Oman,trucial-coast,Julfar and the Shamal,ras-al-khaimah,Ras Al Khaimah
+PAK-1123,K.P.,Pakistan,gandhara,Gandhara,split,split
+PAK-1111,Northern Areas,Pakistan,gilgit-baltistan,Gilgit-Baltistan,split,split
+PAK-1113,Punjab,Pakistan,lahore,Lahore,split,split
+PAK-1114,Sind,Pakistan,lower-sindh,Lower Sindh,split,split
+PAK-1112,F.A.T.A.,Pakistan,pashtun-hills,Pashtun Hills,split,split
+PAK-1109,Azad Kashmir,Pakistan,pir-panjal,Pir Panjal,muzaffarabad,Muzaffarabad
+PAK-1110,F.C.T.,Pakistan,potohar-prov,Potohar,potohar,Potohar
+PAK-1108,Baluchistan,Pakistan,quetta-prov,Quetta,split,split
+PHL-2536,Albay,Philippines,bicol,Bicol,albay,Albay
+PHL-2537,Camarines Norte,Philippines,bicol,Bicol,camarines,Camarines
+PHL-2538,Camarines Sur,Philippines,bicol,Bicol,camarines,Camarines
+PHL-2539,Catanduanes,Philippines,bicol,Bicol,camarines,Camarines
+PHL-2541,Sorsogon,Philippines,bicol,Bicol,albay,Albay
+PHL-5536,Naga,Philippines,bicol,Bicol,camarines,Camarines
+PHL-2549,Aurora,Philippines,central-luzon,Central Luzon,nueva-ecija,Nueva Ecija
+PHL-2555,Bataan,Philippines,central-luzon,Central Luzon,pampanga,Pampanga
+PHL-2556,Tarlac,Philippines,central-luzon,Central Luzon,nueva-ecija,Nueva Ecija
+PHL-2557,Nueva Ecija,Philippines,central-luzon,Central Luzon,nueva-ecija,Nueva Ecija
+PHL-2558,Pampanga,Philippines,central-luzon,Central Luzon,pampanga,Pampanga
+PHL-2560,Zambales,Philippines,central-luzon,Central Luzon,pampanga,Pampanga
+PHL-5538,Angeles,Philippines,central-luzon,Central Luzon,pampanga,Pampanga
+PHL-5540,Olongapo,Philippines,central-luzon,Central Luzon,pampanga,Pampanga
+PHL-2513,Bohol,Philippines,central-visayas,Central Visayas,bohol,Bohol
+PHL-2514,Cebu,Philippines,central-visayas,Central Visayas,cebu,Cebu
+PHL-2516,Negros Oriental,Philippines,central-visayas,Central Visayas,negros,Negros
+PHL-2517,Siquijor,Philippines,central-visayas,Central Visayas,negros,Negros
+PHL-2518,Negros Occidental,Philippines,central-visayas,Central Visayas,negros,Negros
+PHL-5522,Cebu,Philippines,central-visayas,Central Visayas,cebu,Cebu
+PHL-5523,Mandaue,Philippines,central-visayas,Central Visayas,cebu,Cebu
+PHL-5524,Lapu-Lapu,Philippines,central-visayas,Central Visayas,cebu,Cebu
+PHL-5525,Bacolod,Philippines,central-visayas,Central Visayas,negros,Negros
+PHL-2535,Romblon,Philippines,eastern-visayas,Eastern Visayas,masbate,Masbate
+PHL-2540,Masbate,Philippines,eastern-visayas,Eastern Visayas,masbate,Masbate
+PHL-2581,Biliran,Philippines,eastern-visayas,Eastern Visayas,leyte,Leyte
+PHL-2582,Eastern Samar,Philippines,eastern-visayas,Eastern Visayas,samar,Samar
+PHL-2583,Leyte,Philippines,eastern-visayas,Eastern Visayas,leyte,Leyte
+PHL-2584,Samar,Philippines,eastern-visayas,Eastern Visayas,samar,Samar
+PHL-2585,Southern Leyte,Philippines,eastern-visayas,Eastern Visayas,leyte,Leyte
+PHL-2586,Northern Samar,Philippines,eastern-visayas,Eastern Visayas,samar,Samar
+PHL-5534,Ormoc,Philippines,eastern-visayas,Eastern Visayas,leyte,Leyte
+PHL-5535,Tacloban,Philippines,eastern-visayas,Eastern Visayas,leyte,Leyte
+PHL-2520,Zamboanga del Norte,Philippines,mindanao,Mindanao,zamboanga,Zamboanga
+PHL-2521,Zamboanga Sibugay,Philippines,mindanao,Mindanao,zamboanga,Zamboanga
+PHL-2522,Zamboanga del Sur,Philippines,mindanao,Mindanao,zamboanga,Zamboanga
+PHL-2523,Misamis Occidental,Philippines,mindanao,Mindanao,zamboanga,Zamboanga
+PHL-2573,Lanao del Norte,Philippines,mindanao,Mindanao,lanao,Lanao
+PHL-2574,Lanao del Sur,Philippines,mindanao,Mindanao,lanao,Lanao
+PHL-2576,Maguindanao,Philippines,mindanao,Mindanao,cotabato,Cotabato
+PHL-2579,Cotabato,Philippines,mindanao,Mindanao,cotabato,Cotabato
+PHL-2580,Sultan Kudarat,Philippines,mindanao,Mindanao,cotabato,Cotabato
+PHL-2587,Agusan del Norte,Philippines,mindanao,Mindanao,butuan,Butuan
+PHL-2588,Agusan del Sur,Philippines,mindanao,Mindanao,butuan,Butuan
+PHL-2589,Bukidnon,Philippines,mindanao,Mindanao,northern-mindanao,Northern Mindanao
+PHL-2590,Camiguin,Philippines,mindanao,Mindanao,northern-mindanao,Northern Mindanao
+PHL-2591,Davao del Norte,Philippines,mindanao,Mindanao,davao,Davao
+PHL-2592,Compostela Valley,Philippines,mindanao,Mindanao,davao,Davao
+PHL-2593,Surigao del Norte,Philippines,mindanao,Mindanao,surigao,Surigao
+PHL-2594,Surigao del Sur,Philippines,mindanao,Mindanao,surigao,Surigao
+PHL-2595,Misamis Oriental,Philippines,mindanao,Mindanao,northern-mindanao,Northern Mindanao
+PHL-2596,Davao del Sur,Philippines,mindanao,Mindanao,davao,Davao
+PHL-2597,Davao Oriental,Philippines,mindanao,Mindanao,davao,Davao
+PHL-2598,Sarangani,Philippines,mindanao,Mindanao,south-cotabato,South Cotabato
+PHL-2599,South Cotabato,Philippines,mindanao,Mindanao,south-cotabato,South Cotabato
+PHL-4932,Zamboanga,Philippines,mindanao,Mindanao,zamboanga,Zamboanga
+PHL-5527,Cotabato,Philippines,mindanao,Mindanao,cotabato,Cotabato
+PHL-5528,Davao,Philippines,mindanao,Mindanao,davao,Davao
+PHL-5529,General Santos,Philippines,mindanao,Mindanao,south-cotabato,South Cotabato
+PHL-5530,Iligan,Philippines,mindanao,Mindanao,lanao,Lanao
+PHL-5531,Cagayan de Oro,Philippines,mindanao,Mindanao,northern-mindanao,Northern Mindanao
+PHL-5532,Butuan,Philippines,mindanao,Mindanao,butuan,Butuan
+PHL-2542,Abra,Philippines,northern-luzon,Northern Luzon,ilocos,Ilocos
+PHL-2543,Batanes,Philippines,northern-luzon,Northern Luzon,cagayan,Cagayan
+PHL-2545,Cagayan,Philippines,northern-luzon,Northern Luzon,cagayan,Cagayan
+PHL-2546,Apayao,Philippines,northern-luzon,Northern Luzon,cordillera,Cordillera
+PHL-2547,Ilocos Norte,Philippines,northern-luzon,Northern Luzon,ilocos,Ilocos
+PHL-2548,Ilocos Sur,Philippines,northern-luzon,Northern Luzon,ilocos,Ilocos
+PHL-2550,Isabela,Philippines,northern-luzon,Northern Luzon,isabela,Isabela
+PHL-2551,Ifugao,Philippines,northern-luzon,Northern Luzon,cordillera,Cordillera
+PHL-2552,Mountain Province,Philippines,northern-luzon,Northern Luzon,cordillera,Cordillera
+PHL-2553,Nueva Vizcaya,Philippines,northern-luzon,Northern Luzon,isabela,Isabela
+PHL-2554,Quirino,Philippines,northern-luzon,Northern Luzon,isabela,Isabela
+PHL-2559,Benguet,Philippines,northern-luzon,Northern Luzon,cordillera,Cordillera
+PHL-2561,La Union,Philippines,northern-luzon,Northern Luzon,ilocos,Ilocos
+PHL-2562,Pangasinan,Philippines,northern-luzon,Northern Luzon,pangasinan,Pangasinan
+PHL-4931,Kalinga,Philippines,northern-luzon,Northern Luzon,cordillera,Cordillera
+PHL-5537,Santiago,Philippines,northern-luzon,Northern Luzon,isabela,Isabela
+PHL-5539,Baguio,Philippines,northern-luzon,Northern Luzon,cordillera,Cordillera
+PHL-5541,Dagupan,Philippines,northern-luzon,Northern Luzon,pangasinan,Pangasinan
+PHL-2534,Palawan,Philippines,palawan,Palawan,palawan,Palawan
+PHL-5533,Puerto Princesa,Philippines,palawan,Palawan,palawan,Palawan
+PHL-2563,Cavite,Philippines,southern-tagalog,Southern Tagalog,batangas,Batangas
+PHL-2564,Batangas,Philippines,southern-tagalog,Southern Tagalog,batangas,Batangas
+PHL-2566,Laguna,Philippines,southern-tagalog,Southern Tagalog,batangas,Batangas
+PHL-2569,Marinduque,Philippines,southern-tagalog,Southern Tagalog,quezon,Quezon
+PHL-2570,Mindoro Occidental,Philippines,southern-tagalog,Southern Tagalog,mindoro,Mindoro
+PHL-2571,Mindoro Oriental,Philippines,southern-tagalog,Southern Tagalog,mindoro,Mindoro
+PHL-2572,Quezon,Philippines,southern-tagalog,Southern Tagalog,quezon,Quezon
+PHL-5560,Lucena,Philippines,southern-tagalog,Southern Tagalog,quezon,Quezon
+PHL-2511,Tawi-Tawi,Philippines,sulu,Sulu,sulu,Sulu
+PHL-2519,Basilan,Philippines,sulu,Sulu,sulu,Sulu
+PHL-2524,Sulu,Philippines,sulu,Sulu,sulu,Sulu
+PHL-2565,Bulacan,Philippines,tondo,Tondo,manila,Manila
+PHL-2567,Rizal,Philippines,tondo,Tondo,manila,Manila
+PHL-5542,Mandaluyong City,Philippines,tondo,Tondo,manila,Manila
+PHL-5543,Manila,Philippines,tondo,Tondo,manila,Manila
+PHL-5544,Navotas,Philippines,tondo,Tondo,manila,Manila
+PHL-5545,Caloocan,Philippines,tondo,Tondo,manila,Manila
+PHL-5546,Malabon,Philippines,tondo,Tondo,manila,Manila
+PHL-5547,Valenzuela,Philippines,tondo,Tondo,manila,Manila
+PHL-5549,Quezon City,Philippines,tondo,Tondo,manila,Manila
+PHL-5550,Marikina,Philippines,tondo,Tondo,manila,Manila
+PHL-5551,San Juan,Philippines,tondo,Tondo,manila,Manila
+PHL-5552,Pasig,Philippines,tondo,Tondo,manila,Manila
+PHL-5553,Makati,Philippines,tondo,Tondo,manila,Manila
+PHL-5554,Pasay,Philippines,tondo,Tondo,manila,Manila
+PHL-5555,Paranaque,Philippines,tondo,Tondo,manila,Manila
+PHL-5556,Las Pinas,Philippines,tondo,Tondo,manila,Manila
+PHL-5557,Muntinlupa,Philippines,tondo,Tondo,manila,Manila
+PHL-5558,Taguig,Philippines,tondo,Tondo,manila,Manila
+PHL-5559,Pateros,Philippines,tondo,Tondo,manila,Manila
+PHL-2525,Aklan,Philippines,western-visayas,Western Visayas,panay,Panay
+PHL-2526,Antique,Philippines,western-visayas,Western Visayas,panay,Panay
+PHL-2528,Capiz,Philippines,western-visayas,Western Visayas,panay,Panay
+PHL-2529,Iloilo,Philippines,western-visayas,Western Visayas,panay,Panay
+PHL-2530,Guimaras,Philippines,western-visayas,Western Visayas,panay,Panay
+PHL-5526,Iloilo,Philippines,western-visayas,Western Visayas,panay,Panay
+QAT-1099,Ad Dawhah,Qatar,al-hasa,Al-Hasa,qatar,Qatar
+QAT-1100,Ar Rayyān,Qatar,al-hasa,Al-Hasa,qatar,Qatar
+QAT-1101,Al Wakrah,Qatar,al-hasa,Al-Hasa,qatar,Qatar
+QAT-1105,Al Khawr,Qatar,al-hasa,Al-Hasa,qatar,Qatar
+QAT-1106,Madinat ach Shamal,Qatar,al-hasa,Al-Hasa,qatar,Qatar
+QAT-1107,Umm Salal,Qatar,al-hasa,Al-Hasa,qatar,Qatar
+QAT-5487,Al Daayen,Qatar,al-hasa,Al-Hasa,qatar,Qatar
+RUS-2399,Altay,Russia,altai,Altai,altai-krai,Altai Krai
+RUS-2400,Gorno-Altay,Russia,altai,Altai,gorno-altai,Gorno-Altai
+RUS-2401,Kemerovo,Russia,altai,Altai,kuzbass,Kuzbass
+RUS-2609,Amur,Russia,amur,Amur,split,split
+RUS-2613,Yevrey,Russia,amur,Amur,birobidzhan,Birobidzhan
+RUS-2614,Khabarovsk,Russia,amur,Amur,split,split
+RUS-2616,Sakhalin,Russia,amur,Amur,sakhalin,Sakhalin
+RUS-2602,Irkutsk,Russia,baikal,Baikal,split,split
+RUS-2606,Buryat,Russia,baikal,Baikal,split,split
+RUS-2397,Omsk,Russia,baraba,Baraba,omsk,Omsk
+RUS-2403,Novosibirsk,Russia,baraba,Baraba,novosibirsk,Novosibirsk
+RUS-2321,Chukchi Autonomous Okrug,Russia,chukotka,Chukotka,split,split
+RUS-3468,Kamchatka,Russia,kamchatka,Kamchatka,split,split
+RUS-2615,Maga Buryatdan,Russia,okhotsk,Okhotsk,split,split
+RUS-2611,Primor'ye,Russia,primorye,Primorye,split,split
+RUS-2380,Kurgan,Russia,sibir,Sibir,kurgan,Kurgan
+RUS-2398,Tyumen',Russia,sibir,Sibir,split,split
+RUS-2167,Tomsk,Russia,tomsk-kuznetsk,Tomsk and Kuznetsk,split,split
+RUS-2610,Chita,Russia,transbaikalia,Transbaikalia,split,split
+RUS-2386,Sverdlovsk,Russia,ural,Ural,split,split
+RUS-2612,Sakha (Yakutia),Russia,yakutia,Yakutia,split,split
+RUS-2402,Khakass,Russia,yenisei,Yenisei,khakassia,Khakassia
+RUS-2603,Krasnoyarsk,Russia,yenisei,Yenisei,split,split
+RUS-2605,Tuva,Russia,yenisei,Yenisei,tuva,Tuva
+RUS-2382,Yamal-Nenets,Russia,yugra,Yugra,split,split
+RUS-2396,Khanty-Mansiy,Russia,yugra,Yugra,split,split
+SAU-1098,Ash Sharqiyah,Saudi Arabia,al-hasa,Al-Hasa,split,split
+SAU-885,Al Bahah,Saudi Arabia,asir,Asir,al-bahah,Al Bahah
+SAU-886,`Asir,Saudi Arabia,asir,Asir,split,split
+SAU-845,Al Madinah,Saudi Arabia,hejaz,Hejaz,split,split
+SAU-848,Tabuk,Saudi Arabia,hejaz,Hejaz,split,split
+SAU-887,Jizan,Saudi Arabia,hejaz,Hejaz,split,split
+SAU-888,Makkah,Saudi Arabia,hejaz,Hejaz,split,split
+SAU-847,Ha'il,Saudi Arabia,jabal-shammar,Jabal Shammar,hail,Ha'il
+SAU-861,Al Hudud ash Shamaliyah,Saudi Arabia,jabal-shammar,Jabal Shammar,split,split
+SAU-862,Al Jawf,Saudi Arabia,jabal-shammar,Jabal Shammar,split,split
+SAU-1097,Ar Riyad,Saudi Arabia,najd,Najd,split,split
+SAU-846,Al Quassim,Saudi Arabia,najd,Najd,qassim,Qassim
+SAU-1096,Najran,Saudi Arabia,najran,Najran,najran,Najran
+KAS+00?,Kashmir,Siachen Glacier,ladakh,Ladakh,ladakh,Ladakh
+SGP-4871,Central Singapore,Singapore,johor,Johor,johor-and-singapore,Johor and Singapore
+SGP-4872,South West,Singapore,johor,Johor,johor-and-singapore,Johor and Singapore
+SGP-4873,North West,Singapore,johor,Johor,johor-and-singapore,Johor and Singapore
+SGP-4874,North East,Singapore,johor,Johor,johor-and-singapore,Johor and Singapore
+SGP-4875,South East,Singapore,johor,Johor,johor-and-singapore,Johor and Singapore
+KOR-2494,North Chungcheong,South Korea,chungcheong,Chungcheong,split,split
+KOR-2502,South Chungcheong,South Korea,chungcheong,Chungcheong,split,split
+KOR-2503,Daejeon,South Korea,chungcheong,Chungcheong,gongju,Gongju
+KOR-5129,Sejong,South Korea,chungcheong,Chungcheong,gongju,Gongju
+KOR-2496,Gangwon,South Korea,gangwon,Gangwon,split,split
+KOR-2495,Incheon,South Korea,gyeonggi,Gyeonggi,hanseong,Hanseong
+KOR-2497,Seoul,South Korea,gyeonggi,Gyeonggi,hanseong,Hanseong
+KOR-2498,Gyeonggi,South Korea,gyeonggi,Gyeonggi,split,split
+KOR-2504,Daegu,South Korea,gyeongsang,Gyeongsang,daegu,Daegu
+KOR-2505,South Gyeongsang,South Korea,gyeongsang,Gyeongsang,split,split
+KOR-2507,Busan,South Korea,gyeongsang,Gyeongsang,dongnae,Dongnae
+KOR-2508,Ulsan,South Korea,gyeongsang,Gyeongsang,dongnae,Dongnae
+KOR-2509,North Gyeongsang,South Korea,gyeongsang,Gyeongsang,split,split
+KOR-2499,North Jeolla,South Korea,jeolla,Jeolla,split,split
+KOR-2500,Gwangju,South Korea,jeolla,Jeolla,gwangju,Gwangju
+KOR-2506,South Jeolla,South Korea,jeolla,Jeolla,split,split
+KOR-2510,Jeju,South Korea,jeolla,Jeolla,jeju,Jeju
+PGA+00?,Spratly Islands,Spratly Is.,palawan,Palawan,palawan,Palawan
+LKA-2455,Anurādhapura,Sri Lanka,jaffna-prov,Jaffna,anuradhapura,Anuradhapura
+LKA-2456,Vavuniyāva,Sri Lanka,jaffna-prov,Jaffna,vanni,Vanni
+LKA-2457,Mannārama,Sri Lanka,jaffna-prov,Jaffna,vanni,Vanni
+LKA-2458,Mulativ,Sri Lanka,jaffna-prov,Jaffna,vanni,Vanni
+LKA-2459,Yāpanaya,Sri Lanka,jaffna-prov,Jaffna,jaffna,Jaffna
+LKA-2460,Kilinŏchchi,Sri Lanka,jaffna-prov,Jaffna,jaffna,Jaffna
+LKA-2461,Kuruṇægala,Sri Lanka,kotte-prov,Kotte,kurunegala,Kurunegala
+LKA-2462,Puttalama,Sri Lanka,kotte-prov,Kotte,kurunegala,Kurunegala
+LKA-2470,Kŏḷamba,Sri Lanka,kotte-prov,Kotte,colombo,Colombo
+LKA-2471,Gampaha,Sri Lanka,kotte-prov,Kotte,colombo,Colombo
+LKA-2472,Kaḷutara,Sri Lanka,kotte-prov,Kotte,colombo,Colombo
+LKA-2463,Ratnapura,Sri Lanka,ruhuna,Ruhuna,sabaragamuwa,Sabaragamuwa
+LKA-2464,Gālla,Sri Lanka,ruhuna,Ruhuna,ruhuna,Ruhuna
+LKA-2465,Hambantŏṭa,Sri Lanka,ruhuna,Ruhuna,ruhuna,Ruhuna
+LKA-2466,Mātara,Sri Lanka,ruhuna,Ruhuna,ruhuna,Ruhuna
+LKA-2469,Kægalla,Sri Lanka,ruhuna,Ruhuna,sabaragamuwa,Sabaragamuwa
+LKA-2448,Mahanuvara,Sri Lanka,udarata,Udarata,kandy,Kandy
+LKA-2449,Mātale,Sri Lanka,udarata,Udarata,kandy,Kandy
+LKA-2450,Nuvara Ĕliya,Sri Lanka,udarata,Udarata,kandy,Kandy
+LKA-2451,Ampāra,Sri Lanka,udarata,Udarata,polonnaruwa,Polonnaruwa
+LKA-2452,Maḍakalapuva,Sri Lanka,udarata,Udarata,polonnaruwa,Polonnaruwa
+LKA-2453,Pŏḷŏnnaruva,Sri Lanka,udarata,Udarata,polonnaruwa,Polonnaruwa
+LKA-2454,Trikuṇāmalaya,Sri Lanka,udarata,Udarata,polonnaruwa,Polonnaruwa
+LKA-2467,Badulla,Sri Lanka,udarata,Udarata,uva,Uva
+LKA-2468,Mŏṇarāgala,Sri Lanka,udarata,Udarata,uva,Uva
+SYR-136,Ar Raqqah,Syria,aleppo,Aleppo,split,split
+SYR-137,Aleppo,Syria,aleppo,Aleppo,split,split
+SYR-140,Idlib,Syria,aleppo,Aleppo,idlib,Idlib
+SYR-144,Rif Dimashq,Syria,damascus,Damascus,split,split
+SYR-4843,Damascus,Syria,damascus,Damascus,damascus,Damascus
+SYR-138,Hamah,Syria,hama,Hama,split,split
+SYR-139,Homs (Hims),Syria,hama,Hama,split,split
+SYR-143,As Suwayda',Syria,hauran,Hauran,suwayda,Suwayda
+SYR-145,Quneitra,Syria,hauran,Hauran,hauran,Hauran
+SYR-146,Dar`a,Syria,hauran,Hauran,hauran,Hauran
+SYR-5261,UNDOF,Syria,hauran,Hauran,hauran,Hauran
+SYR-141,Hasaka (Al Haksa),Syria,jazira,Jazira,split,split
+SYR-142,Dayr Az Zawr,Syria,raqqa,Raqqa,split,split
+SYR-134,Lattakia,Syria,tripoli,Tripoli,latakia,Latakia
+SYR-135,Tartus,Syria,tripoli,Tripoli,tartus,Tartus
+TWN-3415,Kinmen,Taiwan,fujian,Fujian,quanzhou,Quanzhou
+TWN-1156,Kaohsiung City,Taiwan,taiwan,Taiwan,kaohsiung,Kaohsiung
+TWN-1158,Pingtung,Taiwan,taiwan,Taiwan,kaohsiung,Kaohsiung
+TWN-1160,Tainan City,Taiwan,taiwan,Taiwan,tainan,Tainan
+TWN-1161,Hsinchu City,Taiwan,taiwan,Taiwan,hsinchu,Hsinchu
+TWN-1162,Hsinchu,Taiwan,taiwan,Taiwan,hsinchu,Hsinchu
+TWN-1163,Yilan,Taiwan,taiwan,Taiwan,yilan,Yilan
+TWN-1164,Keelung City,Taiwan,taiwan,Taiwan,taipei,Taipei
+TWN-1165,Miaoli,Taiwan,taiwan,Taiwan,hsinchu,Hsinchu
+TWN-1166,Taipei City,Taiwan,taiwan,Taiwan,taipei,Taipei
+TWN-1167,New Taipei City,Taiwan,taiwan,Taiwan,taipei,Taipei
+TWN-1168,Taoyuan,Taiwan,taiwan,Taiwan,hsinchu,Hsinchu
+TWN-1169,Changhua,Taiwan,taiwan,Taiwan,taichung,Taichung
+TWN-1170,Chiayi,Taiwan,taiwan,Taiwan,chiayi,Chiayi
+TWN-1171,Chiayi City,Taiwan,taiwan,Taiwan,chiayi,Chiayi
+TWN-1172,Hualien,Taiwan,taiwan,Taiwan,yilan,Yilan
+TWN-1173,Nantou,Taiwan,taiwan,Taiwan,taichung,Taichung
+TWN-1174,Taichung City,Taiwan,taiwan,Taiwan,taichung,Taichung
+TWN-1176,Yunlin,Taiwan,taiwan,Taiwan,chiayi,Chiayi
+TWN-1177,Taitung,Taiwan,taiwan,Taiwan,taitung,Taitung
+TWN-3414,Penghu,Taiwan,taiwan,Taiwan,tainan,Tainan
+TJK-366,Gorno-Badakhshan,Tajikistan,badakhshan,Badakhshan,split,split
+TJK-369,Leninabad,Tajikistan,fergana,Fergana,khujand,Khujand
+TJK-367,Khatlon,Tajikistan,tokharistan,Hisar and Tokharistan,split,split
+TJK-368,Tadzhikistan Territories,Tajikistan,tokharistan,Hisar and Tokharistan,hisor,Hisor
+TJK-5491,Dushanbe,Tajikistan,tokharistan,Hisar and Tokharistan,hisor,Hisor
+THA-377,Phuket,Thailand,andaman-coast,Andaman Coast,phang-nga,Phang Nga
+THA-378,Phangnga,Thailand,andaman-coast,Andaman Coast,phang-nga,Phang Nga
+THA-382,Krabi,Thailand,andaman-coast,Andaman Coast,krabi,Krabi
+THA-403,Suphan Buri,Thailand,ayutthaya,Ayutthaya,suphan-buri,Suphan Buri
+THA-406,Ang Thong,Thailand,ayutthaya,Ayutthaya,ayutthaya,Ayutthaya
+THA-407,Chai Nat,Thailand,ayutthaya,Ayutthaya,chai-nat,Chai Nat
+THA-408,Lop Buri,Thailand,ayutthaya,Ayutthaya,lopburi,Lopburi
+THA-412,Phra Nakhon Si Ayutthaya,Thailand,ayutthaya,Ayutthaya,ayutthaya,Ayutthaya
+THA-413,Pathum Thani,Thailand,ayutthaya,Ayutthaya,bangkok,Bangkok
+THA-414,Sing Buri,Thailand,ayutthaya,Ayutthaya,chai-nat,Chai Nat
+THA-415,Saraburi,Thailand,ayutthaya,Ayutthaya,lopburi,Lopburi
+THA-416,Bangkok Metropolis,Thailand,ayutthaya,Ayutthaya,bangkok,Bangkok
+THA-417,Nonthaburi,Thailand,ayutthaya,Ayutthaya,bangkok,Bangkok
+THA-422,Samut Prakan,Thailand,ayutthaya,Ayutthaya,bangkok,Bangkok
+THA-409,Nakhon Nayok,Thailand,chanthaburi,Eastern Coast,chachoengsao,Chachoengsao
+THA-410,Prachin Buri,Thailand,chanthaburi,Eastern Coast,prachin-buri,Prachin Buri
+THA-430,Chon Buri,Thailand,chanthaburi,Eastern Coast,chon-buri,Chon Buri
+THA-431,Chachoengsao,Thailand,chanthaburi,Eastern Coast,chachoengsao,Chachoengsao
+THA-432,Chanthaburi,Thailand,chanthaburi,Eastern Coast,chanthaburi,Chanthaburi
+THA-433,Sa Kaeo,Thailand,chanthaburi,Eastern Coast,prachin-buri,Prachin Buri
+THA-434,Rayong,Thailand,chanthaburi,Eastern Coast,chon-buri,Chon Buri
+THA-435,Trat,Thailand,chanthaburi,Eastern Coast,chanthaburi,Chanthaburi
+THA-374,Mae Hong Son,Thailand,chiang-mai,Chiang Mai,mae-hong-son,Mae Hong Son
+THA-390,Chiang Mai,Thailand,chiang-mai,Chiang Mai,chiang-mai,Chiang Mai
+THA-391,Lampang,Thailand,chiang-mai,Chiang Mai,lampang,Lampang
+THA-392,Lamphun,Thailand,chiang-mai,Chiang Mai,lamphun,Lamphun
+THA-389,Chiang Rai,Thailand,chiang-rai,Chiang Rai,chiang-rai,Chiang Rai
+THA-393,Nan,Thailand,chiang-rai,Chiang Rai,nan,Nan
+THA-394,Phayao,Thailand,chiang-rai,Chiang Rai,phayao,Phayao
+THA-425,Si Sa Ket,Thailand,kalasin,Isan,surin,Surin
+THA-426,Ubon Ratchathani,Thailand,kalasin,Isan,ubon,Ubon
+THA-427,Amnat Charoen,Thailand,kalasin,Isan,amnat-charoen,Amnat Charoen
+THA-428,Yasothon,Thailand,kalasin,Isan,amnat-charoen,Amnat Charoen
+THA-438,Khon Kaen,Thailand,kalasin,Isan,khon-kaen,Khon Kaen
+THA-439,Kalasin,Thailand,kalasin,Isan,khon-kaen,Khon Kaen
+THA-440,Maha Sarakham,Thailand,kalasin,Isan,roi-et,Roi Et
+THA-442,Roi Et,Thailand,kalasin,Isan,roi-et,Roi Et
+THA-443,Surin,Thailand,kalasin,Isan,surin,Surin
+THA-447,Sakon Nakhon,Thailand,kalasin,Isan,sakon-nakhon,Sakon Nakhon
+THA-472,Nakhon Phanom,Thailand,kalasin,Isan,sakon-nakhon,Sakon Nakhon
+THA-473,Mukdahan,Thailand,kalasin,Isan,sakon-nakhon,Sakon Nakhon
+THA-436,Buri Ram,Thailand,khorat,Khorat,buri-ram,Buri Ram
+THA-437,Chaiyaphum,Thailand,khorat,Khorat,chaiyaphum,Chaiyaphum
+THA-441,Nakhon Ratchasima,Thailand,khorat,Khorat,nakhon-ratchasima,Nakhon Ratchasima
+THA-375,Chumphon,Thailand,nakhon-si-thammarat,Nakhon Si Thammarat,chumphon,Chumphon
+THA-376,Nakhon Si Thammarat,Thailand,nakhon-si-thammarat,Nakhon Si Thammarat,nakhon-si-thammarat,Nakhon Si Thammarat
+THA-379,Ranong,Thailand,nakhon-si-thammarat,Nakhon Si Thammarat,chumphon,Chumphon
+THA-380,Surat Thani,Thailand,nakhon-si-thammarat,Nakhon Si Thammarat,surat-thani,Surat Thani
+THA-383,Phatthalung,Thailand,nakhon-si-thammarat,Nakhon Si Thammarat,phatthalung,Phatthalung
+THA-388,Yala,Thailand,pattani,Pattani,yala,Yala
+THA-493,Narathiwat,Thailand,pattani,Pattani,narathiwat,Narathiwat
+THA-494,Pattani,Thailand,pattani,Pattani,pattani,Pattani
+THA-396,Phitsanulok,Thailand,phitsanulok,Phitsanulok,phitsanulok,Phitsanulok
+THA-401,Phichit,Thailand,phitsanulok,Phitsanulok,phichit,Phichit
+THA-402,Phetchabun,Thailand,phitsanulok,Phitsanulok,phetchabun,Phetchabun
+THA-405,Uthai Thani,Thailand,phitsanulok,Phitsanulok,nakhon-sawan,Nakhon Sawan
+THA-411,Nakhon Sawan,Thailand,phitsanulok,Phitsanulok,nakhon-sawan,Nakhon Sawan
+THA-399,Kanchanaburi,Thailand,ratchaburi,Ratchaburi,kanchanaburi,Kanchanaburi
+THA-418,Nakhon Pathom,Thailand,ratchaburi,Ratchaburi,nakhon-pathom,Nakhon Pathom
+THA-419,Phetchaburi,Thailand,ratchaburi,Ratchaburi,phetchaburi,Phetchaburi
+THA-420,Prachuap Khiri Khan,Thailand,ratchaburi,Ratchaburi,phetchaburi,Phetchaburi
+THA-421,Ratchaburi,Thailand,ratchaburi,Ratchaburi,ratchaburi,Ratchaburi
+THA-423,Samut Sakhon,Thailand,ratchaburi,Ratchaburi,nakhon-pathom,Nakhon Pathom
+THA-424,Samut Songkhram,Thailand,ratchaburi,Ratchaburi,nakhon-pathom,Nakhon Pathom
+THA-385,Satun,Thailand,songkhla,Songkhla and Trang,trang,Trang
+THA-386,Songkhla,Thailand,songkhla,Songkhla and Trang,songkhla,Songkhla
+THA-387,Trang,Thailand,songkhla,Songkhla and Trang,trang,Trang
+THA-395,Phrae,Thailand,sukhothai,Sukhothai,phrae,Phrae
+THA-397,Sukhothai,Thailand,sukhothai,Sukhothai,sukhothai,Sukhothai
+THA-398,Uttaradit,Thailand,sukhothai,Sukhothai,uttaradit,Uttaradit
+THA-400,Kamphaeng Phet,Thailand,sukhothai,Sukhothai,kamphaeng-phet,Kamphaeng Phet
+THA-404,Tak,Thailand,sukhothai,Sukhothai,tak,Tak
+THA-445,Loei,Thailand,vientiane,Vientiane,loei,Loei
+THA-446,Nong Khai,Thailand,vientiane,Vientiane,nong-khai,Nong Khai
+THA-448,Udon Thani,Thailand,vientiane,Vientiane,udon-thani,Udon Thani
+THA-449,Nong Bua Lam Phu,Thailand,vientiane,Vientiane,udon-thani,Udon Thani
+THA-5499,Bueng Kan,Thailand,vientiane,Vientiane,nong-khai,Nong Khai
+TUR-3018,Adana,Turkey,adana,Adana,split,split
+TUR-4842,Osmaniye,Turkey,adana,Adana,osmaniye,Osmaniye
+TUR-2290,Amasya,Turkey,amasya-rum,Amasya and Rûm,amasya,Amasya
+TUR-2291,Çorum,Turkey,amasya-rum,Amasya and Rûm,corum,Çorum
+TUR-2295,Sivas,Turkey,amasya-rum,Amasya and Rûm,split,split
+TUR-2297,Tokat,Turkey,amasya-rum,Amasya and Rûm,tokat,Tokat
+TUR-2289,Hatay,Turkey,anatolian-marches,Anatolian Marches,hatay,Hatay
+TUR-3016,Gaziantep,Turkey,anatolian-marches,Anatolian Marches,gaziantep,Gaziantep
+TUR-4841,Kilis,Turkey,anatolian-marches,Anatolian Marches,gaziantep,Gaziantep
+TUR-3008,Ankara,Turkey,ankara,Ankara,split,split
+TUR-3009,Çankiri,Turkey,ankara,Ankara,cankiri,Çankırı
+TUR-2229,Aydin,Turkey,aydin,Aydın,aydin,Aydın
+TUR-2230,Izmir,Turkey,aydin,Aydın,split,split
+TUR-2274,Denizli,Turkey,aydin,Aydın,denizli,Denizli
+TUR-2267,Sakarya,Turkey,bolu,Bolu,sakarya,Sakarya
+TUR-2268,Bolu,Turkey,bolu,Bolu,bolu,Bolu
+TUR-3010,Zinguldak,Turkey,bolu,Bolu,zonguldak,Zonguldak
+TUR-5519,Düzce,Turkey,bolu,Bolu,duzce,Düzce
+TUR-2293,Ordu,Turkey,canik,Canik,ordu,Ordu
+TUR-2296,Samsun,Turkey,canik,Canik,samsun,Samsun
+TUR-2265,Istanbul,Turkey,constantinople,Constantinople,istanbul,İstanbul
+TUR-2266,Kocaeli,Turkey,constantinople,Constantinople,kocaeli,Kocaeli
+TUR-5518,Yalova,Turkey,constantinople,Constantinople,kocaeli,Kocaeli
+TUR-2309,Diyarbakir,Turkey,diyarbakir,Diyarbakır,split,split
+TUR-3017,Sanliurfa,Turkey,diyarbakir,Diyarbakır,split,split
+TUR-3041,Mardin,Turkey,diyarbakir,Diyarbakır,mardin,Mardin
+TUR-3042,Batman,Turkey,diyarbakir,Diyarbakır,batman,Batman
+TUR-2281,Adiyaman,Turkey,dulkadir,Dulkadir,adiyaman,Adıyaman
+TUR-2283,K. Maras,Turkey,dulkadir,Dulkadir,split,split
+TUR-2240,Edirne,Turkey,eastern-thrace,Eastern Thrace,edirne,Edirne
+TUR-2241,Kirklareli,Turkey,eastern-thrace,Eastern Thrace,kirklareli,Kırklareli
+TUR-2242,Tekirdag,Turkey,eastern-thrace,Eastern Thrace,tekirdag,Tekirdağ
+TUR-2300,Erzincan,Turkey,erzincan,Erzincan,erzincan,Erzincan
+TUR-3045,Tunceli,Turkey,erzincan,Erzincan,tunceli,Tunceli
+TUR-2299,Erzurum,Turkey,erzurum,Erzurum,split,split
+TUR-2307,Agri,Turkey,erzurum,Erzurum,agri,Ağrı
+TUR-3040,Kars,Turkey,erzurum,Erzurum,kars,Kars
+TUR-4840,Iğdir,Turkey,erzurum,Erzurum,igdir,Iğdır
+TUR-2272,Afyonkarahisar,Turkey,germiyan,Germiyan,afyonkarahisar,Afyonkarahisar
+TUR-2276,Kütahya,Turkey,germiyan,Germiyan,kutahya,Kütahya
+TUR-3014,Usak,Turkey,germiyan,Germiyan,usak,Uşak
+TUR-2273,Burdur,Turkey,hamid,Hamid,burdur,Burdur
+TUR-2275,Isparta,Turkey,hamid,Hamid,isparta,Isparta
+TUR-2263,Bilecik,Turkey,hudavendigar,Hüdavendigâr and Sultanönü,bilecik,Bilecik
+TUR-2264,Bursa,Turkey,hudavendigar,Hüdavendigâr and Sultanönü,bursa,Bursa
+TUR-2269,Eskisehir,Turkey,hudavendigar,Hüdavendigâr and Sultanönü,eskisehir,Eskişehir
+TUR-2285,Mersin,Turkey,icel,Alaiye and İçel,split,split
+TUR-3011,Konya,Turkey,karaman,Karaman,split,split
+TUR-3012,Karaman,Turkey,karaman,Karaman,karaman,Karaman
+TUR-2238,Balikesir,Turkey,karesi,Karesi and Biga,split,split
+TUR-2239,Çanakkale,Turkey,karesi,Karesi and Biga,split,split
+TUR-2270,Kastamonu,Turkey,kastamonu,Kastamonu,split,split
+TUR-2294,Sinop,Turkey,kastamonu,Kastamonu,sinop,Sinop
+TUR-5520,Karabük,Turkey,kastamonu,Kastamonu,karabuk,Karabük
+TUR-5521,Bartın,Turkey,kastamonu,Kastamonu,bartin,Bartın
+TUR-2287,Kayseri,Turkey,kayseri,Kayseri,split,split
+TUR-2286,Kirsehir,Turkey,kirsehir,Kırşehir,kirsehir,Kırşehir
+TUR-3019,Kinkkale,Turkey,kirsehir,Kırşehir,kirikkale,Kırıkkale
+TUR-3026,Yozgat,Turkey,kirsehir,Kırşehir,yozgat,Yozgat
+TUR-2282,Elazig,Turkey,kurdistan,Kurdistan,split,split
+TUR-2308,Bingöl,Turkey,kurdistan,Kurdistan,split,split
+TUR-2310,Mus,Turkey,kurdistan,Kurdistan,mus,Muş
+TUR-2311,Bitlis,Turkey,kurdistan,Kurdistan,bitlis,Bitlis
+TUR-3043,Siirt,Turkey,kurdistan,Kurdistan,siirt,Siirt
+TUR-3044,Sirnak,Turkey,kurdistan,Kurdistan,sirnak,Şırnak
+TUR-3047,Hakkari,Turkey,kurdistan,Kurdistan,hakkari,Hakkâri
+TUR-3048,Van,Turkey,kurdistan,Kurdistan,split,split
+TUR-2284,Malatya,Turkey,malatya,Malatya,malatya,Malatya
+TUR-2278,Mugla,Turkey,mentese,Menteşe,split,split
+TUR-2288,Nevsehir,Turkey,nigde,Niğde and Aksaray,nevsehir,Nevşehir
+TUR-3020,Nigde,Turkey,nigde,Niğde and Aksaray,nigde,Niğde
+TUR-3021,Aksaray,Turkey,nigde,Niğde and Aksaray,aksaray,Aksaray
+TUR-2298,Artvin,Turkey,samtskhe,Samtskhe,artvin,Artvin
+TUR-4839,Ardahan,Turkey,samtskhe,Samtskhe,ardahan,Ardahan
+TUR-2277,Manisa,Turkey,saruhan,Saruhan,manisa,Manisa
+TUR-2271,Antalya,Turkey,teke,Teke,split,split
+TUR-2292,Giresun,Turkey,trebizond,Trebizond,giresun,Giresun
+TUR-2301,Rize,Turkey,trebizond,Trebizond,rize,Rize
+TUR-2302,Trabzon,Turkey,trebizond,Trebizond,trabzon,Trabzon
+TUR-3031,Gümüshane,Turkey,trebizond,Trebizond,gumushane,Gümüşhane
+TUR-3032,Bayburt,Turkey,trebizond,Trebizond,bayburt,Bayburt
+TKM-353,Tashauz,Turkmenistan,khwarazm,Khwarazm,dasoguz,Dasoguz
+TKM-352,Ahal,Turkmenistan,merv,Merv and Abivard,split,split
+TKM-360,Mary,Turkmenistan,merv,Merv and Abivard,split,split
+TKM-359,Chardzhou,Turkmenistan,transoxiana,Transoxiana,chardzhou,Chardzhou
+TKM-351,Balkan,Turkmenistan,turkmenia,Turkmen Steppe,split,split
+ARE-349,Abu Dhabi,United Arab Emirates,abu-dhabi,Liwa and Abu Dhabi,split,split
+ARE-338,Ras Al Khaymah,United Arab Emirates,trucial-coast,Julfar and the Shamal,ras-al-khaimah,Ras Al Khaimah
+ARE-339,Umm Al Qaywayn,United Arab Emirates,trucial-coast,Julfar and the Shamal,dubai,Dubai and Sharjah
+ARE-341,Fujayrah,United Arab Emirates,trucial-coast,Julfar and the Shamal,fujairah,Fujairah
+ARE-344,Neutral Zone,United Arab Emirates,trucial-coast,Julfar and the Shamal,fujairah,Fujairah
+ARE-346,Ajman,United Arab Emirates,trucial-coast,Julfar and the Shamal,dubai,Dubai and Sharjah
+ARE-347,Neutral Zone,United Arab Emirates,trucial-coast,Julfar and the Shamal,dubai,Dubai and Sharjah
+ARE-348,Sharjah,United Arab Emirates,trucial-coast,Julfar and the Shamal,dubai,Dubai and Sharjah
+ARE-350,Dubay,United Arab Emirates,trucial-coast,Julfar and the Shamal,dubai,Dubai and Sharjah
+UZB-363,Andijon,Uzbekistan,fergana,Fergana,andijan,Andijan
+UZB-364,Ferghana,Uzbekistan,fergana,Fergana,margilan,Margilan
+UZB-365,Namangan,Uzbekistan,fergana,Fergana,namangan,Namangan
+UZB-355,Khorezm,Uzbekistan,khwarazm,Khwarazm,khorezm,Khorezm
+UZB-371,Sirdaryo,Uzbekistan,shash,Shash,sirdaryo,Sirdaryo
+UZB-372,Tashkent,Uzbekistan,shash,Shash,tashkent,Tashkent
+UZB-4828,Tashkent,Uzbekistan,shash,Shash,tashkent,Tashkent
+UZB-362,Surkhandarya,Uzbekistan,tokharistan,Hisar and Tokharistan,termez,Termez
+UZB-354,Bukhoro,Uzbekistan,transoxiana,Transoxiana,bukhara,Bukhara
+UZB-357,Navoi,Uzbekistan,transoxiana,Transoxiana,split,split
+UZB-358,Samarkand,Uzbekistan,transoxiana,Transoxiana,samarkand,Samarkand
+UZB-361,Kashkadarya,Uzbekistan,transoxiana,Transoxiana,split,split
+UZB-370,Jizzakh,Uzbekistan,transoxiana,Transoxiana,jizzakh,Jizzakh
+UZB-356,Karakalpakstan,Uzbekistan,ustyurt,Ustyurt and Aralia,split,split
+VNM-477,Đắk Lắk,Vietnam,central-highlands,Central Highlands,dak-lak,Đắk Lắk
+VNM-478,Gia Lai,Vietnam,central-highlands,Central Highlands,gia-lai,Gia Lai
+VNM-480,Lâm Đồng,Vietnam,central-highlands,Central Highlands,lam-dong,Lâm Đồng
+VNM-486,Kon Tum,Vietnam,central-highlands,Central Highlands,kon-tum,Kon Tum
+VNM-460,Hải Dương,Vietnam,hai-duong,Hải Dương,hai-duong,Hải Dương
+VNM-4600,Hải Phòng,Vietnam,hai-duong,Hải Dương,hai-duong,Hải Dương
+VNM-461,Đồng Bằng Sông Hồng,Vietnam,hai-duong,Hải Dương,hung-yen,Hưng Yên
+VNM-450,Điện Biên,Vietnam,hung-hoa,Hưng Hóa,lai-chau,Lai Châu
+VNM-453,Lai Chau,Vietnam,hung-hoa,Hưng Hóa,lai-chau,Lai Châu
+VNM-455,Son La,Vietnam,hung-hoa,Hưng Hóa,son-la,Sơn La
+VNM-458,Yên Bái,Vietnam,hung-hoa,Hưng Hóa,yen-bai,Yên Bái
+VNM-469,Phú Thọ,Vietnam,hung-hoa,Hưng Hóa,phu-tho,Phú Thọ
+VNM-5483,Lào Cai,Vietnam,hung-hoa,Hưng Hóa,yen-bai,Yên Bái
+VNM-463,Bắc Ninh,Vietnam,kinh-bac,Kinh Bắc,bac-ninh,Bắc Ninh
+VNM-470,Bắc Giang,Vietnam,kinh-bac,Kinh Bắc,bac-ninh,Bắc Ninh
+VNM-429,Quảng Ninh,Vietnam,lang-son,Lạng Sơn,quang-ninh,Quảng Ninh
+VNM-454,Lạng Sơn,Vietnam,lang-son,Lạng Sơn,lang-son,Lạng Sơn
+VNM-4834,Tiền Giang,Vietnam,mekong-delta,Mekong Delta,tien-giang,Tiền Giang
+VNM-498,An Giang,Vietnam,mekong-delta,Mekong Delta,an-giang,An Giang
+VNM-499,Can Tho,Vietnam,mekong-delta,Mekong Delta,can-tho,Cần Thơ
+VNM-500,Ðong Tháp,Vietnam,mekong-delta,Mekong Delta,an-giang,An Giang
+VNM-502,Kiên Giang,Vietnam,mekong-delta,Mekong Delta,kien-giang,Kiên Giang
+VNM-503,Long An,Vietnam,mekong-delta,Mekong Delta,long-an,Long An
+VNM-504,Bến Tre,Vietnam,mekong-delta,Mekong Delta,tien-giang,Tiền Giang
+VNM-505,Hau Giang,Vietnam,mekong-delta,Mekong Delta,can-tho,Cần Thơ
+VNM-506,Bạc Liêu,Vietnam,mekong-delta,Mekong Delta,soc-trang,Sóc Trăng
+VNM-507,Cà Mau,Vietnam,mekong-delta,Mekong Delta,ca-mau,Cà Mau
+VNM-508,Sóc Trăng,Vietnam,mekong-delta,Mekong Delta,soc-trang,Sóc Trăng
+VNM-509,Trà Vinh,Vietnam,mekong-delta,Mekong Delta,vinh-long,Vĩnh Long
+VNM-510,Vĩnh Long,Vietnam,mekong-delta,Mekong Delta,vinh-long,Vĩnh Long
+VNM-474,Ha Tinh,Vietnam,nghe-an,Nghệ An,ha-tinh,Hà Tĩnh
+VNM-475,Nghệ An,Vietnam,nghe-an,Nghệ An,nghe-an,Nghệ An
+VNM-4835,Đắk Nông,Vietnam,northeast-cambodia,Northeast Cambodia,dak-nong,Đắk Nông
+VNM-479,Khánh Hòa,Vietnam,panduranga,Panduranga,khanh-hoa,Khánh Hòa
+VNM-481,Ninh Thuận,Vietnam,panduranga,Panduranga,ninh-thuan,Ninh Thuận
+VNM-496,Bình Thuận,Vietnam,panduranga,Panduranga,binh-thuan,Bình Thuận
+VNM-444,Tây Ninh,Vietnam,prey-nokor,Prey Nokor,tay-ninh,Tây Ninh
+VNM-483,Bình Dương,Vietnam,prey-nokor,Prey Nokor,saigon,Saigon
+VNM-484,Bình Phước,Vietnam,prey-nokor,Prey Nokor,binh-phuoc,Bình Phước
+VNM-495,Bà Rịa - Vũng Tàu,Vietnam,prey-nokor,Prey Nokor,dong-nai,Đồng Nai
+VNM-497,Đông Nam Bộ,Vietnam,prey-nokor,Prey Nokor,dong-nai,Đồng Nai
+VNM-501,Hồ Chí Minh city,Vietnam,prey-nokor,Prey Nokor,saigon,Saigon
+VNM-482,Phú Yên,Vietnam,quang-nam,Quảng Nam,phu-yen,Phú Yên
+VNM-485,Bình Định,Vietnam,quang-nam,Quảng Nam,binh-dinh,Bình Định
+VNM-487,Quàng Nam,Vietnam,quang-nam,Quảng Nam,quang-nam,Quảng Nam
+VNM-488,Quảng Ngãi,Vietnam,quang-nam,Quảng Nam,quang-ngai,Quảng Ngãi
+VNM-491,Đà Nẵng,Vietnam,quang-nam,Quảng Nam,quang-nam,Quảng Nam
+VNM-466,Ninh Bình,Vietnam,son-nam,Sơn Nam,ninh-binh,Ninh Bình
+VNM-467,Hà Nam,Vietnam,son-nam,Sơn Nam,ninh-binh,Ninh Bình
+VNM-468,Nam Định,Vietnam,son-nam,Sơn Nam,nam-dinh,Nam Định
+VNM-471,Thái Bình,Vietnam,son-nam,Sơn Nam,thai-binh,Thái Bình
+VNM-451,Đông Bắc,Vietnam,thai-nguyen,Thái Nguyên,thai-nguyen,Thái Nguyên
+VNM-452,Thái Nguyên,Vietnam,thai-nguyen,Thái Nguyên,thai-nguyen,Thái Nguyên
+VNM-511,Cao Bằng,Vietnam,thai-nguyen,Thái Nguyên,cao-bang,Cao Bằng
+VNM-456,Thanh Hóa,Vietnam,thanh-hoa,Thanh Hóa,thanh-hoa,Thanh Hóa
+VNM-476,Quảng Bình,Vietnam,thuan-hoa,Thuận Hóa,quang-binh,Quảng Bình
+VNM-489,Quảng Trị,Vietnam,thuan-hoa,Thuận Hóa,quang-tri,Quảng Trị
+VNM-490,Thừa Thiên - Huế,Vietnam,thuan-hoa,Thuận Hóa,hue,Huế
+VNM-459,Hòa Bình,Vietnam,trung-do,Trung Đô,hoa-binh,Hòa Bình
+VNM-462,Ha Noi,Vietnam,trung-do,Trung Đô,hanoi,Hà Nội
+VNM-464,Vĩnh Phúc,Vietnam,trung-do,Trung Đô,vinh-phuc,Vĩnh Phúc
+VNM-457,Tuyên Quang,Vietnam,tuyen-quang,Tuyên Quang,tuyen-quang,Tuyên Quang
+VNM-512,Hà Giang,Vietnam,tuyen-quang,Tuyên Quang,ha-giang,Hà Giang
+WEB+00?,West Bank,West Bank,gaza,Gaza,judea-samaria,Judea and Samaria
+YEM-157,Lahij,Yemen,aden,Aden,lahij,Lahij
+YEM-3510,`Adan,Yemen,aden,Aden,aden,Aden
+YEM-3511,Abyan,Yemen,aden,Aden,abyan,Abyan
+YEM-3497,Hadramawt,Yemen,hadramawt,Hadramawt,split,split
+YEM-332,Al Mahrah,Yemen,mahra,Mahra,split,split
+YEM-150,Sa`dah,Yemen,sadah,Sa'dah,sadah,Sa'dah
+YEM-155,Amran,Yemen,sadah,Sa'dah,amran,Amran
+YEM-152,Al Mahwit,Yemen,sanaa-highlands,Sana'a Highlands,mahwit,Mahwit
+YEM-153,Dhamar,Yemen,sanaa-highlands,Sana'a Highlands,dhamar,Dhamar
+YEM-3496,Sana'a,Yemen,sanaa-highlands,Sana'a Highlands,sanaa,Sana'a
+YEM-3498,Amanat Al Asimah,Yemen,sanaa-highlands,Sana'a Highlands,sanaa,Sana'a
+YEM-3499,Raymah,Yemen,sanaa-highlands,Sana'a Highlands,raymah,Raymah
+YEM-335,Al Jawf,Yemen,sayhad,Sayhad,al-jawf-yemen,Al Jawf
+YEM-336,Shabwah,Yemen,sayhad,Sayhad,shabwah,Shabwah
+YEM-337,Ma'rib,Yemen,sayhad,Sayhad,marib,Marib
+YEM-156,Ibb,Yemen,taizz,Ta'izz,ibb,Ibb
+YEM-158,Ta`izz,Yemen,taizz,Ta'izz,taizz,Ta'izz
+YEM-333,Al Bayda',Yemen,taizz,Ta'izz,bayda,Bayda
+YEM-334,Al Dali',Yemen,taizz,Ta'izz,dhale,Al Dhale
+YEM-151,Al Hudaydah,Yemen,tihama,Tihama,split,split
+YEM-154,Hajjah,Yemen,tihama,Tihama,hajjah,Hajjah

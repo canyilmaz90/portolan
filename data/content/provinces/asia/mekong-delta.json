@@ -1,0 +1,400 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "mekong-delta",
+  "name": "Mekong Delta",
+  "holder": "cambodia",
+  "capital": "cao-lanh",
+  "counties": [
+    {
+      "id": "an-giang",
+      "name": "An Giang",
+      "terrain": "marsh",
+      "capital": "cao-lanh",
+      "towns": [
+        {
+          "id": "oc-eo",
+          "name": "Óc Eo",
+          "lonLat": [
+            105.25,
+            10.25
+          ],
+          "pop": 52200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Funan's great port-city of the delta"
+        },
+        {
+          "id": "cao-lanh",
+          "name": "Cao Lãnh",
+          "lonLat": [
+            105.63,
+            10.46
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "chau-doc",
+          "name": "Châu Đốc",
+          "lonLat": [
+            105.12,
+            10.7
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ba-the",
+          "name": "Ba Thê",
+          "kind": "built",
+          "lonLat": [
+            105.27,
+            10.28
+          ],
+          "note": "Funan-era hill temple"
+        }
+      ]
+    },
+    {
+      "id": "ca-mau",
+      "name": "Cà Mau",
+      "terrain": "marsh",
+      "capital": "ca-mau",
+      "towns": [
+        {
+          "id": "ca-mau",
+          "name": "Cà Mau",
+          "lonLat": [
+            105.15,
+            9.18
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Mangrove tip of the delta"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "can-tho",
+      "name": "Cần Thơ",
+      "terrain": "marsh",
+      "capital": "can-tho",
+      "towns": [
+        {
+          "id": "can-tho",
+          "name": "Cần Thơ",
+          "lonLat": [
+            105.79,
+            10.04
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "vinh-long",
+          "name": "Vĩnh Long",
+          "lonLat": [
+            105.91,
+            10.22
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kien-giang",
+      "name": "Kiên Giang",
+      "terrain": "marsh",
+      "capital": "rach-gia",
+      "towns": [
+        {
+          "id": "rach-gia",
+          "name": "Rạch Giá",
+          "lonLat": [
+            105.08,
+            10.01
+          ],
+          "pop": 8700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ha-tien",
+          "name": "Hà Tiên",
+          "lonLat": [
+            104.485,
+            10.385
+          ],
+          "pop": 8700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Gulf of Thailand harbour"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "long-an",
+      "name": "Long An",
+      "terrain": "marsh",
+      "capital": "tan-an",
+      "towns": [
+        {
+          "id": "tan-an",
+          "name": "Tân An",
+          "lonLat": [
+            106.41,
+            10.53
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "soc-trang",
+      "name": "Sóc Trăng",
+      "terrain": "marsh",
+      "capital": "soc-trang",
+      "towns": [
+        {
+          "id": "soc-trang",
+          "name": "Sóc Trăng",
+          "lonLat": [
+            105.97,
+            9.6
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "bac-lieu",
+          "name": "Bạc Liêu",
+          "lonLat": [
+            105.72,
+            9.29
+          ],
+          "pop": 5200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tien-giang",
+      "name": "Tiền Giang",
+      "terrain": "marsh",
+      "capital": "my-tho",
+      "towns": [
+        {
+          "id": "my-tho",
+          "name": "Mỹ Tho",
+          "lonLat": [
+            106.36,
+            10.36
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "ben-tre",
+          "name": "Bến Tre",
+          "lonLat": [
+            106.38,
+            10.24
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Coconut country"
+        },
+        {
+          "id": "go-cong",
+          "name": "Gò Công",
+          "lonLat": [
+            106.67,
+            10.36
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "vinh-long",
+      "name": "Vĩnh Long",
+      "terrain": "marsh",
+      "capital": "tra-vinh",
+      "towns": [
+        {
+          "id": "tra-vinh",
+          "name": "Trà Vinh",
+          "lonLat": [
+            106.35,
+            9.93
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Khmer Krom land"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

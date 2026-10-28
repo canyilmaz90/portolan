@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "torwa",
+  "name": "Torwa State of Butua",
+  "color": "#c9803a",
+  "capital": "matabeleland-south",
+  "playable": false,
+  "flag": {
+    "field": "#2b2b6e",
+    "ordinary": {
+      "kind": "chief",
+      "color": "#c9803a"
+    },
+    "charge": {
+      "icon": "stone-tower",
+      "color": "#f2c94c"
+    }
+  }
+}

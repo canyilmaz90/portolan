@@ -1,0 +1,382 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tiaret-steppe",
+  "name": "Tiaret and the Steppe",
+  "holder": "tlemcen",
+  "capital": "tiaret",
+  "counties": [
+    {
+      "id": "djelfa",
+      "name": "Djelfa",
+      "terrain": "steppe",
+      "capital": "djelfa",
+      "towns": [
+        {
+          "id": "djelfa",
+          "name": "Djelfa",
+          "lonLat": [
+            3.25,
+            34.67
+          ],
+          "pop": 7200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Ouled Naïl steppe"
+        },
+        {
+          "id": "messaad",
+          "name": "Messaad",
+          "lonLat": [
+            3.5,
+            34.16
+          ],
+          "pop": 4600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "el-bayadh",
+      "name": "El Bayadh",
+      "terrain": "steppe",
+      "capital": "el-bayadh",
+      "towns": [
+        {
+          "id": "el-bayadh",
+          "name": "El Bayadh",
+          "lonLat": [
+            1.02,
+            33.68
+          ],
+          "pop": 13400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Steppe flocks of the Ksour"
+        },
+        {
+          "id": "brezina",
+          "name": "Brezina",
+          "lonLat": [
+            1.26,
+            33.1
+          ],
+          "pop": 8300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis ksar"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "laghouat",
+      "name": "Laghouat",
+      "terrain": "steppe",
+      "capital": "laghouat",
+      "towns": [
+        {
+          "id": "laghouat",
+          "name": "Laghouat",
+          "lonLat": [
+            2.86,
+            33.8
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 4
+            }
+          ],
+          "note": "Oasis at the foot of the Saharan Atlas"
+        },
+        {
+          "id": "aflou",
+          "name": "Aflou",
+          "lonLat": [
+            2.1,
+            34.11
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "hassi-rmel",
+          "name": "Hassi R'Mel",
+          "lonLat": [
+            3.27,
+            32.93
+          ],
+          "pop": 1500,
+          "slots": 1,
+          "resources": [
+            {
+              "id": "petroleum",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ],
+          "note": "Natural gas beneath the sands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "naama",
+      "name": "Naâma",
+      "terrain": "steppe",
+      "capital": "naama",
+      "towns": [
+        {
+          "id": "naama",
+          "name": "Naâma",
+          "lonLat": [
+            -0.31,
+            33.27
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mecheria",
+          "name": "Mécheria",
+          "lonLat": [
+            -0.29,
+            33.55
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "saida",
+      "name": "Saïda",
+      "terrain": "plateau",
+      "capital": "saida-algeria",
+      "towns": [
+        {
+          "id": "saida-algeria",
+          "name": "Saïda",
+          "lonLat": [
+            0.15,
+            34.83
+          ],
+          "pop": 20100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Hauts Plateaux"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "tiaret",
+      "name": "Tiaret",
+      "terrain": "plateau",
+      "capital": "tiaret",
+      "towns": [
+        {
+          "id": "tiaret",
+          "name": "Tiaret",
+          "lonLat": [
+            1.32,
+            35.37
+          ],
+          "pop": 27300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Tahert, capital of the Ibadi Rustamids until 909, famed for horses"
+        },
+        {
+          "id": "tissemsilt",
+          "name": "Tissemsilt",
+          "lonLat": [
+            1.81,
+            35.55
+          ],
+          "pop": 16500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cedar forest above the Chelif"
+        },
+        {
+          "id": "frenda",
+          "name": "Frenda",
+          "lonLat": [
+            1.04,
+            35.07
+          ],
+          "pop": 13400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sougueur",
+          "name": "Sougueur",
+          "lonLat": [
+            1.5,
+            35.19
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ksar-chellala",
+          "name": "Ksar Chellala",
+          "lonLat": [
+            2.32,
+            35.22
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tahert-ruins",
+          "name": "Old Tahert",
+          "kind": "built",
+          "lonLat": [
+            1.45,
+            35.3
+          ],
+          "note": "The Rustamid Ibadi capital, burned by the Fatimids in 909"
+        }
+      ]
+    }
+  ]
+}

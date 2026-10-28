@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "echigo",
+  "name": "Echigo",
+  "holder": "uesugi",
+  "capital": "joetsu",
+  "counties": [
+    {
+      "id": "joetsu",
+      "name": "Jōetsu",
+      "terrain": "plains",
+      "capital": "joetsu",
+      "towns": [
+        {
+          "id": "joetsu",
+          "name": "Joetsu",
+          "lonLat": [
+            138.24,
+            37.15
+          ],
+          "pop": 108800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Echigo's provincial seat, Kokufu"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "nagaoka",
+      "name": "Nagaoka",
+      "terrain": "plains",
+      "capital": "nagaoka",
+      "towns": [
+        {
+          "id": "nagaoka",
+          "name": "Nagaoka",
+          "lonLat": [
+            138.85,
+            37.45
+          ],
+          "pop": 130600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Shinano river plain"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "niigata",
+      "name": "Niigata",
+      "terrain": "plains",
+      "capital": "niigata",
+      "towns": [
+        {
+          "id": "niigata",
+          "name": "Niigata",
+          "lonLat": [
+            139.05,
+            37.92
+          ],
+          "pop": 65300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Echigo's river-mouth sands"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sado",
+      "name": "Sado",
+      "terrain": "plains",
+      "capital": "sado",
+      "towns": [
+        {
+          "id": "sado",
+          "name": "Sado",
+          "lonLat": [
+            138.43,
+            38.02
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Island of exile, gold not yet mined"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

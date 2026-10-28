@@ -1,0 +1,99 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "montferrat",
+  "name": "Montferrat",
+  "holder": "montferrat",
+  "capital": "casale-monferrato",
+  "counties": [
+    {
+      "id": "acqui",
+      "name": "Acqui",
+      "terrain": "hills",
+      "capital": "acqui-terme",
+      "towns": [
+        {
+          "id": "acqui-terme",
+          "name": "Acqui Terme",
+          "lonLat": [
+            8.47,
+            44.68
+          ],
+          "pop": 19300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Roman thermal baths"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "alba",
+      "name": "Alba",
+      "terrain": "mountains",
+      "capital": "alba",
+      "towns": [
+        {
+          "id": "alba",
+          "name": "Alba",
+          "lonLat": [
+            8.03,
+            44.7
+          ],
+          "pop": 22400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Langhe vineyards, truffles"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "casale-monferrato",
+      "name": "Casale Monferrato",
+      "terrain": "hills",
+      "capital": "casale-monferrato",
+      "towns": [
+        {
+          "id": "casale-monferrato",
+          "name": "Casale Monferrato",
+          "lonLat": [
+            8.45,
+            45.13
+          ],
+          "pop": 22400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 3
+            }
+          ],
+          "note": "Po crossing"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

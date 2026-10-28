@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "guria",
+  "name": "Principality of Guria",
+  "color": "#b5c334",
+  "capital": "guria",
+  "overlord": "imereti",
+  "playable": false,
+  "flag": {
+    "field": "#b5c334",
+    "ordinary": {
+      "kind": "chevron",
+      "color": "#1f5a2a"
+    },
+    "charge": {
+      "icon": "castle",
+      "color": "#1f5a2a"
+    }
+  }
+}

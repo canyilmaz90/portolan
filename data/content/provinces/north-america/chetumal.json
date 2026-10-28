@@ -1,0 +1,250 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "chetumal",
+  "name": "Chetumal",
+  "holder": "chetumal",
+  "capital": "felipe-carrillo-puerto",
+  "counties": [
+    {
+      "id": "belize",
+      "name": "Belize",
+      "terrain": "jungle",
+      "capital": "belmopan-belize",
+      "towns": [
+        {
+          "id": "caracol-belize",
+          "name": "Caracol",
+          "lonLat": [
+            -89.12,
+            16.76
+          ],
+          "pop": 34400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Great Classic city fading with the Mountain Pine Ridge"
+        },
+        {
+          "id": "lamanai",
+          "name": "Lamanai",
+          "lonLat": [
+            -88.65,
+            17.77
+          ],
+          "pop": 34400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "maize",
+              "richness": 3
+            }
+          ],
+          "note": "Maya city of the New River, lived from preclassic times"
+        },
+        {
+          "id": "belize-city-belize",
+          "name": "Belize City",
+          "lonLat": [
+            -88.2,
+            17.5
+          ],
+          "pop": 22900,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Maya coast of the Caribbean"
+        },
+        {
+          "id": "belmopan-belize",
+          "name": "Belmopan",
+          "lonLat": [
+            -88.77,
+            17.25
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Interior Maya heartland"
+        },
+        {
+          "id": "altun-ha",
+          "name": "Altun Ha",
+          "lonLat": [
+            -88.35,
+            17.76
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "cocoa",
+              "richness": 2
+            }
+          ],
+          "note": "Trading city of jade"
+        },
+        {
+          "id": "orange-walk",
+          "name": "Orange Walk",
+          "lonLat": [
+            -88.56,
+            18.08
+          ],
+          "pop": 18400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ],
+          "note": "Northern Belize farmland, Cuello and Lamanai"
+        },
+        {
+          "id": "punta-gorda-belize",
+          "name": "Punta Gorda",
+          "lonLat": [
+            -88.805,
+            16.105
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "cocoa",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Southern Maya cacao coast"
+        },
+        {
+          "id": "san-ignacio-belize",
+          "name": "San Ignacio",
+          "lonLat": [
+            -89.07,
+            17.16
+          ],
+          "pop": 13800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Cayo valley, Maya farms"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "actun-tunichil-muknal",
+          "name": "Actun Tunichil Muknal",
+          "kind": "natural",
+          "lonLat": [
+            -88.86,
+            17.12
+          ],
+          "note": "Cave of sacrifices"
+        }
+      ]
+    },
+    {
+      "id": "chetumal",
+      "name": "Chetumal",
+      "terrain": "jungle",
+      "capital": "felipe-carrillo-puerto",
+      "towns": [
+        {
+          "id": "felipe-carrillo-puerto",
+          "name": "Felipe Carrillo Puerto",
+          "lonLat": [
+            -88.04,
+            19.58
+          ],
+          "pop": 22900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Inland Maya farming towns"
+        },
+        {
+          "id": "bacalar-mexico",
+          "name": "Bacalar",
+          "lonLat": [
+            -88.39,
+            18.68
+          ],
+          "pop": 22900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "cocoa",
+              "richness": 1
+            }
+          ],
+          "note": "Lagoon of seven colors, Maya town of Bakhalal"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

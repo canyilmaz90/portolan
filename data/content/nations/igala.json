@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "igala",
+  "name": "Kingdom of Igala",
+  "color": "#4f8a3a",
+  "capital": "nsukka",
+  "playable": false,
+  "flag": {
+    "field": "#4f8a3a",
+    "ordinary": {
+      "kind": "chevron",
+      "color": "#1a1a1a"
+    },
+    "charge": {
+      "icon": "elephant",
+      "color": "#f2e6c8"
+    }
+  }
+}

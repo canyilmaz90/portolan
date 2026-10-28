@@ -1,0 +1,874 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "cahokia",
+  "name": "Cahokia",
+  "holder": null,
+  "capital": "st-louis",
+  "counties": [
+    {
+      "id": "cahokia",
+      "name": "Cahokia",
+      "terrain": "plains",
+      "capital": "cahokia",
+      "towns": [
+        {
+          "id": "cahokia",
+          "name": "Cahokia",
+          "lonLat": [
+            -90.06,
+            38.66
+          ],
+          "pop": 34400,
+          "slots": 11,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 5
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "The great Mississippian city of mounds across from St. Louis"
+        },
+        {
+          "id": "east-st-louis",
+          "name": "East St. Louis",
+          "lonLat": [
+            -90.15,
+            38.62
+          ],
+          "pop": 11500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mound city satellite on the floodplain"
+        },
+        {
+          "id": "cape-girardeau",
+          "name": "Cape Girardeau",
+          "lonLat": [
+            -89.515,
+            37.31
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mississippi river bluffs"
+        },
+        {
+          "id": "collinsville-illinois",
+          "name": "Collinsville",
+          "lonLat": [
+            -89.99,
+            38.67
+          ],
+          "pop": 6900,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            }
+          ],
+          "note": "Cahokia's eastern farm village"
+        },
+        {
+          "id": "belleville-illinois",
+          "name": "Belleville",
+          "lonLat": [
+            -89.98,
+            38.52
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "American Bottom farm villages"
+        },
+        {
+          "id": "carbondale-illinois",
+          "name": "Carbondale",
+          "lonLat": [
+            -89.22,
+            37.73
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Mississippian farm settlements"
+        },
+        {
+          "id": "cairo-illinois",
+          "name": "Cairo",
+          "lonLat": [
+            -89.18,
+            37
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "maize",
+              "richness": 2
+            }
+          ],
+          "note": "Mississippi-Ohio confluence"
+        },
+        {
+          "id": "mount-vernon-illinois",
+          "name": "Mount Vernon",
+          "lonLat": [
+            -88.9,
+            38.32
+          ],
+          "pop": 4600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Mississippian Kaskaskia basin"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "monks-mound",
+          "name": "Monks Mound",
+          "kind": "built",
+          "lonLat": [
+            -90.06,
+            38.66
+          ],
+          "note": "Largest earthwork north of Mexico, a temple platform"
+        },
+        {
+          "id": "kincaid-mounds",
+          "name": "Kincaid Mounds",
+          "kind": "built",
+          "lonLat": [
+            -89.095,
+            37.165
+          ],
+          "note": "Mississippian town on the Ohio"
+        }
+      ]
+    },
+    {
+      "id": "chicagoland",
+      "name": "Chicagoland",
+      "terrain": "plains",
+      "capital": "peoria-illinois",
+      "towns": [
+        {
+          "id": "peoria-illinois",
+          "name": "Peoria",
+          "lonLat": [
+            -89.59,
+            40.69
+          ],
+          "pop": 9200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Illinois River Mississippian"
+        },
+        {
+          "id": "springfield-illinois",
+          "name": "Springfield",
+          "lonLat": [
+            -89.65,
+            39.8
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sangamon prairie"
+        },
+        {
+          "id": "quincy-illinois",
+          "name": "Quincy",
+          "lonLat": [
+            -91.41,
+            39.93
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mississippi Bluffs"
+        },
+        {
+          "id": "chicago-illinois",
+          "name": "Chicago",
+          "lonLat": [
+            -87.63,
+            41.88
+          ],
+          "pop": 13700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 4
+            }
+          ],
+          "note": "Wild onion marshes at the portage"
+        },
+        {
+          "id": "champaign-illinois",
+          "name": "Champaign",
+          "lonLat": [
+            -88.24,
+            40.12
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Prairie hunting grounds"
+        },
+        {
+          "id": "decatur-illinois",
+          "name": "Decatur",
+          "lonLat": [
+            -88.95,
+            39.84
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Sangamon prairies"
+        },
+        {
+          "id": "danville-illinois",
+          "name": "Danville",
+          "lonLat": [
+            -87.63,
+            40.12
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Vermilion River"
+        },
+        {
+          "id": "rockford-illinois",
+          "name": "Rockford",
+          "lonLat": [
+            -89.09,
+            42.27
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            }
+          ],
+          "note": "Rock River villages"
+        },
+        {
+          "id": "joliet-illinois",
+          "name": "Joliet",
+          "lonLat": [
+            -88.08,
+            41.52
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Des Plaines valley"
+        },
+        {
+          "id": "aurora-illinois",
+          "name": "Aurora",
+          "lonLat": [
+            -88.32,
+            41.76
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Fox River Oneota"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dickson-mounds",
+          "name": "Dickson Mounds",
+          "kind": "built",
+          "lonLat": [
+            -90.02,
+            40.35
+          ],
+          "note": "Mississippian burial mounds above the Spoon River"
+        },
+        {
+          "id": "aztalan-effigy",
+          "name": "Rock River Effigy Mounds",
+          "kind": "built",
+          "lonLat": [
+            -89.13,
+            42.25
+          ],
+          "note": "Woodland mounds on the Rock River"
+        }
+      ]
+    },
+    {
+      "id": "iowa",
+      "name": "Iowa",
+      "terrain": "plains",
+      "capital": "des-moines",
+      "towns": [
+        {
+          "id": "des-moines",
+          "name": "Des Moines",
+          "lonLat": [
+            -93.62,
+            41.59
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Oneota villages on the Des Moines River"
+        },
+        {
+          "id": "davenport-iowa",
+          "name": "Davenport",
+          "lonLat": [
+            -90.58,
+            41.52
+          ],
+          "pop": 8000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mississippi rapids"
+        },
+        {
+          "id": "cedar-rapids",
+          "name": "Cedar Rapids",
+          "lonLat": [
+            -91.67,
+            41.98
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Cedar valley"
+        },
+        {
+          "id": "sioux-city",
+          "name": "Sioux City",
+          "lonLat": [
+            -96.4,
+            42.5
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Missouri river villages"
+        },
+        {
+          "id": "dubuque-iowa",
+          "name": "Dubuque",
+          "lonLat": [
+            -90.66,
+            42.5
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lead hills and river"
+        },
+        {
+          "id": "council-bluffs",
+          "name": "Council Bluffs",
+          "lonLat": [
+            -95.86,
+            41.26
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Missouri bluffs"
+        },
+        {
+          "id": "waterloo-iowa",
+          "name": "Waterloo",
+          "lonLat": [
+            -92.34,
+            42.5
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Cedar valley Oneota"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "effigy-mounds",
+          "name": "Effigy Mounds",
+          "kind": "built",
+          "lonLat": [
+            -91.19,
+            43.09
+          ],
+          "note": "Bird and bear mounds on the Mississippi"
+        }
+      ]
+    },
+    {
+      "id": "missouri",
+      "name": "Missouri",
+      "terrain": "hills",
+      "capital": "st-louis",
+      "towns": [
+        {
+          "id": "st-louis",
+          "name": "St. Louis",
+          "lonLat": [
+            -90.2,
+            38.635
+          ],
+          "pop": 18400,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mound City of St. Louis on the west bank"
+        },
+        {
+          "id": "kansas-city-missouri",
+          "name": "Kansas City",
+          "lonLat": [
+            -94.58,
+            39.1
+          ],
+          "pop": 8000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Missouria and Kanza hunters at the confluence"
+        },
+        {
+          "id": "columbia-missouri",
+          "name": "Columbia",
+          "lonLat": [
+            -92.33,
+            38.95
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Boone's Lick Mississippian farmers"
+        },
+        {
+          "id": "jefferson-city",
+          "name": "Jefferson City",
+          "lonLat": [
+            -92.17,
+            38.58
+          ],
+          "pop": 11500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Missouri River bluffs"
+        },
+        {
+          "id": "hannibal-missouri",
+          "name": "Hannibal",
+          "lonLat": [
+            -91.36,
+            39.71
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Mississippi river village"
+        },
+        {
+          "id": "st-joseph-missouri",
+          "name": "St. Joseph",
+          "lonLat": [
+            -94.85,
+            39.77
+          ],
+          "pop": 6900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Missouri River terraces"
+        },
+        {
+          "id": "washington-missouri",
+          "name": "Washington",
+          "lonLat": [
+            -91.01,
+            38.56
+          ],
+          "pop": 5700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Missouri valley farmers"
+        },
+        {
+          "id": "springfield-missouri",
+          "name": "Springfield",
+          "lonLat": [
+            -93.29,
+            37.21
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 3
+            }
+          ],
+          "note": "Ozark plateau hunters"
+        },
+        {
+          "id": "poplar-bluff",
+          "name": "Poplar Bluff",
+          "lonLat": [
+            -90.39,
+            36.76
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Black River"
+        },
+        {
+          "id": "independence-missouri",
+          "name": "Independence",
+          "lonLat": [
+            -94.42,
+            39.09
+          ],
+          "pop": 10300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "maize",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Osage plains"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "washington-state-park",
+          "name": "Washington State Park Petroglyphs",
+          "kind": "built",
+          "lonLat": [
+            -90.69,
+            38.08
+          ],
+          "note": "Petroglyphs carved into bluffs"
+        },
+        {
+          "id": "meramec-caverns",
+          "name": "Meramec Caverns",
+          "kind": "natural",
+          "lonLat": [
+            -91.09,
+            38.25
+          ],
+          "note": "Large cave system in the Ozarks"
+        }
+      ]
+    }
+  ]
+}

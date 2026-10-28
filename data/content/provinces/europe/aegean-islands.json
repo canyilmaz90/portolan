@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "aegean-islands",
+  "name": "Aegean Islands",
+  "holder": "ottomans",
+  "capital": "mytilene",
+  "counties": [
+    {
+      "id": "lesbos",
+      "name": "Lesbos",
+      "terrain": "hills",
+      "capital": "mytilene",
+      "towns": [
+        {
+          "id": "mytilene",
+          "name": "Mytilene",
+          "lonLat": [
+            26.56,
+            39.11
+          ],
+          "pop": 30400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Lesbos island city"
+        },
+        {
+          "id": "myrina",
+          "name": "Myrina",
+          "lonLat": [
+            25.07,
+            39.87
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lemnos"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "samos",
+      "name": "Samos",
+      "terrain": "hills",
+      "capital": "samos",
+      "towns": [
+        {
+          "id": "samos",
+          "name": "Samos",
+          "lonLat": [
+            26.98,
+            37.75
+          ],
+          "pop": 12200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Samos, Pythagoras' island"
+        },
+        {
+          "id": "ikaria",
+          "name": "Ikaria",
+          "lonLat": [
+            26.17,
+            37.62
+          ],
+          "pop": 4900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Icaria"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

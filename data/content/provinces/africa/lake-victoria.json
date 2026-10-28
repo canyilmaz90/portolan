@@ -1,0 +1,444 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "lake-victoria",
+  "name": "Lake Victoria Basin",
+  "holder": null,
+  "capital": "kisumu",
+  "counties": [
+    {
+      "id": "mwanza",
+      "name": "Mwanza and Mara",
+      "terrain": "hills",
+      "capital": "mwanza",
+      "towns": [
+        {
+          "id": "mwanza",
+          "name": "Mwanza",
+          "lonLat": [
+            32.9,
+            -2.52
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sukuma and Sumbwa on the southern shore"
+        },
+        {
+          "id": "tarime",
+          "name": "Tarime",
+          "lonLat": [
+            34.37,
+            -1.35
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "geita",
+          "name": "Geita",
+          "lonLat": [
+            32.23,
+            -2.87
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sengerema",
+          "name": "Sengerema",
+          "lonLat": [
+            32.63,
+            -2.65
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "musoma",
+          "name": "Musoma",
+          "lonLat": [
+            33.8,
+            -1.5
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Lake Victoria fishers"
+        },
+        {
+          "id": "bunda",
+          "name": "Bunda",
+          "lonLat": [
+            33.88,
+            -2.05
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nansio",
+          "name": "Nansio",
+          "lonLat": [
+            32.93,
+            -2.12
+          ],
+          "pop": 21300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Ukerewe island"
+        },
+        {
+          "id": "mugumu",
+          "name": "Mugumu",
+          "lonLat": [
+            34.62,
+            -1.95
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "serengeti",
+          "name": "Serengeti Plain",
+          "kind": "natural",
+          "lonLat": [
+            34.83,
+            -2.33
+          ],
+          "note": "Endless plain of the great migration"
+        }
+      ]
+    },
+    {
+      "id": "shinyanga",
+      "name": "Shinyanga",
+      "terrain": "steppe",
+      "capital": "shinyanga",
+      "towns": [
+        {
+          "id": "shinyanga",
+          "name": "Shinyanga",
+          "lonLat": [
+            33.42,
+            -3.66
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Sukuma cattle country"
+        },
+        {
+          "id": "bariadi",
+          "name": "Bariadi",
+          "lonLat": [
+            33.98,
+            -2.8
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "maswa",
+          "name": "Maswa",
+          "lonLat": [
+            33.78,
+            -3.18
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "kahama",
+          "name": "Kahama",
+          "lonLat": [
+            32.6,
+            -3.84
+          ],
+          "pop": 25500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "mwadui",
+          "name": "Mwadui",
+          "lonLat": [
+            33.52,
+            -3.53
+          ],
+          "pop": 10600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "gems",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "western-kenya",
+      "name": "Nyanza and Western",
+      "terrain": "hills",
+      "capital": "kisumu",
+      "towns": [
+        {
+          "id": "kakamega",
+          "name": "Kakamega",
+          "lonLat": [
+            34.75,
+            0.28
+          ],
+          "pop": 53200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "gold",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kisii",
+          "name": "Kisii",
+          "lonLat": [
+            34.77,
+            -0.68
+          ],
+          "pop": 53200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Gusii hills"
+        },
+        {
+          "id": "kisumu",
+          "name": "Kisumu",
+          "lonLat": [
+            34.76,
+            -0.09
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Winam Gulf"
+        },
+        {
+          "id": "bungoma",
+          "name": "Bungoma",
+          "lonLat": [
+            34.56,
+            0.57
+          ],
+          "pop": 42500,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "homa-bay",
+          "name": "Homa Bay",
+          "lonLat": [
+            34.46,
+            -0.53
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "siaya",
+          "name": "Siaya",
+          "lonLat": [
+            34.29,
+            0.06
+          ],
+          "pop": 31900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kakamega",
+          "name": "Kakamega Forest",
+          "kind": "natural",
+          "lonLat": [
+            34.85,
+            0.32
+          ],
+          "note": "Last remnant of Africa's equatorial forest in Kenya"
+        }
+      ]
+    }
+  ]
+}

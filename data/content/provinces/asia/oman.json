@@ -1,0 +1,349 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "oman",
+  "name": "Oman",
+  "holder": "oman",
+  "capital": "nizwa",
+  "counties": [
+    {
+      "id": "ad-dakhiliyah",
+      "name": "Ad Dakhiliyah",
+      "terrain": "mountains",
+      "capital": "nizwa",
+      "towns": [
+        {
+          "id": "nizwa",
+          "name": "Nizwa",
+          "lonLat": [
+            57.53,
+            22.93
+          ],
+          "pop": 17500,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Nazwa, capital of the Ibadi imams"
+        },
+        {
+          "id": "bahla",
+          "name": "Bahla",
+          "lonLat": [
+            57.3,
+            22.97
+          ],
+          "pop": 10500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Bahla, famed for pottery and its fort"
+        },
+        {
+          "id": "izki",
+          "name": "Izki",
+          "lonLat": [
+            57.77,
+            22.93
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "adam",
+          "name": "Adam",
+          "lonLat": [
+            57.37,
+            22.38
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "manah",
+          "name": "Manah",
+          "lonLat": [
+            57.6,
+            22.9
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "bidbid",
+          "name": "Bidbid",
+          "lonLat": [
+            58.12,
+            23.4
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "jebel-akhdar",
+          "name": "Jebel Akhdar",
+          "kind": "natural",
+          "lonLat": [
+            57.65,
+            23.1
+          ],
+          "note": "The Green Mountain plateau of roses and pomegranates"
+        },
+        {
+          "id": "jebel-shams",
+          "name": "Jebel Shams",
+          "kind": "natural",
+          "lonLat": [
+            57.23,
+            23.23
+          ],
+          "note": "Oman's highest peak with a grand canyon"
+        }
+      ]
+    },
+    {
+      "id": "ad-dhahirah",
+      "name": "Ad Dhahirah",
+      "terrain": "desert",
+      "capital": "ibri",
+      "towns": [
+        {
+          "id": "ibri",
+          "name": "Ibri",
+          "lonLat": [
+            56.52,
+            23.23
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Ibri, tribal capital of the western plain"
+        },
+        {
+          "id": "yanqul",
+          "name": "Yanqul",
+          "lonLat": [
+            56.55,
+            23.6
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dhank",
+          "name": "Dhank",
+          "lonLat": [
+            56.26,
+            23.55
+          ],
+          "pop": 5600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "buraimi",
+          "name": "Buraimi",
+          "lonLat": [
+            55.78,
+            24.25
+          ],
+          "pop": 5600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis meeting point of Oman and the Gulf"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bat-tombs",
+          "name": "Bat tombs",
+          "kind": "built",
+          "lonLat": [
+            56.74,
+            23.26
+          ],
+          "note": "Beehive tombs of the third millennium BC"
+        }
+      ]
+    },
+    {
+      "id": "ash-sharqiyah",
+      "name": "Ash Sharqiyah",
+      "terrain": "desert",
+      "capital": "qalhat",
+      "towns": [
+        {
+          "id": "qalhat",
+          "name": "Qalhat",
+          "lonLat": [
+            59.37,
+            22.71
+          ],
+          "pop": 8400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 1
+            }
+          ],
+          "note": "Qalhat, a flourishing harbor of the Indian Ocean trade"
+        },
+        {
+          "id": "ibra",
+          "name": "Ibra",
+          "lonLat": [
+            58.53,
+            22.69
+          ],
+          "pop": 8400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sinaw",
+          "name": "Sinaw",
+          "lonLat": [
+            58.05,
+            22.5
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wahiba-sands",
+          "name": "Wahiba Sands",
+          "kind": "natural",
+          "lonLat": [
+            58.6,
+            21.9
+          ],
+          "note": "A sea of red dunes"
+        }
+      ]
+    }
+  ]
+}

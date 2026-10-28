@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "genoa",
+  "name": "Genoa",
+  "holder": "genoa",
+  "capital": "genoa",
+  "counties": [
+    {
+      "id": "chiavari",
+      "name": "Chiavari",
+      "terrain": "mountains",
+      "capital": "chiavari",
+      "towns": [
+        {
+          "id": "chiavari",
+          "name": "Chiavari",
+          "lonLat": [
+            9.32,
+            44.32
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Levante coast"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "genoa",
+      "name": "Genoa",
+      "terrain": "mountains",
+      "capital": "genoa",
+      "towns": [
+        {
+          "id": "genoa",
+          "name": "Genoa",
+          "lonLat": [
+            8.93,
+            44.41
+          ],
+          "pop": 55700,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Maritime republic rising on the Ligurian coast"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

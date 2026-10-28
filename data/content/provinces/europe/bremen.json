@@ -1,0 +1,256 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bremen",
+  "name": "Archbishopric of Bremen",
+  "holder": "hre",
+  "capital": "bremen",
+  "counties": [
+    {
+      "id": "bremen",
+      "name": "Bremen",
+      "terrain": "marsh",
+      "capital": "bremen",
+      "towns": [
+        {
+          "id": "bremen",
+          "name": "Bremen",
+          "lonLat": [
+            8.81,
+            53.08
+          ],
+          "pop": 75100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Archbishopric of Hamburg-Bremen"
+        },
+        {
+          "id": "lesum",
+          "name": "Lesum",
+          "lonLat": [
+            8.69,
+            53.17
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Hamlet"
+        },
+        {
+          "id": "delmenhorst",
+          "name": "Delmenhorst",
+          "lonLat": [
+            8.705,
+            53.05
+          ],
+          "pop": 15000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Marsh"
+        },
+        {
+          "id": "osterholz",
+          "name": "Osterholz",
+          "lonLat": [
+            8.74,
+            53.19
+          ],
+          "pop": 15000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Moor"
+        },
+        {
+          "id": "stuhr",
+          "name": "Stuhr",
+          "lonLat": [
+            8.8,
+            53.045
+          ],
+          "pop": 11300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Geest"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "cuxhaven",
+      "name": "Cuxhaven",
+      "terrain": "plains",
+      "capital": "cuxhaven-seat",
+      "towns": [
+        {
+          "id": "cuxhaven-seat",
+          "name": "Cuxhaven",
+          "lonLat": [
+            8.79,
+            53.68
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "rotenburg",
+      "name": "Rotenburg",
+      "terrain": "plains",
+      "capital": "rotenburg-seat",
+      "towns": [
+        {
+          "id": "rotenburg-seat",
+          "name": "Rotenburg",
+          "lonLat": [
+            9.35,
+            53.14
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "stade",
+      "name": "Stade",
+      "terrain": "plains",
+      "capital": "stade",
+      "towns": [
+        {
+          "id": "stade",
+          "name": "Stade",
+          "lonLat": [
+            9.525,
+            53.61
+          ],
+          "pop": 28200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Elbe harbor"
+        },
+        {
+          "id": "harsefeld",
+          "name": "Harsefeld",
+          "lonLat": [
+            9.59,
+            53.465
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Marsh"
+        },
+        {
+          "id": "buxtehude",
+          "name": "Buxtehude",
+          "lonLat": [
+            9.7,
+            53.47
+          ],
+          "pop": 18800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Altes Land"
+        },
+        {
+          "id": "bremerhaven",
+          "name": "Bremerhaven",
+          "lonLat": [
+            8.58,
+            53.55
+          ],
+          "pop": 9400,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Weser mouth"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

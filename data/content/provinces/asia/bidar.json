@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bidar",
+  "name": "Bidar",
+  "holder": "bahmanis",
+  "capital": "basavakalyan",
+  "counties": [
+    {
+      "id": "bidar",
+      "name": "Bidar",
+      "terrain": "plateau",
+      "capital": "basavakalyan",
+      "towns": [
+        {
+          "id": "basavakalyan",
+          "name": "Basavakalyan",
+          "lonLat": [
+            76.95,
+            17.87
+          ],
+          "pop": 352000,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Kalyani, new seat of the Western Chalukyas"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

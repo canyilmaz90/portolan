@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "luang-prabang",
+  "name": "Luang Prabang",
+  "holder": "lan-xang",
+  "capital": "luang-prabang",
+  "counties": [
+    {
+      "id": "luang-prabang",
+      "name": "Luang Prabang",
+      "terrain": "mountains",
+      "capital": "luang-prabang",
+      "towns": [
+        {
+          "id": "luang-prabang",
+          "name": "Luang Prabang",
+          "lonLat": [
+            102.14,
+            19.89
+          ],
+          "pop": 43500,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Muang Sua at the Mekong and Khan"
+        },
+        {
+          "id": "nan-bak",
+          "name": "Nan Bak",
+          "lonLat": [
+            102.6,
+            20.55
+          ],
+          "pop": 17400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "gems",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "pak-ou-caves",
+          "name": "Pak Ou Caves",
+          "kind": "natural",
+          "lonLat": [
+            102.21,
+            20.05
+          ],
+          "note": "Limestone caves above the Mekong"
+        }
+      ]
+    },
+    {
+      "id": "oudomxay",
+      "name": "Oudomxay",
+      "terrain": "hills",
+      "capital": "oudomxay-seat",
+      "towns": [
+        {
+          "id": "oudomxay-seat",
+          "name": "Oudomxay",
+          "lonLat": [
+            101.8,
+            20.28
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "sainyabuli",
+      "name": "Sainyabuli",
+      "terrain": "mountains",
+      "capital": "pakbeng",
+      "towns": [
+        {
+          "id": "pakbeng",
+          "name": "Pak Beng",
+          "lonLat": [
+            101.11,
+            19.885
+          ],
+          "pop": 17400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

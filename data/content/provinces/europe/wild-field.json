@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "wild-field",
+  "name": "Wild Field",
+  "holder": "crimea",
+  "capital": "kharkiv",
+  "counties": [
+    {
+      "id": "donetsk",
+      "name": "Donetsk",
+      "terrain": "steppe",
+      "capital": "donetsk",
+      "towns": [
+        {
+          "id": "mariupol",
+          "name": "Mariupol",
+          "lonLat": [
+            37.55,
+            47.1
+          ],
+          "pop": 5500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Azov harbor"
+        },
+        {
+          "id": "sloviansk",
+          "name": "Sloviansk",
+          "lonLat": [
+            37.61,
+            48.85
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Salt lakes"
+        },
+        {
+          "id": "bakhmut",
+          "name": "Bakhmut",
+          "lonLat": [
+            38,
+            48.6
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "salt",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "donetsk",
+          "name": "Donetsk",
+          "lonLat": [
+            37.8,
+            48
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 5
+            }
+          ]
+        },
+        {
+          "id": "volnovakha",
+          "name": "Volnovakha",
+          "lonLat": [
+            37.5,
+            47.6
+          ],
+          "pop": 3600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "kharkiv",
+      "name": "Kharkiv",
+      "terrain": "steppe",
+      "capital": "kharkiv",
+      "towns": [
+        {
+          "id": "kharkiv",
+          "name": "Kharkiv",
+          "lonLat": [
+            36.23,
+            49.99
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Open steppe, later a Cossack frontier town"
+        },
+        {
+          "id": "izium",
+          "name": "Izium",
+          "lonLat": [
+            37.25,
+            49.2
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "On the Donets, with salt springs nearby"
+        },
+        {
+          "id": "kupiansk",
+          "name": "Kupiansk",
+          "lonLat": [
+            37.62,
+            49.71
+          ],
+          "pop": 9700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "chuhuiv",
+          "name": "Chuhuiv",
+          "lonLat": [
+            36.69,
+            49.84
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "polovtsian-steppe",
+          "name": "Donets Chalk Hills",
+          "kind": "natural",
+          "lonLat": [
+            37.3,
+            49.1
+          ],
+          "note": "Chalk bluffs above the Donets, border of Rus and the steppe"
+        }
+      ]
+    },
+    {
+      "id": "luhansk",
+      "name": "Luhansk",
+      "terrain": "steppe",
+      "capital": "luhansk",
+      "towns": [
+        {
+          "id": "luhansk",
+          "name": "Luhansk",
+          "lonLat": [
+            39.3,
+            48.57
+          ],
+          "pop": 9700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "starobilsk",
+          "name": "Starobilsk",
+          "lonLat": [
+            38.92,
+            49.27
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "svatove",
+          "name": "Svatove",
+          "lonLat": [
+            38.17,
+            49.41
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sievierodonetsk",
+          "name": "Sievierodonetsk",
+          "lonLat": [
+            38.49,
+            48.95
+          ],
+          "pop": 6100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Donets chalk uplands"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

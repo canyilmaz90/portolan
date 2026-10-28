@@ -1,0 +1,204 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kinai",
+  "name": "Kinai",
+  "holder": "japan",
+  "capital": "heian",
+  "counties": [
+    {
+      "id": "tango",
+      "name": "Tango",
+      "terrain": "plains",
+      "capital": "maizuru",
+      "towns": [
+        {
+          "id": "maizuru",
+          "name": "Maizuru",
+          "lonLat": [
+            135.38,
+            35.47
+          ],
+          "pop": 65300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Tango and Tajima's northern harbor"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "yamashiro",
+      "name": "Yamashiro",
+      "terrain": "plains",
+      "capital": "heian",
+      "towns": [
+        {
+          "id": "heian",
+          "name": "Kyoto",
+          "lonLat": [
+            135.77,
+            35.01
+          ],
+          "pop": 870400,
+          "slots": 11,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 3
+            }
+          ],
+          "note": "Heian-kyō, the imperial capital"
+        },
+        {
+          "id": "uji",
+          "name": "Uji",
+          "lonLat": [
+            135.81,
+            34.89
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "tea",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Villa of the Fujiwara regents; Byodo-in built 1053"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "byodoin",
+          "name": "Byōdō-in",
+          "kind": "built",
+          "lonLat": [
+            135.81,
+            34.89
+          ],
+          "note": "Phoenix Hall of the regent Fujiwara no Yorimichi, 1053"
+        },
+        {
+          "id": "kiyomizu-dera",
+          "name": "Kiyomizu-dera",
+          "kind": "built",
+          "lonLat": [
+            135.78,
+            34.99
+          ],
+          "note": "Temple on the eastern hills"
+        }
+      ]
+    },
+    {
+      "id": "yamato",
+      "name": "Yamato",
+      "terrain": "plains",
+      "capital": "nara-japan",
+      "towns": [
+        {
+          "id": "nara-japan",
+          "name": "Nara",
+          "lonLat": [
+            135.83,
+            34.69
+          ],
+          "pop": 174100,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "marble",
+              "richness": 1
+            }
+          ],
+          "note": "Heijō-kyō, former capital, great Buddhist monasteries"
+        },
+        {
+          "id": "kashihara",
+          "name": "Kashihara",
+          "lonLat": [
+            135.79,
+            34.51
+          ],
+          "pop": 87000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Old imperial seat of Yamato"
+        },
+        {
+          "id": "ikoma",
+          "name": "Ikoma",
+          "lonLat": [
+            135.7,
+            34.69
+          ],
+          "pop": 65300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "todaiji",
+          "name": "Tōdai-ji",
+          "kind": "built",
+          "lonLat": [
+            135.84,
+            34.69
+          ],
+          "note": "Temple of the great bronze Buddha, 752"
+        },
+        {
+          "id": "horyuji",
+          "name": "Hōryū-ji",
+          "kind": "built",
+          "lonLat": [
+            135.73,
+            34.61
+          ],
+          "note": "World's oldest surviving wooden buildings"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "pegu",
+  "name": "Pegu",
+  "holder": "hanthawaddy",
+  "capital": "bago",
+  "counties": [
+    {
+      "id": "bago",
+      "name": "Bago",
+      "terrain": "plains",
+      "capital": "bago",
+      "towns": [
+        {
+          "id": "bago",
+          "name": "Bago",
+          "lonLat": [
+            96.48,
+            17.34
+          ],
+          "pop": 78200,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Hanthawaddy, Mon royal city"
+        },
+        {
+          "id": "nyaunglebin",
+          "name": "Nyaunglebin",
+          "lonLat": [
+            96.73,
+            17.96
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "thanatpin",
+          "name": "Thanatpin",
+          "lonLat": [
+            96.55,
+            17.28
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "waw",
+          "name": "Waw",
+          "lonLat": [
+            96.68,
+            17.45
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "shwemawdaw",
+          "name": "Shwemawdaw Pagoda",
+          "kind": "built",
+          "lonLat": [
+            96.49,
+            17.33
+          ],
+          "note": "Mon stupa said to hold Buddha hairs"
+        }
+      ]
+    },
+    {
+      "id": "yangon",
+      "name": "Yangon",
+      "terrain": "plains",
+      "capital": "dagon",
+      "towns": [
+        {
+          "id": "thanlyin",
+          "name": "Thanlyin",
+          "lonLat": [
+            96.25,
+            16.77
+          ],
+          "pop": 26100,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Syriam, on the Bago river mouth"
+        },
+        {
+          "id": "twante",
+          "name": "Twante",
+          "lonLat": [
+            95.94,
+            16.71
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Canal and pottery town"
+        },
+        {
+          "id": "hlegu",
+          "name": "Hlegu",
+          "lonLat": [
+            96.08,
+            17.07
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "dagon",
+          "name": "Dagon",
+          "lonLat": [
+            96.15,
+            16.8
+          ],
+          "pop": 17400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Shwedagon's hill, later Yangon"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "shwedagon",
+          "name": "Shwedagon Pagoda",
+          "kind": "built",
+          "lonLat": [
+            96.15,
+            16.8
+          ],
+          "note": "Golden stupa on Singuttara hill"
+        }
+      ]
+    }
+  ]
+}

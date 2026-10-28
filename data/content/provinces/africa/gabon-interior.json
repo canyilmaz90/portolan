@@ -1,0 +1,382 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gabon-interior",
+  "name": "Gabon Interior",
+  "holder": null,
+  "capital": "oyem",
+  "counties": [
+    {
+      "id": "haut-ogooue",
+      "name": "Haut-Ogooué and Ogooué-Lolo",
+      "terrain": "plateau",
+      "capital": "franceville",
+      "towns": [
+        {
+          "id": "franceville",
+          "name": "Franceville",
+          "lonLat": [
+            13.58,
+            -1.63
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Batéké plateau edge"
+        },
+        {
+          "id": "moanda",
+          "name": "Moanda",
+          "lonLat": [
+            13.2,
+            -1.57
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "koulamoutou",
+          "name": "Koulamoutou",
+          "lonLat": [
+            12.48,
+            -1.13
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "lastoursville",
+          "name": "Lastoursville",
+          "lonLat": [
+            12.72,
+            -0.82
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mounana",
+          "name": "Mounana",
+          "lonLat": [
+            13.15,
+            -1.4
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "uranium",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "oklo",
+          "name": "Oklo",
+          "kind": "natural",
+          "lonLat": [
+            13.15,
+            -1.39
+          ],
+          "note": "Uranium seams that sustained natural reactors 2 billion years ago"
+        }
+      ]
+    },
+    {
+      "id": "rio-muni",
+      "name": "Río Muni",
+      "terrain": "jungle",
+      "capital": "bata",
+      "towns": [
+        {
+          "id": "bata",
+          "name": "Bata",
+          "lonLat": [
+            9.77,
+            1.86
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "ebebiyin",
+          "name": "Ebebiyín",
+          "lonLat": [
+            11.325,
+            2.15
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "evinayong",
+          "name": "Evinayong",
+          "lonLat": [
+            10.57,
+            1.44
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mbini",
+          "name": "Mbini",
+          "lonLat": [
+            9.62,
+            1.57
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "woleu-ntem",
+      "name": "Woleu-Ntem",
+      "terrain": "jungle",
+      "capital": "oyem",
+      "towns": [
+        {
+          "id": "oyem",
+          "name": "Oyem",
+          "lonLat": [
+            11.58,
+            1.6
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ],
+          "note": "Fang forest country"
+        },
+        {
+          "id": "makokou",
+          "name": "Makokou",
+          "lonLat": [
+            12.87,
+            0.57
+          ],
+          "pop": 6400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bitam",
+          "name": "Bitam",
+          "lonLat": [
+            11.49,
+            2.08
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "rubber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mitzic",
+          "name": "Mitzic",
+          "lonLat": [
+            11.55,
+            0.78
+          ],
+          "pop": 6400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "booue",
+          "name": "Booué",
+          "lonLat": [
+            11.94,
+            -0.09
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "mekambo",
+          "name": "Mékambo",
+          "lonLat": [
+            13.97,
+            1.02
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 2
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "minvoul",
+          "name": "Minvoul",
+          "lonLat": [
+            12.13,
+            2.15
+          ],
+          "pop": 4300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "ivory",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kongou",
+          "name": "Kongou Falls",
+          "kind": "natural",
+          "lonLat": [
+            12.55,
+            0.17
+          ],
+          "note": "Great falls on the Ivindo river"
+        }
+      ]
+    }
+  ]
+}

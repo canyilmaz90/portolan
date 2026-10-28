@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ethiopia",
+  "name": "Ethiopian Empire",
+  "color": "#5a8a3a",
+  "capital": "north-shewa",
+  "playable": true,
+  "flag": {
+    "field": "#2e7d32",
+    "parted": {
+      "kind": "fess",
+      "color": "#c62828"
+    },
+    "charge": {
+      "icon": "lion",
+      "color": "#f2c200"
+    }
+  }
+}

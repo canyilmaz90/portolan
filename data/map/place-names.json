@@ -1,0 +1,14 @@
+{
+  "rename": {
+    "Bear Is.": "Bear Islands",
+    "Cheju I.": "Jeju",
+    "Mainland Tasmania": "Tasmania",
+    "Fasta Åland": "Åland",
+    "Billiton": "Belitung",
+    "Aru Islands Regency": "Aru Islands",
+    "Madeira Island": "Madeira",
+    "Mauritius Island": "Mauritius",
+    "São Tomé Island": "São Tomé"
+  },
+  "ignore": ["Peloponnese"]
+}

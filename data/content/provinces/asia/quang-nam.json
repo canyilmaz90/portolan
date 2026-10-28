@@ -1,0 +1,249 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "quang-nam",
+  "name": "Quảng Nam",
+  "holder": "dai-viet",
+  "capital": "quy-nhon",
+  "counties": [
+    {
+      "id": "binh-dinh",
+      "name": "Bình Định",
+      "terrain": "plains",
+      "capital": "quy-nhon",
+      "towns": [
+        {
+          "id": "vijaya",
+          "name": "Đồ Bàn",
+          "lonLat": [
+            109.06,
+            13.89
+          ],
+          "pop": 86900,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Vijaya, Champa's new capital"
+        },
+        {
+          "id": "quy-nhon",
+          "name": "Quy Nhơn",
+          "lonLat": [
+            109.22,
+            13.78
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Port of Vijaya"
+        },
+        {
+          "id": "tay-son",
+          "name": "Tây Sơn",
+          "lonLat": [
+            108.88,
+            13.95
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "phu-cat",
+          "name": "Phù Cát",
+          "lonLat": [
+            109.05,
+            14
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "phu-yen",
+      "name": "Phú Yên",
+      "terrain": "plains",
+      "capital": "tuy-hoa",
+      "towns": [
+        {
+          "id": "tuy-hoa",
+          "name": "Tuy Hòa",
+          "lonLat": [
+            109.31,
+            13.09
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "quang-nam",
+      "name": "Quảng Nam",
+      "terrain": "hills",
+      "capital": "da-nang",
+      "towns": [
+        {
+          "id": "tra-kieu",
+          "name": "Trà Kiệu",
+          "lonLat": [
+            108.24,
+            15.8
+          ],
+          "pop": 60900,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Simhapura, Champa's capital"
+        },
+        {
+          "id": "hoi-an",
+          "name": "Hội An",
+          "lonLat": [
+            108.33,
+            15.88
+          ],
+          "pop": 43500,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            },
+            {
+              "id": "spices",
+              "richness": 2
+            }
+          ],
+          "note": "Lâm Ấp Phố, harbour of Champa's Quảng Nam"
+        },
+        {
+          "id": "da-nang",
+          "name": "Da Nang",
+          "lonLat": [
+            108.22,
+            16.07
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Northern coast of Amaravati"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "my-son",
+          "name": "Mỹ Sơn",
+          "kind": "built",
+          "lonLat": [
+            108.12,
+            15.77
+          ],
+          "note": "Sanctuary of Cham temples to Shiva"
+        }
+      ]
+    },
+    {
+      "id": "quang-ngai",
+      "name": "Quảng Ngãi",
+      "terrain": "hills",
+      "capital": "quang-ngai",
+      "towns": [
+        {
+          "id": "quang-ngai",
+          "name": "Quảng Ngãi",
+          "lonLat": [
+            108.8,
+            15.12
+          ],
+          "pop": 43500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "sugar",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

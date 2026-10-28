@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "crimea",
+  "name": "Crimean Khanate",
+  "color": "#6fae8c",
+  "capital": "simferopol",
+  "overlord": "ottomans",
+  "playable": false,
+  "flag": {
+    "field": "#6fae8c",
+    "charge": {
+      "icon": "sun",
+      "color": "#f1ece0"
+    }
+  }
+}

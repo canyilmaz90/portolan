@@ -1,0 +1,223 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "angkor",
+  "name": "Angkor",
+  "holder": "cambodia",
+  "capital": "angkor",
+  "counties": [
+    {
+      "id": "banteay-meanchey",
+      "name": "Banteay Meanchey",
+      "terrain": "plains",
+      "capital": "sisophon",
+      "towns": [
+        {
+          "id": "sisophon",
+          "name": "Sisophon",
+          "lonLat": [
+            102.97,
+            13.59
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "oddar-meanchey",
+      "name": "Oddar Meanchey",
+      "terrain": "plains",
+      "capital": "oddar-meanchey-seat",
+      "towns": [
+        {
+          "id": "oddar-meanchey-seat",
+          "name": "Oddar Meanchey",
+          "lonLat": [
+            103.55,
+            14.18
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "preah-vihear",
+      "name": "Preah Vihear",
+      "terrain": "plains",
+      "capital": "preah-khan-kampong-svay",
+      "towns": [
+        {
+          "id": "preah-khan-kampong-svay",
+          "name": "Preah Khan Kompong Svay",
+          "lonLat": [
+            104.85,
+            13.78
+          ],
+          "pop": 34800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Large Khmer temple-city"
+        },
+        {
+          "id": "koh-ker",
+          "name": "Koh Ker",
+          "lonLat": [
+            104.54,
+            13.78
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 2
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ],
+          "note": "Short-lived capital of Jayavarman IV"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "siem-reap",
+      "name": "Siem Reap",
+      "terrain": "plains",
+      "capital": "angkor",
+      "towns": [
+        {
+          "id": "angkor",
+          "name": "Angkor",
+          "lonLat": [
+            103.86,
+            13.41
+          ],
+          "pop": 260800,
+          "slots": 11,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Yasodharapura, Suryavarman I's capital and the greatest city of Southeast Asia"
+        },
+        {
+          "id": "roluos",
+          "name": "Roluos",
+          "lonLat": [
+            103.97,
+            13.35
+          ],
+          "pop": 69500,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Hariharalaya, earlier royal city"
+        },
+        {
+          "id": "beng-mealea",
+          "name": "Beng Mealea",
+          "lonLat": [
+            104.24,
+            13.47
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "banteay-srei",
+          "name": "Banteay Srei",
+          "lonLat": [
+            103.96,
+            13.6
+          ],
+          "pop": 13900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Pink sandstone temple town, building from 967"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "angkor-wat-site",
+          "name": "Angkor Wat site",
+          "kind": "built",
+          "lonLat": [
+            103.87,
+            13.41
+          ],
+          "note": "Not yet built; Suryavarman II's temple comes a century later"
+        },
+        {
+          "id": "phnom-kulen",
+          "name": "Phnom Kulen",
+          "kind": "natural",
+          "lonLat": [
+            104.05,
+            13.57
+          ],
+          "note": "Sacred sandstone plateau and river of a thousand lingas"
+        }
+      ]
+    }
+  ]
+}

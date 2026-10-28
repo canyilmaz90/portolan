@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "transbaikalia",
+  "name": "Transbaikalia",
+  "holder": "northern-yuan",
+  "capital": "chita",
+  "counties": [
+    {
+      "id": "borzya",
+      "name": "Borzya",
+      "terrain": "steppe",
+      "capital": "borzya",
+      "towns": [
+        {
+          "id": "borzya",
+          "name": "Borzya",
+          "lonLat": [
+            116.52,
+            50.38
+          ],
+          "pop": 21800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Daurian steppe on the Borzya"
+        },
+        {
+          "id": "priargunsk",
+          "name": "Priargunsk",
+          "lonLat": [
+            119.1,
+            50.4
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Argun valley, border with the Khitan"
+        },
+        {
+          "id": "krasnokamensk",
+          "name": "Krasnokamensk",
+          "lonLat": [
+            118.03,
+            50.1
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "uranium",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Steppe above the Argun uranium deposits"
+        },
+        {
+          "id": "zabaykalsk",
+          "name": "Zabaykalsk",
+          "lonLat": [
+            117.3,
+            49.65
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Border steppe on the road to Manchuria"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "chita",
+      "name": "Chita",
+      "terrain": "steppe",
+      "capital": "chita",
+      "towns": [
+        {
+          "id": "chita",
+          "name": "Chita",
+          "lonLat": [
+            113.5,
+            52.03
+          ],
+          "pop": 26100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Shiwei and Mongolic herders on the Ingoda"
+        },
+        {
+          "id": "aginskoye",
+          "name": "Aginskoye",
+          "lonLat": [
+            114.53,
+            51.1
+          ],
+          "pop": 21800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "horses",
+              "richness": 3
+            }
+          ],
+          "note": "Steppe pastures of the Aga"
+        },
+        {
+          "id": "nerchinsk",
+          "name": "Nerchinsk",
+          "lonLat": [
+            116.58,
+            51.97
+          ],
+          "pop": 21800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Nerchinsk hills, silver in the ranges"
+        },
+        {
+          "id": "karymskoye",
+          "name": "Karymskoye",
+          "lonLat": [
+            114.37,
+            51.62
+          ],
+          "pop": 17400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Ingoda valley meadows"
+        },
+        {
+          "id": "khilok",
+          "name": "Khilok",
+          "lonLat": [
+            110.47,
+            51.37
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Khilok river valley"
+        },
+        {
+          "id": "kalakan",
+          "name": "Kalakan",
+          "lonLat": [
+            116.64,
+            55.175
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Evenk reindeer herders"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "petrovsk",
+      "name": "Petrovsk-Zabaykalsky",
+      "terrain": "steppe",
+      "capital": "petrovsk-zabaykalsky",
+      "towns": [
+        {
+          "id": "petrovsk-zabaykalsky",
+          "name": "Petrovsk-Zabaykalsky",
+          "lonLat": [
+            108.85,
+            51.28
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Iron-working Mongolic pastoralists"
+        },
+        {
+          "id": "krasnochikoy",
+          "name": "Krasnochikoy",
+          "lonLat": [
+            108.75,
+            50.37
+          ],
+          "pop": 13100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 4
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Chikoy river pastures"
+        },
+        {
+          "id": "kyra",
+          "name": "Kyra",
+          "lonLat": [
+            111.97,
+            49.57
+          ],
+          "pop": 10900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "horses",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ononsteppe near the Mongolian border"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

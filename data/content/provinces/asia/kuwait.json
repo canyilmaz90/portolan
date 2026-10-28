@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kuwait",
+  "name": "Kuwait",
+  "holder": null,
+  "capital": "kuwait-city",
+  "counties": [
+    {
+      "id": "kuwait",
+      "name": "Kuwait",
+      "terrain": "desert",
+      "capital": "kuwait-city",
+      "towns": [
+        {
+          "id": "kuwait-city",
+          "name": "Kuwait City",
+          "lonLat": [
+            47.98,
+            29.37
+          ],
+          "pop": 3300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 2
+            }
+          ],
+          "note": "Only a fishing village on a deep bay"
+        },
+        {
+          "id": "jahra",
+          "name": "Jahra",
+          "lonLat": [
+            47.67,
+            29.34
+          ],
+          "pop": 3300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Oasis at the head of Kuwait Bay"
+        },
+        {
+          "id": "failaka",
+          "name": "Failaka",
+          "lonLat": [
+            48.33,
+            29.43
+          ],
+          "pop": 2200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "pearls",
+              "richness": 1
+            }
+          ],
+          "note": "Island of Greek and Christian ruins"
+        },
+        {
+          "id": "wafra",
+          "name": "Wafra",
+          "lonLat": [
+            47.94,
+            28.64
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 3
+            }
+          ],
+          "note": "Bedouin wells over huge oilfields"
+        },
+        {
+          "id": "abdali",
+          "name": "Abdali",
+          "lonLat": [
+            47.75,
+            30
+          ],
+          "pop": 1100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}

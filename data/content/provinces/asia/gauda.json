@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gauda",
+  "name": "Gauda",
+  "holder": "bengal",
+  "capital": "malda",
+  "counties": [
+    {
+      "id": "bankura",
+      "name": "Bankura",
+      "terrain": "plains",
+      "capital": "bishnupur",
+      "towns": [
+        {
+          "id": "bishnupur",
+          "name": "Bishnupur",
+          "lonLat": [
+            87.32,
+            23.07
+          ],
+          "pop": 176000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silk",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 3
+            }
+          ],
+          "note": "Mallabhum, silk and clay"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "birbhum",
+      "name": "Birbhum",
+      "terrain": "plains",
+      "capital": "birbhum-seat",
+      "towns": [
+        {
+          "id": "birbhum-seat",
+          "name": "Birbhum",
+          "lonLat": [
+            87.57,
+            23.82
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "malda",
+      "name": "Malda",
+      "terrain": "plains",
+      "capital": "malda",
+      "towns": [
+        {
+          "id": "malda",
+          "name": "Malda",
+          "lonLat": [
+            88.15,
+            25
+          ],
+          "pop": 220000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Gauda and Lakshmanavati, ancient river capital"
+        },
+        {
+          "id": "raiganj",
+          "name": "Raiganj",
+          "lonLat": [
+            88.12,
+            25.62
+          ],
+          "pop": 132000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "rice",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Dinajpur plains"
+        }
+      ],
+      "landmarks": []
+    },
+    {
+      "id": "murshidabad",
+      "name": "Murshidabad",
+      "terrain": "plains",
+      "capital": "nabadwip",
+      "towns": [
+        {
+          "id": "nabadwip",
+          "name": "Nabadwip",
+          "lonLat": [
+            88.37,
+            23.41
+          ],
+          "pop": 264000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            }
+          ],
+          "note": "Navadvipa, Sena learning city on the Bhagirathi"
+        }
+      ],
+      "landmarks": []
+    }
+  ]
+}
