@@ -5,9 +5,11 @@ use serde::{Deserialize, Serialize};
 
 use crate::content::Content;
 use crate::event::Event;
-use crate::ids::{CountyId, NationId, ProvinceId};
+use crate::ids::{ArmyId, CountyId, NationId, ProvinceId, WarId};
+use crate::military::{self, MAX_RAISE};
 use crate::rng::Rng;
 use crate::state::State;
+use crate::war::{self, Terms};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Command {
@@ -29,7 +31,49 @@ pub enum Command {
         province: ProvinceId,
         county: CountyId,
     },
-    /// Hands `count` random counties to random nations, for tests and the bench until war exists (step 5).
+    /// Raises regiments in one of the issuer's counties from its manpower and treasury; they join an army of its
+    /// standing there, or form a new one.
+    RaiseArmy {
+        county: CountyId,
+        regiments: u32,
+    },
+    /// Sends an army to a county by the quickest way it may march; to its own county, it stops.
+    MoveArmy {
+        army: ArmyId,
+        to: CountyId,
+    },
+    /// Takes regiments out of an army into a new one in the same county.
+    SplitArmy {
+        army: ArmyId,
+        regiments: u32,
+    },
+    /// Joins `from` into `into`, both standing in the same county.
+    MergeArmies {
+        into: ArmyId,
+        from: ArmyId,
+    },
+    /// Sends an army's men home to the manpower pool.
+    DisbandArmy {
+        army: ArmyId,
+    },
+    DeclareWar {
+        target: NationId,
+    },
+    /// A peace a war's leader offers: the counties to change hands (its side's occupations to take, its own land to
+    /// give) and whether the other leader becomes its subject. It holds if the other side accepts (war.rs).
+    MakePeace {
+        war: WarId,
+        counties: Vec<CountyId>,
+        subjugate: bool,
+    },
+    /// Made at once if the other nation accepts (war.rs).
+    ProposeAlliance {
+        with: NationId,
+    },
+    BreakAlliance {
+        with: NationId,
+    },
+    /// Hands `count` random counties to random nations, for tests and the bench.
     DebugConquer {
         count: u32,
     },
@@ -80,6 +124,76 @@ pub fn validate(content: &Content, state: &State, issuer: NationId, command: &Co
             }
             Ok(())
         }
+        Command::RaiseArmy { county, regiments } => {
+            let rules = &content.rules;
+            let c = state.counties.get(county.index()).ok_or("unknown county")?;
+            let name = &content.counties[county.index()].name;
+            if c.holder != Some(issuer) {
+                return Err(format!("you don't hold {name}"));
+            }
+            if c.occupier.is_some() || military::enemy_in(state, issuer, *county) {
+                return Err(format!("the enemy holds {name}"));
+            }
+            if !(1..=MAX_RAISE).contains(regiments) {
+                return Err(format!("an order raises 1 to {MAX_RAISE} regiments"));
+            }
+            let nation = &state.nations[issuer.index()];
+            let cost = rules.regiment_cost * *regiments as i64;
+            if nation.treasury < cost {
+                return Err(format!("{regiments} regiments cost {}", crate::fx::format_money(cost)));
+            }
+            let men = rules.regiment_men as i64 * *regiments as i64;
+            if nation.manpower < men {
+                return Err(format!(
+                    "{regiments} regiments need {men} men; you can call up {}",
+                    nation.manpower.max(0)
+                ));
+            }
+            Ok(())
+        }
+        Command::MoveArmy { army, to } => {
+            let a = own_army(state, issuer, *army)?;
+            state.counties.get(to.index()).ok_or("unknown county")?;
+            if a.county == *to {
+                return if a.path.is_empty() { Err("the army is already there".into()) } else { Ok(()) };
+            }
+            if military::enemy_in(state, issuer, a.county) {
+                return Err("the army is in battle".into());
+            }
+            if military::route(content, state, issuer, a.county, *to).is_none() {
+                return Err(format!("the army can't march to {}", content.counties[to.index()].name));
+            }
+            Ok(())
+        }
+        Command::SplitArmy { army, regiments } => {
+            let a = own_army(state, issuer, *army)?;
+            if *regiments == 0 || *regiments >= a.regiments {
+                return Err(format!("split off 1 to {} regiments", a.regiments.saturating_sub(1)));
+            }
+            if military::enemy_in(state, issuer, a.county) {
+                return Err("the army is in battle".into());
+            }
+            Ok(())
+        }
+        Command::MergeArmies { into, from } => {
+            let (a, b) = (own_army(state, issuer, *into)?, own_army(state, issuer, *from)?);
+            if into == from || a.county != b.county {
+                return Err("only two armies in the same county merge".into());
+            }
+            Ok(())
+        }
+        Command::DisbandArmy { army } => own_army(state, issuer, *army).map(|_| ()),
+        Command::DeclareWar { target } => war::declare_problem(content, state, issuer, *target),
+        Command::MakePeace { war, counties, subjugate } => {
+            war::peace_problem(content, state, issuer, &Terms { war: *war, counties, subjugate: *subjugate })
+        }
+        Command::ProposeAlliance { with } => war::alliance_problem(content, state, issuer, *with),
+        Command::BreakAlliance { with } => {
+            if !state.allied(issuer, *with) {
+                return Err("you have no such alliance".into());
+            }
+            Ok(())
+        }
         Command::DebugConquer { count } => {
             if *count == 0 || *count as usize > state.counties.len() {
                 return Err(format!("a conquest takes 1 to {} counties", state.counties.len()));
@@ -121,6 +235,67 @@ pub fn apply(content: &Content, state: &mut State, queued: &Queued, events: &mut
                 province: *province,
             });
         }
+        Command::RaiseArmy { county, regiments } => {
+            let rules = &content.rules;
+            let nation = &mut state.nations[issuer.index()];
+            nation.treasury -= rules.regiment_cost * *regiments as i64;
+            nation.manpower -= rules.regiment_men as i64 * *regiments as i64;
+            let men = rules.regiment_men * regiments;
+            match state.armies.iter_mut().find(|a| a.owner == issuer && a.county == *county && a.path.is_empty()) {
+                Some(army) => {
+                    army.morale =
+                        (army.morale * army.men as i64 + military::FULL_MORALE * men as i64) / (army.men + men) as i64;
+                    army.regiments += regiments;
+                    army.men += men;
+                }
+                None => {
+                    state.add_army(issuer, *county, *regiments, men);
+                }
+            }
+        }
+        Command::MoveArmy { army, to } => {
+            let at = state.army(*army).expect("validated").county;
+            let path = if at == *to {
+                Vec::new()
+            } else {
+                military::route(content, state, issuer, at, *to).expect("validated")
+            };
+            let a = state.army_mut(*army).expect("validated");
+            if a.path.first() != path.first() {
+                a.marched = 0;
+            }
+            a.path = path;
+        }
+        Command::SplitArmy { army, regiments } => {
+            let a = state.army_mut(*army).expect("validated");
+            let men = (a.men as u64 * *regiments as u64 / a.regiments as u64) as u32;
+            a.regiments -= regiments;
+            a.men -= men;
+            let (county, morale) = (a.county, a.morale);
+            let id = state.add_army(issuer, county, *regiments, men);
+            state.army_mut(id).expect("just raised").morale = morale;
+        }
+        Command::MergeArmies { into, from } => {
+            let b = state.army(*from).expect("validated").clone();
+            let a = state.army_mut(*into).expect("validated");
+            a.morale = (a.morale * a.men as i64 + b.morale * b.men as i64) / (a.men + b.men).max(1) as i64;
+            a.regiments += b.regiments;
+            a.men += b.men;
+            a.path.clear();
+            a.marched = 0;
+            state.armies.retain(|x| x.id != *from);
+        }
+        Command::DisbandArmy { army } => {
+            let men = state.army(*army).expect("validated").men;
+            state.nations[issuer.index()].manpower += men as i64;
+            state.armies.retain(|x| x.id != *army);
+        }
+        Command::DeclareWar { target } => war::declare(state, issuer, *target, events),
+        Command::MakePeace { war, counties, subjugate } => {
+            war::make_peace(content, state, issuer, &Terms { war: *war, counties, subjugate: *subjugate }, events)
+        }
+        Command::ProposeAlliance { with } => war::ally(state, issuer, *with, events),
+        Command::BreakAlliance { with } => war::break_alliance(state, issuer, *with, events),
         Command::DebugConquer { count } => {
             let mut rng =
                 Rng::stream(state.seed, "debug-conquer", &[queued.day as u64, issuer.0 as u64, queued.seq as u64]);
@@ -131,10 +306,26 @@ pub fn apply(content: &Content, state: &mut State, queued: &Queued, events: &mut
                 let j = i + rng.below((n - i) as u32) as usize;
                 order.swap(i, j);
                 let to = NationId::new(rng.below(content.nations.len() as u32) as usize);
+                let from = state.counties[order[i].index()].holder;
                 state.transfer_county(content, order[i], to, events);
+                if let Some(from) = from
+                    && state.holdings_of(from).next().is_none()
+                {
+                    war::fall(content, state, from, events);
+                }
             }
+            war::send_home(content, state);
         }
     }
+}
+
+/// An army that exists and is the issuer's.
+fn own_army(state: &State, issuer: NationId, army: ArmyId) -> Result<&crate::state::Army, String> {
+    let a = state.army(army).ok_or("no such army")?;
+    if a.owner != issuer {
+        return Err("that army isn't yours".into());
+    }
+    Ok(a)
 }
 
 fn name_problem(name: &str) -> Check {
@@ -240,6 +431,49 @@ mod tests {
         );
         assert!(check(Command::DebugConquer { count: 0 }).is_err());
         assert!(check(Command::RenameProvince { province: ProvinceId(99), name: "X".into() }).is_err());
+    }
+
+    #[test]
+    fn armies_are_raised_marched_split_merged_and_disbanded() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 1);
+        let (alba, brem) = (tiny_id::nation(&world, "alba"), tiny_id::nation(&world, "brem"));
+        let c = |id| tiny_id::county(&world, id);
+        let mut events = Vec::new();
+        let mut run = |state: &mut State, issuer: NationId, command: Command| {
+            validate(content, state, issuer, &command)?;
+            apply(content, state, &Queued { day: 0, issuer, seq: 0, command }, &mut events);
+            Ok::<(), String>(())
+        };
+        let treasury = state.nations[alba.index()].treasury;
+        // Raised at Alba's capital, the regiments join the army standing there.
+        run(&mut state, alba, Command::RaiseArmy { county: c("alba-1"), regiments: 3 }).unwrap();
+        let army = state.armies.iter().find(|a| a.owner == alba).unwrap().id;
+        assert_eq!((state.army(army).unwrap().regiments, state.army(army).unwrap().men), (5, 5_000));
+        assert_eq!(state.nations[alba.index()].treasury, treasury - 3 * 2_500);
+        assert_eq!(
+            run(&mut state, alba, Command::RaiseArmy { county: c("brem-1"), regiments: 1 }),
+            Err("you don't hold Brem One".into())
+        );
+        assert!(run(&mut state, alba, Command::RaiseArmy { county: c("alba-1"), regiments: 400 }).is_err());
+        // Brem's land is closed to Alba in peace.
+        assert_eq!(
+            run(&mut state, alba, Command::MoveArmy { army, to: c("brem-2") }),
+            Err("the army can't march to Brem Two".into())
+        );
+        assert!(run(&mut state, brem, Command::MoveArmy { army, to: c("alba-2") }).is_err());
+        run(&mut state, alba, Command::MoveArmy { army, to: c("wild-1") }).unwrap();
+        assert_eq!(state.army(army).unwrap().path, vec![c("cora-1"), c("wild-1")]);
+        run(&mut state, alba, Command::SplitArmy { army, regiments: 2 }).unwrap();
+        let split = state.armies.last().unwrap().id;
+        assert_eq!((state.army(split).unwrap().men, state.army(army).unwrap().regiments), (2_000, 3));
+        run(&mut state, alba, Command::MergeArmies { into: split, from: army }).unwrap();
+        assert!(state.army(army).is_none());
+        let manpower = state.nations[alba.index()].manpower;
+        run(&mut state, alba, Command::DisbandArmy { army: split }).unwrap();
+        assert_eq!(state.nations[alba.index()].manpower, manpower + 5_000);
+        assert!(state.armies.iter().all(|a| a.owner != alba));
     }
 
     #[test]

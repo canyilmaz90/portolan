@@ -83,6 +83,7 @@ fn schemas() -> Result<(), Vec<String>> {
     write("rules", schemars::schema_for!(authored::Rules))?;
     write("resources", schemars::schema_for!(Vec<authored::Resource>))?;
     write("buildings", schemars::schema_for!(Vec<authored::Building>))?;
-    println!("wrote 5 schemas to data/schemas/");
+    write("links", schemars::schema_for!(authored::Links))?;
+    println!("wrote 6 schemas to data/schemas/");
     Ok(())
 }

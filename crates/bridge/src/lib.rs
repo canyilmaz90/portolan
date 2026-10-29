@@ -12,9 +12,12 @@ use portolan_sim::calendar;
 use portolan_sim::command::Command;
 use portolan_sim::content::{Content, World};
 use portolan_sim::event::Event;
-use portolan_sim::ids::{CountyId, NationId, ProvinceId};
+use portolan_sim::fx;
+use portolan_sim::ids::{ArmyId, CountyId, NationId, ProvinceId, WarId};
 use portolan_sim::session::Session;
-use runner::{Politics, Request, Runner};
+use portolan_sim::state::Side;
+use portolan_sim::war;
+use runner::{Field, Politics, Request, Runner};
 
 struct Portolan;
 
@@ -29,6 +32,10 @@ struct SimHost {
     day: u32,
     /// Who holds what as of the last poll.
     politics: Politics,
+    /// The armies, sieges and treasuries as of the last poll.
+    field: Field,
+    /// The nation the player plays, if any.
+    player: Option<NationId>,
     /// What happened that GDScript hasn't taken yet, in words.
     messages: Vec<String>,
 }
@@ -94,8 +101,10 @@ impl SimHost {
         self.politics.overlords.iter().map(|o| o.map_or(0, |n| number(n.0))).collect()
     }
 
-    /// A nation as of the last poll: {id, name, color, overlord, subjects, capital (a county), playable, counties,
-    /// provinces (how many it holds)}; empty if there's no such nation.
+    /// A nation as of the last poll: {number, id, name, color, overlord, subjects, capital (a county), playable,
+    /// counties, provinces (how many it holds), treasury, tax, tribute_in, tribute_out, upkeep, balance (a month's,
+    /// money in hundredths), manpower, manpower_cap, exhaustion (basis points), men, regiments, allies, wars};
+    /// empty if there's no such nation.
     #[func]
     fn nation(&self, n: i32) -> VarDictionary {
         let (Some(world), Some(id)) = (&self.world, nation_of(n)) else { return VarDictionary::new() };
@@ -104,7 +113,25 @@ impl SimHost {
         let subjects: PackedInt32Array =
             (p.overlords.iter().enumerate()).filter(|(_, o)| **o == Some(id)).map(|(i, _)| number(i as u32)).collect();
         let [r, g, b] = nation.color;
+        let f = &self.field;
+        let (state, budget) = (f.nations.get(id.index()), f.budgets.get(id.index()).copied().unwrap_or_default());
+        let allies: PackedInt32Array = (p.alliances.iter())
+            .filter_map(|&(a, b)| {
+                if a == id {
+                    Some(b)
+                } else if b == id {
+                    Some(a)
+                } else {
+                    None
+                }
+            })
+            .map(|n| number(n.0))
+            .collect();
+        let wars: PackedInt32Array = p.wars.iter().filter(|w| w.side_of(id).is_some()).map(|w| w.id.0 as i32).collect();
+        let men: i64 = f.armies.iter().filter(|(a, _)| a.owner == id).map(|(a, _)| a.men as i64).sum();
+        let regiments: i64 = f.armies.iter().filter(|(a, _)| a.owner == id).map(|(a, _)| a.regiments as i64).sum();
         vdict! {
+            "number" => &n.to_variant(),
             "id" => &nation.id.to_variant(),
             "name" => &nation.name.to_variant(),
             "color" => &Color::from_rgba8(r, g, b, 255).to_variant(),
@@ -114,7 +141,144 @@ impl SimHost {
             "playable" => &nation.playable.to_variant(),
             "counties" => &(p.counties.iter().filter(|c| c.holder == Some(id)).count() as i64).to_variant(),
             "provinces" => &(p.provinces.iter().flatten().filter(|pr| pr.holder == Some(id)).count() as i64).to_variant(),
+            "treasury" => &state.map_or(0, |s| s.treasury).to_variant(),
+            "tax" => &budget.tax.to_variant(),
+            "tribute_in" => &budget.tribute_in.to_variant(),
+            "tribute_out" => &budget.tribute_out.to_variant(),
+            "upkeep" => &budget.upkeep.to_variant(),
+            "balance" => &budget.balance().to_variant(),
+            "manpower" => &state.map_or(0, |s| s.manpower).to_variant(),
+            "manpower_cap" => &f.caps.get(id.index()).copied().unwrap_or(0).to_variant(),
+            "exhaustion" => &state.map_or(0, |s| s.exhaustion).to_variant(),
+            "men" => &men.to_variant(),
+            "regiments" => &regiments.to_variant(),
+            "allies" => &allies.to_variant(),
+            "wars" => &wars.to_variant(),
         }
+    }
+
+    /// A war as of the last poll: {id, name, attackers, defenders (nations, leaders first), score (for the
+    /// attackers, in percent), start (a date), losses ([attackers', defenders'] men)}; empty if it's over.
+    #[func]
+    fn war(&self, w: i32) -> VarDictionary {
+        let Some(world) = &self.world else { return VarDictionary::new() };
+        let Some(war) = self.politics.wars.iter().find(|x| x.id.0 as i32 == w) else { return VarDictionary::new() };
+        let score = self.field.scores.iter().find(|(id, _)| *id == war.id).map_or(0, |(_, s)| *s);
+        let side = |list: &[NationId]| list.iter().map(|n| number(n.0)).collect::<PackedInt32Array>();
+        let name = |n: NationId| world.content.nations[n.index()].name.clone();
+        vdict! {
+            "id" => &(war.id.0 as i64).to_variant(),
+            "name" => &format!("{} against {}", name(war.leader(Side::Attackers)), name(war.leader(Side::Defenders))).to_variant(),
+            "attackers" => &side(&war.attackers).to_variant(),
+            "defenders" => &side(&war.defenders).to_variant(),
+            "score" => &(score as f64 / 100.0).to_variant(),
+            "start" => &calendar::format(war.start).to_variant(),
+            "losses" => &PackedInt64Array::from(war.losses.as_slice()).to_variant(),
+        }
+    }
+
+    /// What a peace in war `w` offered by `issuer` would be worth: {cost, acceptance (percent), problem ("" if it
+    /// would be accepted)}. `counties` are those to change hands.
+    #[func]
+    fn peace_value(&self, issuer: i32, w: i32, counties: PackedInt32Array, subjugate: bool) -> VarDictionary {
+        let (Some(issuer), Ok(w)) = (nation_of(issuer), u32::try_from(w)) else { return VarDictionary::new() };
+        let counties: Vec<CountyId> =
+            counties.as_slice().iter().filter(|&&c| c > 0).map(|&c| CountyId(c as u32 - 1)).collect();
+        let answer = self.inspect(move |session| {
+            let terms = war::Terms { war: WarId(w), counties: &counties, subjugate };
+            let (content, state) = (&session.world().content, session.state());
+            (war::value_peace(content, state, issuer, &terms), war::peace_problem(content, state, issuer, &terms))
+        });
+        match answer {
+            Some((Ok(value), problem)) => vdict! {
+                "cost" => &(value.cost as f64 / 100.0).to_variant(),
+                "acceptance" => &(value.acceptance as f64 / 100.0).to_variant(),
+                "problem" => &problem.err().unwrap_or_default().to_variant(),
+            },
+            Some((Err(problem), _)) => {
+                vdict! { "cost" => &0.0.to_variant(), "acceptance" => &0.0.to_variant(), "problem" => &problem.to_variant() }
+            }
+            None => VarDictionary::new(),
+        }
+    }
+
+    /// Every army as of the last poll, as parallel arrays: {id, owner, county, next (the county it marches to, or
+    /// 0), along (0 to 1 of the way there), men, regiments, morale (0 to 1), battle (1 if fighting)}.
+    #[func]
+    fn armies(&self) -> VarDictionary {
+        let list = &self.field.armies;
+        let ints = |f: &dyn Fn(&portolan_sim::state::Army) -> i32| {
+            list.iter().map(|(a, _)| f(a)).collect::<PackedInt32Array>()
+        };
+        let battle = |a: &portolan_sim::state::Army| i32::from(self.field.battles.contains(&a.county));
+        vdict! {
+            "id" => &ints(&|a| a.id.0 as i32).to_variant(),
+            "owner" => &ints(&|a| number(a.owner.0)).to_variant(),
+            "county" => &ints(&|a| number(a.county.0)).to_variant(),
+            "next" => &ints(&|a| a.path.first().map_or(0, |c| number(c.0))).to_variant(),
+            "along" => &list.iter().map(|(_, along)| *along).collect::<PackedFloat32Array>().to_variant(),
+            "men" => &ints(&|a| a.men as i32).to_variant(),
+            "regiments" => &ints(&|a| a.regiments as i32).to_variant(),
+            "morale" => &list.iter().map(|(a, _)| a.morale as f32 / 10_000.0).collect::<PackedFloat32Array>().to_variant(),
+            "battle" => &ints(&battle).to_variant(),
+        }
+    }
+
+    /// An army as of the last poll: {id, owner, county, men, regiments, morale (0 to 1), path (counties still to
+    /// march through), battle}; empty if it's gone.
+    #[func]
+    fn army(&self, id: i32) -> VarDictionary {
+        let Some((a, _)) = self.field.armies.iter().find(|(a, _)| a.id.0 as i32 == id) else {
+            return VarDictionary::new();
+        };
+        let path: PackedInt32Array = a.path.iter().map(|c| number(c.0)).collect();
+        vdict! {
+            "id" => &(a.id.0 as i64).to_variant(),
+            "owner" => &number(a.owner.0).to_variant(),
+            "county" => &number(a.county.0).to_variant(),
+            "men" => &(a.men as i64).to_variant(),
+            "regiments" => &(a.regiments as i64).to_variant(),
+            "morale" => &(a.morale as f32 / 10_000.0).to_variant(),
+            "path" => &path.to_variant(),
+            "battle" => &self.field.battles.contains(&a.county).to_variant(),
+        }
+    }
+
+    /// Every siege as of the last poll, as parallel arrays: {county, by, days, need}.
+    #[func]
+    fn sieges(&self) -> VarDictionary {
+        let list = &self.field.sieges;
+        let ints = |f: &dyn Fn(&runner::SiegeView) -> i32| list.iter().map(f).collect::<PackedInt32Array>();
+        vdict! {
+            "county" => &ints(&|s| number(s.0.0)).to_variant(),
+            "by" => &ints(&|s| number(s.1.0)).to_variant(),
+            "days" => &ints(&|s| s.2 as i32).to_variant(),
+            "need" => &ints(&|s| s.3 as i32).to_variant(),
+        }
+    }
+
+    /// Each county's occupier as of the last poll (0 for none), county 1 first.
+    #[func]
+    fn occupiers(&self) -> PackedInt32Array {
+        self.politics.counties.iter().map(|c| c.occupier.map_or(0, |o| number(o.0))).collect()
+    }
+
+    /// The nation people play (0 for none: the AI plays every nation). Its orders come from the player only.
+    #[func]
+    fn set_player(&mut self, n: i32) {
+        self.player = nation_of(n);
+        self.send(Request::Players(self.player.into_iter().collect()));
+    }
+
+    #[func]
+    fn player(&self) -> i32 {
+        self.player.map_or(0, |p| number(p.0))
+    }
+
+    /// Money in hundredths as text: 12345 is "123.45".
+    #[func]
+    fn money(hundredths: i64) -> GString {
+        GString::from(&fx::format_money(hundredths))
     }
 
     /// A province as of the last poll: {name, holder, capital (a county), counties}; empty if it's gone.
@@ -135,9 +299,9 @@ impl SimHost {
         }
     }
 
-    /// A county as of the last poll: {id, name, holder, province, terrain, people (who lives there, where no state
-    /// holds it), pop, towns ([{name, pop, port}], the leading town first), landmarks}; empty if there's no such
-    /// county.
+    /// A county as of the last poll: {id, name, holder, occupier, siege ({by, days, need}, or empty), province,
+    /// terrain, people (who lives there, where no state holds it), pop, towns ([{name, pop, port}], the leading town
+    /// first), landmarks}; empty if there's no such county.
     #[func]
     fn county(&self, c: i32) -> VarDictionary {
         let Some(world) = &self.world else { return VarDictionary::new() };
@@ -162,10 +326,16 @@ impl SimHost {
         let pop: i64 = county.towns.iter().map(|t| world.content.towns[t.index()].pop as i64).sum();
         let landmarks: PackedStringArray =
             county.landmarks.iter().map(|l| GString::from(&world.content.landmarks[l.index()].name)).collect();
+        let siege = self.field.sieges.iter().find(|s| s.0.index() == c as usize - 1);
+        let siege = siege.map_or_else(VarDictionary::new, |&(_, by, days, need)| {
+            vdict! { "by" => &number(by.0).to_variant(), "days" => &(days as i64).to_variant(), "need" => &(need as i64).to_variant() }
+        });
         vdict! {
             "id" => &county.id.to_variant(),
             "name" => &county.name.to_variant(),
             "holder" => &state.holder.map_or(0, |h| number(h.0)).to_variant(),
+            "occupier" => &state.occupier.map_or(0, |h| number(h.0)).to_variant(),
+            "siege" => &siege.to_variant(),
             "province" => &number(state.province.0).to_variant(),
             "terrain" => &format!("{:?}", county.terrain).to_lowercase().to_variant(),
             "people" => &county.people.clone().unwrap_or_default().to_variant(),
@@ -202,8 +372,9 @@ impl SimHost {
         nation.map_or(0, |n| number(n.0))
     }
 
-    /// Queues an order for today: a dictionary with a "type" (debug_conquer, move_county, new_province,
-    /// rename_province or set_province_capital) and its fields. Returns why it can't be sent, or ""; an order the sim
+    /// Queues an order for today: a dictionary with a "type" (raise_army, move_army, split_army, merge_armies,
+    /// disband_army, declare_war, make_peace, propose_alliance, break_alliance, move_county, new_province,
+    /// rename_province, set_province_capital or debug_conquer) and its fields, as `command_of` reads them. Returns why it can't be sent, or ""; an order the sim
     /// refuses shows up in `take_messages`.
     #[func]
     fn submit(&mut self, issuer: i32, command: VarDictionary) -> GString {
@@ -246,35 +417,47 @@ impl SimHost {
     }
 
     /// What changed since the last poll: {holders, provinces}, each as flat pairs (county, holder, county, holder...
-    /// and county, province...), oldest first.
+    /// and county, province...), oldest first; {occupiers, overlords, wars}, whether those changed; and {days}, how
+    /// many days passed.
     #[func]
     fn poll(&mut self) -> VarDictionary {
         let (mut holders, mut provinces) = (Vec::new(), Vec::new());
         let mut latest = None;
-        if let Some(runner) = &self.runner {
-            for update in runner.drain() {
-                self.day = update.day;
-                for event in update.events {
-                    match event {
-                        Event::CountyTaken { county, to, .. } => holders.extend([number(county.0), number(to.0)]),
-                        Event::CommandRejected { reason, .. } => self.messages.push(format!("Order refused: {reason}")),
-                        Event::ProvincesChanged { .. } => {}
-                    }
+        let mut days = 0;
+        let updates: Vec<runner::Update> = self.runner.as_ref().map(|r| r.drain().collect()).unwrap_or_default();
+        for update in updates {
+            days += update.day.saturating_sub(self.day);
+            self.day = update.day;
+            for event in &update.events {
+                if let Event::CountyTaken { county, to, .. } = event {
+                    holders.extend([number(county.0), number(to.0)]);
                 }
-                latest = update.politics.or(latest);
+                if let Some(line) = self.describe(event) {
+                    self.messages.push(format!("{}: {line}", calendar::format(self.day)));
+                }
             }
+            latest = update.politics.or(latest);
+            self.field = update.field;
         }
+        let (mut occupiers, mut overlords, mut wars) = (false, false, false);
         if let Some(now) = latest {
             for (i, (before, after)) in self.politics.counties.iter().zip(&now.counties).enumerate() {
                 if before.province != after.province {
                     provinces.extend([number(i as u32), number(after.province.0)]);
                 }
+                occupiers |= before.occupier != after.occupier;
             }
+            overlords = self.politics.overlords != now.overlords;
+            wars = self.politics.wars != now.wars || self.politics.alliances != now.alliances;
             self.politics = now;
         }
         vdict! {
             "holders" => &PackedInt32Array::from(holders.as_slice()).to_variant(),
             "provinces" => &PackedInt32Array::from(provinces.as_slice()).to_variant(),
+            "occupiers" => &occupiers.to_variant(),
+            "overlords" => &overlords.to_variant(),
+            "wars" => &wars.to_variant(),
+            "days" => &(days as i64).to_variant(),
         }
     }
 
@@ -315,8 +498,73 @@ impl SimHost {
         self.runner = None;
         self.day = session.state().day;
         self.politics = Politics::of(session.state());
+        self.field = Field::of(&session);
         self.world = Some(world);
         self.runner = Some(Runner::start(session, days_per_second.max(0) as u32, paused));
+        self.send(Request::Players(self.player.into_iter().collect()));
+    }
+
+    /// Asks the sim thread a question about the game, between days; `None` if no game is running.
+    fn inspect<T: Send + 'static>(&self, question: impl FnOnce(&Session) -> T + Send + 'static) -> Option<T> {
+        let runner = self.runner.as_ref()?;
+        let (reply, answer) = mpsc::channel();
+        runner.send(Request::Inspect(Box::new(move |session| {
+            let _ = reply.send(question(session));
+        })));
+        answer.recv().ok()
+    }
+
+    /// An event in words for the player: what touches the nation they play, and the world's wars and peaces.
+    fn describe(&self, event: &Event) -> Option<String> {
+        let world = self.world.as_ref()?;
+        let name = |n: &NationId| world.content.nations[n.index()].name.clone();
+        let county = |c: &CountyId| world.content.counties[c.index()].name.clone();
+        let mine = |n: &NationId| self.player == Some(*n);
+        let thousands = |men: &i64| format!("{:.1}k", *men as f64 / 1000.0);
+        match event {
+            Event::CommandRejected { issuer, reason, .. } if mine(issuer) => Some(format!("Order refused: {reason}")),
+            Event::WarDeclared { attacker, defender, .. } => {
+                Some(format!("{} declares war on {}", name(attacker), name(defender)))
+            }
+            Event::PeaceMade { attacker, defender, counties, subject, .. } => {
+                let mut line = format!("Peace between {} and {}", name(attacker), name(defender));
+                if *counties > 0 {
+                    line +=
+                        &format!(": {counties} {} change hands", if *counties == 1 { "county" } else { "counties" });
+                }
+                if let Some(s) = subject {
+                    line += &format!("; {} becomes a subject", name(s));
+                }
+                Some(line)
+            }
+            Event::BattleFought { county: c, winner, loser, winner_losses, loser_losses }
+                if mine(winner) || mine(loser) || self.player.is_none() && winner_losses + loser_losses >= 10_000 =>
+            {
+                Some(format!(
+                    "Battle of {}: {} beat {} (losses {} to {})",
+                    county(c),
+                    name(winner),
+                    name(loser),
+                    thousands(winner_losses),
+                    thousands(loser_losses)
+                ))
+            }
+            Event::CountyControlChanged { county: c, holder, occupier: Some(o) } if mine(holder) || mine(o) => {
+                Some(format!("{} takes {} from {}", name(o), county(c), name(holder)))
+            }
+            Event::CountyControlChanged { county: c, holder, occupier: None } if mine(holder) => {
+                Some(format!("{} is freed", county(c)))
+            }
+            Event::ArmyDestroyed { owner, county: c, .. } if mine(owner) => {
+                Some(format!("Your army at {} was destroyed", county(c)))
+            }
+            Event::AllianceMade { a, b } => Some(format!("{} and {} ally", name(a), name(b))),
+            Event::AllianceBroken { a, b } if mine(a) || mine(b) => {
+                Some(format!("{} and {} part ways", name(a), name(b)))
+            }
+            Event::NationFell { nation } => Some(format!("{} has fallen", name(nation))),
+            _ => None,
+        }
     }
 
     fn send(&self, request: Request) {
@@ -349,8 +597,33 @@ fn command_of(d: &VarDictionary) -> Result<Command, String> {
     };
     let county = |key: &str| id(key).map(CountyId);
     let province = |key: &str| id(key).map(ProvinceId);
+    let count = |key: &str| u32::try_from(int(key)?).map_err(|_| format!("\"{key}\" isn't a count"));
+    let army = |key: &str| u32::try_from(int(key)?).map(ArmyId).map_err(|_| format!("\"{key}\" isn't an army"));
+    let nation = |key: &str| id(key).map(NationId);
     match text("type")?.as_str() {
         "debug_conquer" => Ok(Command::DebugConquer { count: u32::try_from(int("count")?).unwrap_or(0) }),
+        "raise_army" => Ok(Command::RaiseArmy { county: county("county")?, regiments: count("regiments")? }),
+        "move_army" => Ok(Command::MoveArmy { army: army("army")?, to: county("to")? }),
+        "split_army" => Ok(Command::SplitArmy { army: army("army")?, regiments: count("regiments")? }),
+        "merge_armies" => Ok(Command::MergeArmies { into: army("into")?, from: army("from")? }),
+        "disband_army" => Ok(Command::DisbandArmy { army: army("army")? }),
+        "declare_war" => Ok(Command::DeclareWar { target: nation("target")? }),
+        "propose_alliance" => Ok(Command::ProposeAlliance { with: nation("with")? }),
+        "break_alliance" => Ok(Command::BreakAlliance { with: nation("with")? }),
+        "make_peace" => {
+            let counties = field("counties")?
+                .try_to::<PackedInt32Array>()
+                .map_err(|_| "\"counties\" isn't a list of counties".to_string())?;
+            let counties =
+                counties.as_slice().iter().map(|&c| u32::try_from(c - 1).map(CountyId)).collect::<Result<Vec<_>, _>>();
+            Ok(Command::MakePeace {
+                war: WarId(u32::try_from(int("war")?).map_err(|_| "\"war\" isn't a war".to_string())?),
+                counties: counties.map_err(|_| "a county in \"counties\" names nothing".to_string())?,
+                subjugate: field("subjugate")?
+                    .try_to::<bool>()
+                    .map_err(|_| "\"subjugate\" isn't true or false".to_string())?,
+            })
+        }
         "move_county" => Ok(Command::MoveCounty { county: county("county")?, province: province("province")? }),
         "new_province" => Ok(Command::NewProvince { county: county("county")?, name: text("name")? }),
         "rename_province" => Ok(Command::RenameProvince { province: province("province")?, name: text("name")? }),

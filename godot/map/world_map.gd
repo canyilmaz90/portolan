@@ -5,10 +5,10 @@ extends Node3D
 ## shows depends on the map's mode (set_mode): the terrain mode draws the borders as thick bands in the holders'
 ## colors; in the political mode the terrain paints each county in its holder's color from the county image
 ## (terrain.gdshader), and the lines band the subjects and the selection; the portolan mode lays the chart under the
-## lines. Colors and borders come from small textures (map.gdshaderinc): each county's holder and province, each
-## holder's color, overlord and realm, so a conquest only rewrites a few bytes. One world unit is one pixel of the
-## county-id image, which is also kept for picking; x runs east and wraps, z runs south from the image's top edge. Three
-## copies of the map side by side keep the wrap seamless.
+## lines. Colors and borders come from small textures (map.gdshaderinc): each county's holder, province and occupier,
+## each holder's color, overlord and realm, so a conquest only rewrites a few bytes. One world unit is one pixel of
+## the county-id image, which is also kept for picking; x runs east and wraps, z runs south from the image's top edge.
+## Three copies of the map side by side keep the wrap seamless.
 
 ## The map's modes, as map_mode.gdshaderinc numbers them.
 enum Mode { TERRAIN, POLITICAL, PORTOLAN }
@@ -58,6 +58,10 @@ var ids: PackedByteArray
 var _county_bytes: PackedByteArray
 var _county_image: Image
 var _county_texture: ImageTexture
+## County n's occupier at bytes 4n and 4n + 1.
+var _occupier_bytes: PackedByteArray
+var _occupier_image: Image
+var _occupier_texture: ImageTexture
 ## Holder h's overlord at bytes 4h and 4h + 1, its realm's head at 4h + 2 and 4h + 3.
 var _ties_bytes: PackedByteArray
 var _ties_texture: ImageTexture
@@ -83,6 +87,9 @@ func load_map() -> void:
 		_set_pair(_county_bytes, 4 * n, 0 if h == null else int(h) + 1)
 	_county_image = Image.create_from_data(COUNTY_ROW, rows, false, Image.FORMAT_RGBA8, _county_bytes)
 	_county_texture = ImageTexture.create_from_image(_county_image)
+	_occupier_bytes.resize(_county_bytes.size())
+	_occupier_image = Image.create_from_data(COUNTY_ROW, rows, false, Image.FORMAT_RGBA8, _occupier_bytes)
+	_occupier_texture = ImageTexture.create_from_image(_occupier_image)
 	var holder_rows := ceili((holders.size() + 1) / float(HOLDER_ROW))
 	var colors := Image.create_empty(HOLDER_ROW, holder_rows, false, Image.FORMAT_RGBA8)
 	for h in range(1, holders.size() + 1):
@@ -204,6 +211,7 @@ func set_ground(terrain: Terrain) -> void:
 ## Gives another material (map.gdshaderinc's) who holds each county, each holder's color and ties.
 func share_politics(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("county_data", _county_texture)
+	material.set_shader_parameter("county_occupiers", _occupier_texture)
 	material.set_shader_parameter("holder_colors", _color_texture)
 	material.set_shader_parameter("holder_ties", _ties_texture)
 
@@ -226,6 +234,14 @@ func set_politics(holder_numbers: PackedInt32Array, province_numbers: PackedInt3
 		_set_pair(_county_bytes, 4 * n, holder_numbers[n - 1])
 		_set_pair(_county_bytes, 4 * n + 2, province_numbers[n - 1])
 	_upload_counties()
+
+
+## Sets each county's occupier (0 for none), county 1 first.
+func set_occupiers(numbers: PackedInt32Array) -> void:
+	for n in range(1, numbers.size() + 1):
+		_set_pair(_occupier_bytes, 4 * n, numbers[n - 1])
+	_occupier_image.set_data(COUNTY_ROW, _occupier_image.get_height(), false, Image.FORMAT_RGBA8, _occupier_bytes)
+	_occupier_texture.update(_occupier_image)
 
 
 ## Sets each nation's overlord (0 for none), nation 1 first, and works out the realms.

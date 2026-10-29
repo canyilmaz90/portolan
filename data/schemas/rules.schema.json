@@ -22,6 +22,48 @@
       "format": "uint32",
       "minimum": 0
     },
+    "manpowerBp": {
+      "description": "The men a nation can call up, in basis points of its people.",
+      "type": "integer",
+      "format": "int64"
+    },
+    "manpowerRefillMonths": {
+      "description": "Months for an empty pool of manpower to fill again.",
+      "type": "integer",
+      "format": "int64"
+    },
+    "marchKmPerDay": {
+      "description": "How far an army marches in a day on open ground, in km.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "regimentCost": {
+      "description": "What raising a regiment costs, and its monthly upkeep.",
+      "type": "integer",
+      "format": "int64"
+    },
+    "regimentMen": {
+      "description": "Men in a regiment at full strength.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "regimentUpkeep": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "siegeDays": {
+      "description": "Days to take a county by siege, before its rank and ground make it longer.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "startingArmyPct": {
+      "description": "Percent of its manpower each nation has under arms on 1 January 1483, as far as half its tax pays for them.",
+      "type": "integer",
+      "format": "int64"
+    },
     "startingBuildings": {
       "description": "Whether towns start with what such a place had built, or with nothing.",
       "type": "boolean",
@@ -37,21 +79,50 @@
       },
       "default": {}
     },
-    "startingTreasury": {
+    "startingTreasuryMonths": {
+      "description": "Months of its tax each nation starts with in its treasury.",
       "type": "integer",
       "format": "int64"
+    },
+    "straitDays": {
+      "description": "Days to cross a strait.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
     },
     "taxPer1000Pop": {
       "description": "Monthly tax per 1000 people.",
       "type": "integer",
       "format": "int64"
+    },
+    "tributePct": {
+      "description": "Percent of a subject's tax it pays its overlord each month.",
+      "type": "integer",
+      "format": "int64"
+    },
+    "truceYears": {
+      "description": "Years after a peace before the same nations may fight again.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
     }
   },
   "additionalProperties": false,
   "required": [
-    "startingTreasury",
+    "startingTreasuryMonths",
     "taxPer1000Pop",
     "foodPerSlot",
-    "cancelRefundPct"
+    "cancelRefundPct",
+    "tributePct",
+    "manpowerBp",
+    "manpowerRefillMonths",
+    "regimentMen",
+    "regimentCost",
+    "regimentUpkeep",
+    "startingArmyPct",
+    "marchKmPerDay",
+    "straitDays",
+    "siegeDays",
+    "truceYears"
   ]
 }

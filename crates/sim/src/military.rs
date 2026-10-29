@@ -1,0 +1,542 @@
+//! Armies: raised from manpower, marching county to county over the content's links, fighting battles that last
+//! days, besieging counties to occupy them, and wearing down or filling up month by month.
+//!
+//! - **Marching:** each link takes its length over a day's march, longer into rough ground, plus days for a strait. An
+//!   army may enter land no state holds, its own realm's, its allies' and its enemies'.
+//! - **Battles:** two armies of nations at war meet in a county and fight each day until one side's morale breaks.
+//!   Each side's men inflict 1.5% of their number a day, scaled by morale and a roll of 75% to 125%; the side at home
+//!   in rough ground takes less. Morale falls with the day's losses. The broken side loses a twentieth more in the
+//!   rout and falls back to a neighboring county with no enemy in it, or is destroyed.
+//! - **Sieges:** an army of at least a regiment standing in a county its enemy controls besieges it; when the days run
+//!   out, the county is occupied (or freed, if it was its own side's). Rough ground, a province's capital and a
+//!   nation's capital take longer.
+//! - **Each month:** armies in their realm's land fill up from manpower and recover morale; in enemy land they lose
+//!   a hundredth of their men; beyond what a county can feed, a fiftieth of the excess.
+
+use crate::content::{Content, Link, Terrain};
+use crate::event::Event;
+use crate::fx;
+use crate::ids::{ArmyId, CountyId, NationId};
+use crate::rng::Rng;
+use crate::state::{Battle, Side, State};
+
+/// Morale at its fullest, in basis points.
+pub const FULL_MORALE: i64 = 10_000;
+/// The most regiments one order raises.
+pub const MAX_RAISE: u32 = 500;
+
+/// What a county's ground does to armies: percent of the time to march in, percent of the time to besiege it, and
+/// percent fewer losses its defenders take.
+pub fn ground(terrain: Terrain) -> (u32, u32, i64) {
+    match terrain {
+        Terrain::Plains => (100, 100, 0),
+        Terrain::Steppe => (90, 100, 0),
+        Terrain::Desert => (150, 125, 0),
+        Terrain::Tundra => (150, 100, 10),
+        Terrain::Plateau => (125, 125, 10),
+        Terrain::Hills => (125, 150, 25),
+        Terrain::Forest => (125, 125, 25),
+        Terrain::Marsh => (150, 150, 30),
+        Terrain::Jungle => (175, 150, 30),
+        Terrain::Mountains => (175, 200, 50),
+    }
+}
+
+/// Days to march a link into the county it leads to.
+pub fn leg_days(content: &Content, link: &Link) -> u32 {
+    let (march_pct, _, _) = ground(content.counties[link.to.index()].terrain);
+    let per_day = content.rules.march_km_per_day * 100;
+    (link.km * march_pct).div_ceil(per_day).max(1) + if link.strait { content.rules.strait_days } else { 0 }
+}
+
+/// The link from one county to a neighbor.
+pub fn link(content: &Content, from: CountyId, to: CountyId) -> Option<&Link> {
+    content.counties[from.index()].links.iter().find(|l| l.to == to)
+}
+
+/// Days a siege of the county takes.
+pub fn siege_days(content: &Content, state: &State, county: CountyId) -> u32 {
+    let (_, siege_pct, _) = ground(content.counties[county.index()].terrain);
+    let mut days = content.rules.siege_days * siege_pct / 100;
+    let c = &state.counties[county.index()];
+    if state.province(c.province).is_some_and(|p| p.capital == county) {
+        days = days * 3 / 2;
+    }
+    if c.holder.is_some_and(|h| content.nations[h.index()].capital == county) {
+        days *= 2;
+    }
+    days
+}
+
+/// Who may enter which counties: their own realm's, their allies', their enemies' and land no state holds. Worked
+/// out per holder as asked, so a route asks each holder once.
+pub struct Access<'a> {
+    state: &'a State,
+    nation: NationId,
+    realm: NationId,
+    known: Vec<Option<bool>>,
+}
+
+impl<'a> Access<'a> {
+    pub fn new(state: &'a State, nation: NationId) -> Self {
+        Self { state, nation, realm: state.realm_of(nation), known: vec![None; state.nations.len()] }
+    }
+
+    pub fn may_enter(&mut self, county: CountyId) -> bool {
+        let Some(holder) = self.state.counties[county.index()].holder else { return true };
+        *self.known[holder.index()].get_or_insert_with(|| {
+            let realm = self.state.realm_of(holder);
+            realm == self.realm || self.state.allied(realm, self.realm) || self.state.hostile(self.nation, holder)
+        })
+    }
+}
+
+/// The days to reach each county from `from`, marching as `nation` may, and the county each is reached from; `None`
+/// where it can't be reached within `max_days`.
+pub struct Reach {
+    pub days: Vec<u32>,
+    pub from: Vec<Option<CountyId>>,
+}
+
+impl Reach {
+    pub fn new(content: &Content, state: &State, nation: NationId, start: CountyId, max_days: u32) -> Self {
+        let n = content.counties.len();
+        let mut days = vec![u32::MAX; n];
+        let mut from = vec![None; n];
+        let mut access = Access::new(state, nation);
+        let mut queue = std::collections::BinaryHeap::new();
+        days[start.index()] = 0;
+        queue.push(std::cmp::Reverse((0u32, start)));
+        while let Some(std::cmp::Reverse((d, at))) = queue.pop() {
+            if d > days[at.index()] {
+                continue;
+            }
+            for link in &content.counties[at.index()].links {
+                let next = d + leg_days(content, link);
+                if next < days[link.to.index()] && next <= max_days && access.may_enter(link.to) {
+                    days[link.to.index()] = next;
+                    from[link.to.index()] = Some(at);
+                    queue.push(std::cmp::Reverse((next, link.to)));
+                }
+            }
+        }
+        Self { days, from }
+    }
+
+    pub fn reaches(&self, county: CountyId) -> bool {
+        self.days[county.index()] != u32::MAX
+    }
+
+    /// The counties to march through to `to`, the next first; `None` if it isn't reached.
+    pub fn path_to(&self, to: CountyId) -> Option<Vec<CountyId>> {
+        if !self.reaches(to) {
+            return None;
+        }
+        let mut path = vec![to];
+        let mut at = to;
+        while let Some(prev) = self.from[at.index()] {
+            path.push(prev);
+            at = prev;
+        }
+        path.pop();
+        path.reverse();
+        Some(path)
+    }
+}
+
+/// The way `nation`'s army can march from one county to another, the next county first.
+pub fn route(
+    content: &Content,
+    state: &State,
+    nation: NationId,
+    from: CountyId,
+    to: CountyId,
+) -> Option<Vec<CountyId>> {
+    Reach::new(content, state, nation, from, u32::MAX - 1).path_to(to)
+}
+
+/// Each county where armies stand, with the indices of its armies (into `state.armies`), by county.
+pub fn gatherings(state: &State) -> Vec<(CountyId, Vec<usize>)> {
+    let mut at: Vec<(CountyId, usize)> = state.armies.iter().enumerate().map(|(i, a)| (a.county, i)).collect();
+    at.sort();
+    let mut out: Vec<(CountyId, Vec<usize>)> = Vec::new();
+    for (county, i) in at {
+        match out.last_mut() {
+            Some((c, list)) if *c == county => list.push(i),
+            _ => out.push((county, vec![i])),
+        }
+    }
+    out
+}
+
+/// Whether an enemy of `nation` has an army in the county.
+pub fn enemy_in(state: &State, nation: NationId, county: CountyId) -> bool {
+    state.armies.iter().any(|a| a.county == county && state.hostile(nation, a.owner))
+}
+
+/// Daily: armies on the march move along their paths; an army facing an enemy where it stands holds there.
+pub fn march(content: &Content, state: &mut State, _events: &mut Vec<Event>) {
+    let held: Vec<bool> = (0..state.armies.len())
+        .map(|i| {
+            let a = &state.armies[i];
+            !a.path.is_empty() && enemy_in(state, a.owner, a.county)
+        })
+        .collect();
+    for (i, held) in held.into_iter().enumerate() {
+        if state.armies[i].path.is_empty() || held {
+            continue;
+        }
+        let (owner, at, next) = {
+            let a = &state.armies[i];
+            (a.owner, a.county, a.path[0])
+        };
+        let link = link(content, at, next).copied();
+        let open = Access::new(state, owner).may_enter(next);
+        let army = &mut state.armies[i];
+        let Some(link) = link.filter(|_| open) else {
+            army.path.clear();
+            army.marched = 0;
+            continue;
+        };
+        army.marched += 1;
+        if army.marched >= leg_days(content, &link) {
+            army.county = next;
+            army.path.remove(0);
+            army.marched = 0;
+        }
+    }
+}
+
+/// Daily: in each county where enemies stand together, a day of battle.
+pub fn battles(content: &Content, state: &mut State, events: &mut Vec<Event>) {
+    // Each fight: its county, its war, and the armies of the war's attackers and defenders there.
+    let mut fights = Vec::new();
+    for (county, armies) in gatherings(state) {
+        let owner = |i: usize| state.armies[i].owner;
+        let war = armies.iter().find_map(|&i| armies.iter().find_map(|&j| state.war_between(owner(i), owner(j))));
+        let Some(war) = war else { continue };
+        let on = |side: Side| -> Vec<usize> {
+            armies.iter().copied().filter(|&i| war.side_of(owner(i)) == Some(side)).collect()
+        };
+        fights.push((county, war.id, [on(Side::Attackers), on(Side::Defenders)]));
+    }
+    // Battles whose armies parted end without a result.
+    state.battles.retain(|b| fights.iter().any(|f| f.0 == b.county && f.1 == b.war));
+    if fights.is_empty() {
+        return;
+    }
+    let caps = crate::economy::manpower_caps(content, state);
+    let mut gone: Vec<ArmyId> = Vec::new();
+    for (county, war, sides) in fights {
+        let at = match state.battles.binary_search_by_key(&county, |b| b.county) {
+            Ok(at) if state.battles[at].war == war => at,
+            Ok(at) => {
+                state.battles[at] = Battle { county, war, start: state.day, losses: [0, 0] };
+                at
+            }
+            Err(at) => {
+                state.battles.insert(at, Battle { county, war, start: state.day, losses: [0, 0] });
+                at
+            }
+        };
+        let men = [0, 1].map(|k| sides[k].iter().map(|&i| state.armies[i].men as i64).sum::<i64>());
+        let morale = [0, 1].map(|k| {
+            let weighted: i64 = sides[k].iter().map(|&i| state.armies[i].men as i64 * state.armies[i].morale).sum();
+            weighted / men[k].max(1)
+        });
+        // The side at home: the one that controls the county, which takes less in rough ground.
+        let home = state.controller(county).and_then(|c| state.war(war).expect("fought").side_of(c));
+        let (_, _, defense) = ground(content.counties[county.index()].terrain);
+        let mut rng = Rng::stream(state.seed, "battle", &[state.day as u64, county.0 as u64]);
+        let rolls = [rng.between(75, 125), rng.between(75, 125)];
+        // What each side takes: hits[0] the attackers', hits[1] the defenders'.
+        let hits = [1, 0].map(|k: usize| {
+            let mut hits = fx::mul_div(men[k] * 150, rolls[k], 100 * fx::WHOLE);
+            hits = fx::mul_div(hits, 5_000 + morale[k].max(0) / 2, fx::WHOLE);
+            if home.is_some_and(|h| h.index() != k) {
+                hits = fx::mul_div(hits, 100, 100 + defense);
+            }
+            hits.min(men[1 - k])
+        });
+        let mut lost = [0i64; 2];
+        let mut after = [0i64; 2];
+        for k in 0..2 {
+            let blow = 600 + fx::mul_div(hits[k], 60_000, men[k].max(1));
+            let mut left = hits[k];
+            for (n, &i) in sides[k].iter().enumerate() {
+                let army = &mut state.armies[i];
+                let share =
+                    if n + 1 == sides[k].len() { left } else { fx::mul_div(hits[k], army.men as i64, men[k].max(1)) };
+                let share = share.min(army.men as i64).min(left);
+                army.men -= share as u32;
+                army.morale -= blow;
+                left -= share;
+                lost[k] += share;
+                let nation = &mut state.nations[army.owner.index()];
+                let weariness = fx::mul_div(share, 2_000, caps[army.owner.index()].max(1_000));
+                nation.exhaustion = (nation.exhaustion + weariness).min(fx::WHOLE);
+            }
+            after[k] = morale[k] - blow;
+        }
+        let w = state.wars.binary_search_by_key(&war, |w| w.id).expect("fought");
+        for (k, lost) in lost.into_iter().enumerate() {
+            state.battles[at].losses[k] += lost;
+            state.wars[w].losses[k] += lost;
+        }
+        let broken = [0, 1].map(|k| after[k] <= 0 || men[k] - lost[k] <= 0);
+        let loser = match broken {
+            [false, false] => continue,
+            [true, false] => 0,
+            [false, true] => 1,
+            // Both broke: the side with more heart left holds the field, or else the one at home.
+            [true, true] if after[0] != after[1] => usize::from(after[0] > after[1]),
+            [true, true] => usize::from(home == Some(Side::Attackers)),
+        };
+        let battle = state.battles.remove(at);
+        let mut rout = 0i64;
+        for &i in &sides[loser] {
+            let army = &mut state.armies[i];
+            let fled = army.men / 20;
+            army.men -= fled;
+            rout += fled as i64;
+        }
+        state.wars[w].losses[loser] += rout;
+        events.push(Event::BattleFought {
+            county,
+            winner: state.armies[sides[1 - loser][0]].owner,
+            loser: state.armies[sides[loser][0]].owner,
+            winner_losses: battle.losses[1 - loser],
+            loser_losses: battle.losses[loser] + rout,
+        });
+        for &i in &sides[loser] {
+            if !retreat(content, state, i) {
+                let a = &state.armies[i];
+                events.push(Event::ArmyDestroyed { army: a.id, owner: a.owner, county });
+                gone.push(a.id);
+            }
+        }
+    }
+    state.armies.retain(|a| a.men > 0 && !gone.contains(&a.id));
+}
+
+/// Sends a beaten army to a neighboring county it may enter with no enemy in it, its own side's first; false if
+/// there's none.
+fn retreat(content: &Content, state: &mut State, i: usize) -> bool {
+    let (owner, from) = (state.armies[i].owner, state.armies[i].county);
+    let realm = state.realm_of(owner);
+    let mut access = Access::new(state, owner);
+    let mut options: Vec<(bool, CountyId)> = content.counties[from.index()]
+        .links
+        .iter()
+        .filter(|l| access.may_enter(l.to) && !enemy_in(state, owner, l.to))
+        .map(|l| (state.controller(l.to).is_none_or(|c| state.realm_of(c) != realm), l.to))
+        .collect();
+    options.sort();
+    let Some(&(_, to)) = options.first() else { return false };
+    let army = &mut state.armies[i];
+    army.county = to;
+    army.path.clear();
+    army.marched = 0;
+    army.morale = 0;
+    true
+}
+
+/// Daily: armies standing in a county their enemy controls besiege it; a siege that runs its days occupies the
+/// county, or frees it if it's its own side's.
+pub fn sieges(content: &Content, state: &mut State, events: &mut Vec<Event>) {
+    let groups = gatherings(state);
+    let mut besieged = Vec::new();
+    for (county, armies) in groups {
+        let c = &state.counties[county.index()];
+        let (Some(holder), Some(controller)) = (c.holder, state.controller(county)) else { continue };
+        if state.battles.binary_search_by_key(&county, |b| b.county).is_ok() {
+            continue;
+        }
+        let besiegers: Vec<usize> = armies
+            .iter()
+            .copied()
+            .filter(|&i| state.armies[i].path.is_empty() && state.hostile(state.armies[i].owner, controller))
+            .collect();
+        let men: u32 = besiegers.iter().map(|&i| state.armies[i].men).sum();
+        let Some(&first) = besiegers.first() else { continue };
+        if men < content.rules.regiment_men {
+            continue;
+        }
+        let by = state.armies[first].owner;
+        besieged.push(county);
+        let freeing = !state.hostile(by, holder);
+        let need = siege_days(content, state, county) / if freeing { 2 } else { 1 };
+        let c = &mut state.counties[county.index()];
+        let days = match c.siege {
+            Some(s) if s.by == by => s.days + 1,
+            _ => 1,
+        };
+        if days >= need.max(1) {
+            c.siege = None;
+            c.occupier = if freeing { None } else { Some(by) };
+            events.push(Event::CountyControlChanged { county, holder, occupier: c.occupier });
+        } else {
+            c.siege = Some(crate::state::Siege { by, days });
+        }
+    }
+    for (i, c) in state.counties.iter_mut().enumerate() {
+        if c.siege.is_some() && besieged.binary_search(&CountyId::new(i)).is_err() {
+            c.siege = None;
+        }
+    }
+}
+
+/// Monthly: armies in their realm's land fill up from manpower and recover morale (less if their nation is in
+/// debt); armies in enemy land lose men, and so do those beyond what their county can feed.
+pub fn monthly(content: &Content, state: &mut State, _events: &mut Vec<Event>) {
+    let full = content.rules.regiment_men;
+    for i in 0..state.armies.len() {
+        let (owner, county) = (state.armies[i].owner, state.armies[i].county);
+        if state.battles.binary_search_by_key(&county, |b| b.county).is_ok() {
+            continue;
+        }
+        let controller = state.controller(county);
+        let home = controller.is_some_and(|c| state.realm_of(c) == state.realm_of(owner));
+        let enemy = controller.is_some_and(|c| state.hostile(owner, c));
+        let broke = state.nations[owner.index()].treasury < 0;
+        let supply = 20_000 + content.counties[county.index()].pop / 4;
+        let army = &state.armies[i];
+        let mut men = army.men;
+        if home && army.path.is_empty() {
+            let want = (army.regiments * full).saturating_sub(men).min(army.regiments * full / 4);
+            let take = (want as i64).min(state.nations[owner.index()].manpower.max(0)) as u32;
+            men += take;
+            state.nations[owner.index()].manpower -= take as i64;
+        }
+        if enemy {
+            men -= men / 100;
+        }
+        if men > supply {
+            men -= (men - supply) / 50;
+        }
+        let army = &mut state.armies[i];
+        army.men = men;
+        let recover = if broke {
+            -1_500
+        } else if home {
+            3_000
+        } else {
+            1_500
+        };
+        army.morale = (army.morale + recover).clamp(0, FULL_MORALE);
+    }
+    state.armies.retain(|a| a.men > 0);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::state::War;
+    use crate::testing::{tiny, tiny_id};
+
+    fn at_war(state: &mut State, attackers: Vec<NationId>, defenders: Vec<NationId>) {
+        state.wars.push(War { id: crate::ids::WarId(0), attackers, defenders, start: 0, losses: [0, 0] });
+    }
+
+    #[test]
+    fn legs_take_longer_over_straits_and_rough_ground() {
+        let world = tiny();
+        let content = &world.content;
+        let (alba_2, alba_3) = (tiny_id::county(&world, "alba-2"), tiny_id::county(&world, "alba-3"));
+        let brem_1 = tiny_id::county(&world, "brem-1");
+        // 100 km at 25 a day on plains; the strait adds 3 days.
+        assert_eq!(leg_days(content, link(content, alba_2, alba_3).unwrap()), 4);
+        assert_eq!(leg_days(content, link(content, alba_3, brem_1).unwrap()), 7);
+    }
+
+    #[test]
+    fn routes_go_only_where_the_army_may() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 1);
+        let (alba, brem) = (tiny_id::nation(&world, "alba"), tiny_id::nation(&world, "brem"));
+        let c = |id| tiny_id::county(&world, id);
+        // Alba may cross Cora's land (its subject) and the wilds, not Brem's at peace.
+        assert_eq!(route(content, &state, alba, c("alba-1"), c("wild-1")), Some(vec![c("cora-1"), c("wild-1")]));
+        assert_eq!(route(content, &state, alba, c("alba-1"), c("brem-2")), None);
+        at_war(&mut state, vec![alba, tiny_id::nation(&world, "cora")], vec![brem]);
+        assert_eq!(route(content, &state, alba, c("alba-2"), c("brem-1")), Some(vec![c("alba-3"), c("brem-1")]));
+    }
+
+    #[test]
+    fn armies_march_their_paths_day_by_day() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 1);
+        let c = |id| tiny_id::county(&world, id);
+        state.armies[0].path = vec![c("alba-2"), c("alba-3")];
+        for _ in 0..7 {
+            march(content, &mut state, &mut Vec::new());
+        }
+        assert_eq!((state.armies[0].county, state.armies[0].marched), (c("alba-2"), 3));
+        march(content, &mut state, &mut Vec::new());
+        assert_eq!(state.armies[0].county, c("alba-3"));
+        assert!(state.armies[0].path.is_empty());
+    }
+
+    #[test]
+    fn the_bigger_army_wins_a_battle_and_the_loser_falls_back() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 3);
+        let (alba, brem) = (tiny_id::nation(&world, "alba"), tiny_id::nation(&world, "brem"));
+        let c = |id| tiny_id::county(&world, id);
+        at_war(&mut state, vec![alba], vec![brem]);
+        state.armies.clear();
+        let big = state.add_army(alba, c("brem-1"), 30, 30_000);
+        let small = state.add_army(brem, c("brem-1"), 10, 10_000);
+        let mut events = Vec::new();
+        let mut days = 0;
+        while state.battles.is_empty() == (days == 0) && days < 30 {
+            battles(content, &mut state, &mut events);
+            days += 1;
+        }
+        assert!((2..15).contains(&days), "{days} days");
+        let won = events.iter().find_map(|e| match e {
+            Event::BattleFought { winner, loser, winner_losses, loser_losses, .. } => {
+                Some((*winner, *loser, *winner_losses, *loser_losses))
+            }
+            _ => None,
+        });
+        let (winner, loser, winner_losses, loser_losses) = won.expect("a battle was fought");
+        assert_eq!((winner, loser), (alba, brem));
+        assert!(loser_losses > winner_losses, "{winner_losses} against {loser_losses}");
+        let small = state.army(small).unwrap();
+        // Fell back to its own other county, broken.
+        assert_eq!((small.county, small.morale), (c("brem-2"), 0));
+        assert_eq!(state.army(big).unwrap().county, c("brem-1"));
+        assert_eq!(state.wars[0].losses, [winner_losses, loser_losses]);
+    }
+
+    #[test]
+    fn a_siege_occupies_the_county_and_its_side_frees_it_again() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 1);
+        let (alba, brem) = (tiny_id::nation(&world, "alba"), tiny_id::nation(&world, "brem"));
+        let brem_2 = tiny_id::county(&world, "brem-2");
+        at_war(&mut state, vec![alba], vec![brem]);
+        state.armies.clear();
+        let army = state.add_army(alba, brem_2, 2, 2_000);
+        let mut events = Vec::new();
+        let need = siege_days(content, &state, brem_2);
+        // Brem-2 isn't a capital: the plain siege of 30 days.
+        assert_eq!(need, 30);
+        for _ in 0..need {
+            sieges(content, &mut state, &mut events);
+        }
+        assert_eq!(state.counties[brem_2.index()].occupier, Some(alba));
+        state.armies.retain(|a| a.id != army);
+        state.add_army(brem, brem_2, 1, 1_000);
+        for _ in 0..need / 2 {
+            sieges(content, &mut state, &mut events);
+        }
+        assert_eq!(state.counties[brem_2.index()].occupier, None);
+        assert_eq!(events.len(), 2);
+    }
+}

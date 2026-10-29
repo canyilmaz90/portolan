@@ -1,5 +1,8 @@
 //! A tiny world for the sim's tests: three nations (Cora a subject of Alba), five provinces and seven counties, one
-//! town each, and land no one holds.
+//! town each, and land no one holds. The counties lie in a ring, 100 km apart, with Brem's across a strait from
+//! Alba's:
+//!
+//!   alba-1 - alba-2 - alba-3 ~ brem-1 - brem-2 - wild-1 - cora-1 - alba-1
 //!
 //! | province   | holder | counties       |
 //! |------------|--------|----------------|
@@ -18,6 +21,15 @@ const PROVINCES: [(&str, Option<&str>, &[&str]); 5] = [
     ("brem", Some("brem"), &["brem-1", "brem-2"]),
     ("cora", Some("cora"), &["cora-1"]),
     ("wilds", None, &["wild-1"]),
+];
+const LINKS: [(&str, &str, bool); 7] = [
+    ("alba-1", "alba-2", false),
+    ("alba-2", "alba-3", false),
+    ("alba-3", "brem-1", true),
+    ("brem-1", "brem-2", false),
+    ("brem-2", "wild-1", false),
+    ("wild-1", "cora-1", false),
+    ("cora-1", "alba-1", false),
 ];
 const NATIONS: [(&str, &str, Option<&str>); 3] =
     [("alba", "alba-1", None), ("brem", "brem-1", None), ("cora", "cora-1", Some("alba"))];
@@ -47,12 +59,23 @@ pub fn tiny() -> World {
     let province_of = |c: &str| ProvinceId::new(PROVINCES.iter().position(|p| p.2.contains(&c)).unwrap());
     let content = Content {
         rules: Rules {
-            starting_treasury: 60_000,
+            starting_treasury_months: 12,
             starting_stock: vec![(ResourceId(0), 100)],
             tax_per_1000_pop: 7,
             food_per_slot: 1,
             cancel_refund_pct: 50,
             starting_buildings: false,
+            tribute_pct: 20,
+            manpower_bp: 1_000,
+            manpower_refill_months: 60,
+            regiment_men: 1_000,
+            regiment_cost: 2_500,
+            regiment_upkeep: 500,
+            starting_army_pct: 60,
+            march_km_per_day: 25,
+            strait_days: 3,
+            siege_days: 30,
+            truce_years: 5,
         },
         resources: vec![Resource {
             id: "grain".into(),
@@ -114,6 +137,20 @@ pub fn tiny() -> World {
                 towns: vec![TownId::new(i)],
                 landmarks: vec![],
                 people: None,
+                pop: 100_000,
+                links: {
+                    let mut links: Vec<Link> = LINKS
+                        .iter()
+                        .filter_map(|&(a, b, strait)| match (a == id, b == id) {
+                            (true, _) => Some((b, strait)),
+                            (_, true) => Some((a, strait)),
+                            _ => None,
+                        })
+                        .map(|(to, strait)| Link { to: county(to), km: 100, strait })
+                        .collect();
+                    links.sort_by_key(|l| l.to);
+                    links
+                },
             })
             .collect(),
         towns: county_ids
@@ -124,7 +161,7 @@ pub fn tiny() -> World {
                 name: name_of(id),
                 county: CountyId::new(i),
                 lon_lat: [i as i32 * 1_000_000, 45_000_000],
-                pop: 10_000,
+                pop: 100_000,
                 slots: 3,
                 port: false,
                 resources: vec![(ResourceId(0), 2)],

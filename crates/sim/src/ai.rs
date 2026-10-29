@@ -1,0 +1,338 @@
+//! Orders for the nations no one plays. The AI keeps no memory: it reads the state a player sees and gives orders
+//! through the same commands, checked by the same `validate`, so a game with AI nations saves and replays like any
+//! other. It is deterministic: its few choices by chance draw from the game's seed.
+//!
+//! Each nation thinks every `THINK_EVERY` days, nations staggered across the days:
+//! - **Money and men:** it keeps as many regiments as most of its tax pays for (more in war, and more again from
+//!   savings) and its manpower allows, raises them at its capital, and disbands when in debt.
+//! - **War:** a nation at peace may declare war on a neighboring realm it far outmatches, counting the target's
+//!   allies; a leader makes peace when the score lets it take what it occupies, or gives up land when it is losing.
+//! - **Alliances:** a nation with a much stronger neighbor seeks an ally that also borders it.
+//! - **Armies:** at war, each army attacks an enemy army it can beat in or near its realm, or else besieges the
+//!   nearest enemy county; a broken army falls back home. At peace, armies gather at the capital.
+
+use crate::command::{Command, validate};
+use crate::content::Content;
+use crate::economy;
+use crate::fx;
+use crate::ids::{CountyId, NationId};
+use crate::military::{FULL_MORALE, Reach};
+use crate::rng::Rng;
+use crate::state::{State, pair};
+use crate::war;
+
+/// Days between a nation's turns to think.
+pub const THINK_EVERY: u32 = 5;
+/// A nation at peace considers war on one turn in this many.
+const WAR_ODDS: u32 = 150;
+/// How far (days of marching) an army looks for its next target.
+const LOOK_DAYS: u32 = 120;
+
+/// What every AI nation's turn on one day reads, worked out once for the day.
+pub struct View {
+    /// Pairs of realm heads whose land touches.
+    pub borders: Vec<(NationId, NationId)>,
+    /// Each realm's men under arms and manpower, by its head.
+    pub strengths: Vec<i64>,
+    /// Each nation's month in money.
+    pub budgets: Vec<economy::Budget>,
+}
+
+impl View {
+    pub fn new(content: &Content, state: &State) -> Self {
+        Self {
+            borders: war::borders(content, state),
+            strengths: war::strengths(state),
+            budgets: economy::budgets(content, state),
+        }
+    }
+
+    fn borders(&self, a: NationId, b: NationId) -> bool {
+        self.borders.binary_search(&pair(a, b)).is_ok()
+    }
+}
+
+/// Whether the nation thinks today.
+pub fn thinks_today(nation: NationId, day: u32) -> bool {
+    nation.0 % THINK_EVERY == day % THINK_EVERY
+}
+
+/// A nation's orders for today, each valid against the state as it stands.
+pub fn orders(content: &Content, state: &State, view: &View, nation: NationId) -> Vec<Command> {
+    if state.holdings_of(nation).next().is_none() {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    let give = |command: Command, out: &mut Vec<Command>| {
+        if validate(content, state, nation, &command).is_ok() {
+            out.push(command);
+        }
+    };
+    for command in diplomacy(content, state, view, nation) {
+        give(command, &mut out);
+    }
+    // A peace changes where armies may go: they wait for the next turn.
+    if out.iter().any(|c| matches!(c, Command::MakePeace { .. })) {
+        return out;
+    }
+    for command in money(content, state, view, nation) {
+        give(command, &mut out);
+    }
+    for command in armies(content, state, nation) {
+        give(command, &mut out);
+    }
+    out
+}
+
+/// The regiments a nation keeps: what most of its tax pays for (all of it at war), and as many more as its savings
+/// would keep for ten years.
+fn regiment_goal(content: &Content, state: &State, view: &View, nation: NationId) -> i64 {
+    let budget = &view.budgets[nation.index()];
+    let income = budget.tax + budget.tribute_in - budget.tribute_out;
+    let pct = if state.at_war(nation) { 95 } else { 60 };
+    let upkeep = content.rules.regiment_upkeep.max(1);
+    let savings = state.nations[nation.index()].treasury.max(0) / (upkeep * 120);
+    fx::of_pct(income, pct) / upkeep + savings
+}
+
+fn money(content: &Content, state: &State, view: &View, nation: NationId) -> Vec<Command> {
+    let rules = &content.rules;
+    let n = &state.nations[nation.index()];
+    let mine: Vec<_> = state.armies.iter().filter(|a| a.owner == nation).collect();
+    let regiments: i64 = mine.iter().map(|a| a.regiments as i64).sum();
+    let goal = regiment_goal(content, state, view, nation);
+    if n.treasury < 0 && view.budgets[nation.index()].balance() < 0 {
+        // In debt and losing money: the smallest army goes.
+        return mine
+            .iter()
+            .min_by_key(|a| (a.regiments, a.id))
+            .map(|a| Command::DisbandArmy { army: a.id })
+            .into_iter()
+            .collect();
+    }
+    let affordable = (n.treasury / rules.regiment_cost.max(1)).min(n.manpower / rules.regiment_men as i64);
+    let raise = (goal - regiments).min(affordable).min(crate::military::MAX_RAISE as i64);
+    let capital = content.nations[nation.index()].capital;
+    let at = if state.counties[capital.index()].holder == Some(nation)
+        && state.counties[capital.index()].occupier.is_none()
+    {
+        Some(capital)
+    } else {
+        state.holdings_of(nation).find(|c| state.counties[c.index()].occupier.is_none())
+    };
+    match at {
+        Some(county) if raise >= 1 => vec![Command::RaiseArmy { county, regiments: raise as u32 }],
+        _ => Vec::new(),
+    }
+}
+
+fn diplomacy(content: &Content, state: &State, view: &View, nation: NationId) -> Vec<Command> {
+    if state.nations[nation.index()].overlord.is_some() {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    // Peace in the wars it leads.
+    for w in state.wars.iter().filter(|w| w.attackers[0] == nation || w.defenders[0] == nation) {
+        if let Some(command) = peace(content, state, w, nation) {
+            out.push(command);
+        }
+    }
+    if state.at_war(nation) || !out.is_empty() {
+        return out;
+    }
+    let strength = view.strengths[nation.index()];
+    let heads: Vec<NationId> = NationId::all(state.nations.len())
+        .filter(|&r| r != nation && state.nations[r.index()].overlord.is_none() && view.borders(nation, r))
+        .collect();
+    // War: about once in two years of peace, on the weakest neighbor it outmatches three to two, counting its allies.
+    let mut rng = Rng::stream(state.seed, "ai-war", &[state.day as u64, nation.0 as u64]);
+    let tired = state.nations[nation.index()].exhaustion > 1_000;
+    if !tired && state.nations[nation.index()].treasury >= 0 && rng.below(WAR_ODDS) == 0 {
+        let defense = |r: NationId| -> i64 {
+            view.strengths[r.index()]
+                + state
+                    .allies_of(r)
+                    .filter(|&a| !state.allied(a, nation))
+                    .map(|a| view.strengths[a.index()])
+                    .sum::<i64>()
+        };
+        let target = heads
+            .iter()
+            .copied()
+            .filter(|&r| defense(r) * 3 < strength * 2 && war::declare_problem(content, state, nation, r).is_ok())
+            .min_by_key(|&r| (defense(r), r));
+        if let Some(target) = target {
+            out.push(Command::DeclareWar { target });
+            return out;
+        }
+    }
+    // Alliances against a neighbor much stronger than itself.
+    if state.allies_of(nation).count() < 2 {
+        let threat = heads
+            .iter()
+            .copied()
+            .filter(|&r| view.strengths[r.index()] > strength * 3 / 2)
+            .max_by_key(|&r| (view.strengths[r.index()], r));
+        if let Some(threat) = threat {
+            let ally = NationId::all(state.nations.len())
+                .filter(|&a| {
+                    a != nation && a != threat && state.nations[a.index()].overlord.is_none() && view.borders(a, threat)
+                })
+                .filter(|&a| war::alliance_problem(content, state, nation, a).is_ok())
+                .max_by_key(|&a| (view.strengths[a.index()], a));
+            if let Some(ally) = ally {
+                out.push(Command::ProposeAlliance { with: ally });
+            }
+        }
+    }
+    out
+}
+
+/// The peace a war's leader offers today, if any: the land it occupies that the score pays for, the most populous
+/// first; or, losing, the land the enemy occupies (or a white peace) once the enemy would take it.
+fn peace(content: &Content, state: &State, w: &crate::state::War, nation: NationId) -> Option<Command> {
+    let side = w.side_of(nation)?;
+    let months = (state.day - w.start) / 30;
+    let terms = |counties: Vec<CountyId>, subjugate| Command::MakePeace { war: w.id, counties, subjugate };
+    let value = |counties: &[CountyId], subjugate| {
+        war::value_peace(content, state, nation, &war::Terms { war: w.id, counties, subjugate }).ok()
+    };
+    let base = value(&[], false)?;
+    let mine = base.acceptance;
+    // Winning: take what it occupies, as much as the score pays for; or make the enemy a subject when it holds it all.
+    if mine >= 2_500 || (mine > 500 && months >= 18) {
+        let mut taken: Vec<CountyId> = (0..state.counties.len())
+            .map(CountyId::new)
+            .filter(|&c| {
+                let county = &state.counties[c.index()];
+                county.holder.and_then(|h| w.side_of(h)) == Some(side.other())
+                    && county.occupier.is_some_and(|o| w.side_of(o) == Some(side))
+            })
+            .collect();
+        taken.sort_by_key(|c| (std::cmp::Reverse(content.counties[c.index()].pop), *c));
+        if mine >= 9_000 && value(&[], true).is_some_and(|v| v.cost <= v.acceptance) {
+            return Some(terms(Vec::new(), true));
+        }
+        let mut chosen = Vec::new();
+        for c in taken {
+            chosen.push(c);
+            if value(&chosen, false).is_none_or(|v| v.cost > v.acceptance) {
+                chosen.pop();
+            }
+        }
+        if !chosen.is_empty() {
+            return Some(terms(chosen, false));
+        }
+    }
+    // Losing or worn out: a white peace if they'll have it, else the land they occupy.
+    let worn = state.nations[nation.index()].exhaustion >= 4_000 || months >= 36;
+    if mine < -3_000 || worn {
+        if base.cost <= base.acceptance {
+            return Some(terms(Vec::new(), false));
+        }
+        let mut given: Vec<CountyId> = (0..state.counties.len())
+            .map(CountyId::new)
+            .filter(|&c| {
+                let county = &state.counties[c.index()];
+                county.holder.and_then(|h| w.side_of(h)) == Some(side)
+                    && county.occupier.is_some_and(|o| w.side_of(o) == Some(side.other()))
+            })
+            .collect();
+        given.sort_by_key(|c| (content.counties[c.index()].pop, *c));
+        let mut chosen = Vec::new();
+        for c in given {
+            chosen.push(c);
+            if value(&chosen, false).is_some_and(|v| v.cost <= v.acceptance) {
+                return Some(terms(chosen, false));
+            }
+        }
+    }
+    None
+}
+
+fn armies(content: &Content, state: &State, nation: NationId) -> Vec<Command> {
+    let mut out = Vec::new();
+    let mine: Vec<&crate::state::Army> = state.armies.iter().filter(|a| a.owner == nation).collect();
+    // Armies standing together merge.
+    for (k, a) in mine.iter().enumerate() {
+        if let Some(b) = mine[..k].iter().find(|b| b.county == a.county && b.path.is_empty() && a.path.is_empty()) {
+            out.push(Command::MergeArmies { into: b.id, from: a.id });
+            return out;
+        }
+    }
+    let capital = content.nations[nation.index()].capital;
+    let realm = state.realm_of(nation);
+    if !state.at_war(nation) {
+        // At peace: to the capital.
+        for army in mine {
+            if army.county != capital && army.path.last() != Some(&capital) {
+                out.push(Command::MoveArmy { army: army.id, to: capital });
+            }
+        }
+        return out;
+    }
+    // The enemy's men in each county.
+    let mut enemy_men = vec![0u32; state.counties.len()];
+    for e in state.armies.iter().filter(|e| state.hostile(nation, e.owner)) {
+        enemy_men[e.county.index()] += e.men;
+    }
+    let home = |c: CountyId| state.counties[c.index()].holder.is_some_and(|h| state.realm_of(h) == realm);
+    for army in mine {
+        if enemy_men[army.county.index()] > 0 {
+            continue;
+        }
+        let reach = Reach::new(content, state, nation, army.county, LOOK_DAYS);
+        // Broken: back to its realm's nearest county with no enemy, to recover.
+        if army.morale < FULL_MORALE / 3 {
+            let away = !home(army.county) || army.path.last().is_some_and(|&c| !home(c));
+            if away && let Some(refuge) = nearest(&reach, |c| home(c) && enemy_men[c.index()] == 0) {
+                out.push(Command::MoveArmy { army: army.id, to: refuge });
+            }
+            continue;
+        }
+        // An enemy army it can beat, the nearest; else the nearest enemy county to besiege, with no enemy army much
+        // stronger than this one in it.
+        let beatable = |c: CountyId| enemy_men[c.index()] * 5 <= army.men * 4;
+        let prey = nearest(&reach, |c| enemy_men[c.index()] > 0 && beatable(c));
+        let goal = prey.or_else(|| {
+            nearest(&reach, |c| state.controller(c).is_some_and(|o| state.hostile(nation, o)) && beatable(c))
+        });
+        if let Some(goal) = goal
+            && army.path.last() != Some(&goal)
+            && army.county != goal
+        {
+            out.push(Command::MoveArmy { army: army.id, to: goal });
+        }
+    }
+    out
+}
+
+/// The nearest reached county that passes `wanted`, ties by id.
+fn nearest(reach: &Reach, wanted: impl Fn(CountyId) -> bool) -> Option<CountyId> {
+    (0..reach.days.len())
+        .map(CountyId::new)
+        .filter(|&c| reach.reaches(c) && wanted(c))
+        .min_by_key(|&c| (reach.days[c.index()], c))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::testing::{tiny, tiny_id};
+
+    #[test]
+    fn a_nation_at_war_marches_on_the_enemy_and_besieges_it() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 1);
+        let n = |id| tiny_id::nation(&world, id);
+        let (alba, brem) = (n("alba"), n("brem"));
+        war::declare(&mut state, alba, brem, &mut Vec::new());
+        state.armies.retain(|a| a.owner == alba);
+        let view = View::new(content, &state);
+        let orders = orders(content, &state, &view, alba);
+        let to = tiny_id::county(&world, "brem-2");
+        // Brem-2 is nearer by the wilds than Brem-1 across the strait.
+        assert!(orders.contains(&Command::MoveArmy { army: state.armies[0].id, to }), "{orders:?}");
+    }
+}

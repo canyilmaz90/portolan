@@ -1,19 +1,31 @@
 class_name Hud
 extends Control
-## The interface over the map: a top bar (the player's nation, the date, pause and speed), a side panel for what's
-## selected (a nation, or a province and one of its counties), a tooltip for what's under the pointer, the map's modes
-## at the bottom right, and, for development, frame times and the conquest button. It shows what main.gd hands it and says what was pressed; it
-## holds no game state.
+## The interface over the map: a top bar (the player's nation and purse, the date, pause and speed), a side panel for
+## what's selected (a nation, a war, an army, or a province and one of its counties), a tooltip for what's under the
+## pointer, the news at the bottom left, the map's modes at the bottom right, and, for development, frame times. It
+## shows what main.gd hands it and says what was pressed or ordered; it holds no game state. `check` says why an order
+## can't be given now ("" if it can), so buttons grey out with the reason.
 
 signal pause_pressed
 signal speed_pressed(step: int)
-signal conquer_pressed
 signal nation_pressed(nation: int)
 signal county_pressed(county: int)
+signal war_pressed(war: int)
+signal army_pressed(army: int)
 signal close_pressed
 signal mode_pressed(mode: WorldMap.Mode)
+## Play a nation (0: watch, the AI playing every nation).
+signal play_pressed(nation: int)
+## An order for the sim, as SimHost.submit takes it.
+signal order_given(order: Dictionary)
+## The peace being drawn up: a county added or taken out, or making the enemy a subject or not.
+signal peace_county_toggled(county: int, on: bool)
+signal peace_subjugate_toggled(on: bool)
 
 const PANEL_WIDTH := 380.0
+## News lines kept, and how long each shows (seconds).
+const NEWS_LINES := 6
+const NEWS_SECONDS := 14.0
 ## The map's modes in WorldMap.Mode's order: name, key, what it shows.
 const MODES := [
 	["Terrain", "1", "The land as it lies, with each realm's border in its colors"],
@@ -32,6 +44,10 @@ var _tooltip: PanelContainer
 var _tip: Label
 var _dev: Label
 var _modes: Array[Button] = []
+var _purse: Label
+var _news: VBoxContainer
+## Why an order can't be given now, or "": set by main.gd.
+var check: Callable = func(_order: Dictionary) -> String: return ""
 
 
 func _ready() -> void:
@@ -52,6 +68,9 @@ func _ready() -> void:
 	row.add_child(_swatch)
 	_player = Style.label("", "title", 20)
 	row.add_child(_player)
+	_purse = Style.label("", "body", 17)
+	_purse.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_purse)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
@@ -113,22 +132,53 @@ func _ready() -> void:
 		button.custom_minimum_size.x = 104
 		modes.add_child(button)
 		_modes.append(button)
-	var conquer := _button("500 conquests", func(): conquer_pressed.emit())
-	conquer.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	conquer.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	conquer.position += Vector2(12, -12)
-	add_child(conquer)
+	_news = VBoxContainer.new()
+	_news.add_theme_constant_override("separation", 3)
+	_news.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_news.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_news.position += Vector2(14, -14)
+	_news.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_news)
 
 
 func _process(_delta: float) -> void:
 	# The panel stops above the screen's foot, scrolling what doesn't fit.
 	var scroll: ScrollContainer = _panel.get_child(0)
 	scroll.custom_minimum_size.y = minf(_rows.get_combined_minimum_size().y, get_viewport_rect().size.y - 140.0)
+	var now := Time.get_ticks_msec() / 1000.0
+	for line in _news.get_children():
+		var age: float = now - line.get_meta("at")
+		line.modulate.a = clampf((NEWS_SECONDS - age) / 3.0, 0.0, 1.0)
+		if age > NEWS_SECONDS:
+			line.queue_free()
 
 
-func set_player(name: String, color: Color) -> void:
-	_player.text = name
-	_swatch.color = color
+## The nation played (info is SimHost.nation's), or watching when it's empty.
+func set_player(info: Dictionary) -> void:
+	if info.is_empty():
+		_player.text = "Watching the world"
+		_swatch.color = Style.MUTED
+		_purse.text = ""
+		return
+	_player.text = info.name
+	_swatch.color = info.color
+	_purse.text = "   %s ducats (%s a month)  ·  %s men, %s to call up%s" % [
+		_number(info.treasury / 100), _signed(info.balance / 100), _thousands(info.men), _thousands(info.manpower),
+		"  ·  at war" if info.wars.size() else ""]
+
+
+## A line of news at the foot of the screen, fading after a while.
+func add_news(text: String) -> void:
+	var line := PanelContainer.new()
+	line.add_theme_stylebox_override("panel", _tip_box())
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(Style.label(text, "body", 16))
+	line.set_meta("at", Time.get_ticks_msec() / 1000.0)
+	_news.add_child(line)
+	while _news.get_child_count() > NEWS_LINES:
+		var oldest := _news.get_child(0)
+		_news.remove_child(oldest)
+		oldest.queue_free()
 
 
 func set_status(date: String, paused: bool, speed: int, speeds: int) -> void:
@@ -162,27 +212,145 @@ func hide_panel() -> void:
 	_panel.visible = false
 
 
-## A nation's page: info is SimHost.nation's dictionary; names(n) gives a nation's name, county_name(c) a county's.
-func show_nation(info: Dictionary, names: Callable, county_name: Callable) -> void:
+## A nation's page: info is SimHost.nation's dictionary; names(n) gives a nation's name, county_name(c) a county's,
+## war_name(w) a war's; player is the nation played (0 for none).
+func show_nation(info: Dictionary, names: Callable, county_name: Callable, war_name: Callable, player: int) -> void:
 	_clear()
 	_title(info.name, info.color)
+	var n: int = info.number
 	if info.overlord:
 		_link_row("Subject of", names.call(info.overlord), nation_pressed.emit.bind(info.overlord))
 	_rows.add_child(Style.label("A great power of 1483" if info.playable else "A lesser power", "muted"))
+	if player == 0 and info.playable:
+		_rows.add_child(_button("Play this nation", play_pressed.emit.bind(n)))
+	elif player == n:
+		_rows.add_child(_button("Stop playing and watch", play_pressed.emit.bind(0)))
+	elif player != 0:
+		var actions := HFlowContainer.new()
+		actions.add_theme_constant_override("h_separation", 6)
+		actions.add_theme_constant_override("v_separation", 6)
+		var allied: bool = Array(info.allies).has(player)
+		actions.add_child(_order_button("Declare war", {"type": "declare_war", "target": n}))
+		if allied:
+			actions.add_child(_order_button("Break alliance", {"type": "break_alliance", "with": n}))
+		else:
+			actions.add_child(_order_button("Propose alliance", {"type": "propose_alliance", "with": n}))
+		_rows.add_child(actions)
 	_rows.add_child(HSeparator.new())
 	_rows.add_child(Style.label("%s counties in %s provinces" % [_number(info.counties), _number(info.provinces)]))
 	_link_row("Capital", county_name.call(info.capital), county_pressed.emit.bind(info.capital))
+	_rows.add_child(Style.label("Treasury %s ducats, %s a month" % [_number(info.treasury / 100), _signed(info.balance / 100)]))
+	_rows.add_child(Style.label("  tax %s%s, upkeep %s" % [_number(info.tax / 100),
+		(", tribute %s" % _signed((info.tribute_in - info.tribute_out) / 100)) if info.tribute_in or info.tribute_out else "",
+		_number(info.upkeep / 100)], "muted"))
+	_rows.add_child(Style.label("%s men in %d regiments; %s of %s to call up" % [
+		_thousands(info.men), info.regiments, _thousands(info.manpower), _thousands(info.manpower_cap)]))
+	if info.exhaustion > 0:
+		_rows.add_child(Style.label("War weariness %d%%" % (info.exhaustion / 100), "muted"))
+	var wars: PackedInt32Array = info.wars
+	if wars.size():
+		_rows.add_child(Style.label("At war", "heading"))
+		for w in wars:
+			_rows.add_child(_link(war_name.call(w), war_pressed.emit.bind(w)))
+	var allies: PackedInt32Array = info.allies
+	if allies.size():
+		_rows.add_child(Style.label("Allies", "heading"))
+		for a in allies:
+			_rows.add_child(_link(names.call(a), nation_pressed.emit.bind(a)))
 	var subjects: PackedInt32Array = info.subjects
 	if subjects.size():
-		_rows.add_child(HSeparator.new())
 		_rows.add_child(Style.label("Subjects", "heading"))
 		for s in subjects:
 			_rows.add_child(_link(names.call(s), nation_pressed.emit.bind(s)))
 	_panel.visible = true
 
 
-## A province's page with one of its counties (number `selected`): province and county are SimHost's dictionaries.
-func show_province(province: Dictionary, selected: int, county: Dictionary, names: Callable, county_name: Callable) -> void:
+## A war's page: war is SimHost.war's dictionary. If the player leads a side, the peace they'd offer: take and give
+## are [county, name] lists of what can change hands, chosen the counties picked so far, value SimHost.peace_value's.
+func show_war(war: Dictionary, names: Callable, player: int, take: Array, give: Array, chosen: Dictionary,
+		subjugate: bool, value: Dictionary) -> void:
+	_clear()
+	_title(war.name, null)
+	_rows.add_child(Style.label("Since %s" % war.start, "muted"))
+	var score: float = war.score
+	var ours := 0
+	if player != 0:
+		ours = 1 if Array(war.attackers).has(player) else (-1 if Array(war.defenders).has(player) else 0)
+	var shown := score * (ours if ours != 0 else 1)
+	_rows.add_child(Style.label("War score %s%%%s" % [_signed(roundi(shown)), " for you" if ours != 0 else " for the attackers"], "title", 18))
+	for side in [["Attackers", war.attackers, war.losses[0]], ["Defenders", war.defenders, war.losses[1]]]:
+		_rows.add_child(Style.label("%s · lost %s men" % [side[0], _thousands(side[2])], "heading"))
+		for n in side[1]:
+			_rows.add_child(_link(names.call(n), nation_pressed.emit.bind(n)))
+	var leads: bool = ours != 0 and (war.attackers[0] == player or war.defenders[0] == player)
+	if not leads:
+		if ours != 0:
+			_rows.add_child(Style.label("Your side's leader makes the peace.", "italic"))
+		_panel.visible = true
+		return
+	_rows.add_child(HSeparator.new())
+	_rows.add_child(Style.label("Peace", "heading"))
+	for group in [["Take what you occupy", take], ["Give what they occupy", give]]:
+		if group[1].is_empty():
+			continue
+		_rows.add_child(Style.label(group[0], "muted"))
+		for entry in group[1]:
+			var box := CheckBox.new()
+			box.text = entry[1]
+			box.focus_mode = Control.FOCUS_NONE
+			box.button_pressed = chosen.has(entry[0])
+			box.toggled.connect(func(on: bool): peace_county_toggled.emit(entry[0], on))
+			_rows.add_child(box)
+	var enemy: int = war.defenders[0] if ours == 1 else war.attackers[0]
+	var vassal := CheckBox.new()
+	vassal.text = "Make %s your subject" % names.call(enemy)
+	vassal.focus_mode = Control.FOCUS_NONE
+	vassal.button_pressed = subjugate
+	vassal.toggled.connect(func(on: bool): peace_subjugate_toggled.emit(on))
+	_rows.add_child(vassal)
+	if not value.is_empty():
+		_rows.add_child(Style.label("The terms are worth %d%%; they'd give %d%%" % [roundi(value.cost), roundi(value.acceptance)]))
+	var order := {"type": "make_peace", "war": war.id, "counties": PackedInt32Array(chosen.keys()), "subjugate": subjugate}
+	_rows.add_child(_order_button("Offer peace", order))
+	_panel.visible = true
+
+
+## An army's page: army is SimHost.army's dictionary; others are the [id, men] of its nation's other armies in the
+## same county; mine whether the player commands it.
+func show_army(army: Dictionary, names: Callable, county_name: Callable, others: Array, mine: bool) -> void:
+	_clear()
+	_title("Army of %s" % names.call(army.owner), null)
+	_link_row("Of", names.call(army.owner), nation_pressed.emit.bind(army.owner))
+	_rows.add_child(Style.label("%s men in %d regiments" % [_number(army.men), army.regiments]))
+	_rows.add_child(Style.label("Morale %d%%" % roundi(army.morale * 100.0), "muted"))
+	_link_row("At", county_name.call(army.county), county_pressed.emit.bind(army.county))
+	var path: PackedInt32Array = army.path
+	if path.size():
+		_link_row("Marching to", county_name.call(path[-1]), county_pressed.emit.bind(path[-1]))
+	if army.battle:
+		_rows.add_child(Style.label("In battle", "heading"))
+	if not mine:
+		_panel.visible = true
+		return
+	_rows.add_child(Style.label("Right-click a county to march there.", "italic"))
+	var actions := HFlowContainer.new()
+	actions.add_theme_constant_override("h_separation", 6)
+	actions.add_theme_constant_override("v_separation", 6)
+	if path.size():
+		actions.add_child(_order_button("Halt", {"type": "move_army", "army": army.id, "to": army.county}))
+	if army.regiments > 1:
+		actions.add_child(_order_button("Split in two", {"type": "split_army", "army": army.id, "regiments": army.regiments / 2}))
+	for other in others:
+		actions.add_child(_order_button("Join the %s here" % _thousands(other[1]), {"type": "merge_armies", "into": army.id, "from": other[0]}))
+	actions.add_child(_order_button("Disband", {"type": "disband_army", "army": army.id}))
+	_rows.add_child(actions)
+	_panel.visible = true
+
+
+## A province's page with one of its counties (number `selected`): province and county are SimHost's dictionaries;
+## player is the nation played (0 for none), who may raise regiments in their own county.
+func show_province(province: Dictionary, selected: int, county: Dictionary, names: Callable, county_name: Callable,
+		player: int) -> void:
 	_clear()
 	_title(province.get("name", county.name), null)
 	if county.holder:
@@ -203,6 +371,18 @@ func show_province(province: Dictionary, selected: int, county: Dictionary, name
 	_rows.add_child(HSeparator.new())
 	_rows.add_child(Style.label(county.name, "title", 20))
 	_rows.add_child(Style.label("%s · %s people" % [county.terrain.capitalize(), _number(county.pop)], "muted"))
+	if county.occupier:
+		_link_row("Occupied by", names.call(county.occupier), nation_pressed.emit.bind(county.occupier))
+	var siege: Dictionary = county.siege
+	if not siege.is_empty():
+		_rows.add_child(Style.label("Besieged by %s: %d of %d days" % [names.call(siege.by), siege.days, siege.need]))
+	if player != 0 and county.holder == player:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		for regiments in [1, 5, 20]:
+			row.add_child(_order_button("Raise %d" % regiments, {"type": "raise_army", "county": selected, "regiments": regiments}))
+		_rows.add_child(row)
+		_rows.add_child(Style.label("A regiment is 1,000 men for 25 ducats, and 5 a month.", "muted"))
 	var towns: Array = county.towns
 	if towns.size():
 		_rows.add_child(Style.label("Towns", "heading"))
@@ -260,6 +440,16 @@ func _link(text: String, pressed: Callable) -> LinkButton:
 	return link
 
 
+## A button that gives an order, greyed out with the reason when it can't be given now.
+func _order_button(text: String, order: Dictionary) -> Button:
+	var button := _button(text, func(): order_given.emit(order))
+	var problem: String = check.call(order)
+	if problem != "":
+		button.disabled = true
+		button.tooltip_text = problem[0].to_upper() + problem.substr(1)
+	return button
+
+
 func _button(text: String, pressed: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
@@ -285,6 +475,14 @@ func _tip_box() -> StyleBoxFlat:
 	box.content_margin_top = 5
 	box.content_margin_bottom = 5
 	return box
+
+
+static func _signed(n: int) -> String:
+	return ("+" if n > 0 else "") + _number(n)
+
+
+static func _thousands(men: int) -> String:
+	return "%.1fk" % (men / 1000.0) if men < 100000 else "%dk" % (men / 1000)
 
 
 static func _number(n: int) -> String:

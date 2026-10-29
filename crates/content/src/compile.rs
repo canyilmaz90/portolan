@@ -37,6 +37,7 @@ struct Parsed {
     buildings: Vec<au::Building>,
     nations: Vec<au::Nation>,
     provinces: Vec<au::Province>,
+    links: au::Links,
 }
 
 /// The sim's content from the content files, or every problem found.
@@ -84,6 +85,15 @@ pub fn only_provinces(files: &Files, keep: &[String]) -> Result<Files, Vec<Strin
             out.remove(path);
         }
     }
+    // Links only between the counties kept.
+    if let Some(bytes) = out.get_mut("links.json") {
+        let mut value: serde_json::Value =
+            serde_json::from_slice(bytes).map_err(|e| vec![format!("links.json: {e}")])?;
+        if let Some(list) = value["links"].as_array_mut() {
+            list.retain(|l| (0..2).all(|i| counties.contains(l[i].as_str().unwrap_or_default())));
+        }
+        *bytes = serde_json::to_vec(&value).expect("JSON values serialize");
+    }
     for (path, bytes) in out.iter_mut() {
         let key = if path.starts_with("provinces/") {
             "holder"
@@ -124,9 +134,10 @@ fn parse(files: &Files) -> Result<Parsed, Vec<String>> {
     let buildings = one(files, "buildings.json", &mut problems);
     let nations = under(files, "nations", &mut problems);
     let provinces = under(files, "provinces", &mut problems);
-    match (rules, resources, buildings) {
-        (Some(rules), Some(resources), Some(buildings)) if problems.is_empty() => {
-            Ok(Parsed { rules, resources, buildings, nations, provinces })
+    let links = one(files, "links.json", &mut problems);
+    match (rules, resources, buildings, links) {
+        (Some(rules), Some(resources), Some(buildings), Some(links)) if problems.is_empty() => {
+            Ok(Parsed { rules, resources, buildings, nations, provinces, links })
         }
         _ => Err(problems),
     }
@@ -296,11 +307,32 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
             }
         }
     }
+    let county_ids: BTreeSet<&str> = counties_of().map(|(_, county)| county.id.as_str()).collect();
+    let mut pairs = BTreeSet::new();
+    for link in &c.links.links {
+        let (a, b, _, _) = link.ends();
+        for end in [a, b].into_iter().filter(|e| !county_ids.contains(e)) {
+            problems.push(format!("links.json: unknown county \"{end}\"; run npm run map:export"));
+        }
+        if a >= b || !pairs.insert((a, b)) {
+            problems.push(format!("links.json: [{a}, {b}] is out of order or repeated"));
+        }
+    }
     for r in c.rules.starting_stock.keys().filter(|r| !resources.contains(*r)) {
         problems.push(format!("rules: starting stock of unknown resource \"{r}\""));
     }
-    if c.rules.cancel_refund_pct > 100 || c.rules.starting_treasury < 0 || c.rules.tax_per_1000_pop < 0 {
+    let r = &c.rules;
+    if r.cancel_refund_pct > 100 || r.starting_treasury_months < 0 || r.tax_per_1000_pop < 0 {
         problems.push("rules: a refund is at most 100%, and money no less than nothing".into());
+    }
+    if !(0..=100).contains(&r.tribute_pct) || !(0..=100).contains(&r.starting_army_pct) {
+        problems.push("rules: tribute and the starting army are 0 to 100 percent".into());
+    }
+    if r.manpower_bp < 0 || r.regiment_cost < 0 || r.regiment_upkeep < 0 {
+        problems.push("rules: manpower and money no less than nothing".into());
+    }
+    if r.manpower_refill_months <= 0 || r.regiment_men == 0 || r.march_km_per_day == 0 || r.siege_days == 0 {
+        problems.push("rules: refill months, regiment men, a day's march and siege days must be positive".into());
     }
     let holder_of_county: BTreeMap<&str, Option<&String>> =
         counties_of().map(|(p, county)| (county.id.as_str(), p.holder.as_ref())).collect();
@@ -423,16 +455,37 @@ fn build(c: &Parsed) -> sim::Content {
         au::Era::Stellar => sim::Era::Stellar,
     };
     let color = |c: &str| rgb(c).expect("checked");
+    // Each county's links both ways, in the order of the counties they lead to.
+    let mut links: Vec<Vec<sim::Link>> = vec![Vec::new(); counties.len()];
+    for link in &c.links.links {
+        let (a, b, km, strait) = link.ends();
+        links[county_ix[a]].push(sim::Link { to: county(b), km, strait });
+        links[county_ix[b]].push(sim::Link { to: county(a), km, strait });
+    }
+    for list in &mut links {
+        list.sort_by_key(|l| l.to);
+    }
     let band = |b: &au::Band| (b.kind.clone(), color(&b.color));
 
     sim::Content {
         rules: sim::Rules {
-            starting_treasury: c.rules.starting_treasury,
+            starting_treasury_months: c.rules.starting_treasury_months,
             starting_stock: c.rules.starting_stock.iter().map(|(r, n)| (resource(r), *n)).collect(),
             tax_per_1000_pop: c.rules.tax_per_1000_pop,
             food_per_slot: c.rules.food_per_slot,
             cancel_refund_pct: c.rules.cancel_refund_pct,
             starting_buildings: c.rules.starting_buildings,
+            tribute_pct: c.rules.tribute_pct,
+            manpower_bp: c.rules.manpower_bp,
+            manpower_refill_months: c.rules.manpower_refill_months,
+            regiment_men: c.rules.regiment_men,
+            regiment_cost: c.rules.regiment_cost,
+            regiment_upkeep: c.rules.regiment_upkeep,
+            starting_army_pct: c.rules.starting_army_pct,
+            march_km_per_day: c.rules.march_km_per_day,
+            strait_days: c.rules.strait_days,
+            siege_days: c.rules.siege_days,
+            truce_years: c.rules.truce_years,
         },
         resources: resources
             .iter()
@@ -539,6 +592,8 @@ fn build(c: &Parsed) -> sim::Content {
                     towns: std::iter::once(capital).chain(rest).collect(),
                     landmarks: x.landmarks.iter().map(|l| LandmarkId::new(landmark_ix[&l.id])).collect(),
                     people: x.people.clone(),
+                    pop: x.towns.iter().map(|t| t.pop).sum(),
+                    links: std::mem::take(&mut links[county_ix[&x.id]]),
                 }
             })
             .collect(),
@@ -579,7 +634,16 @@ mod tests {
         Files::from([
             (
                 "rules.json".into(),
-                file(r#"{"startingTreasury": 100, "taxPer1000Pop": 7, "foodPerSlot": 1, "cancelRefundPct": 50}"#),
+                file(
+                    r#"{"startingTreasuryMonths": 12, "taxPer1000Pop": 7, "foodPerSlot": 1, "cancelRefundPct": 50,
+                        "tributePct": 20, "manpowerBp": 150, "manpowerRefillMonths": 60, "regimentMen": 1000,
+                        "regimentCost": 2500, "regimentUpkeep": 500, "startingArmyPct": 60, "marchKmPerDay": 25,
+                        "straitDays": 3, "siegeDays": 30, "truceYears": 5}"#,
+                ),
+            ),
+            (
+                "links.json".into(),
+                file(r#"{"note": "", "links": [["alba-a", "brem-a", 120], ["brem-a", "brem-b", 80, "Strait"]]}"#),
             ),
             (
                 "resources.json".into(),
@@ -643,6 +707,10 @@ mod tests {
         assert_eq!(c.provinces[1].counties, [CountyId(2), CountyId(1)]);
         assert_eq!(c.towns[c.counties[2].towns[1].index()].lon_lat, [1_500_000, 2_250_000]);
         assert_eq!(c.towns[c.counties[2].capital.index()].resources, [(ResourceId(0), 3)]);
+        // Links both ways, a county's in the order of where they lead; its people summed.
+        let link = |to: u32, km: u32, strait: bool| sim::Link { to: CountyId(to), km, strait };
+        assert_eq!(c.counties[1].links, [link(0, 120, false), link(2, 80, true)]);
+        assert_eq!(c.counties[2].pop, 20);
     }
 
     #[test]
@@ -674,6 +742,19 @@ mod tests {
                 "nation \"alba\": capital county \"alba-a\" is held by zeta",
             ]
         );
+
+        let mut files = tiny();
+        files.insert(
+            "links.json".into(),
+            br#"{"note": "", "links": [["brem-a", "alba-a", 1], ["alba-a", "zz", 1]]}"#.to_vec(),
+        );
+        assert_eq!(
+            problems(&files),
+            [
+                "links.json: [brem-a, alba-a] is out of order or repeated",
+                "links.json: unknown county \"zz\"; run npm run map:export",
+            ]
+        );
     }
 
     #[test]
@@ -683,6 +764,8 @@ mod tests {
         let c = compile(&only).unwrap();
         assert_eq!(c.nations.len(), 1);
         assert_eq!(c.nations[0].overlord, None);
+        // Only links between the counties kept.
+        assert!(c.counties[0].links.is_empty());
         assert!(only_provinces(&tiny(), &["provinces/x/nope.json".into()]).is_err());
     }
 }

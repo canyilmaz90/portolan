@@ -5,6 +5,8 @@
 //!   rules.json, resources.json, buildings.json   one file each
 //!   nations/<id>.json                            one nation per file
 //!   provinces/<continent>/<id>.json              one province of 1483 (its holder, counties, towns, landmarks) per file
+//!   links.json                                   which counties an army can march between, written by the map
+//!                                                export (`npm run map:export`) from the map's borders and straits
 //!
 //! Money is in hundredths, like the state.
 
@@ -18,7 +20,8 @@ use serde::Deserialize;
 pub struct Rules {
     #[serde(rename = "$schema", default)]
     pub schema: Option<String>,
-    pub starting_treasury: i64,
+    /// Months of its tax each nation starts with in its treasury.
+    pub starting_treasury_months: i64,
     /// Needs every nation starts with.
     #[serde(default)]
     pub starting_stock: BTreeMap<String, u32>,
@@ -31,6 +34,53 @@ pub struct Rules {
     /// Whether towns start with what such a place had built, or with nothing.
     #[serde(default)]
     pub starting_buildings: bool,
+    /// Percent of a subject's tax it pays its overlord each month.
+    pub tribute_pct: i64,
+    /// The men a nation can call up, in basis points of its people.
+    pub manpower_bp: i64,
+    /// Months for an empty pool of manpower to fill again.
+    pub manpower_refill_months: i64,
+    /// Men in a regiment at full strength.
+    pub regiment_men: u32,
+    /// What raising a regiment costs, and its monthly upkeep.
+    pub regiment_cost: i64,
+    pub regiment_upkeep: i64,
+    /// Percent of its manpower each nation has under arms on 1 January 1483, as far as half its tax pays for them.
+    pub starting_army_pct: i64,
+    /// How far an army marches in a day on open ground, in km.
+    pub march_km_per_day: u32,
+    /// Days to cross a strait.
+    pub strait_days: u32,
+    /// Days to take a county by siege, before its rank and ground make it longer.
+    pub siege_days: u32,
+    /// Years after a peace before the same nations may fight again.
+    pub truce_years: u32,
+}
+
+/// links.json: which counties an army can march between, each pair once, with the distance between them; written by
+/// the map export, never by hand.
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Links {
+    pub note: String,
+    pub links: Vec<Link>,
+}
+
+/// Two counties sharing a border, `[a, b, km]`, or either side of a strait, `[a, b, km, strait]`.
+#[derive(Deserialize, JsonSchema)]
+#[serde(untagged)]
+pub enum Link {
+    Land(String, String, u32),
+    Strait(String, String, u32, String),
+}
+
+impl Link {
+    pub fn ends(&self) -> (&str, &str, u32, bool) {
+        match self {
+            Link::Land(a, b, km) => (a, b, *km, false),
+            Link::Strait(a, b, km, _) => (a, b, *km, true),
+        }
+    }
 }
 
 #[derive(Clone, Copy, Default, Deserialize, JsonSchema)]

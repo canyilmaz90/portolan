@@ -82,6 +82,19 @@ Result (29 October):
 
 A lean economy (counties yield money and manpower), armies moving between counties, war with occupation and peace treaties that take counties, subjects and alliances, and an AI that plays it all. The slice: the Ottomans for ten years against their neighbors.
 
+Result (29 October):
+- **Content:** the map export writes each county's links (12,290: shared borders and four straits, with their lengths) into `data/content/links.json`; the rules gain tax, tribute, manpower, regiments, marching, sieges and truces.
+- **The sim:**
+  - the economy: tax and manpower from the people of the counties held and controlled, tribute to overlords, upkeep;
+  - armies: raised, marched by the quickest way they may go, split, merged, disbanded; battles over days with morale, rough ground and a seeded roll; retreat or destruction; sieges and occupation; attrition and reinforcement;
+  - war: declared on a bordering realm, the defender's allies joining; a score from occupation and battles; peace that takes counties (to the ally that occupies them, or the leader) or makes a subject, accepted by the score and war exhaustion; truces; nations that fall;
+  - alliances against a common threat;
+  - the AI for every nation the player doesn't play, deterministic and memoryless.
+- **Tests:** each system on the tiny world; ten years of the whole world under the AI (about 95 wars, 1,700 battles and 90 peaces, in 3 s), replayed exactly, and the same seed playing the same game.
+- **Godot:** army banners on the map with their paths, battles and sieges; occupied land striped; panels for a nation's purse and diplomacy, a war and its peace, an army, and raising regiments; news at the foot of the screen; the player picks a nation to play or watches. The game starts as the Ottomans (`-- --watch` to watch); `-- --war <dir>` plays the AI at top speed until the Ottomans fight, then takes screenshots.
+- **The slice:** with seed 1483 the Ottomans attack Poland in 1489 and take a county, then fight Venice and its allies (Poland among them) from 1491 and take six Polish counties around Lublin in 1492. Their vassals fight beside them.
+- **Numbers on the server:** the game runs about 1,100 days a second at top speed with every AI playing.
+
 ## v1
 
 - **M6: Pops and unrest.** Culture and religion groups per county, growth, migration, conversion, assimilation, revolts. New content: each county's culture and religion in 1483, written with checkers and reviewed by the user.

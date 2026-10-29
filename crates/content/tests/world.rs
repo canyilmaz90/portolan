@@ -1,5 +1,6 @@
 //! The real world of 1483: its content compiles, the committed content file is up to date with it, the map's county
-//! table numbers counties and holders as the sim does, and a year of it saves and replays exactly.
+//! table numbers counties and holders as the sim does, a year of it saves and replays exactly, and ten years of it
+//! played by the AI make war and peace and replay exactly.
 
 use std::sync::Arc;
 
@@ -84,4 +85,106 @@ fn a_year_of_the_world_saves_and_replays_exactly() {
         assert_eq!(state.province(c.province).unwrap().holder, c.holder);
     }
     assert!(state.nations.iter().all(|n| n.overlord.is_none_or(|o| o.index() < state.nations.len())));
+}
+
+/// Ten years of the world with every nation played by the AI: wars are declared, fought and ended by peace, and the
+/// game replays exactly. The step-5 slice: how the Ottomans fare against their neighbors.
+#[test]
+fn ten_years_of_the_ai() {
+    use portolan_sim::event::Event;
+    let world = world();
+    let content = &world.content;
+    let ottomans = content.nation("ottomans").unwrap();
+    let mut session = Session::new_game(Arc::clone(&world), 1483);
+    let start = std::time::Instant::now();
+    let (mut wars, mut peaces, mut battles, mut taken, mut occupied) = (0, 0, 0, 0, 0);
+    let mut ottoman_log = Vec::new();
+    let name = |n: portolan_sim::ids::NationId| content.nations[n.index()].name.clone();
+    let mut hash_at_two_years = 0;
+    for day in 0..3650 {
+        if day == 730 {
+            hash_at_two_years = session.hash();
+        }
+        session.run_ai(&[]);
+        let mut events = Vec::new();
+        session.advance(&mut events);
+        let day = portolan_sim::calendar::format(session.state().day);
+        for e in &events {
+            match e {
+                Event::WarDeclared { attacker, defender, .. } => {
+                    wars += 1;
+                    if [*attacker, *defender].contains(&ottomans)
+                        || session.state().wars.last().is_some_and(|w| w.side_of(ottomans).is_some())
+                    {
+                        ottoman_log.push(format!("{day}: {} declares war on {}", name(*attacker), name(*defender)));
+                    }
+                }
+                Event::PeaceMade { attacker, defender, counties, subject, .. } => {
+                    peaces += 1;
+                    if [*attacker, *defender].contains(&ottomans) {
+                        ottoman_log.push(format!(
+                            "{day}: peace between {} and {}: {counties} counties{}",
+                            name(*attacker),
+                            name(*defender),
+                            subject.map_or(String::new(), |s| format!(", {} made a subject", name(s)))
+                        ));
+                    }
+                }
+                Event::BattleFought { .. } => battles += 1,
+                Event::CountyTaken { county, from, to } => {
+                    taken += 1;
+                    if *from == Some(ottomans) || *to == ottomans {
+                        let who = |n: Option<portolan_sim::ids::NationId>| n.map_or("no one".into(), name);
+                        ottoman_log.push(format!(
+                            "{day}: {} from {} to {}",
+                            content.counties[county.index()].name,
+                            who(*from),
+                            name(*to)
+                        ));
+                    }
+                }
+                Event::CountyControlChanged { .. } => occupied += 1,
+                Event::CommandRejected { issuer, reason, .. } if *issuer == ottomans => {
+                    ottoman_log.push(format!("{day}: rejected: {reason}"))
+                }
+                _ => {}
+            }
+        }
+    }
+    let elapsed = start.elapsed();
+    let state = session.state();
+    let o = &state.nations[ottomans.index()];
+    let men: u32 = state.armies.iter().filter(|a| a.owner == ottomans).map(|a| a.men).sum();
+    println!(
+        "ten years in {:.1} s: {wars} wars, {peaces} peaces, {battles} battles, {occupied} sieges, {taken} counties changed hands; {} wars on",
+        elapsed.as_secs_f64(),
+        state.wars.len()
+    );
+    println!(
+        "the Ottomans: {} counties, {} ducats, {} men under arms, {} manpower, exhaustion {}",
+        state.holdings_of(ottomans).count(),
+        o.treasury / 100,
+        men,
+        o.manpower,
+        o.exhaustion
+    );
+    for line in &ottoman_log {
+        println!("  {line}");
+    }
+    let mut sizes: Vec<(usize, String)> = (0..content.nations.len())
+        .map(|i| (state.holdings_of(portolan_sim::ids::NationId::new(i)).count(), content.nations[i].name.clone()))
+        .collect();
+    sizes.sort();
+    sizes.reverse();
+    println!("largest: {:?}", &sizes[..12]);
+    assert!(wars > 0 && peaces > 0 && battles > 0);
+    let replayed = Session::replay(Arc::clone(&world), &session.replay_bytes().unwrap()).unwrap();
+    assert_eq!(replayed.hash(), session.hash());
+    // The AI is deterministic too: the same seed plays the same game.
+    let mut again = Session::new_game(Arc::clone(&world), 1483);
+    for _ in 0..730 {
+        again.run_ai(&[]);
+        again.advance(&mut Vec::new());
+    }
+    assert_eq!(again.hash(), hash_at_two_years);
 }

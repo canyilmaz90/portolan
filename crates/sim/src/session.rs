@@ -3,6 +3,7 @@
 
 use std::sync::Arc;
 
+use crate::ai;
 use crate::command::{self, Check, Command, Queued};
 use crate::content::World;
 use crate::event::Event;
@@ -88,6 +89,27 @@ impl Session {
         Ok(())
     }
 
+    /// Gives today's orders for each nation the AI plays (every one but `players`) whose turn it is to think. They
+    /// were checked against today's state by the AI, so they skip `validate`'s preview; the day checks them again.
+    pub fn run_ai(&mut self, players: &[NationId]) {
+        let day = self.state.day;
+        let due: Vec<NationId> = NationId::all(self.state.nations.len())
+            .filter(|n| !players.contains(n) && ai::thinks_today(*n, day))
+            .collect();
+        if due.is_empty() {
+            return;
+        }
+        let world = Arc::clone(&self.world);
+        let view = ai::View::new(&world.content, &self.state);
+        for nation in due {
+            for command in ai::orders(&world.content, &self.state, &view, nation) {
+                let seq = self.queue.iter().filter(|q| q.issuer == nation).count() as u32;
+                self.queue.push(Queued { day, issuer: nation, seq, command });
+            }
+        }
+        self.preview = None;
+    }
+
     /// Runs one day: today's commands, then the systems; what happened is added to `events`.
     pub fn advance(&mut self, events: &mut Vec<Event>) {
         let today = std::mem::take(&mut self.queue);
@@ -158,7 +180,7 @@ mod tests {
         assert_eq!(crate::hash::hex(play(1483, 0).0.hash()), GOLDEN);
     }
 
-    const GOLDEN: &str = "c19f0214f307a33d";
+    const GOLDEN: &str = "c3526eeee7627723";
 
     #[test]
     fn a_save_reloads_to_the_same_game_and_carries_its_days_orders() {

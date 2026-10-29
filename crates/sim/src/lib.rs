@@ -6,19 +6,26 @@
 //! - `command`: the only way to change the state, checked by `validate` before `apply`.
 //! - `step`: one day: its commands, then the systems due, in a fixed order.
 //! - `session`: the driver of a running game: orders, days, saves and replays.
+//! - `economy`, `military`, `war`: the systems of step 5's core loop: tax and manpower; armies, battles and sieges;
+//!   war, peace and alliances.
+//! - `ai`: orders for the nations no one plays, from the same state a player sees.
 
+pub mod ai;
 pub mod calendar;
 pub mod command;
 pub mod content;
+pub mod economy;
 pub mod event;
 pub mod fx;
 pub mod hash;
 pub mod ids;
+pub mod military;
 pub mod rng;
 pub mod save;
 pub mod session;
 pub mod state;
 pub mod step;
+pub mod war;
 
 #[cfg(test)]
 mod testing;

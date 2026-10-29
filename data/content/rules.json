@@ -1,1 +1,19 @@
-{"startingTreasury": 60000, "startingStock": {"grain": 100, "timber": 80, "stone": 60}, "taxPer1000Pop": 7, "foodPerSlot": 1, "cancelRefundPct": 50, "startingBuildings": true}
+{
+  "startingTreasuryMonths": 12,
+  "startingStock": {"grain": 100, "timber": 80, "stone": 60},
+  "taxPer1000Pop": 10,
+  "foodPerSlot": 1,
+  "cancelRefundPct": 50,
+  "startingBuildings": true,
+  "tributePct": 20,
+  "manpowerBp": 150,
+  "manpowerRefillMonths": 60,
+  "regimentMen": 1000,
+  "regimentCost": 2500,
+  "regimentUpkeep": 500,
+  "startingArmyPct": 60,
+  "marchKmPerDay": 25,
+  "straitDays": 3,
+  "siegeDays": 30,
+  "truceYears": 5
+}

@@ -64,7 +64,8 @@ pub enum Terrain {
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Rules {
-    pub starting_treasury: i64,
+    /// Months of its tax each nation starts with.
+    pub starting_treasury_months: i64,
     /// Needs every nation starts with.
     pub starting_stock: Vec<(ResourceId, u32)>,
     /// Monthly tax per 1000 people.
@@ -75,6 +76,27 @@ pub struct Rules {
     pub cancel_refund_pct: u32,
     /// Whether towns start with what such a place had built, or with nothing.
     pub starting_buildings: bool,
+    /// Percent of a subject's tax it pays its overlord each month.
+    pub tribute_pct: i64,
+    /// The men a nation can call up, in basis points of its people.
+    pub manpower_bp: i64,
+    /// Months for an empty pool of manpower to fill again.
+    pub manpower_refill_months: i64,
+    /// Men in a regiment at full strength.
+    pub regiment_men: u32,
+    /// What raising a regiment costs (hundredths), and its monthly upkeep.
+    pub regiment_cost: i64,
+    pub regiment_upkeep: i64,
+    /// Percent of its manpower each nation has under arms on 1 January 1483, as far as half its tax pays for them.
+    pub starting_army_pct: i64,
+    /// How far an army marches in a day on open ground, in km.
+    pub march_km_per_day: u32,
+    /// Days to cross a strait.
+    pub strait_days: u32,
+    /// Days to take a county by siege, before its rank and ground make it longer.
+    pub siege_days: u32,
+    /// Years after a peace before the same nations may fight again.
+    pub truce_years: u32,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -205,6 +227,19 @@ pub struct County {
     pub landmarks: Vec<LandmarkId>,
     /// Who lived there, where no state held it.
     pub people: Option<String>,
+    /// The people of its towns.
+    pub pop: u32,
+    /// The counties an army can march to from here, in id order.
+    pub links: Vec<Link>,
+}
+
+/// A way from one county to another: across their border, or over a strait.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Link {
+    pub to: CountyId,
+    /// Between the two counties' middles.
+    pub km: u32,
+    pub strait: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

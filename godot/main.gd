@@ -1,15 +1,18 @@
 extends Node3D
-## The map of 1483 and the game running on the sim's own thread (the bridge's SimHost). Selecting goes country first:
-## a click picks the nation holding the county (lit with its subjects), a second click on its land picks the province
-## and the county; right-click or Escape steps back. Until war exists (step 5), the conquest button hands 500 random
-## counties to random nations, through the same orders queue as any command.
+## The map of 1483 and the game running on the sim's own thread (the bridge's SimHost), the AI playing every nation
+## but the player's. Selecting goes country first: a click picks the nation holding the county (lit with its
+## subjects), a second click on its land picks the province and the county; a click on a banner picks an army, and
+## with one of the player's armies picked, a right-click on a county marches it there; otherwise right-click or Escape
+## steps back. The C key hands 500 random counties to random nations, for the bench.
 ##
 ##   godot --path godot -- --bench <dir>
 ## saves screenshots into <dir>, times a pan with conquests, prints the result and quits;
 ##   godot --path godot -- --views <dir>
 ## only saves the screenshots (and prints the GPU's time in each mode);
 ##   godot --path godot -- --gpu
-## only prints the GPU's time in each mode.
+## only prints the GPU's time in each mode;
+##   godot --path godot -- --war <dir>
+## watches the AI play at top speed until the Ottomans fight a war and occupy land, then saves screenshots of it.
 
 ## Days per second at each speed.
 const SPEEDS := [1, 3, 10, 30, 100]
@@ -21,8 +24,10 @@ const RELIEF_FULL := 300.0
 const RELIEF_SCALE := 12.0 / 4900.0
 const BATCH := 500
 const CONTENT := "res://data/content.bin"
-## Whose orders the buttons give, until a nation can be chosen.
+## The nation played at the start (the side panel's button plays another, or watches); `-- --watch` starts watching.
 const PLAYER := "ottomans"
+## The least time between rebuilding the side panel as days pass.
+const PANEL_EVERY_MS := 1000
 ## The least time between placing names again after borders change.
 const NAMES_EVERY_MS := 500
 ## How far a press may move and still count as a click (screen pixels).
@@ -56,7 +61,18 @@ var terrain_ms := 0
 var selected_nation := 0
 var selected_province := 0
 var selected_county := 0
+var selected_army := 0
+var selected_war := 0
 var hovered_county := 0
+## The peace being drawn up in the selected war: the counties picked, and whether the enemy becomes a subject.
+var peace_counties := {}
+var peace_subjugate := false
+var markers := ArmyMarkers.new()
+## Days played.
+var day := 0
+## Each county's occupier (0 for none), county 1 first.
+var occupiers := PackedInt32Array()
+var _panel_at := 0
 ## Each province's name, province 1 at index 0.
 var province_names := PackedStringArray()
 ## The camera's transform when the terrain's chunks were last picked.
@@ -85,7 +101,16 @@ func _ready() -> void:
 		push_error(error)
 	map.set_politics(sim.holders(), sim.province_numbers())
 	map.set_overlords(sim.overlords())
-	player = sim.nation_number(PLAYER)
+	if not OS.get_cmdline_user_args().has("--watch"):
+		player = sim.nation_number(PLAYER)
+	sim.set_player(player)
+	markers.map = map
+	markers.cam = cam
+	markers.terrain = terrain
+	markers.player = player
+	$Hud.add_child(markers)
+	$Hud.move_child(markers, 0)
+	_update_field()
 
 	var names_start := Time.get_ticks_msec()
 	names.setup(map, terrain.height_texture)
@@ -109,15 +134,27 @@ func _ready() -> void:
 	load_ms = Time.get_ticks_msec() - start
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 
-	var me := sim.nation(player)
-	hud.set_player(me.name, me.color)
+	hud.set_player(sim.nation(player) if player else {})
+	hud.check = func(order: Dictionary) -> String: return sim.validate(player, order) if player else "you are watching"
 	hud.pause_pressed.connect(_toggle_pause)
 	hud.speed_pressed.connect(_change_speed)
-	hud.conquer_pressed.connect(_conquer)
 	hud.nation_pressed.connect(_select_nation)
 	hud.county_pressed.connect(_select_county)
+	hud.war_pressed.connect(_select_war)
+	hud.army_pressed.connect(_select_army)
 	hud.close_pressed.connect(_clear_selection)
 	hud.mode_pressed.connect(_set_mode)
+	hud.play_pressed.connect(_play)
+	hud.order_given.connect(_give)
+	hud.peace_county_toggled.connect(func(county: int, on: bool):
+		if on:
+			peace_counties[county] = true
+		else:
+			peace_counties.erase(county)
+		_show_selection())
+	hud.peace_subjugate_toggled.connect(func(on: bool):
+		peace_subjugate = on
+		_show_selection())
 	_set_mode(mode)
 
 	var args := OS.get_cmdline_user_args()
@@ -127,6 +164,10 @@ func _ready() -> void:
 			await get_tree().process_frame
 		await _gpu_by_mode()
 		get_tree().quit()
+		return
+	if args.has("--war"):
+		var i := args.find("--war")
+		_war_views(args[i + 1] if i + 1 < args.size() else "user://war")
 		return
 	for flag in ["--bench", "--views"]:
 		if args.has(flag):
@@ -154,14 +195,26 @@ func _process(delta: float) -> void:
 		map.apply_changes(changes)
 		last_apply_ms = (Time.get_ticks_usec() - start) / 1000.0
 		conquests += holder_pairs.size() / 2
-		if selected_nation or selected_county:
+	if changes.occupiers:
+		occupiers = sim.occupiers()
+		map.set_occupiers(occupiers)
+	if changes.overlords:
+		map.set_overlords(sim.overlords())
+	day += changes.days
+	if changes.days > 0:
+		_update_field()
+		var now := Time.get_ticks_msec()
+		var pressing := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		if now - _panel_at >= PANEL_EVERY_MS and not pressing or applied_this_frame or changes.wars:
 			_show_selection()
+	if player:
+		hud.set_player(sim.nation(player))
 	if (_moved_realms.size() or _moved_provinces.size()) and Time.get_ticks_msec() - _names_at >= NAMES_EVERY_MS:
 		_place_names()
 	names.process()
 	for line in sim.take_messages():
 		message = line
-		print(line)
+		hud.add_news(line)
 	_update_view()
 	map.show_level_for(cam.pixels_per_map_pixel())
 	_show_hover()
@@ -180,7 +233,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_select_at(event.position)
 			_press_at = null
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-		_step_back()
+		if not _march_to(event.position):
+			_step_back()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -196,14 +250,19 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_1, KEY_2, KEY_3:
 			_set_mode((event.keycode - KEY_1) as WorldMap.Mode)
 		KEY_C:
-			_conquer()
+			if event.shift_pressed:
+				_conquer()
 		KEY_ESCAPE:
 			_step_back()
 
 
-## Country first: a county of another nation picks that nation; one of the picked nation's, or land no state holds,
-## picks the province and the county.
+## A banner picks its army. Otherwise country first: a county of another nation picks that nation; one of the picked
+## nation's, or land no state holds, picks the province and the county.
 func _select_at(screen: Vector2) -> void:
+	var army := markers.army_at(screen)
+	if army:
+		_select_army(army)
+		return
 	var point = cam.ground_at(screen)
 	var county := 0 if point == null else map.county_at(point)
 	if county == 0:
@@ -215,16 +274,28 @@ func _select_at(screen: Vector2) -> void:
 
 
 func _select_nation(nation: int) -> void:
+	_clear_picks()
 	selected_nation = nation
-	selected_province = 0
-	selected_county = 0
 	_show_selection()
 
 
 func _select_county(county: int) -> void:
+	_clear_picks()
 	selected_county = county
 	selected_province = map.province_of(county)
 	selected_nation = map.holder_of(county)
+	_show_selection()
+
+
+func _select_army(army: int) -> void:
+	_clear_picks()
+	selected_army = army
+	_show_selection()
+
+
+func _select_war(war: int) -> void:
+	_clear_picks()
+	selected_war = war
 	_show_selection()
 
 
@@ -236,20 +307,125 @@ func _step_back() -> void:
 
 
 func _clear_selection() -> void:
-	selected_nation = 0
-	selected_province = 0
-	selected_county = 0
+	_clear_picks()
 	_show_selection()
 
 
+func _clear_picks() -> void:
+	selected_nation = 0
+	selected_province = 0
+	selected_county = 0
+	selected_army = 0
+	selected_war = 0
+	peace_counties.clear()
+	peace_subjugate = false
+
+
 func _show_selection() -> void:
-	if selected_county:
+	_panel_at = Time.get_ticks_msec()
+	markers.selected = selected_army
+	markers.selected_path = PackedInt32Array()
+	if selected_army:
+		var army := sim.army(selected_army)
+		if army.is_empty():
+			_clear_selection()
+			return
+		markers.selected_path = army.path
+		var others := []
+		var all := sim.armies()
+		for i in all.id.size():
+			if all.owner[i] == army.owner and all.county[i] == army.county and all.id[i] != army.id:
+				others.append([all.id[i], all.men[i]])
+		hud.show_army(army, _nation_name, _county_name, others, army.owner == player)
+	elif selected_war:
+		_show_war()
+	elif selected_county:
 		selected_province = map.province_of(selected_county)
-		hud.show_province(sim.province(selected_province), selected_county, sim.county(selected_county), _nation_name, _county_name)
+		hud.show_province(sim.province(selected_province), selected_county, sim.county(selected_county), _nation_name, _county_name, player)
 	elif selected_nation:
-		hud.show_nation(sim.nation(selected_nation), _nation_name, _county_name)
+		hud.show_nation(sim.nation(selected_nation), _nation_name, _county_name, _war_name, player)
 	else:
 		hud.hide_panel()
+
+
+## The selected war, with the peace the player could offer if they lead a side in it.
+func _show_war() -> void:
+	var war := sim.war(selected_war)
+	if war.is_empty():
+		_clear_selection()
+		return
+	var ours := []
+	var theirs := []
+	for side in [war.attackers, war.defenders]:
+		if Array(side).has(player):
+			ours = Array(side)
+		else:
+			theirs = Array(side)
+	var take := []
+	var give := []
+	var value := {}
+	if not ours.is_empty():
+		for c in range(1, occupiers.size() + 1):
+			var occupier := occupiers[c - 1]
+			if occupier == 0:
+				continue
+			var holder := map.holder_of(c)
+			if theirs.has(holder) and ours.has(occupier):
+				take.append([c, _county_name(c)])
+			elif ours.has(holder) and theirs.has(occupier):
+				give.append([c, _county_name(c)])
+		for c in peace_counties.keys():
+			if not take.any(func(e): return e[0] == c) and not give.any(func(e): return e[0] == c):
+				peace_counties.erase(c)
+		value = sim.peace_value(player, selected_war, PackedInt32Array(peace_counties.keys()), peace_subjugate)
+	hud.show_war(war, _nation_name, player, take, give, peace_counties, peace_subjugate, value)
+
+
+func _war_name(war: int) -> String:
+	return sim.war(war).get("name", "")
+
+
+## Marches the selected army, if it's the player's, to the county under a screen point; false if there's none.
+func _march_to(screen: Vector2) -> bool:
+	if not selected_army or not player:
+		return false
+	var army := sim.army(selected_army)
+	if army.is_empty() or army.owner != player:
+		return false
+	var point = cam.ground_at(screen)
+	var county := 0 if point == null else map.county_at(point)
+	if county == 0:
+		return true
+	_give({"type": "move_army", "army": selected_army, "to": county})
+	return true
+
+
+## Gives an order as the player; a refusal shows in the news.
+func _give(order: Dictionary) -> void:
+	var problem := sim.submit(player, order)
+	if problem:
+		hud.add_news("Order refused: " + problem)
+	if order.type == "make_peace":
+		peace_counties.clear()
+		peace_subjugate = false
+
+
+## Plays a nation, or watches (0).
+func _play(nation: int) -> void:
+	player = nation
+	sim.set_player(player)
+	markers.player = player
+	hud.set_player(sim.nation(player) if player else {})
+	_show_selection()
+
+
+## Hands the markers the day's armies and sieges.
+func _update_field() -> void:
+	markers.armies = sim.armies()
+	var sieges := sim.sieges()
+	markers.sieges = {}
+	for i in sieges.county.size():
+		markers.sieges[sieges.county[i]] = [sieges.by[i], sieges.days[i], sieges.need[i]]
 
 
 func _nation_name(nation: int) -> String:
@@ -304,6 +480,8 @@ func _update_view() -> void:
 	terrain.set_height_scale(scale)
 	names.set_view(cam.height, scale)
 	marks.set_view(cam.height)
+	markers.height_scale = scale
+	terrain.material.set_shader_parameter("stripe_period", 10.0 / cam.pixels_per_map_pixel())
 	map.set_view(scale)
 	cam.set_height_scale(scale)
 	if terrain.visible and cam.transform != _picked_for:
@@ -366,6 +544,9 @@ func _show_hover() -> void:
 			text += ", subject of " + _nation_name(overlord)
 	else:
 		text += "\nNo state"
+	var occupier: int = occupiers[county - 1] if county <= occupiers.size() else 0
+	if occupier:
+		text += "\nOccupied by " + _nation_name(occupier)
 	hud.show_tooltip(text, mouse)
 
 
@@ -451,6 +632,61 @@ func _bench(dir: String, views_only: bool) -> void:
 		times.size(), times[times.size() / 2], times[int(times.size() * 0.99)], times[-1], gpu[gpu.size() / 2], gpu[-1]])
 	print("BENCH %d frames applied a batch: max %.2f ms · %d counties changed hands, last batch applied in %.2f ms" % [
 		batch_times.size(), Array(batch_times).max() if batch_times.size() else 0.0, conquests, last_apply_ms])
+	get_tree().quit()
+
+
+## Plays at top speed with the AI playing every nation until the Ottomans fight a war and occupy a few counties (or
+## for twelve years), prints how fast the days went, then shoots the front in each mode with a war and an army picked.
+func _war_views(dir: String) -> void:
+	dir = ProjectSettings.globalize_path(dir)
+	DirAccess.make_dir_recursive_absolute(dir)
+	while names.busy():
+		await get_tree().process_frame
+	var ottomans := sim.nation_number(PLAYER)
+	_play(0)
+	sim.set_days_per_second(2000)
+	sim.set_paused(false)
+	var start := Time.get_ticks_msec()
+	var fronts := 0
+	while day < 365 * 12 and fronts < 4:
+		await get_tree().process_frame
+		fronts = 0
+		for w in sim.nation(ottomans).wars:
+			var war := sim.war(w)
+			var side: Array = Array(war.attackers) if Array(war.attackers).has(ottomans) else Array(war.defenders)
+			for c in occupiers.size():
+				if occupiers[c] != 0 and side.has(occupiers[c]):
+					fronts += 1
+	sim.set_paused(true)
+	var seconds := (Time.get_ticks_msec() - start) / 1000.0
+	print("WAR %d days in %.1f s: %.0f days a second, at %s" % [day, seconds, day / seconds, sim.date()])
+	await get_tree().process_frame
+	var wars: PackedInt32Array = sim.nation(ottomans).wars
+	# The front: the first occupied county of the Ottomans' first war, or Anatolia.
+	var focus := map.project(28.0, 42.0)
+	for c in occupiers.size():
+		if occupiers[c] != 0 and (map.realm_of(map.holder_of(c + 1)) == ottomans or map.realm_of(occupiers[c]) == ottomans):
+			focus = markers.county_point(c + 1)
+			break
+	var army := 0
+	var all := sim.armies()
+	for i in all.id.size():
+		if all.owner[i] == ottomans and (army == 0 or all.men[i] > sim.army(army).men):
+			army = all.id[i]
+	for m in WorldMap.Mode.values():
+		_set_mode(m)
+		var prefix: String = WorldMap.Mode.keys()[m].to_lower() + "-"
+		if wars.size():
+			_select_war(wars[0])
+		cam.look_at_map(focus, 700.0)
+		await _shoot(dir, prefix + "war")
+		_select_nation(ottomans)
+		cam.look_at_map(focus, 220.0)
+		await _shoot(dir, prefix + "front")
+		if army:
+			_select_army(army)
+			cam.look_at_map(markers.county_point(sim.army(army).county), 120.0)
+			await _shoot(dir, prefix + "army")
 	get_tree().quit()
 
 

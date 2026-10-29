@@ -6,10 +6,12 @@ use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
 use portolan_sim::command::{Check, Command};
+use portolan_sim::economy::{self, Budget};
 use portolan_sim::event::Event;
-use portolan_sim::ids::NationId;
+use portolan_sim::ids::{CountyId, NationId, WarId};
 use portolan_sim::session::Session;
-use portolan_sim::state::{CountyState, ProvinceState, State};
+use portolan_sim::state::{Army, CountyState, NationState, ProvinceState, State, War};
+use portolan_sim::{military, war};
 
 pub enum Request {
     /// Speed and pause are the session's settings, not commands: they don't change the game.
@@ -27,23 +29,31 @@ pub enum Request {
     },
     Save(Sender<Vec<u8>>),
     Hash(Sender<u64>),
+    /// The nations people play; the AI plays the rest.
+    Players(Vec<NationId>),
+    /// Runs a question about the game on the sim thread, between days.
+    Inspect(Box<dyn FnOnce(&Session) + Send>),
     Stop,
 }
 
-/// What the sim did: the day it reached and what happened on the way, with who holds what if that changed.
+/// What the sim did: the day it reached and what happened on the way, with who holds what if that changed, and
+/// where the armies are.
 pub struct Update {
     pub day: u32,
     pub events: Vec<Event>,
     pub politics: Option<Politics>,
+    pub field: Field,
 }
 
-/// Who holds what: each county's holder and province, the provinces, and each nation's overlord. The map and the UI
-/// read it between days.
+/// Who holds what: each county's holder, province, occupier and siege, the provinces, each nation's overlord, the
+/// wars and the alliances. The map and the UI read it between days.
 #[derive(Clone, Debug, Default)]
 pub struct Politics {
     pub counties: Vec<CountyState>,
     pub provinces: Vec<Option<ProvinceState>>,
     pub overlords: Vec<Option<NationId>>,
+    pub wars: Vec<War>,
+    pub alliances: Vec<(NationId, NationId)>,
 }
 
 impl Politics {
@@ -52,6 +62,57 @@ impl Politics {
             counties: state.counties.clone(),
             provinces: state.provinces.clone(),
             overlords: state.nations.iter().map(|n| n.overlord).collect(),
+            wars: state.wars.clone(),
+            alliances: state.alliances.clone(),
+        }
+    }
+}
+
+/// A siege: the county, the besieger, the days it has lasted and the days it takes.
+pub type SiegeView = (CountyId, NationId, u32, u32);
+
+/// The armies as they stand at the end of a day, each with how far along its next leg it has marched (0 to 1), and
+/// the counties where battles are fought.
+#[derive(Clone, Debug, Default)]
+pub struct Field {
+    pub armies: Vec<(Army, f32)>,
+    pub battles: Vec<CountyId>,
+    pub sieges: Vec<SiegeView>,
+    pub nations: Vec<NationState>,
+    pub budgets: Vec<Budget>,
+    /// The most manpower each nation can have.
+    pub caps: Vec<i64>,
+    /// Each war's score for its attackers, in basis points.
+    pub scores: Vec<(WarId, i64)>,
+}
+
+impl Field {
+    pub fn of(session: &Session) -> Self {
+        let content = &session.world().content;
+        let state = session.state();
+        let armies = state
+            .armies
+            .iter()
+            .map(|a| {
+                let leg = a.path.first().and_then(|&next| military::link(content, a.county, next));
+                let along = leg.map_or(0.0, |l| a.marched as f32 / military::leg_days(content, l) as f32);
+                (a.clone(), along)
+            })
+            .collect();
+        let sieges = (state.counties.iter().enumerate())
+            .filter_map(|(i, c)| {
+                let county = CountyId::new(i);
+                c.siege.map(|s| (county, s.by, s.days, military::siege_days(content, state, county)))
+            })
+            .collect();
+        Self {
+            armies,
+            battles: state.battles.iter().map(|b| b.county).collect(),
+            sieges,
+            nations: state.nations.clone(),
+            budgets: economy::budgets(content, state),
+            caps: economy::manpower_caps(content, state),
+            scores: state.wars.iter().map(|w| (w.id, war::score(content, state, w))).collect(),
         }
     }
 }
@@ -108,6 +169,7 @@ fn run(
     outbox: Sender<Update>,
 ) {
     let mut next_day = Instant::now();
+    let mut players: Vec<NationId> = Vec::new();
     loop {
         let wait = if paused || days_per_second == 0 {
             Duration::from_secs(3600)
@@ -143,17 +205,29 @@ fn run(
                 let _ = reply.send(session.hash());
                 continue;
             }
+            Ok(Request::Players(list)) => {
+                players = list;
+                continue;
+            }
+            Ok(Request::Inspect(question)) => {
+                question(&session);
+                continue;
+            }
             Ok(Request::Stop) | Err(RecvTimeoutError::Disconnected) => return,
             Err(RecvTimeoutError::Timeout) => {
+                session.run_ai(&players);
                 session.advance(&mut events);
                 next_day += Duration::from_secs(1) / days_per_second.max(1);
                 // After a stall, don't race to catch up.
                 next_day = next_day.max(Instant::now() - Duration::from_millis(100));
             }
         }
-        let changed = events.iter().any(|e| matches!(e, Event::CountyTaken { .. } | Event::ProvincesChanged { .. }));
+        let changed = events.iter().any(|e| {
+            !matches!(e, Event::CommandRejected { .. } | Event::BattleFought { .. } | Event::ArmyDestroyed { .. })
+        });
         let politics = changed.then(|| Politics::of(session.state()));
-        if outbox.send(Update { day: session.state().day, events, politics }).is_err() {
+        let field = Field::of(&session);
+        if outbox.send(Update { day: session.state().day, events, politics, field }).is_err() {
             return;
         }
     }
@@ -177,6 +251,8 @@ mod tests {
         let world = world();
         let ottomans = world.content.nation("ottomans").unwrap();
         let runner = Runner::start(Session::new_game(world, 1), 1000, false);
+        // Played, so the AI gives the Ottomans no orders of its own.
+        runner.send(Request::Players(vec![ottomans]));
         runner.send(Request::Submit { issuer: ottomans, command: Command::DebugConquer { count: 500 } });
         runner.send(Request::Submit { issuer: ottomans, command: Command::DebugConquer { count: 0 } });
         let deadline = Instant::now() + Duration::from_secs(5);
@@ -187,7 +263,7 @@ mod tests {
                 for e in u.events {
                     match e {
                         Event::CountyTaken { .. } => taken += 1,
-                        Event::CommandRejected { .. } => rejected += 1,
+                        Event::CommandRejected { issuer, .. } if issuer == ottomans => rejected += 1,
                         _ => {}
                     }
                 }

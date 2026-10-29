@@ -4,8 +4,9 @@
 //   npm run map:export [-- --preview <png>]
 //
 // Reads build/map/world-{lo,mid,hi,max}.topo.json and meta.json, and the 1483 content (data/content/), and writes
-// godot/data/map/: shapes_<level>.bin.zst, county_ids.rg8.zst, coast.r8.zst and counties.json; and for the terrain's
-// export (scripts/terrain/export.ts), build/map/lake_ids.r16.zst.
+// godot/data/map/: shapes_<level>.bin.zst, county_ids.rg8.zst, coast.r8.zst and counties.json; for the terrain's
+// export (scripts/terrain/export.ts), build/map/lake_ids.r16.zst; and for the sim, data/content/links.json: which
+// counties an army can march between, by land or across a strait.
 //
 // Everything is in the image's pixels: Miller cylindrical, east-west wrapping, 84°N to about 57.8°S, WIDTH x HEIGHT.
 // County n is counties[n - 1] in the table, the counties sorted by id as the sim numbers them; 0 is water.
@@ -31,7 +32,8 @@ import { join } from "node:path";
 import { crc32, deflateSync, zstdCompressSync } from "node:zlib";
 import mapshaper from "mapshaper";
 import { loadContent } from "../content/load.ts";
-import { OUT_DIR, OUT_META, OUT_TOPO, ROOT } from "./paths.ts";
+import { haversineKm } from "./lib.ts";
+import { ADJACENCY_OVERRIDES, CONTENT_DIR, OUT_DIR, OUT_META, OUT_TOPO, ROOT } from "./paths.ts";
 
 const WIDTH = 8192;
 const HEIGHT = 4096;
@@ -137,7 +139,7 @@ function fill(shape: Ring[], value: number, target = ids): number {
 
 // --- Content ---------------------------------------------------------------------------------------------------
 
-type Meta = { subregions: { id: string; name: string; region: string; label: [number, number] }[] };
+type Meta = { subregions: { id: string; name: string; region: string; label: [number, number]; neighbors: string[] }[] };
 const meta = JSON.parse(readFileSync(OUT_META, "utf8")) as Meta;
 const content = loadContent();
 const nations = content.nationIds.map((id) => content.nations[id]!);
@@ -292,6 +294,51 @@ const table = {
     return { id: c.id, name: c.name, province: c.region, holder: holderOf(c.id), label: [Math.round(x), Math.round(y)] };
   }),
 };
+// --- Links -----------------------------------------------------------------------------------------------------
+
+/**
+ * The counties an army can march between: those sharing a land border (across 180° too), and those either side of a
+ * strait in data/map/adjacency-overrides.json, found by its ends in the county image. Each pair once, a before b,
+ * with the distance between their label points in km: [a, b, km] or [a, b, km, strait].
+ */
+function writeLinks(): number {
+  const label = new Map(counties.map((c) => [c.id, c.label]));
+  const links = new Map<string, [string, string, number, string?]>();
+  const add = (a: string, b: string, strait?: string) => {
+    if (a === b) return;
+    const [x, y] = a < b ? [a, b] : [b, a];
+    const km = Math.round(haversineKm(label.get(x)!, label.get(y)!));
+    links.set(`${x} ${y}`, strait ? [x, y, km, strait] : [x, y, km]);
+  };
+  for (const c of counties) for (const n of c.neighbors) add(c.id, n);
+  // The county at a strait's end, or the nearest within a few pixels (a narrow cape can fall between them).
+  const countyAt = (lonLat: [number, number]): string | undefined => {
+    const [x, y] = project(lonLat).map(Math.floor) as [number, number];
+    let best: [number, number] | undefined;
+    for (let dy = -4; dy <= 4; dy++) {
+      for (let dx = -4; dx <= 4; dx++) {
+        const v = ids[Math.min(HEIGHT - 1, Math.max(0, y + dy)) * WIDTH + (((x + dx) % WIDTH) + WIDTH) % WIDTH]!;
+        const d = dx * dx + dy * dy;
+        if (v > 0 && (!best || d < best[1])) best = [v, d];
+      }
+    }
+    return best ? counties[best[0] - 1]!.id : undefined;
+  };
+  const straits = JSON.parse(readFileSync(ADJACENCY_OVERRIDES, "utf8")) as { name: string; a: [number, number]; b: [number, number] }[];
+  for (const strait of straits) {
+    const [a, b] = [countyAt(strait.a), countyAt(strait.b)];
+    if (!a || !b) throw new Error(`strait "${strait.name}": its ${a ? "b" : "a"} end is not on a county`);
+    add(a, b, strait.name);
+  }
+  const sorted = [...links.values()].sort((p, q) => (p[0] !== q[0] ? (p[0] < q[0] ? -1 : 1) : p[1] < q[1] ? -1 : 1));
+  const body = sorted.map((l) => "    " + JSON.stringify(l)).join(",\n");
+  const note = "Written by npm run map:export from the map's borders and data/map/adjacency-overrides.json; don't edit.";
+  writeFileSync(join(CONTENT_DIR, "links.json"), `{\n  "note": ${JSON.stringify(note)},\n  "links": [\n${body}\n  ]\n}\n`);
+  return sorted.length;
+}
+
+console.log(`links: ${writeLinks()} between counties`);
+
 // --- Shapes ----------------------------------------------------------------------------------------------------
 
 const POINTS_PER_PIXEL = 256;

@@ -26,6 +26,8 @@ uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 // For the political mode: the county image, a county's number a pixel (low byte, high byte).
 uniform sampler2D county_ids : filter_nearest, repeat_enable;
 uniform vec3 pale : source_color = vec3(0.93, 0.91, 0.86);
+// The spacing of the stripes on occupied land, in map pixels (set as the camera moves).
+uniform float stripe_period = 4.0;
 // Height exaggeration for shading only, so relief shows before the ground rises.
 uniform float shade_relief = 0.0042;
 uniform float lat_top = 84.0;
@@ -336,6 +338,20 @@ void fragment() {
 	land_color = mix(land_color, snow * (0.5 + 0.42 * sun) * mix(1.0, occlusion, 0.5), snowy * 0.92);
 	if (map_mode == MODE_POLITICAL) {
 		land_color = political(map_xz, footprint) * (0.58 + 0.42 * sun) * mix(1.0, occlusion, 0.6) * (1.0 - 0.1 * mass);
+	}
+	// Occupied land: stripes of the occupier's color, about ten screen pixels apart where the camera looks.
+	ivec2 size = textureSize(county_ids, 0);
+	ivec2 here = ivec2(floor(map_xz));
+	here = ivec2((here.x % size.x + size.x) % size.x, clamp(here.y, 0, size.y - 1));
+	int county = pair(texelFetch(county_ids, here, 0).rg);
+	int occupier = county == 0 ? 0 : occupier_of(county);
+	if (occupier != 0) {
+		float band = abs(fract((map_xz.x + map_xz.y) / stripe_period) - 0.5);
+		float aa = clamp(footprint / stripe_period, 0.01, 0.5);
+		// Where the stripes would shimmer (far off in a tilted view), their average.
+		float stripe = mix(1.0 - smoothstep(0.22 - aa, 0.22 + aa, band), 0.44, smoothstep(0.15, 0.4, aa));
+		vec3 ink = color_of(occupier) * (0.58 + 0.42 * sun);
+		land_color = mix(land_color, ink, stripe * (map_mode == MODE_POLITICAL ? 0.85 : 0.6));
 	}
 
 	// Water: lighter in the shallows and along the coast, waves, foam at the shore.

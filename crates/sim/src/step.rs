@@ -6,6 +6,7 @@ use crate::command::{self, Queued};
 use crate::content::Content;
 use crate::event::Event;
 use crate::state::State;
+use crate::{economy, military, war};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Cadence {
@@ -31,8 +32,14 @@ pub struct System {
 }
 
 /// Every system, in the order they run within a day. The order is part of the rules: changing it changes games.
-/// The economy, armies and war come in step 5.
-pub const SYSTEMS: &[System] = &[];
+pub const SYSTEMS: &[System] = &[
+    System { name: "march", cadence: Cadence::Daily, run: military::march },
+    System { name: "battles", cadence: Cadence::Daily, run: military::battles },
+    System { name: "sieges", cadence: Cadence::Daily, run: military::sieges },
+    System { name: "economy", cadence: Cadence::Monthly, run: economy::monthly },
+    System { name: "armies", cadence: Cadence::Monthly, run: military::monthly },
+    System { name: "war", cadence: Cadence::Monthly, run: war::monthly },
+];
 
 pub fn step(content: &Content, state: &mut State, commands: &[Queued], events: &mut Vec<Event>) {
     apply_commands(content, state, commands, events);
