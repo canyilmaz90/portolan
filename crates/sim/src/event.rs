@@ -58,6 +58,16 @@ pub enum Event {
         owner: NationId,
         county: CountyId,
     },
+    /// `host` lets `guest`'s armies cross its realm.
+    AccessGranted {
+        host: NationId,
+        guest: NationId,
+    },
+    /// That access ended: cancelled by either, or by war between them.
+    AccessEnded {
+        host: NationId,
+        guest: NationId,
+    },
     AllianceMade {
         a: NationId,
         b: NationId,

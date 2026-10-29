@@ -83,7 +83,7 @@ Each system says what v1 has. Numbers are tuned when the system is built.
 - **Claims and reasons for war** (casus belli) decide what a war may take.
 - **Step 5's lean version** (`crates/sim/src/military.rs`, `war.rs`):
   - armies of 1,000-man regiments, raised from manpower and money, with no regiment types or generals yet;
-  - marching over the counties' links (shared borders, and the straits in `data/map/adjacency-overrides.json`), longer into rough ground; an army may enter its realm's land, its allies', its enemies' and land no state holds;
+  - marching over the counties' links (shared borders, and the straits in `data/map/adjacency-overrides.json`), longer into rough ground; an army may enter its realm's land, its allies', its enemies', the realms that grant it military access, and land no state holds (trespassing would be a cause of war). With an army selected, the land it can't enter is dimmed, and a refused march names the realm in its way or the sea (step 6);
   - battles lasting days until a side's morale breaks; the loser falls back to a neighboring county or is destroyed;
   - sieges of a month and more, longer for rough ground and capitals; attrition in enemy land and beyond what a county can feed;
   - the war score from occupation and battles; peace (counties, or making the other leader a subject) when the terms are worth no more than the score, moved by war exhaustion; then a five-year truce;
@@ -95,6 +95,7 @@ Each system says what v1 has. Numbers are tuned when the system is built.
 - **Subjects:** vassals and tributaries, which can be annexed over time.
 - **Aggressive expansion** angers the neighbors of the land taken, and anger raises coalitions. This is the brake on snowballing toward world domination.
 - Personal unions come with rulers, after v1.
+- **Military access:** a realm may let another's armies cross its land. It is asked for and granted at once unless the asker is at war with one of its allies. Either side may end it, and war between them ends it; armies left where they may no longer stand go home. The AI asks when the way to its enemy is closed (step 6).
 - **Step 5's lean version:** alliances between nations that answer to no one, made when a third, stronger realm borders them both; the defender's allies join its wars; a subject fights in its overlord's wars and makes no war or alliance of its own. Opinion, aggressive expansion, coalitions and annexing subjects come with diplomacy in v1.
 
 ### Seas and discovery

@@ -62,6 +62,11 @@ var selected_nation := 0
 var selected_province := 0
 var selected_county := 0
 var selected_army := 0
+## Where the selected army, if it's the player's, may march (SimHost.reach); empty otherwise.
+var reach := PackedInt32Array()
+## The county the tooltip last asked the sim about, and why the selected army can't march there ("" if it can).
+var _problem_county := 0
+var _problem := ""
 var selected_war := 0
 var hovered_county := 0
 ## The peace being drawn up in the selected war: the counties picked, and whether the enemy becomes a subject.
@@ -325,11 +330,16 @@ func _show_selection() -> void:
 	_panel_at = Time.get_ticks_msec()
 	markers.selected = selected_army
 	markers.selected_path = PackedInt32Array()
+	var army := sim.army(selected_army) if selected_army else {}
+	if selected_army and army.is_empty():
+		_clear_selection()
+		return
+	var new_reach := sim.reach(selected_army) if army and army.owner == player else PackedInt32Array()
+	if new_reach != reach:
+		reach = new_reach
+		map.set_reach(reach)
+		_problem_county = 0
 	if selected_army:
-		var army := sim.army(selected_army)
-		if army.is_empty():
-			_clear_selection()
-			return
 		markers.selected_path = army.path
 		var others := []
 		var all := sim.armies()
@@ -400,11 +410,13 @@ func _march_to(screen: Vector2) -> bool:
 	return true
 
 
-## Gives an order as the player; a refusal shows in the news.
+## Gives an order as the player; a refusal shows in the news at once.
 func _give(order: Dictionary) -> void:
-	var problem := sim.submit(player, order)
+	var problem := sim.validate(player, order)
+	if problem == "":
+		problem = sim.submit(player, order)
 	if problem:
-		hud.add_news("Order refused: " + problem)
+		hud.add_news("Order refused: " + problem[0].to_upper() + problem.substr(1))
 	if order.type == "make_peace":
 		peace_counties.clear()
 		peace_subjugate = false
@@ -547,6 +559,16 @@ func _show_hover() -> void:
 	var occupier: int = occupiers[county - 1] if county <= occupiers.size() else 0
 	if occupier:
 		text += "\nOccupied by " + _nation_name(occupier)
+	if county <= reach.size():
+		var days := reach[county - 1] - 1
+		if days > 0:
+			text += "\nYour army marches here in %d days" % days
+		elif days < 0:
+			if county != _problem_county:
+				_problem_county = county
+				_problem = sim.march_problem(selected_army, county)
+			if _problem:
+				text += "\nYour army can't march here:\n" + _problem[0].to_upper() + _problem.substr(1)
 	hud.show_tooltip(text, mouse)
 
 
@@ -673,6 +695,14 @@ func _war_views(dir: String) -> void:
 	for i in all.id.size():
 		if all.owner[i] == ottomans and (army == 0 or all.men[i] > sim.army(army).men):
 			army = all.id[i]
+	# The army's shot plays the Ottomans, so it shows where the army may march; one refusal is printed.
+	_play(ottomans)
+	if army:
+		var reach_now := sim.reach(army)
+		for c in reach_now.size():
+			if reach_now[c] < 0:
+				print("WAR %s can't march to %s: %s" % [_nation_name(ottomans), _county_name(c + 1), sim.march_problem(army, c + 1)])
+				break
 	for m in WorldMap.Mode.values():
 		_set_mode(m)
 		var prefix: String = WorldMap.Mode.keys()[m].to_lower() + "-"
@@ -685,7 +715,7 @@ func _war_views(dir: String) -> void:
 		await _shoot(dir, prefix + "front")
 		if army:
 			_select_army(army)
-			cam.look_at_map(markers.county_point(sim.army(army).county), 120.0)
+			cam.look_at_map(markers.county_point(sim.army(army).county), 1100.0)
 			await _shoot(dir, prefix + "army")
 	get_tree().quit()
 

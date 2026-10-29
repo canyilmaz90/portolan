@@ -68,8 +68,8 @@ pub fn siege_days(content: &Content, state: &State, county: CountyId) -> u32 {
     days
 }
 
-/// Who may enter which counties: their own realm's, their allies', their enemies' and land no state holds. Worked
-/// out per holder as asked, so a route asks each holder once.
+/// Who may enter which counties: their own realm's, their allies', their enemies', the realms that grant them
+/// military access, and land no state holds. Worked out per holder as asked, so a route asks each holder once.
 pub struct Access<'a> {
     state: &'a State,
     nation: NationId,
@@ -86,7 +86,10 @@ impl<'a> Access<'a> {
         let Some(holder) = self.state.counties[county.index()].holder else { return true };
         *self.known[holder.index()].get_or_insert_with(|| {
             let realm = self.state.realm_of(holder);
-            realm == self.realm || self.state.allied(realm, self.realm) || self.state.hostile(self.nation, holder)
+            realm == self.realm
+                || self.state.allied(realm, self.realm)
+                || self.state.hostile(self.nation, holder)
+                || self.state.grants_access(realm, self.realm)
         })
     }
 }
@@ -100,10 +103,20 @@ pub struct Reach {
 
 impl Reach {
     pub fn new(content: &Content, state: &State, nation: NationId, start: CountyId, max_days: u32) -> Self {
+        let mut access = Access::new(state, nation);
+        Self::search(content, start, max_days, |c| access.may_enter(c))
+    }
+
+    /// The way over land with every border open, as if the army might go anywhere: what's left out lies across the
+    /// sea.
+    pub fn open(content: &Content, start: CountyId, max_days: u32) -> Self {
+        Self::search(content, start, max_days, |_| true)
+    }
+
+    fn search(content: &Content, start: CountyId, max_days: u32, mut may_enter: impl FnMut(CountyId) -> bool) -> Self {
         let n = content.counties.len();
         let mut days = vec![u32::MAX; n];
         let mut from = vec![None; n];
-        let mut access = Access::new(state, nation);
         let mut queue = std::collections::BinaryHeap::new();
         days[start.index()] = 0;
         queue.push(std::cmp::Reverse((0u32, start)));
@@ -113,7 +126,7 @@ impl Reach {
             }
             for link in &content.counties[at.index()].links {
                 let next = d + leg_days(content, link);
-                if next < days[link.to.index()] && next <= max_days && access.may_enter(link.to) {
+                if next < days[link.to.index()] && next <= max_days && may_enter(link.to) {
                     days[link.to.index()] = next;
                     from[link.to.index()] = Some(at);
                     queue.push(std::cmp::Reverse((next, link.to)));
@@ -153,6 +166,42 @@ pub fn route(
     to: CountyId,
 ) -> Option<Vec<CountyId>> {
     Reach::new(content, state, nation, from, u32::MAX - 1).path_to(to)
+}
+
+/// What keeps an army from a county it can't march to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Blocker {
+    /// No way over land: the county lies across the sea, and armies cross it only by the straits.
+    Sea,
+    /// The first realm on the shortest way over land that doesn't let the army in, by its head.
+    Realm(NationId),
+}
+
+/// Why `nation`'s army can't march from one county to another; `None` if it can.
+pub fn blocker(content: &Content, state: &State, nation: NationId, from: CountyId, to: CountyId) -> Option<Blocker> {
+    if route(content, state, nation, from, to).is_some() {
+        return None;
+    }
+    let Some(way) = Reach::open(content, from, u32::MAX - 1).path_to(to) else { return Some(Blocker::Sea) };
+    let mut access = Access::new(state, nation);
+    let closed = way.into_iter().find(|&c| !access.may_enter(c))?;
+    Some(Blocker::Realm(state.realm_of(state.counties[closed.index()].holder?)))
+}
+
+/// A blocker in words for the player.
+pub fn blocker_text(content: &Content, state: &State, to: CountyId, blocker: Blocker) -> String {
+    let county = &content.counties[to.index()].name;
+    match blocker {
+        Blocker::Sea => format!("{county} lies across the sea: armies cross it only by the straits until fleets come"),
+        Blocker::Realm(realm) => {
+            let name = &content.nations[realm.index()].name;
+            if state.counties[to.index()].holder.is_some_and(|h| state.realm_of(h) == realm) {
+                format!("{name} doesn't let your armies in: ask it for military access, or declare war")
+            } else {
+                format!("the way to {county} crosses {name}'s land: ask it for military access, or declare war")
+            }
+        }
+    }
 }
 
 /// Each county where armies stand, with the indices of its armies (into `state.armies`), by county.
@@ -461,6 +510,33 @@ mod tests {
         assert_eq!(route(content, &state, alba, c("alba-1"), c("brem-2")), None);
         at_war(&mut state, vec![alba, tiny_id::nation(&world, "cora")], vec![brem]);
         assert_eq!(route(content, &state, alba, c("alba-2"), c("brem-1")), Some(vec![c("alba-3"), c("brem-1")]));
+    }
+
+    #[test]
+    fn a_refused_march_names_the_realm_or_the_sea_in_its_way() {
+        let world = tiny();
+        let content = &world.content;
+        let state = State::start(content, 1);
+        let alba = tiny_id::nation(&world, "alba");
+        let brem = tiny_id::nation(&world, "brem");
+        let c = |id| tiny_id::county(&world, id);
+        assert_eq!(blocker(content, &state, alba, c("alba-1"), c("wild-1")), None);
+        // Brem-2 is nearest through Brem-1 across the strait; Brem's land is closed either way.
+        assert_eq!(blocker(content, &state, alba, c("alba-1"), c("brem-2")), Some(Blocker::Realm(brem)));
+        assert_eq!(blocker(content, &state, alba, c("alba-1"), c("isle-1")), Some(Blocker::Sea));
+        assert_eq!(
+            blocker_text(content, &state, c("isle-1"), Blocker::Sea),
+            "Isle One lies across the sea: armies cross it only by the straits until fleets come"
+        );
+        // To land no one holds beyond Alba's, the way is named.
+        let mut state = state;
+        state.counties[c("alba-2").index()].holder = None;
+        let way = blocker(content, &state, brem, c("brem-1"), c("alba-2")).unwrap();
+        assert_eq!(way, Blocker::Realm(alba));
+        assert_eq!(
+            blocker_text(content, &state, c("alba-2"), way),
+            "the way to Alba Two crosses Alba's land: ask it for military access, or declare war"
+        );
     }
 
     #[test]

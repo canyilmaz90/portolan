@@ -95,11 +95,53 @@ Result (29 October):
 - **The slice:** with seed 1483 the Ottomans attack Poland in 1489 and take a county, then fight Venice and its allies (Poland among them) from 1491 and take six Polish counties around Lublin in 1492. Their vassals fight beside them.
 - **Numbers on the server:** the game runs about 1,100 days a second at top speed with every AI playing.
 
+## Step 6: Marching that explains itself
+
+The user's feedback on step 5:
+- nothing on the map looks like EU5 or Total War: no towns, armies as flat plates;
+- "the order refused, the army can't march to XX", and the game seems stuck;
+- the AI attacks at random;
+- starting armies don't follow the nations' real strength;
+- armies should be trained from different kinds of units;
+- there are no cities, and cities should grow, build, have walls and garrisons, train units, and yield money and men;
+- resources are missing, and should have a map mode.
+
+Steps 6 to 9 answer it before v1.
+
+Result (29 October):
+- **What happened:** the marching rule already held (an army enters only its realm, its allies', its enemies' and land no state holds), but a refusal never said why. Enemies behind a neutral realm, and islands, couldn't be reached at all. The Ottoman army can't reach 7 of its own counties across the sea, and Venice's 21 of 40.
+- **No freeze was found:** a headless repro gave the Ottomans march orders for two years, at peace and at war, and every order moved its army or was refused at once.
+- **Refusals name the cause:** the realm in the way ("the way to A Coruña crosses Kingdom of Hungary's land: ask it for military access, or declare war"), or the sea ("armies cross it only by the straits until fleets come").
+- **On the map:** with one of the player's armies selected, the land it can't enter is dimmed. The tooltip gives the days to march there, or the reason it can't. A refused order shows in the news at once.
+- **Military access:** asked for from a nation's panel, granted unless the asker fights one of the host's allies, ended by either side or by war; the AI asks when its enemy is out of reach.
+
+## Step 7: Towns, buildings and resources
+
+- **Towns become state,** with their people, buildings, walls and garrison; a county's people are its towns'.
+- **The economy from learn-cc:** buildings built in a town's slots, resources produced by richness and buildings, a national stock of needs, coin minted, trade goods sold; growth with food and buildings.
+- **Walls and garrisons,** so a siege is of the county's seat.
+- **Content:** a buildings pass (walls, barracks, stables, a foundry, institutes, markets, plantations) and a resources pass for 1483.
+- **Godot:** a town panel; a resources map mode; towns drawn as models from Quaternius's Medieval Village MegaKit (CC0), with walls and keeps, and name plates with the holder's flag.
+
+## Step 8: Armies of 1483
+
+- **A shared roster** of seven unit types with local names: levy spearmen, pikemen, crossbowmen, handgunners, light cavalry, men-at-arms and bombards.
+- **Battles by type,** with fire and shock phases.
+- **Training in towns.**
+- **Starting armies:** researched for the 46 playable nations, a formula for the rest.
+- **Soldiers on the map** as small groups of CC0 figures with their banner.
+
+## Step 9: Reasons for war
+
+- **Claims and war goals:** cores, fabricated claims and a goal for each war.
+- **The anger of conquest:** aggressive expansion, and coalitions against those who cause it.
+- **An AI that chooses its wars** for a reason, with a seeded temperament.
+
 ## v1
 
 - **M6: Pops and unrest.** Culture and religion groups per county, growth, migration, conversion, assimilation, revolts. New content: each county's culture and religion in 1483, written with checkers and reviewed by the user.
-- **M7: Markets and trade.** Goods, a market per province with prices, trade between markets along land links.
-- **M8: Knowledge and infrastructure, lean.** The field graph with the fields of 1483, their endowments, investment and practice, and what v1 needs unlocked (ships that cross oceans, bastion forts, buildings).
+- **M7: Markets and trade.** A market per province with prices, trade between markets along land links (goods and buildings come in step 7).
+- **M8: Knowledge and infrastructure, lean.** The field graph with the fields of 1483, their endowments, investment and practice, and what v1 needs unlocked (ships that cross oceans, bastion forts).
 - **M9: Seas and discovery.** Sea zones and coastal waters, fleets, naval battles, sea routes, terra incognita and its 1483 content, exploration, colonies.
 - **M10: The whole world.** All 46 playable nations, the AI for every system, 249 nations at top speed on the laptop and the phone, and a balance harness.
 - **M11: Polish.** The art pass on the chart and the terrain, the UI pass, saves and settings.

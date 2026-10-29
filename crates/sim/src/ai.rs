@@ -9,14 +9,15 @@
 //!   allies; a leader makes peace when the score lets it take what it occupies, or gives up land when it is losing.
 //! - **Alliances:** a nation with a much stronger neighbor seeks an ally that also borders it.
 //! - **Armies:** at war, each army attacks an enemy army it can beat in or near its realm, or else besieges the
-//!   nearest enemy county; a broken army falls back home. At peace, armies gather at the capital.
+//!   nearest enemy county; with no enemy in reach, it asks the realm in the way for military access. A broken army
+//!   falls back home. At peace, armies gather at the capital.
 
 use crate::command::{Command, validate};
 use crate::content::Content;
 use crate::economy;
 use crate::fx;
 use crate::ids::{CountyId, NationId};
-use crate::military::{FULL_MORALE, Reach};
+use crate::military::{self, Blocker, FULL_MORALE, Reach};
 use crate::rng::Rng;
 use crate::state::{State, pair};
 use crate::war;
@@ -277,6 +278,7 @@ fn armies(content: &Content, state: &State, nation: NationId) -> Vec<Command> {
         enemy_men[e.county.index()] += e.men;
     }
     let home = |c: CountyId| state.counties[c.index()].holder.is_some_and(|h| state.realm_of(h) == realm);
+    let mut asked = false;
     for army in mine {
         if enemy_men[army.county.index()] > 0 {
             continue;
@@ -297,11 +299,23 @@ fn armies(content: &Content, state: &State, nation: NationId) -> Vec<Command> {
         let goal = prey.or_else(|| {
             nearest(&reach, |c| state.controller(c).is_some_and(|o| state.hostile(nation, o)) && beatable(c))
         });
-        if let Some(goal) = goal
-            && army.path.last() != Some(&goal)
-            && army.county != goal
-        {
-            out.push(Command::MoveArmy { army: army.id, to: goal });
+        match goal {
+            Some(goal) if army.path.last() != Some(&goal) && army.county != goal => {
+                out.push(Command::MoveArmy { army: army.id, to: goal });
+            }
+            Some(_) => {}
+            // Nothing in reach: ask the realm in the way to the nearest enemy land for access, once a turn.
+            None if !asked && state.nations[nation.index()].overlord.is_none() => {
+                let open = Reach::open(content, army.county, LOOK_DAYS);
+                let enemy = nearest(&open, |c| state.controller(c).is_some_and(|o| state.hostile(nation, o)));
+                if let Some(Blocker::Realm(host)) =
+                    enemy.and_then(|to| military::blocker(content, state, nation, army.county, to))
+                {
+                    out.push(Command::RequestAccess { from: host });
+                    asked = true;
+                }
+            }
+            None => {}
         }
     }
     out

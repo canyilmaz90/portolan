@@ -26,6 +26,8 @@ pub struct State {
     pub next_war: u32,
     /// Pairs of allied nations, the lower id first, in order.
     pub alliances: Vec<(NationId, NationId)>,
+    /// Military access, as (host, guest) realm heads in order: the guest's armies may cross the host's realm.
+    pub access: Vec<(NationId, NationId)>,
     /// Pairs of nations that made peace and may not fight again before `until`, the lower id first.
     pub truces: Vec<Truce>,
     /// Battles being fought, by county.
@@ -196,6 +198,7 @@ impl State {
             wars: Vec::new(),
             next_war: 0,
             alliances: Vec::new(),
+            access: Vec::new(),
             truces: Vec::new(),
             battles: Vec::new(),
         };
@@ -311,6 +314,11 @@ impl State {
 
     pub fn allied(&self, a: NationId, b: NationId) -> bool {
         self.alliances.binary_search(&pair(a, b)).is_ok()
+    }
+
+    /// Whether `host` lets `guest`'s armies cross its realm.
+    pub fn grants_access(&self, host: NationId, guest: NationId) -> bool {
+        self.access.binary_search(&(host, guest)).is_ok()
     }
 
     pub fn allies_of(&self, nation: NationId) -> impl Iterator<Item = NationId> + '_ {

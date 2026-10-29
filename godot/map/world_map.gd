@@ -58,7 +58,7 @@ var ids: PackedByteArray
 var _county_bytes: PackedByteArray
 var _county_image: Image
 var _county_texture: ImageTexture
-## County n's occupier at bytes 4n and 4n + 1.
+## County n's occupier at bytes 4n and 4n + 1, and at 4n + 2 whether the selected army may march there.
 var _occupier_bytes: PackedByteArray
 var _occupier_image: Image
 var _occupier_texture: ImageTexture
@@ -240,6 +240,18 @@ func set_politics(holder_numbers: PackedInt32Array, province_numbers: PackedInt3
 func set_occupiers(numbers: PackedInt32Array) -> void:
 	for n in range(1, numbers.size() + 1):
 		_set_pair(_occupier_bytes, 4 * n, numbers[n - 1])
+	_occupier_image.set_data(COUNTY_ROW, _occupier_image.get_height(), false, Image.FORMAT_RGBA8, _occupier_bytes)
+	_occupier_texture.update(_occupier_image)
+
+
+## Marks where the selected army may march, from SimHost.reach (county 1 first): land it can reach stays as it is,
+## land closed to it and land across the sea are dimmed. An empty list clears the marks.
+func set_reach(reach: PackedInt32Array) -> void:
+	for n in range(1, _occupier_bytes.size() / 4):
+		var code := 0
+		if n <= reach.size():
+			code = 1 if reach[n - 1] > 0 else (2 if reach[n - 1] < 0 else 3)
+		_occupier_bytes[4 * n + 2] = code
 	_occupier_image.set_data(COUNTY_ROW, _occupier_image.get_height(), false, Image.FORMAT_RGBA8, _occupier_bytes)
 	_occupier_texture.update(_occupier_image)
 

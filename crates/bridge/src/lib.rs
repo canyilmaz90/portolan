@@ -16,7 +16,7 @@ use portolan_sim::fx;
 use portolan_sim::ids::{ArmyId, CountyId, NationId, ProvinceId, WarId};
 use portolan_sim::session::Session;
 use portolan_sim::state::Side;
-use portolan_sim::war;
+use portolan_sim::{military, war};
 use runner::{Field, Politics, Request, Runner};
 
 struct Portolan;
@@ -103,8 +103,9 @@ impl SimHost {
 
     /// A nation as of the last poll: {number, id, name, color, overlord, subjects, capital (a county), playable,
     /// counties, provinces (how many it holds), treasury, tax, tribute_in, tribute_out, upkeep, balance (a month's,
-    /// money in hundredths), manpower, manpower_cap, exhaustion (basis points), men, regiments, allies, wars};
-    /// empty if there's no such nation.
+    /// money in hundredths), manpower, manpower_cap, exhaustion (basis points), men, regiments, allies, wars,
+    /// access_from (the realms whose land its armies may cross), access_to (those whose armies may cross its)}; empty
+    /// if there's no such nation.
     #[func]
     fn nation(&self, n: i32) -> VarDictionary {
         let (Some(world), Some(id)) = (&self.world, nation_of(n)) else { return VarDictionary::new() };
@@ -128,6 +129,8 @@ impl SimHost {
             .map(|n| number(n.0))
             .collect();
         let wars: PackedInt32Array = p.wars.iter().filter(|w| w.side_of(id).is_some()).map(|w| w.id.0 as i32).collect();
+        let hosts: PackedInt32Array = p.access.iter().filter(|&&(_, g)| g == id).map(|&(h, _)| number(h.0)).collect();
+        let guests: PackedInt32Array = p.access.iter().filter(|&&(h, _)| h == id).map(|&(_, g)| number(g.0)).collect();
         let men: i64 = f.armies.iter().filter(|(a, _)| a.owner == id).map(|(a, _)| a.men as i64).sum();
         let regiments: i64 = f.armies.iter().filter(|(a, _)| a.owner == id).map(|(a, _)| a.regiments as i64).sum();
         vdict! {
@@ -154,6 +157,8 @@ impl SimHost {
             "regiments" => &regiments.to_variant(),
             "allies" => &allies.to_variant(),
             "wars" => &wars.to_variant(),
+            "access_from" => &hosts.to_variant(),
+            "access_to" => &guests.to_variant(),
         }
     }
 
@@ -242,6 +247,49 @@ impl SimHost {
             "path" => &path.to_variant(),
             "battle" => &self.field.battles.contains(&a.county).to_variant(),
         }
+    }
+
+    /// Where an army may march, asked of the sim now: for each county (county 1 first) the days to reach it plus 1, or
+    /// 0 if no land way leads there (across the sea), or -1 if the way crosses a realm closed to the army.
+    #[func]
+    fn reach(&self, army: i32) -> PackedInt32Array {
+        let Ok(id) = u32::try_from(army) else { return PackedInt32Array::new() };
+        let answer = self.inspect(move |session| {
+            let (content, state) = (&session.world().content, session.state());
+            let Some(a) = state.army(ArmyId(id)) else { return Vec::new() };
+            let may = military::Reach::new(content, state, a.owner, a.county, u32::MAX - 1);
+            let open = military::Reach::open(content, a.county, u32::MAX - 1);
+            (0..content.counties.len())
+                .map(|c| {
+                    let c = CountyId(c as u32);
+                    if may.reaches(c) {
+                        may.days[c.index()] as i32 + 1
+                    } else if open.reaches(c) {
+                        -1
+                    } else {
+                        0
+                    }
+                })
+                .collect()
+        });
+        answer.unwrap_or_default().into_iter().collect()
+    }
+
+    /// Why an army can't march to a county, in words for the player; "" if it can.
+    #[func]
+    fn march_problem(&self, army: i32, county: i32) -> GString {
+        let (Ok(id), Some(to)) = (u32::try_from(army), u32::try_from(county - 1).ok().map(CountyId)) else {
+            return GString::new();
+        };
+        let answer = self.inspect(move |session| {
+            let (content, state) = (&session.world().content, session.state());
+            let a = state.army(ArmyId(id))?;
+            (to.index() < content.counties.len())
+                .then(|| military::blocker(content, state, a.owner, a.county, to))
+                .flatten()
+                .map(|b| military::blocker_text(content, state, to, b))
+        });
+        GString::from(&answer.flatten().unwrap_or_default())
     }
 
     /// Every siege as of the last poll, as parallel arrays: {county, by, days, need}.
@@ -562,6 +610,12 @@ impl SimHost {
             Event::AllianceBroken { a, b } if mine(a) || mine(b) => {
                 Some(format!("{} and {} part ways", name(a), name(b)))
             }
+            Event::AccessGranted { host, guest } if mine(host) || mine(guest) => {
+                Some(format!("{} lets {}'s armies cross its land", name(host), name(guest)))
+            }
+            Event::AccessEnded { host, guest } if mine(host) || mine(guest) => {
+                Some(format!("{}'s armies may no longer cross {}'s land", name(guest), name(host)))
+            }
             Event::NationFell { nation } => Some(format!("{} has fallen", name(nation))),
             _ => None,
         }
@@ -610,6 +664,8 @@ fn command_of(d: &VarDictionary) -> Result<Command, String> {
         "declare_war" => Ok(Command::DeclareWar { target: nation("target")? }),
         "propose_alliance" => Ok(Command::ProposeAlliance { with: nation("with")? }),
         "break_alliance" => Ok(Command::BreakAlliance { with: nation("with")? }),
+        "request_access" => Ok(Command::RequestAccess { from: nation("from")? }),
+        "cancel_access" => Ok(Command::CancelAccess { with: nation("with")? }),
         "make_peace" => {
             let counties = field("counties")?
                 .try_to::<PackedInt32Array>()

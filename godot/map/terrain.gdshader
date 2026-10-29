@@ -353,6 +353,11 @@ void fragment() {
 		vec3 ink = color_of(occupier) * (0.58 + 0.42 * sun);
 		land_color = mix(land_color, ink, stripe * (map_mode == MODE_POLITICAL ? 0.85 : 0.6));
 	}
+	// Where the selected army can't march, the land is dimmed and greyed.
+	if (county != 0 && reach_of(county) >= 2) {
+		float grey = dot(land_color, vec3(0.3, 0.59, 0.11));
+		land_color = mix(land_color, vec3(grey) * 0.5, 0.65);
+	}
 
 	// Water: lighter in the shallows and along the coast, waves, foam at the shore.
 	// The depth a little blurred (its texels are four map pixels), so the shelf's edge is soft.

@@ -1,8 +1,8 @@
-//! A tiny world for the sim's tests: three nations (Cora a subject of Alba), five provinces and seven counties, one
+//! A tiny world for the sim's tests: three nations (Cora a subject of Alba), five provinces and eight counties, one
 //! town each, and land no one holds. The counties lie in a ring, 100 km apart, with Brem's across a strait from
-//! Alba's:
+//! Alba's, and an island no land reaches:
 //!
-//!   alba-1 - alba-2 - alba-3 ~ brem-1 - brem-2 - wild-1 - cora-1 - alba-1
+//!   alba-1 - alba-2 - alba-3 ~ brem-1 - brem-2 - wild-1 - cora-1 - alba-1        isle-1
 //!
 //! | province   | holder | counties       |
 //! |------------|--------|----------------|
@@ -10,7 +10,7 @@
 //! | alba-south | alba   | alba-3         |
 //! | brem       | brem   | brem-1, brem-2 |
 //! | cora       | cora   | cora-1         |
-//! | wilds      | none   | wild-1         |
+//! | wilds      | none   | wild-1, isle-1 |
 
 use crate::content::*;
 use crate::ids::*;
@@ -20,7 +20,7 @@ const PROVINCES: [(&str, Option<&str>, &[&str]); 5] = [
     ("alba-south", Some("alba"), &["alba-3"]),
     ("brem", Some("brem"), &["brem-1", "brem-2"]),
     ("cora", Some("cora"), &["cora-1"]),
-    ("wilds", None, &["wild-1"]),
+    ("wilds", None, &["wild-1", "isle-1"]),
 ];
 const LINKS: [(&str, &str, bool); 7] = [
     ("alba-1", "alba-2", false),

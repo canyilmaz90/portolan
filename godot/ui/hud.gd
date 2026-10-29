@@ -235,6 +235,12 @@ func show_nation(info: Dictionary, names: Callable, county_name: Callable, war_n
 			actions.add_child(_order_button("Break alliance", {"type": "break_alliance", "with": n}))
 		else:
 			actions.add_child(_order_button("Propose alliance", {"type": "propose_alliance", "with": n}))
+		if Array(info.access_to).has(player):
+			actions.add_child(_order_button("Give up access", {"type": "cancel_access", "with": n}))
+		elif not allied:
+			actions.add_child(_order_button("Ask for military access", {"type": "request_access", "from": n}))
+		if Array(info.access_from).has(player):
+			actions.add_child(_order_button("Close your land to them", {"type": "cancel_access", "with": n}))
 		_rows.add_child(actions)
 	_rows.add_child(HSeparator.new())
 	_rows.add_child(Style.label("%s counties in %s provinces" % [_number(info.counties), _number(info.provinces)]))
@@ -257,6 +263,11 @@ func show_nation(info: Dictionary, names: Callable, county_name: Callable, war_n
 		_rows.add_child(Style.label("Allies", "heading"))
 		for a in allies:
 			_rows.add_child(_link(names.call(a), nation_pressed.emit.bind(a)))
+	for group in [["Its armies may cross", info.access_from], ["Lets armies cross its land", info.access_to]]:
+		if group[1].size():
+			_rows.add_child(Style.label(group[0], "heading"))
+			for a in group[1]:
+				_rows.add_child(_link(names.call(a), nation_pressed.emit.bind(a)))
 	var subjects: PackedInt32Array = info.subjects
 	if subjects.size():
 		_rows.add_child(Style.label("Subjects", "heading"))

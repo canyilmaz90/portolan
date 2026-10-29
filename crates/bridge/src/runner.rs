@@ -54,6 +54,7 @@ pub struct Politics {
     pub overlords: Vec<Option<NationId>>,
     pub wars: Vec<War>,
     pub alliances: Vec<(NationId, NationId)>,
+    pub access: Vec<(NationId, NationId)>,
 }
 
 impl Politics {
@@ -64,6 +65,7 @@ impl Politics {
             overlords: state.nations.iter().map(|n| n.overlord).collect(),
             wars: state.wars.clone(),
             alliances: state.alliances.clone(),
+            access: state.access.clone(),
         }
     }
 }

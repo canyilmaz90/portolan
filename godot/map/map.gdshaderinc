@@ -6,7 +6,8 @@
 // County n at (n % 128, n / 128): its holder's number from 1 (0 for no one) in r and g (low byte, high byte), its
 // province's in b and a.
 uniform sampler2D county_data : filter_nearest;
-// County n at (n % 128, n / 128): the number of the enemy occupying it (0 for none) in r and g.
+// County n at (n % 128, n / 128): the number of the enemy occupying it (0 for none) in r and g; in b, whether the
+// selected army may march there: 0 no army selected, 1 yes, 2 its realm is closed to the army, 3 across the sea.
 uniform sampler2D county_occupiers : filter_nearest;
 // Holder h at (h % 256, h / 256).
 uniform sampler2D holder_colors : source_color, filter_nearest;
@@ -34,6 +35,10 @@ int province_of(int county) {
 
 int occupier_of(int county) {
 	return pair(texelFetch(county_occupiers, ivec2(county % 128, county / 128), 0).rg);
+}
+
+int reach_of(int county) {
+	return int(texelFetch(county_occupiers, ivec2(county % 128, county / 128), 0).b * 255.0 + 0.5);
 }
 
 int overlord_of(int holder) {

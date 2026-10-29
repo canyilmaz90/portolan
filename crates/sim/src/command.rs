@@ -73,6 +73,15 @@ pub enum Command {
     BreakAlliance {
         with: NationId,
     },
+    /// Asks a realm to let the issuer's armies cross its land; granted at once if it agrees (war.rs).
+    RequestAccess {
+        from: NationId,
+    },
+    /// Ends military access between the issuer and another nation, either way; armies left where they may no longer
+    /// be go home.
+    CancelAccess {
+        with: NationId,
+    },
     /// Hands `count` random counties to random nations, for tests and the bench.
     DebugConquer {
         count: u32,
@@ -160,10 +169,10 @@ pub fn validate(content: &Content, state: &State, issuer: NationId, command: &Co
             if military::enemy_in(state, issuer, a.county) {
                 return Err("the army is in battle".into());
             }
-            if military::route(content, state, issuer, a.county, *to).is_none() {
-                return Err(format!("the army can't march to {}", content.counties[to.index()].name));
+            match military::blocker(content, state, issuer, a.county, *to) {
+                Some(blocker) => Err(military::blocker_text(content, state, *to, blocker)),
+                None => Ok(()),
             }
-            Ok(())
         }
         Command::SplitArmy { army, regiments } => {
             let a = own_army(state, issuer, *army)?;
@@ -191,6 +200,13 @@ pub fn validate(content: &Content, state: &State, issuer: NationId, command: &Co
         Command::BreakAlliance { with } => {
             if !state.allied(issuer, *with) {
                 return Err("you have no such alliance".into());
+            }
+            Ok(())
+        }
+        Command::RequestAccess { from } => war::access_problem(content, state, issuer, *from),
+        Command::CancelAccess { with } => {
+            if !state.grants_access(*with, issuer) && !state.grants_access(issuer, *with) {
+                return Err("there's no military access between you".into());
             }
             Ok(())
         }
@@ -295,7 +311,15 @@ pub fn apply(content: &Content, state: &mut State, queued: &Queued, events: &mut
             war::make_peace(content, state, issuer, &Terms { war: *war, counties, subjugate: *subjugate }, events)
         }
         Command::ProposeAlliance { with } => war::ally(state, issuer, *with, events),
-        Command::BreakAlliance { with } => war::break_alliance(state, issuer, *with, events),
+        Command::BreakAlliance { with } => {
+            war::break_alliance(state, issuer, *with, events);
+            war::send_home(content, state);
+        }
+        Command::RequestAccess { from } => war::grant_access(state, *from, issuer, events),
+        Command::CancelAccess { with } => {
+            war::end_access(state, issuer, *with, events);
+            war::send_home(content, state);
+        }
         Command::DebugConquer { count } => {
             let mut rng =
                 Rng::stream(state.seed, "debug-conquer", &[queued.day as u64, issuer.0 as u64, queued.seq as u64]);
@@ -460,7 +484,7 @@ mod tests {
         // Brem's land is closed to Alba in peace.
         assert_eq!(
             run(&mut state, alba, Command::MoveArmy { army, to: c("brem-2") }),
-            Err("the army can't march to Brem Two".into())
+            Err("Brem doesn't let your armies in: ask it for military access, or declare war".into())
         );
         assert!(run(&mut state, brem, Command::MoveArmy { army, to: c("alba-2") }).is_err());
         run(&mut state, alba, Command::MoveArmy { army, to: c("wild-1") }).unwrap();
@@ -474,6 +498,42 @@ mod tests {
         run(&mut state, alba, Command::DisbandArmy { army: split }).unwrap();
         assert_eq!(state.nations[alba.index()].manpower, manpower + 5_000);
         assert!(state.armies.iter().all(|a| a.owner != alba));
+    }
+
+    #[test]
+    fn military_access_opens_a_realm_until_cancelled_or_war() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 1);
+        let (alba, brem) = (tiny_id::nation(&world, "alba"), tiny_id::nation(&world, "brem"));
+        let cora = tiny_id::nation(&world, "cora");
+        let c = |id| tiny_id::county(&world, id);
+        let mut events = Vec::new();
+        let mut run = |state: &mut State, issuer: NationId, command: Command| {
+            validate(content, state, issuer, &command)?;
+            apply(content, state, &Queued { day: 0, issuer, seq: 0, command }, &mut events);
+            Ok::<(), String>(())
+        };
+        let army = state.armies.iter().find(|a| a.owner == alba).unwrap().id;
+        assert_eq!(
+            run(&mut state, cora, Command::RequestAccess { from: brem }),
+            Err("you answer to Alba, who asks for access".into())
+        );
+        run(&mut state, alba, Command::RequestAccess { from: brem }).unwrap();
+        assert!(run(&mut state, alba, Command::RequestAccess { from: brem }).is_err());
+        // Granted to Alba's realm: Alba's army may cross Brem's land, and so may its subject's.
+        run(&mut state, alba, Command::MoveArmy { army, to: c("brem-2") }).unwrap();
+        assert!(military::route(content, &state, cora, c("cora-1"), c("brem-1")).is_some());
+        state.army_mut(army).unwrap().county = c("brem-2");
+        // Cancelled by the host: the army goes home.
+        run(&mut state, brem, Command::CancelAccess { with: alba }).unwrap();
+        assert_eq!(state.army(army).unwrap().county, c("alba-1"));
+        assert!(state.access.is_empty());
+        // War ends it too.
+        run(&mut state, alba, Command::RequestAccess { from: brem }).unwrap();
+        run(&mut state, brem, Command::DeclareWar { target: alba }).unwrap();
+        assert!(state.access.is_empty());
+        assert!(matches!(events.last(), Some(Event::AccessEnded { .. })));
     }
 
     #[test]

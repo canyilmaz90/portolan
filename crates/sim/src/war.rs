@@ -122,6 +122,7 @@ pub fn declare(state: &mut State, issuer: NationId, target: NationId, events: &m
     state.next_war += 1;
     state.wars.push(War { id, attackers, defenders, start: state.day, losses: [0, 0] });
     events.push(Event::WarDeclared { war: id, attacker: issuer, defender: target });
+    tidy_access(state, events);
 }
 
 /// People held by each side's members, and of those the people the other side occupies.
@@ -270,6 +271,7 @@ pub fn make_peace(content: &Content, state: &mut State, issuer: NationId, terms:
             fall(content, state, nation, events);
         }
     }
+    tidy_access(state, events);
     send_home(content, state);
 }
 
@@ -353,6 +355,7 @@ pub fn fall(content: &Content, state: &mut State, nation: NationId, events: &mut
     }
     state.nations[nation.index()].overlord = None;
     events.push(Event::NationFell { nation });
+    tidy_access(state, events);
 }
 
 /// Armies left in land they may no longer enter go home: to their nation's capital, or its first county; with no
@@ -432,6 +435,66 @@ pub fn break_alliance(state: &mut State, a: NationId, b: NationId, events: &mut 
     if let Ok(at) = state.alliances.binary_search(&p) {
         state.alliances.remove(at);
         events.push(Event::AllianceBroken { a: p.0, b: p.1 });
+    }
+}
+
+pub fn access_problem(content: &Content, state: &State, issuer: NationId, host: NationId) -> Result<(), String> {
+    let name = |n: NationId| &content.nations[n.index()].name;
+    let h = state.nations.get(host.index()).ok_or("no such nation")?;
+    if host == issuer {
+        return Err("your armies already cross your own land".into());
+    }
+    if let Some(overlord) = state.nations[issuer.index()].overlord {
+        return Err(format!("you answer to {}, who asks for access", name(overlord)));
+    }
+    if let Some(overlord) = h.overlord {
+        return Err(format!("{} is a subject of {}: ask {}", name(host), name(overlord), name(state.realm_of(host))));
+    }
+    if state.hostile(issuer, host) {
+        return Err(format!("you are at war with {}", name(host)));
+    }
+    if state.allied(issuer, host) {
+        return Err(format!("your armies already cross your ally {}'s land", name(host)));
+    }
+    if state.grants_access(host, issuer) {
+        return Err(format!("{} already lets your armies cross", name(host)));
+    }
+    if let Some(ally) = state.allies_of(host).find(|&a| state.hostile(issuer, a)) {
+        return Err(format!("{} won't let the enemy of its ally {} cross", name(host), name(ally)));
+    }
+    Ok(())
+}
+
+pub fn grant_access(state: &mut State, host: NationId, guest: NationId, events: &mut Vec<Event>) {
+    if let Err(at) = state.access.binary_search(&(host, guest)) {
+        state.access.insert(at, (host, guest));
+        events.push(Event::AccessGranted { host, guest });
+    }
+}
+
+/// Ends military access between two nations, either way.
+pub fn end_access(state: &mut State, a: NationId, b: NationId, events: &mut Vec<Event>) {
+    state.access.retain(|&(host, guest)| {
+        let keep = !((host, guest) == (a, b) || (host, guest) == (b, a));
+        if !keep {
+            events.push(Event::AccessEnded { host, guest });
+        }
+        keep
+    });
+}
+
+/// Access holds only between realm heads that still hold land and aren't at war with each other.
+pub fn tidy_access(state: &mut State, events: &mut Vec<Event>) {
+    let ended: Vec<(NationId, NationId)> = (state.access.iter().copied())
+        .filter(|&(host, guest)| {
+            [host, guest]
+                .iter()
+                .any(|n| state.nations[n.index()].overlord.is_some() || state.holdings_of(*n).next().is_none())
+                || state.hostile(host, guest)
+        })
+        .collect();
+    for (host, guest) in ended {
+        end_access(state, host, guest, events);
     }
 }
 
