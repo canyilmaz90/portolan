@@ -13,6 +13,7 @@
 //! - **Alliances** are made between nations that answer to no one, when a third realm stronger than the one asked
 //!   borders them both.
 
+use crate::claims;
 use crate::content::Content;
 use crate::economy;
 use crate::event::Event;
@@ -72,8 +73,24 @@ pub fn strengths(state: &State) -> Vec<i64> {
     out
 }
 
-pub fn declare_problem(content: &Content, state: &State, issuer: NationId, target: NationId) -> Result<(), String> {
+pub fn declare_problem(
+    content: &Content,
+    state: &State,
+    issuer: NationId,
+    target: NationId,
+    claim: Option<CountyId>,
+) -> Result<(), String> {
     let name = |n: NationId| &content.nations[n.index()].name;
+    if let Some(county) = claim {
+        let c = state.counties.get(county.index()).ok_or("unknown county")?;
+        let county_name = &content.counties[county.index()].name;
+        if !c.holder.is_some_and(|h| state.realm_of(h) == state.realm_of(target)) {
+            return Err(format!("{county_name} isn't {}'s", name(target)));
+        }
+        if !claims::has_claim(content, state, issuer, county) {
+            return Err(format!("you have no claim on {county_name}"));
+        }
+    }
     let t = state.nations.get(target.index()).ok_or("no such nation")?;
     if let Some(overlord) = state.nations[issuer.index()].overlord {
         return Err(format!("you answer to {}, who decides on war", name(overlord)));
@@ -104,11 +121,27 @@ pub fn declare_problem(content: &Content, state: &State, issuer: NationId, targe
     Ok(())
 }
 
-/// Starts a war that has passed `declare_problem`.
-pub fn declare(state: &mut State, issuer: NationId, target: NationId, events: &mut Vec<Event>) {
+/// Starts a war that has passed `declare_problem`: the defender's allies join it, and so do the realms angry enough
+/// at the attacker (a coalition). With no claim, the attacker starts tired of war.
+pub fn declare(
+    state: &mut State,
+    issuer: NationId,
+    target: NationId,
+    claim: Option<CountyId>,
+    events: &mut Vec<Event>,
+) {
     let attackers = state.realm_members(issuer);
     let mut defenders = state.realm_members(target);
-    let allies: Vec<NationId> = state.allies_of(target).collect();
+    let mut allies: Vec<NationId> = state.allies_of(target).collect();
+    for n in claims::coalition_against(state, issuer) {
+        if !allies.contains(&n) && n != target && !state.hostile(n, issuer) {
+            allies.push(n);
+        }
+    }
+    if claim.is_none() {
+        let n = &mut state.nations[issuer.index()];
+        n.exhaustion = (n.exhaustion + claims::NO_CLAIM_EXHAUSTION).min(fx::WHOLE);
+    }
     for ally in allies {
         if !state.allied(ally, issuer) && !attackers.contains(&ally) && !defenders.contains(&ally) {
             for member in state.realm_members(ally) {
@@ -120,7 +153,7 @@ pub fn declare(state: &mut State, issuer: NationId, target: NationId, events: &m
     }
     let id = WarId(state.next_war);
     state.next_war += 1;
-    state.wars.push(War { id, attackers, defenders, start: state.day, losses: [0, 0] });
+    state.wars.push(War { id, attackers, defenders, start: state.day, claim, losses: [0, 0] });
     events.push(Event::WarDeclared { war: id, attacker: issuer, defender: target });
     tidy_access(state, events);
 }
@@ -188,7 +221,9 @@ pub fn value_peace(content: &Content, state: &State, issuer: NationId, terms: &T
                 if !c.occupier.is_some_and(|o| war.side_of(o) == Some(side)) {
                     return Err(format!("your side doesn't occupy {county_name}"));
                 }
-                cost += fx::mul_div(p, fx::WHOLE, pop[s.index()].max(1)).max(MIN_COUNTY_COST);
+                let worth = fx::mul_div(p, fx::WHOLE, pop[s.index()].max(1)).max(MIN_COUNTY_COST);
+                // A claimed county comes at half the price.
+                cost += if claims::has_claim(content, state, issuer, county) { worth / 2 } else { worth };
             }
             Some(s) => cost -= fx::mul_div(p, fx::WHOLE, pop[s.index()].max(1)).max(MIN_COUNTY_COST),
             None => return Err(format!("{county_name} isn't held by anyone in this war")),
@@ -252,7 +287,17 @@ pub fn make_peace(content: &Content, state: &mut State, issuer: NationId, terms:
         })
         .collect();
     let losers: Vec<NationId> = transfers.iter().filter_map(|&(c, _)| state.counties[c.index()].holder).collect();
+    let claimed: Vec<bool> = transfers.iter().map(|&(c, to)| claims::has_claim(content, state, to, c)).collect();
     state.cede(content, &transfers, events);
+    // The winners' gains anger the realms near them; the claims on what they took are spent.
+    for (&(county, to), claimed) in transfers.iter().zip(claimed) {
+        if war.side_of(to) == Some(side) || to == war.leader(side) {
+            claims::anger_at_taking(content, state, to, county, claimed);
+        }
+    }
+    let realms = heads(state);
+    let won: Vec<(CountyId, NationId)> = transfers.iter().map(|&(c, to)| (c, realms[to.index()])).collect();
+    state.claims.retain(|c| !won.contains(&(c.county, realms[c.nation.index()])));
     end_war(content, state, war.id);
     if terms.subjugate {
         state.nations[other.index()].overlord = Some(issuer);
@@ -530,18 +575,23 @@ mod tests {
         let mut state = State::start(content, 1);
         let n = |id| tiny_id::nation(&world, id);
         let (alba, brem, cora) = (n("alba"), n("brem"), n("cora"));
-        assert_eq!(declare_problem(content, &state, cora, brem), Err("you answer to Alba, who decides on war".into()));
-        assert!(declare_problem(content, &state, brem, cora).unwrap_err().starts_with("Cora is a subject of Alba"));
-        assert_eq!(declare_problem(content, &state, brem, alba), Ok(()));
+        assert_eq!(
+            declare_problem(content, &state, cora, brem, None),
+            Err("you answer to Alba, who decides on war".into())
+        );
+        assert!(
+            declare_problem(content, &state, brem, cora, None).unwrap_err().starts_with("Cora is a subject of Alba")
+        );
+        assert_eq!(declare_problem(content, &state, brem, alba, None), Ok(()));
         let mut events = Vec::new();
-        declare(&mut state, brem, alba, &mut events);
+        declare(&mut state, brem, alba, None, &mut events);
         // Alba brings its subject.
         assert_eq!((state.wars[0].attackers.clone(), state.wars[0].defenders.clone()), (vec![brem], vec![alba, cora]));
         assert!(state.hostile(cora, brem));
-        assert!(declare_problem(content, &state, brem, alba).unwrap_err().contains("already at war"));
+        assert!(declare_problem(content, &state, brem, alba, None).unwrap_err().contains("already at war"));
         state.wars.clear();
         state.truces.push(Truce { a: alba, b: brem, until: 10 });
-        assert!(declare_problem(content, &state, alba, brem).unwrap_err().contains("truce"));
+        assert!(declare_problem(content, &state, alba, brem, None).unwrap_err().contains("truce"));
     }
 
     #[test]
@@ -553,7 +603,9 @@ mod tests {
         let c = |id| tiny_id::county(&world, id);
         let (alba, brem) = (n("alba"), n("brem"));
         let mut events = Vec::new();
-        declare(&mut state, alba, brem, &mut events);
+        declare(&mut state, alba, brem, None, &mut events);
+        // Declared with no claim; the weariness that costs is left out here.
+        state.nations[alba.index()].exhaustion = 0;
         let id = state.wars[0].id;
         // Half of Brem's people occupied: half the score.
         state.counties[c("brem-2").index()].occupier = Some(alba);
@@ -587,7 +639,9 @@ mod tests {
         let c = |id| tiny_id::county(&world, id);
         let (alba, brem) = (n("alba"), n("brem"));
         let mut events = Vec::new();
-        declare(&mut state, alba, brem, &mut events);
+        declare(&mut state, alba, brem, None, &mut events);
+        // Declared with no claim; the weariness that costs is left out here.
+        state.nations[alba.index()].exhaustion = 0;
         for county in ["brem-1", "brem-2"] {
             state.counties[c(county).index()].occupier = Some(alba);
         }
@@ -615,7 +669,7 @@ mod tests {
         assert!(alliance_problem(content, &state, alba, brem).unwrap_err().contains("no common threat"));
         let mut events = Vec::new();
         ally(&mut state, alba, brem, &mut events);
-        assert!(declare_problem(content, &state, alba, brem).unwrap_err().contains("allied"));
+        assert!(declare_problem(content, &state, alba, brem, None).unwrap_err().contains("allied"));
         break_alliance(&mut state, alba, brem, &mut events);
         assert_eq!(events.len(), 2);
     }

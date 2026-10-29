@@ -58,6 +58,11 @@ pub enum Event {
         owner: NationId,
         county: CountyId,
     },
+    /// A fabricated claim is ready.
+    ClaimMade {
+        nation: NationId,
+        county: CountyId,
+    },
     /// Regiments finished their training.
     Trained {
         nation: NationId,

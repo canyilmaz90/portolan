@@ -522,6 +522,7 @@ mod tests {
             attackers: vec![alba],
             defenders: vec![brem],
             start: 0,
+            claim: None,
             losses: [0, 0],
         });
         state.armies.clear();

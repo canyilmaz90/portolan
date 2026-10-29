@@ -30,6 +30,10 @@ pub struct State {
     pub alliances: Vec<(NationId, NationId)>,
     /// Military access, as (host, guest) realm heads in order: the guest's armies may cross the host's realm.
     pub access: Vec<(NationId, NationId)>,
+    /// Fabricated claims, in order (claims.rs).
+    pub claims: Vec<crate::claims::Claim>,
+    /// How angry realms are at others for their conquests, by (of, at).
+    pub anger: Vec<crate::claims::Anger>,
     /// Pairs of nations that made peace and may not fight again before `until`, the lower id first.
     pub truces: Vec<Truce>,
     /// Battles being fought, by county.
@@ -53,6 +57,8 @@ pub struct NationState {
     /// Its last month in money, and the most men it could call up then (economy.rs); at the start, its first month's.
     pub budget: economy::Budget,
     pub manpower_cap: i64,
+    /// The claim its clerks are working on.
+    pub fabricating: Option<crate::claims::Fabrication>,
 }
 
 /// A town as it stands: its people, what's built there and being built, and the men holding its walls.
@@ -139,6 +145,8 @@ pub struct War {
     pub defenders: Vec<NationId>,
     /// The day it was declared.
     pub start: u32,
+    /// The county claimed that it was declared for; `None` if it was declared with no claim.
+    pub claim: Option<CountyId>,
     /// Men each side has lost in battle: the attackers', the defenders'.
     pub losses: [i64; 2],
 }
@@ -240,6 +248,7 @@ impl State {
                 hunger: 0,
                 budget: economy::Budget::default(),
                 manpower_cap: 0,
+                fabricating: None,
             })
             .collect();
         let towns = content
@@ -260,6 +269,8 @@ impl State {
             next_war: 0,
             alliances: Vec::new(),
             access: Vec::new(),
+            claims: Vec::new(),
+            anger: Vec::new(),
             truces: Vec::new(),
             battles: Vec::new(),
         };

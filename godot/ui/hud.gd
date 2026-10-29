@@ -232,7 +232,14 @@ func show_nation(info: Dictionary, names: Callable, county_name: Callable, war_n
 		actions.add_theme_constant_override("h_separation", 6)
 		actions.add_theme_constant_override("v_separation", 6)
 		var allied: bool = Array(info.allies).has(player)
-		actions.add_child(_order_button("Declare war", {"type": "declare_war", "target": n}))
+		# War for a claim, the most populous first; or with none, at a price.
+		var claims: PackedInt32Array = info.get("claims", PackedInt32Array())
+		for c in claims.slice(0, 3):
+			actions.add_child(_order_button("Declare war for %s" % county_name.call(c), {"type": "declare_war", "target": n, "claim": c}))
+		var no_claim := _order_button("Declare war without a claim", {"type": "declare_war", "target": n})
+		if not no_claim.disabled:
+			no_claim.tooltip_text = "You start 15% weary of war, and the land you take angers its neighbors twice as much."
+		actions.add_child(no_claim)
 		if allied:
 			actions.add_child(_order_button("Break alliance", {"type": "break_alliance", "with": n}))
 		else:
@@ -244,6 +251,20 @@ func show_nation(info: Dictionary, names: Callable, county_name: Callable, war_n
 		if Array(info.access_from).has(player):
 			actions.add_child(_order_button("Close your land to them", {"type": "cancel_access", "with": n}))
 		_rows.add_child(actions)
+	if player != 0 and player != n:
+		var claims: PackedInt32Array = info.get("claims", PackedInt32Array())
+		if claims.size():
+			var names_of := []
+			for c in claims.slice(0, 6):
+				names_of.append(county_name.call(c))
+			var line := Style.label("Your claims on its land: %s%s" % [", ".join(names_of), "…" if claims.size() > 6 else ""], "muted")
+			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_rows.add_child(line)
+		var anger: int = info.get("anger", 0)
+		if anger >= 20:
+			_rows.add_child(Style.label("Its anger at your conquests: %d%%%s" % [anger, " — it joins any war you declare" if anger >= 100 else ""], "muted"))
+	if player == n and info.fabricating:
+		_rows.add_child(Style.label("Fabricating a claim on %s until %s" % [county_name.call(info.fabricating), info.fabricated], "muted"))
 	_rows.add_child(HSeparator.new())
 	_rows.add_child(Style.label("%s counties in %s provinces" % [_number(info.counties), _number(info.provinces)]))
 	_link_row("Capital", county_name.call(info.capital), county_pressed.emit.bind(info.capital))
@@ -394,6 +415,8 @@ func show_province(province: Dictionary, selected: int, county: Dictionary, name
 		_rows.add_child(Style.label("Besieged by %s: %d of %d days" % [names.call(siege.by), siege.days, siege.need]))
 	if player != 0 and county.holder == player:
 		_rows.add_child(Style.label("Pick a town to build or train regiments there.", "italic"))
+	elif player != 0 and county.holder != 0:
+		_rows.add_child(_order_button("Fabricate a claim · 100 ducats, a year", {"type": "fabricate_claim", "county": selected}))
 	var towns: Array = county.towns
 	if towns.size():
 		_rows.add_child(Style.label("Towns", "heading"))
@@ -409,6 +432,49 @@ func show_province(province: Dictionary, selected: int, county: Dictionary, name
 
 
 const WALLS := ["No walls", "Town walls", "Stone walls", "A citadel"]
+
+var _offer: PanelContainer
+
+
+## A peace offered to the player (SimHost.take_offers' dictionary), in a box at the top of the screen until answered:
+## accepting gives the order that makes it.
+func show_offer(offer: Dictionary, names: Callable, county_name: Callable) -> void:
+	if _offer:
+		_offer.queue_free()
+	_offer = PanelContainer.new()
+	_offer.add_theme_stylebox_override("panel", _tip_box())
+	_offer.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_offer.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_offer.position.y = 70
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	_offer.add_child(box)
+	box.add_child(Style.label("%s offers peace" % names.call(offer.from), "title", 20))
+	var lines := []
+	for part in [["You would take", offer.take], ["You would give", offer.give]]:
+		if part[1].size():
+			var list := []
+			for c in part[1]:
+				list.append(county_name.call(c))
+			lines.append("%s %s." % [part[0], ", ".join(list)])
+	if lines.is_empty():
+		lines.append("Neither side gives anything: a white peace.")
+	var text := Style.label("\n".join(lines))
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.custom_minimum_size.x = 420
+	box.add_child(text)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	var close := func():
+		_offer.queue_free()
+		_offer = null
+	row.add_child(_button("Accept", func():
+		order_given.emit({"type": "make_peace", "war": offer.war, "counties": offer.counties, "subjugate": false})
+		close.call()))
+	row.add_child(_button("Refuse", close))
+	box.add_child(row)
+	add_child(_offer)
 
 
 ## A row with a game-icons.net symbol (ui/icons/<name>.svg) before its text.

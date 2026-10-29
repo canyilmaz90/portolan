@@ -56,8 +56,14 @@ pub enum Command {
     DisbandArmy {
         army: ArmyId,
     },
+    /// Declares war on a realm, for a county it holds that the issuer has a claim on, or with no claim (claims.rs).
     DeclareWar {
         target: NationId,
+        claim: Option<CountyId>,
+    },
+    /// Sets the issuer's clerks to fabricate a claim on a county bordering its realm (claims.rs).
+    FabricateClaim {
+        county: CountyId,
     },
     /// A peace a war's leader offers: the counties to change hands (its side's occupations to take, its own land to
     /// give) and whether the other leader becomes its subject. It holds if the other side accepts (war.rs).
@@ -177,7 +183,8 @@ pub fn validate(content: &Content, state: &State, issuer: NationId, command: &Co
             Ok(())
         }
         Command::DisbandArmy { army } => own_army(state, issuer, *army).map(|_| ()),
-        Command::DeclareWar { target } => war::declare_problem(content, state, issuer, *target),
+        Command::DeclareWar { target, claim } => war::declare_problem(content, state, issuer, *target, *claim),
+        Command::FabricateClaim { county } => crate::claims::fabricate_problem(content, state, issuer, *county),
         Command::MakePeace { war, counties, subjugate } => {
             war::peace_problem(content, state, issuer, &Terms { war: *war, counties, subjugate: *subjugate })
         }
@@ -290,7 +297,8 @@ pub fn apply(content: &Content, state: &mut State, queued: &Queued, events: &mut
             state.nations[issuer.index()].manpower += men as i64;
             state.armies.retain(|x| x.id != *army);
         }
-        Command::DeclareWar { target } => war::declare(state, issuer, *target, events),
+        Command::DeclareWar { target, claim } => war::declare(state, issuer, *target, *claim, events),
+        Command::FabricateClaim { county } => crate::claims::fabricate(state, issuer, *county),
         Command::MakePeace { war, counties, subjugate } => {
             war::make_peace(content, state, issuer, &Terms { war: *war, counties, subjugate: *subjugate }, events)
         }
@@ -530,7 +538,7 @@ mod tests {
         assert!(state.access.is_empty());
         // War ends it too.
         run(&mut state, alba, Command::RequestAccess { from: brem }).unwrap();
-        run(&mut state, brem, Command::DeclareWar { target: alba }).unwrap();
+        run(&mut state, brem, Command::DeclareWar { target: alba, claim: None }).unwrap();
         assert!(state.access.is_empty());
         assert!(matches!(events.last(), Some(Event::AccessEnded { .. })));
     }

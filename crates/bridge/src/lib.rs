@@ -16,7 +16,7 @@ use portolan_sim::fx;
 use portolan_sim::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, ResourceId, TownId, UnitId, WarId};
 use portolan_sim::session::Session;
 use portolan_sim::state::Side;
-use portolan_sim::{economy, military, towns, war};
+use portolan_sim::{claims, economy, military, towns, war};
 use runner::{Field, Politics, Request, Runner};
 
 struct Portolan;
@@ -38,6 +38,8 @@ struct SimHost {
     player: Option<NationId>,
     /// What happened that GDScript hasn't taken yet, in words.
     messages: Vec<String>,
+    /// Peace offered to the player, waiting for them to answer.
+    offers: Vec<portolan_sim::session::PeaceOffer>,
 }
 
 #[godot_api]
@@ -162,6 +164,8 @@ impl SimHost {
             "regiments" => &regiments.to_variant(),
             "allies" => &allies.to_variant(),
             "wars" => &wars.to_variant(),
+            "fabricating" => &state.and_then(|s| s.fabricating).map_or(0, |f| number(f.county.0)).to_variant(),
+            "fabricated" => &state.and_then(|s| s.fabricating).map_or_else(String::new, |f| calendar::format(f.done)).to_variant(),
             "access_from" => &hosts.to_variant(),
             "access_to" => &guests.to_variant(),
         }
@@ -663,6 +667,7 @@ impl SimHost {
                     self.messages.push(format!("{}: {line}", calendar::format(self.day)));
                 }
             }
+            self.offers.extend(update.offers.into_iter().filter(|o| self.player == Some(o.to)));
             latest = update.politics.or(latest);
             self.field = update.field;
         }
@@ -686,6 +691,69 @@ impl SimHost {
             "wars" => &wars.to_variant(),
             "days" => &(days as i64).to_variant(),
         }
+    }
+
+    /// Peace offered to the player since the last call: [{war, from (a nation), take (counties the player would
+    /// get), give (counties they'd give up), counties (all of them, for the order that accepts)}].
+    #[func]
+    fn take_offers(&mut self) -> Array<VarDictionary> {
+        let politics = &self.politics;
+        std::mem::take(&mut self.offers)
+            .iter()
+            .map(|o| {
+                let mine = |c: &CountyId| {
+                    politics.counties[c.index()].holder == Some(o.to)
+                        || politics.counties[c.index()]
+                            .holder
+                            .is_some_and(|h| politics.overlords[h.index()] == Some(o.to))
+                };
+                let give: PackedInt32Array = o.counties.iter().filter(|c| mine(c)).map(|c| number(c.0)).collect();
+                let take: PackedInt32Array = o.counties.iter().filter(|c| !mine(c)).map(|c| number(c.0)).collect();
+                let all: PackedInt32Array = o.counties.iter().map(|c| number(c.0)).collect();
+                vdict! {
+                    "war" => &(o.war.0 as i64).to_variant(),
+                    "from" => &number(o.from.0).to_variant(),
+                    "take" => &take.to_variant(),
+                    "give" => &give.to_variant(),
+                    "counties" => &all.to_variant(),
+                }
+            })
+            .collect()
+    }
+
+    /// The counties of `target`'s realm that `nation` has a claim on, asked of the sim now.
+    #[func]
+    fn claims_on(&self, nation: i32, target: i32) -> PackedInt32Array {
+        let (Some(nation), Some(target)) = (nation_of(nation), nation_of(target)) else {
+            return PackedInt32Array::new();
+        };
+        let answer =
+            self.inspect(move |session| claims::claims_on(&session.world().content, session.state(), nation, target));
+        answer.unwrap_or_default().iter().map(|c| number(c.0)).collect()
+    }
+
+    /// How angry `of`'s realm is at `at`'s, in percent (100 or more: it joins wars `at` declares), as of the last poll.
+    #[func]
+    fn anger(&self, of: i32, at: i32) -> i64 {
+        let (Some(of), Some(at)) = (nation_of(of), nation_of(at)) else { return 0 };
+        let heads: Vec<NationId> = {
+            let o = &self.politics.overlords;
+            (0..o.len())
+                .map(|i| {
+                    let mut n = NationId(i as u32);
+                    for _ in 0..16 {
+                        match o[n.index()] {
+                            Some(up) => n = up,
+                            None => break,
+                        }
+                    }
+                    n
+                })
+                .collect()
+        };
+        let (of, at) = (heads[of.index()], heads[at.index()]);
+        let bp = self.politics.anger.iter().find(|a| a.of == of && a.at == at).map_or(0, |a| a.bp);
+        bp * 100 / claims::COALITION
     }
 
     /// Messages for the player since the last call, oldest first.
@@ -788,6 +856,9 @@ impl SimHost {
             Event::AllianceMade { a, b } => Some(format!("{} and {} ally", name(a), name(b))),
             Event::AllianceBroken { a, b } if mine(a) || mine(b) => {
                 Some(format!("{} and {} part ways", name(a), name(b)))
+            }
+            Event::ClaimMade { nation, county: c } if mine(nation) => {
+                Some(format!("Your claim on {} is ready", county(c)))
             }
             Event::Trained { nation, town, unit, count } if mine(nation) => Some(format!(
                 "{count} {} trained in {}",
@@ -942,7 +1013,11 @@ fn command_of(d: &VarDictionary) -> Result<Command, String> {
         "split_army" => Ok(Command::SplitArmy { army: army("army")? }),
         "merge_armies" => Ok(Command::MergeArmies { into: army("into")?, from: army("from")? }),
         "disband_army" => Ok(Command::DisbandArmy { army: army("army")? }),
-        "declare_war" => Ok(Command::DeclareWar { target: nation("target")? }),
+        "declare_war" => Ok(Command::DeclareWar {
+            target: nation("target")?,
+            claim: if d.contains_key("claim") { Some(county("claim")?) } else { None },
+        }),
+        "fabricate_claim" => Ok(Command::FabricateClaim { county: county("county")? }),
         "propose_alliance" => Ok(Command::ProposeAlliance { with: nation("with")? }),
         "break_alliance" => Ok(Command::BreakAlliance { with: nation("with")? }),
         "build" => Ok(Command::Build { town: id("town").map(TownId)?, building: id("building").map(BuildingId)? }),

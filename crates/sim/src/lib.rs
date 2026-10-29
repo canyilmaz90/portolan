@@ -12,6 +12,7 @@
 
 pub mod ai;
 pub mod calendar;
+pub mod claims;
 pub mod command;
 pub mod content;
 pub mod economy;

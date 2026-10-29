@@ -7,8 +7,10 @@
 //!   savings) and its manpower allows, trains them in its biggest towns in its template's mix (building the stables
 //!   and foundry its units need at its capital), and disbands when in debt.
 //! - **Building:** with money to spare, it starts the building that pays for itself soonest in its towns.
-//! - **War:** a nation at peace may declare war on a neighboring realm it far outmatches, counting the target's
-//!   allies; a leader makes peace when the score lets it take what it occupies, or gives up land when it is losing.
+//! - **War:** a nation at peace may declare war for a claim on a neighboring realm it far outmatches, counting the
+//!   target's allies and the realms angry enough at it to join (claims.rs); some nations are bolder than others. Now
+//!   and then it fabricates a claim on a weaker neighbor's richest county. A leader makes peace when the score lets it
+//!   take what it occupies (claimed counties first), or gives up land when it is losing.
 //! - **Alliances:** a nation with a much stronger neighbor seeks an ally that also borders it.
 //! - **Armies:** at war, each army attacks an enemy army it can beat in or near its realm, or else besieges the
 //!   nearest enemy county; with no enemy in reach, it asks the realm in the way for military access. A broken army
@@ -22,7 +24,7 @@ use crate::ids::{BuildingId, CountyId, NationId, TownId};
 use crate::military::{self, Blocker, FULL_MORALE, Reach};
 use crate::rng::Rng;
 use crate::state::{State, pair};
-use crate::{towns, war};
+use crate::{claims, towns, war};
 
 /// Days between a nation's turns to think.
 pub const THINK_EVERY: u32 = 5;
@@ -309,26 +311,56 @@ fn diplomacy(content: &Content, state: &State, view: &View, nation: NationId) ->
     let heads: Vec<NationId> = NationId::all(state.nations.len())
         .filter(|&r| r != nation && state.nations[r.index()].overlord.is_none() && view.borders(nation, r))
         .collect();
-    // War: about once in two years of peace, on the weakest neighbor it outmatches three to two, counting its allies.
+    // War: now and then, for a claim on a neighbor it outmatches three to two, counting the neighbor's allies and the
+    // realms angry enough at itself to join. Its temperament (from the seed) makes it bolder or meeker.
+    let temperament = Rng::stream(state.seed, "ai-temperament", &[nation.0 as u64]).below(3);
+    let odds = [WAR_ODDS * 2, WAR_ODDS, WAR_ODDS / 2][temperament as usize];
     let mut rng = Rng::stream(state.seed, "ai-war", &[state.day as u64, nation.0 as u64]);
     let tired = state.nations[nation.index()].exhaustion > 1_000;
-    if !tired && state.nations[nation.index()].treasury >= 0 && rng.below(WAR_ODDS) == 0 {
-        let defense = |r: NationId| -> i64 {
-            view.strengths[r.index()]
-                + state
-                    .allies_of(r)
-                    .filter(|&a| !state.allied(a, nation))
-                    .map(|a| view.strengths[a.index()])
-                    .sum::<i64>()
-        };
+    let coalition: i64 = claims::coalition_against(state, nation).iter().map(|&n| view.strengths[n.index()]).sum();
+    let defense = |r: NationId| -> i64 {
+        view.strengths[r.index()]
+            + coalition
+            + state.allies_of(r).filter(|&a| !state.allied(a, nation)).map(|a| view.strengths[a.index()]).sum::<i64>()
+    };
+    if !tired && state.nations[nation.index()].treasury >= 0 && rng.below(odds) == 0 {
         let target = heads
             .iter()
             .copied()
-            .filter(|&r| defense(r) * 3 < strength * 2 && war::declare_problem(content, state, nation, r).is_ok())
-            .min_by_key(|&r| (defense(r), r));
-        if let Some(target) = target {
-            out.push(Command::DeclareWar { target });
+            .filter(|&r| defense(r) * 3 < strength * 2)
+            .filter_map(|r| {
+                // Its claim on the target's most populous county.
+                let claim = claims::claims_on(content, state, nation, r)
+                    .into_iter()
+                    .max_by_key(|c| (content.counties[c.index()].pop, std::cmp::Reverse(*c)))?;
+                war::declare_problem(content, state, nation, r, Some(claim)).is_ok().then_some((r, claim))
+            })
+            .min_by_key(|&(r, _)| (defense(r), r));
+        if let Some((target, claim)) = target {
+            out.push(Command::DeclareWar { target, claim: Some(claim) });
             return out;
+        }
+    }
+    // Claims: on its turn now and then, its clerks set to the richest county of a weaker neighbor it has no claim on.
+    if state.nations[nation.index()].fabricating.is_none()
+        && state.nations[nation.index()].treasury >= 3 * claims::FABRICATE_COST
+        && rng.below(odds / 6 + 1) == 0
+    {
+        let realm = state.realm_of(nation);
+        let county = (0..state.counties.len())
+            .map(CountyId::new)
+            .filter(|&c| {
+                state.counties[c.index()].holder.is_some_and(|h| {
+                    let r = state.realm_of(h);
+                    r != realm && heads.contains(&r) && defense(r) * 3 < strength * 2
+                })
+            })
+            .filter(|&c| {
+                claims::borders_realm(content, state, nation, c) && !claims::has_claim(content, state, nation, c)
+            })
+            .max_by_key(|c| (content.counties[c.index()].pop, std::cmp::Reverse(*c)));
+        if let Some(county) = county {
+            out.push(Command::FabricateClaim { county });
         }
     }
     // Alliances against a neighbor much stronger than itself.
@@ -374,7 +406,10 @@ fn peace(content: &Content, state: &State, w: &crate::state::War, nation: Nation
                     && county.occupier.is_some_and(|o| w.side_of(o) == Some(side))
             })
             .collect();
-        taken.sort_by_key(|c| (std::cmp::Reverse(content.counties[c.index()].pop), *c));
+        taken.sort_by_key(|&c| {
+            let claimed = claims::has_claim(content, state, nation, c);
+            (std::cmp::Reverse(claimed), std::cmp::Reverse(content.counties[c.index()].pop), c)
+        });
         if mine >= 9_000 && value(&[], true).is_some_and(|v| v.cost <= v.acceptance) {
             return Some(terms(Vec::new(), true));
         }
@@ -505,7 +540,7 @@ mod tests {
         let mut state = State::start(content, 1);
         let n = |id| tiny_id::nation(&world, id);
         let (alba, brem) = (n("alba"), n("brem"));
-        war::declare(&mut state, alba, brem, &mut Vec::new());
+        war::declare(&mut state, alba, brem, None, &mut Vec::new());
         state.armies.retain(|a| a.owner == alba);
         let view = View::new(content, &state);
         let orders = orders(content, &state, &view, alba);

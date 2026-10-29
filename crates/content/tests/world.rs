@@ -111,8 +111,11 @@ fn ten_years_of_the_ai() {
         let day = portolan_sim::calendar::format(session.state().day);
         for e in &events {
             match e {
-                Event::WarDeclared { attacker, defender, .. } => {
+                Event::WarDeclared { war, attacker, defender } => {
                     wars += 1;
+                    // Every war the AI declares is for a claim.
+                    let claim = session.state().war(*war).and_then(|w| w.claim);
+                    assert!(claim.is_some(), "{} declared war on {} with no claim", name(*attacker), name(*defender));
                     if [*attacker, *defender].contains(&ottomans)
                         || session.state().wars.last().is_some_and(|w| w.side_of(ottomans).is_some())
                     {
@@ -178,6 +181,8 @@ fn ten_years_of_the_ai() {
     sizes.reverse();
     println!("largest: {:?}", &sizes[..12]);
     assert!(wars > 0 && peaces > 0 && battles > 0);
+    // Wars for reasons, not every year everywhere.
+    assert!((20..=70).contains(&wars), "{wars} wars in ten years");
     let replayed = Session::replay(Arc::clone(&world), &session.replay_bytes().unwrap()).unwrap();
     assert_eq!(replayed.hash(), session.hash());
     // The AI is deterministic too: the same seed plays the same game.

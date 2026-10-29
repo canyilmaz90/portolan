@@ -229,6 +229,8 @@ func _process(delta: float) -> void:
 	if (_moved_realms.size() or _moved_provinces.size()) and Time.get_ticks_msec() - _names_at >= NAMES_EVERY_MS:
 		_place_names()
 	names.process()
+	for offer in sim.take_offers():
+		hud.show_offer(offer, _nation_name, _county_name)
 	for line in sim.take_messages():
 		message = line
 		hud.add_news(line)
@@ -381,7 +383,11 @@ func _show_selection() -> void:
 		selected_province = map.province_of(selected_county)
 		hud.show_province(sim.province(selected_province), selected_county, sim.county(selected_county), _nation_name, _county_name, player)
 	elif selected_nation:
-		hud.show_nation(sim.nation(selected_nation), _nation_name, _county_name, _war_name, player)
+		var info := sim.nation(selected_nation)
+		if player and player != selected_nation:
+			info["claims"] = sim.claims_on(player, selected_nation)
+			info["anger"] = sim.anger(selected_nation, player)
+		hud.show_nation(info, _nation_name, _county_name, _war_name, player)
 	else:
 		hud.hide_panel()
 
@@ -786,6 +792,10 @@ func _war_views(dir: String) -> void:
 			_clear_selection()
 			cam.look_at_map(at, 90.0)
 			await _shoot(dir, prefix + "army-close")
+	# Hungary as the Ottomans see it: their claims and its anger.
+	_select_nation(sim.nation_number("hungary"))
+	cam.look_at_map(map.project(20.0, 46.0), 900.0)
+	await _shoot(dir, "diplomacy")
 	# Istanbul's town, as the Ottomans see it.
 	for c in map.counties.size():
 		if map.counties[c].id == "istanbul":

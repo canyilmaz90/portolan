@@ -160,9 +160,17 @@ Result (29 October):
 
 ## Step 9: Reasons for war
 
-- **Claims and war goals:** cores, fabricated claims and a goal for each war.
-- **The anger of conquest:** aggressive expansion, and coalitions against those who cause it.
-- **An AI that chooses its wars** for a reason, with a seeded temperament.
+Result (29 October):
+- **Claims:** cores on the land of 1483 that a realm has lost, and claims fabricated on bordering counties (100 ducats, a year, good for 25 years).
+- **War goals:** a war is declared for a claimed county, or without a claim at the price of 15% war weariness. Claimed counties cost half in a peace, and the claims on what's taken are spent.
+- **Anger and coalitions:** conquests anger the realms nearby, doubly without a claim, fading by 3% a month. A realm at 100% joins the defenders of any war the conqueror declares.
+- **The AI:** declares only for claims, fabricates claims on weaker neighbors' richest counties, and has a seeded temperament (bold, middling or meek). Ten years of the world now bring 60 wars, each for a claim, against 95 before; the world test asserts both.
+- **Peace offers:** an AI peace with a player is offered to them, at most once every 90 days per war, in a box at the top of the screen.
+- **Godot:**
+  - a nation's panel offers war for each of the player's claims on it, or without one;
+  - it shows the claims and the nation's anger at the player;
+  - a foreign county's panel can fabricate a claim.
+- **Not yet:** claims shown on the map, coalitions that declare war themselves, opinion between nations.
 
 ## v1
 

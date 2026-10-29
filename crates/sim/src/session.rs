@@ -7,7 +7,7 @@ use crate::ai;
 use crate::command::{self, Check, Command, Queued};
 use crate::content::World;
 use crate::event::Event;
-use crate::ids::NationId;
+use crate::ids::{CountyId, NationId, WarId};
 use crate::save::{self, Replay, Save, SaveError};
 use crate::state::State;
 use crate::step;
@@ -21,17 +21,41 @@ pub struct Session {
     log: Option<Vec<Queued>>,
     /// Today's state with today's commands applied, for `validate`; `None` when stale.
     preview: Option<State>,
+    /// Peace the AI offers players, for them to accept or not, until taken; and when each war last had one.
+    offers: Vec<PeaceOffer>,
+    offered: Vec<(WarId, u32)>,
 }
+
+/// A peace the AI would make with a war's other leader, a player: offered instead of made, so the player decides.
+/// Accepting is the player making the same peace (`Command::MakePeace` with these counties).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PeaceOffer {
+    pub war: WarId,
+    pub from: NationId,
+    pub to: NationId,
+    pub counties: Vec<CountyId>,
+}
+
+/// Days between peace offers in one war.
+const OFFER_EVERY: u32 = 90;
 
 impl Session {
     pub fn new_game(world: Arc<World>, seed: u64) -> Self {
         let state = State::start(&world.content, seed);
-        Self { world, state, queue: Vec::new(), log: Some(Vec::new()), preview: None }
+        Self {
+            world,
+            state,
+            queue: Vec::new(),
+            log: Some(Vec::new()),
+            preview: None,
+            offers: Vec::new(),
+            offered: Vec::new(),
+        }
     }
 
     pub fn load(world: Arc<World>, bytes: &[u8]) -> Result<Self, SaveError> {
         let Save { state, pending } = save::read_save(world.hash, bytes)?;
-        Ok(Self { world, state, queue: pending, log: None, preview: None })
+        Ok(Self { world, state, queue: pending, log: None, preview: None, offers: Vec::new(), offered: Vec::new() })
     }
 
     /// Plays a replay's commands from the start again, day by day.
@@ -103,11 +127,29 @@ impl Session {
         let view = ai::View::new(&world.content, &self.state);
         for nation in due {
             for command in ai::orders(&world.content, &self.state, &view, nation) {
+                // A peace with a player is offered to them instead.
+                if let Command::MakePeace { war, counties, subjugate } = &command {
+                    let other = self.state.war(*war).and_then(|w| Some(w.leader(w.side_of(nation)?.other())));
+                    if let Some(to) = other.filter(|o| players.contains(o)) {
+                        let recent = self.offered.iter().any(|&(w, d)| w == *war && day < d + OFFER_EVERY);
+                        if !recent && !subjugate {
+                            self.offered.retain(|&(w, _)| w != *war);
+                            self.offered.push((*war, day));
+                            self.offers.push(PeaceOffer { war: *war, from: nation, to, counties: counties.clone() });
+                        }
+                        continue;
+                    }
+                }
                 let seq = self.queue.iter().filter(|q| q.issuer == nation).count() as u32;
                 self.queue.push(Queued { day, issuer: nation, seq, command });
             }
         }
         self.preview = None;
+    }
+
+    /// The peace offers to players since the last call.
+    pub fn take_offers(&mut self) -> Vec<PeaceOffer> {
+        std::mem::take(&mut self.offers)
     }
 
     /// Runs one day: today's commands, then the systems; what happened is added to `events`.
@@ -180,7 +222,7 @@ mod tests {
         assert_eq!(crate::hash::hex(play(1483, 0).0.hash()), GOLDEN);
     }
 
-    const GOLDEN: &str = "c02e120e8caf1ef8";
+    const GOLDEN: &str = "e9bf773197952b02";
 
     #[test]
     fn a_save_reloads_to_the_same_game_and_carries_its_days_orders() {

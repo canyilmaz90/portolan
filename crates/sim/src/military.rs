@@ -590,7 +590,7 @@ mod tests {
     use crate::testing::{tiny, tiny_id};
 
     fn at_war(state: &mut State, attackers: Vec<NationId>, defenders: Vec<NationId>) {
-        state.wars.push(War { id: crate::ids::WarId(0), attackers, defenders, start: 0, losses: [0, 0] });
+        state.wars.push(War { id: crate::ids::WarId(0), attackers, defenders, start: 0, claim: None, losses: [0, 0] });
     }
 
     #[test]

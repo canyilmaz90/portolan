@@ -41,6 +41,8 @@ pub enum Request {
 pub struct Update {
     pub day: u32,
     pub events: Vec<Event>,
+    /// Peace the AI offers the players.
+    pub offers: Vec<portolan_sim::session::PeaceOffer>,
     pub politics: Option<Politics>,
     pub field: Field,
 }
@@ -55,6 +57,7 @@ pub struct Politics {
     pub wars: Vec<War>,
     pub alliances: Vec<(NationId, NationId)>,
     pub access: Vec<(NationId, NationId)>,
+    pub anger: Vec<portolan_sim::claims::Anger>,
 }
 
 impl Politics {
@@ -66,6 +69,7 @@ impl Politics {
             wars: state.wars.clone(),
             alliances: state.alliances.clone(),
             access: state.access.clone(),
+            anger: state.anger.clone(),
         }
     }
 }
@@ -229,7 +233,8 @@ fn run(
         });
         let politics = changed.then(|| Politics::of(session.state()));
         let field = Field::of(&session);
-        if outbox.send(Update { day: session.state().day, events, politics, field }).is_err() {
+        let offers = session.take_offers();
+        if outbox.send(Update { day: session.state().day, events, offers, politics, field }).is_err() {
             return;
         }
     }

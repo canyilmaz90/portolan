@@ -112,7 +112,12 @@ Each system says what v1 has. Numbers are tuned when the system is built.
   - battles lasting days until a side's morale breaks; the loser falls back to a neighboring county or is destroyed;
   - sieges of a month and more, longer for rough ground and capitals; attrition in enemy land and beyond what a county can feed;
   - the war score from occupation and battles; peace (counties, or making the other leader a subject) when the terms are worth no more than the score, moved by war exhaustion; then a five-year truce;
-  - no claims or reasons for war yet: a nation may attack any realm that borders its own.
+  - **reasons for war** (step 9, `crates/sim/src/claims.rs`):
+    - a war is declared for a claim: a nation's 1483 land it has lost (its cores, for a hundred years), or a county bordering its realm it fabricates a claim to, for 100 ducats and a year (good for 25 years);
+    - a war with no claim starts its attacker 15% weary of war;
+    - claimed counties cost half in a peace;
+    - the AI declares only for claims, fabricates them on its weaker neighbors' richest counties, and has a temperament from the seed;
+    - an AI's peace with a player is offered to the player, who accepts or refuses it.
 
 ### Diplomacy
 
@@ -120,6 +125,7 @@ Each system says what v1 has. Numbers are tuned when the system is built.
 - **Subjects:** vassals and tributaries, which can be annexed over time.
 - **Aggressive expansion** angers the neighbors of the land taken, and anger raises coalitions. This is the brake on snowballing toward world domination.
 - Personal unions come with rulers, after v1.
+- **Anger and coalitions** (step 9): each county taken in a peace angers the realms within two links of it, twice as much without a claim, and anger fades by 3% a month. A realm angry enough (100%) joins the defenders of any war the conqueror declares. This is the lean form of aggressive expansion.
 - **Military access:** a realm may let another's armies cross its land. It is asked for and granted at once unless the asker is at war with one of its allies. Either side may end it, and war between them ends it; armies left where they may no longer stand go home. The AI asks when the way to its enemy is closed (step 6).
 - **Step 5's lean version:** alliances between nations that answer to no one, made when a third, stronger realm borders them both; the defender's allies join its wars; a subject fights in its overlord's wars and makes no war or alliance of its own. Opinion, aggressive expansion, coalitions and annexing subjects come with diplomacy in v1.
 
