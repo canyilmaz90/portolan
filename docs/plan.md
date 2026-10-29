@@ -66,6 +66,18 @@ Result (28 October):
 - **The bridge** mirrors who holds what each changed day and answers the UI's questions; names are placed again on a thread after conquests.
 - **Numbers on the server:** the map loads in 0.9 s, its names in another second. A frame takes 3 ms, and the GPU 0.6 ms. While 500 conquests a half second are applied, the worst frame takes 13 ms (99 ms before names moved off the frame). The Android build runs on the emulator (SwiftShader) with the same picture.
 
+## Step 4b: Map modes and the art pass
+
+The user's feedback on step 4: one style that changes with zoom isn't enough; the chart looked digital and vivid; the terrain looked plastic, its forests spotted like a dalmatian; borders on the terrain should be thick in the realm's color, a vassal's with its overlord's color outside its own.
+
+Result (29 October):
+- **Three map modes**, each the same at every zoom, at the bottom right or on the keys 1 to 3: Terrain (the default), Political and Portolan.
+- **The terrain:** the land's colors from NASA's Blue Marble graded toward the reference pictures; forests as a canopy with groves and crowns; fields in strips; rock, erosion gullies and snow in the mountains; beaches; rivers of 1000 AD; softer water; haze when tilted. Land cover is now at the map's full size.
+- **Borders on the terrain:** a thick band in each holder's color on its side, a subject's overlord's color outside its own.
+- **Political:** the terrain painted in the holders' colors from the county image, so the colors follow the relief (fill meshes lifted onto the heights folded over each other in the mountains).
+- **Portolan:** vellum, ink coasts, rhumb-line networks built as the charts were, a painted rose, a scale of leagues, realms hand-colored along their borders, ports named square to the coast (great ones in red), hills in profile, castles with their holder's pennant, painted islands, the Red Sea red, shoals.
+- **Numbers on the server:** over Europe the GPU takes 3.4 ms in the terrain mode, 1.7 political, 1.0 portolan; up close 0.4 to 0.6 ms. The pan's frame median is 2.9 ms. The APK is 130 MB (the full-size land cover).
+
 ## Step 5: The core loop, early
 
 A lean economy (counties yield money and manpower), armies moving between counties, war with occupation and peace treaties that take counties, subjects and alliances, and an AI that plays it all. The slice: the Ottomans for ten years against their neighbors.

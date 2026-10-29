@@ -1,7 +1,8 @@
 // Land cover for the terrain's cover layer (scripts/map/terrain.ts): the Copernicus Global Land Service's 2019 land
 // cover map (LC100: 100 m, discrete classes, CC BY 4.0) reduced to the terrain grid of a minute of arc. Per cell:
-// the share of its land under trees (open forest counting half), the share under crops, and the share of the trees
-// that are conifers (mixed or unknown forest counting half). It's today's land, not 1000 AD's: Europe and China
+// the share of its land under trees (open forest counting half), the share under crops, the share of the trees
+// that are conifers (mixed or unknown forest counting half), the share of bare or sparsely grown land, and the share
+// of the whole cell under water (sea, lakes, reservoirs; WATER_UNKNOWN where the map has no data). It's today's land, not 1000 AD's: Europe and China
 // were more wooded then. The map holds about 50 billion pixels, so worker threads each reduce a band of rows.
 
 import { availableParallelism } from "node:os";
@@ -19,7 +20,20 @@ export interface CoverGrid {
   trees: Uint8Array<ArrayBuffer>;
   crops: Uint8Array<ArrayBuffer>;
   conifers: Uint8Array<ArrayBuffer>;
+  bare: Uint8Array<ArrayBuffer>;
+  water: Uint8Array<ArrayBuffer>;
 }
+
+/** The water share of a cell the map holds no data for. */
+export const WATER_UNKNOWN = 128;
+const KEYS = ["trees", "crops", "conifers", "bare", "water"] as const;
+const grid = (n: number): CoverGrid => ({
+  trees: new Uint8Array(n),
+  crops: new Uint8Array(n),
+  conifers: new Uint8Array(n),
+  bare: new Uint8Array(n),
+  water: new Uint8Array(n).fill(WATER_UNKNOWN),
+});
 
 interface Job {
   file: string;
@@ -28,7 +42,7 @@ interface Job {
 
 /** Reduce the LC100 map at `file` to the terrain grid. */
 export async function coverGrid(file: string): Promise<CoverGrid> {
-  const out: CoverGrid = { trees: new Uint8Array(W * H), crops: new Uint8Array(W * H), conifers: new Uint8Array(W * H) };
+  const out = grid(W * H);
   const workers = Math.max(1, Math.min(16, availableParallelism() - 2));
   const per = Math.ceil(H / BAND_ROWS / workers) * BAND_ROWS;
   await Promise.all(
@@ -38,7 +52,7 @@ export async function coverGrid(file: string): Promise<CoverGrid> {
       return new Promise<void>((resolve, reject) => {
         const worker = new Worker(new URL(import.meta.url), { workerData: { file, rows } satisfies Job });
         worker.on("message", (part: CoverGrid) => {
-          for (const key of ["trees", "crops", "conifers"] as const) out[key].set(part[key], rows[0] * W);
+          for (const key of KEYS) out[key].set(part[key], rows[0] * W);
           resolve();
         });
         worker.on("error", reject);
@@ -49,8 +63,9 @@ export async function coverGrid(file: string): Promise<CoverGrid> {
 }
 
 /**
- * LC100 classes: 40 cropland, 50 built-up; 111-116 closed forest and 121-126 open forest, by leaf type; 0 no data,
- * 200 open sea. Today's cities stand mostly on what was farmland in 1000 AD, so built-up land counts as crops.
+ * LC100 classes: 40 cropland, 50 built-up, 60 bare or sparse vegetation, 80 permanent water; 111-116 closed forest
+ * and 121-126 open forest, by leaf type; 0 no data, 200 open sea. Today's cities stand mostly on what was farmland in
+ * 1000 AD, so built-up land counts as crops.
  */
 function classWeights(): { tree: Uint8Array; conifer: Uint8Array; crop: Uint8Array } {
   const [tree, conifer, crop] = [new Uint8Array(256), new Uint8Array(256), new Uint8Array(256)];
@@ -79,8 +94,9 @@ async function reduce({ file, rows: [r0, r1] }: Job): Promise<CoverGrid> {
   const column = new Int32Array(width);
   for (let x = 0; x < width; x++) column[x] = Math.min(W - 1, Math.max(0, Math.floor((west! + (x + 0.5) * px + 180) * CELLS_PER_DEGREE)));
   const { tree, conifer, crop } = classWeights();
-  const out: CoverGrid = { trees: new Uint8Array((r1 - r0) * W), crops: new Uint8Array((r1 - r0) * W), conifers: new Uint8Array((r1 - r0) * W) };
-  const [land, trees, conifers, crops] = [new Uint32Array(BAND_ROWS * W), new Uint32Array(BAND_ROWS * W), new Uint32Array(BAND_ROWS * W), new Uint32Array(BAND_ROWS * W)];
+  const out = grid((r1 - r0) * W);
+  const counts = () => new Uint32Array(BAND_ROWS * W);
+  const [land, trees, conifers, crops, bare, seen, water] = [counts(), counts(), counts(), counts(), counts(), counts(), counts()];
   for (let band = r0; band < r1; band += BAND_ROWS) {
     const rows = Math.min(BAND_ROWS, r1 - band);
     // Input rows whose centers lie in the band's latitudes.
@@ -89,24 +105,30 @@ async function reduce({ file, rows: [r0, r1] }: Job): Promise<CoverGrid> {
     const y0 = Math.max(0, Math.ceil((north! - top) / py - 0.5));
     const y1 = Math.min(height, Math.ceil((north! - bottom) / py - 0.5));
     if (y0 >= y1) continue;
-    for (const a of [land, trees, conifers, crops]) a.fill(0);
+    for (const a of [land, trees, conifers, crops, bare, seen, water]) a.fill(0);
     const [data] = (await image.readRasters({ window: [0, y0, width, y1], samples: [0] })) as unknown as [Uint8Array];
     for (let y = y0; y < y1; y++) {
       const row = Math.min(rows - 1, Math.max(0, Math.floor((90 - (north! - (y + 0.5) * py)) * CELLS_PER_DEGREE) - band));
       const at = (y - y0) * width;
       for (let x = 0; x < width; x++) {
         const v = data[at + x]!;
-        if (v === 0 || v === 200) continue;
+        if (v === 0) continue;
         const o = row * W + column[x]!;
+        seen[o]!++;
+        if (v === 80 || v === 200) water[o]!++;
+        if (v === 200) continue;
         land[o]!++;
+        if (v === 60) bare[o]!++;
         trees[o]! += tree[v]!;
         conifers[o]! += conifer[v]!;
         crops[o]! += crop[v]!;
       }
     }
     for (let i = 0; i < rows * W; i++) {
-      if (!land[i]) continue;
       const o = (band - r0) * W + i;
+      if (seen[i]) out.water[o] = Math.round((255 * water[i]!) / seen[i]!);
+      if (!land[i]) continue;
+      out.bare[o] = Math.round((255 * bare[i]!) / land[i]!);
       out.trees[o] = Math.round((255 * trees[i]!) / (2 * land[i]!));
       out.crops[o] = Math.round((255 * crops[i]!) / land[i]!);
       out.conifers[o] = trees[i] ? Math.round((255 * conifers[i]!) / (2 * trees[i]!)) : 0;
@@ -117,5 +139,8 @@ async function reduce({ file, rows: [r0, r1] }: Job): Promise<CoverGrid> {
 
 if (!isMainThread) {
   const part = await reduce(workerData as Job);
-  parentPort!.postMessage(part, [part.trees.buffer, part.crops.buffer, part.conifers.buffer]);
+  parentPort!.postMessage(
+    part,
+    KEYS.map((key) => part[key].buffer),
+  );
 }

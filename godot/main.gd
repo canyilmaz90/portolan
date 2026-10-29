@@ -7,15 +7,14 @@ extends Node3D
 ##   godot --path godot -- --bench <dir>
 ## saves screenshots into <dir>, times a pan with conquests, prints the result and quits;
 ##   godot --path godot -- --views <dir>
-## only saves the screenshots.
+## only saves the screenshots (and prints the GPU's time in each mode);
+##   godot --path godot -- --gpu
+## only prints the GPU's time in each mode.
 
 ## Days per second at each speed.
 const SPEEDS := [1, 3, 10, 30, 100]
-## How the map changes with the camera's height (map pixels): the political fills fade from opaque at CHART_FULL to
-## gone at CHART_GONE, over the terrain, which shows below CHART_FULL; the ground rises from flat at RELIEF_FLAT to its
-## full height at RELIEF_FULL.
-const CHART_FULL := 2400.0
-const CHART_GONE := 900.0
+## How the ground rises with the camera's height (map pixels): from flat at RELIEF_FLAT to its full height at
+## RELIEF_FULL. The portolan chart stays flat.
 const RELIEF_FLAT := 2000.0
 const RELIEF_FULL := 300.0
 ## World units a metre at full height: a map pixel is about 4.9 km at the equator, and heights stand 12 times taller.
@@ -32,6 +31,7 @@ const CLICK_SLOP := 6.0
 @onready var map: WorldMap = $Map
 @onready var terrain: Terrain = $Terrain
 @onready var names: Names = $Names
+@onready var marks: Marks = $Marks
 @onready var cam: MapCamera = $Camera
 @onready var hud: Hud = $Hud/Ui
 
@@ -39,6 +39,8 @@ var sim := SimHost.new()
 var player := 0
 var speed := 2
 var paused := false
+## What the map shows (the keys 1, 2 and 3, or the buttons at the bottom right).
+var mode := WorldMap.Mode.TERRAIN
 var load_ms := 0
 var names_ms := 0
 var conquests := 0
@@ -115,8 +117,17 @@ func _ready() -> void:
 	hud.nation_pressed.connect(_select_nation)
 	hud.county_pressed.connect(_select_county)
 	hud.close_pressed.connect(_clear_selection)
+	hud.mode_pressed.connect(_set_mode)
+	_set_mode(mode)
 
 	var args := OS.get_cmdline_user_args()
+	if args.has("--gpu"):
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		while names.busy():
+			await get_tree().process_frame
+		await _gpu_by_mode()
+		get_tree().quit()
+		return
 	for flag in ["--bench", "--views"]:
 		if args.has(flag):
 			var i := args.find(flag)
@@ -182,6 +193,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_change_speed(1)
 		KEY_MINUS, KEY_KP_SUBTRACT:
 			_change_speed(-1)
+		KEY_1, KEY_2, KEY_3:
+			_set_mode((event.keycode - KEY_1) as WorldMap.Mode)
 		KEY_C:
 			_conquer()
 		KEY_ESCAPE:
@@ -267,14 +280,31 @@ func _place_names() -> void:
 	names_ms = _names_at - start
 
 
-## The chart fades into the terrain, and the ground rises, as the camera comes down.
+## Shows the map in one of its modes.
+func _set_mode(new_mode: WorldMap.Mode) -> void:
+	mode = new_mode
+	RenderingServer.global_shader_parameter_set("map_mode", mode)
+	var chart := mode == WorldMap.Mode.PORTOLAN
+	if chart and not marks.built:
+		# Built the first time the chart shows (about a second, mostly the ports' names).
+		marks.build(terrain.heights, map, sim)
+		names.place_ports(map, sim.towns(), terrain.coast_bytes)
+	marks.visible = chart
+	map.set_mode(mode)
+	names.set_mode(mode)
+	hud.set_mode(mode)
+	_picked_for = Transform3D()
+
+
+## The ground rises as the camera comes down, except on the chart.
 func _update_view() -> void:
-	var opacity := smoothstep(CHART_GONE, CHART_FULL, cam.height)
-	var scale := RELIEF_SCALE * (1.0 - smoothstep(RELIEF_FULL, RELIEF_FLAT, cam.height))
-	terrain.visible = opacity < 0.999
+	var flat := mode == WorldMap.Mode.PORTOLAN
+	var scale := 0.0 if flat else RELIEF_SCALE * (1.0 - smoothstep(RELIEF_FULL, RELIEF_FLAT, cam.height))
+	terrain.visible = not flat
 	terrain.set_height_scale(scale)
 	names.set_view(cam.height, scale)
-	map.set_view(opacity, scale)
+	marks.set_view(cam.height)
+	map.set_view(scale)
 	cam.set_height_scale(scale)
 	if terrain.visible and cam.transform != _picked_for:
 		terrain.update(cam.position, cam.view_rect())
@@ -347,6 +377,7 @@ func _bench(dir: String, views_only: bool) -> void:
 	while names.busy():
 		await get_tree().process_frame
 	print("BENCH names ready %d ms after start" % (Time.get_ticks_msec() - _started))
+	# Views in each mode, some as the reference pictures in docs/art frame theirs.
 	var views := [
 		["world", map.project(15.0, 22.0), 6500.0],
 		["europe", map.project(16.0, 47.0), 1500.0],
@@ -354,24 +385,31 @@ func _bench(dir: String, views_only: bool) -> void:
 		["istanbul", map.project(28.9, 41.0), 70.0],
 		["alps", map.project(9.5, 46.3), 110.0],
 		["rome", map.project(12.6, 42.0), 45.0],
+		["ravenna", map.project(12.0, 44.6), 60.0],
+		["britain", map.project(-2.5, 53.5), 700.0],
+		["poland", map.project(19.5, 52.2), 220.0],
 		["japan", map.project(136.0, 35.6), 260.0],
 		["nile", map.project(31.0, 30.3), 160.0],
 	]
-	for view in views:
-		cam.look_at_map(view[1], view[2])
-		await _shoot(dir, view[0])
-	# Selecting: the Ottomans with their subjects, then one of their provinces.
 	var bursa := 0
 	for c in map.counties.size():
 		if map.counties[c].id == "bursa":
 			bursa = c + 1
-	cam.look_at_map(map.project(27.0, 42.0), 1300.0)
-	_select_nation(map.holder_of(bursa))
-	await _shoot(dir, "selected-realm")
-	cam.look_at_map(map.project(29.0, 40.2), 160.0)
-	_select_county(bursa)
-	await _shoot(dir, "selected-province")
-	_clear_selection()
+	for m in WorldMap.Mode.values():
+		_set_mode(m)
+		var prefix: String = WorldMap.Mode.keys()[m].to_lower() + "-"
+		for view in views:
+			cam.look_at_map(view[1], view[2])
+			await _shoot(dir, prefix + view[0])
+		# Selecting: the Ottomans with their subjects, then one of their provinces.
+		cam.look_at_map(map.project(27.0, 42.0), 1300.0)
+		_select_nation(map.holder_of(bursa))
+		await _shoot(dir, prefix + "selected-realm")
+		cam.look_at_map(map.project(29.0, 40.2), 160.0)
+		_select_county(bursa)
+		await _shoot(dir, prefix + "selected-province")
+		_clear_selection()
+	await _gpu_by_mode()
 	if views_only:
 		get_tree().quit()
 		return
@@ -414,6 +452,24 @@ func _bench(dir: String, views_only: bool) -> void:
 	print("BENCH %d frames applied a batch: max %.2f ms · %d counties changed hands, last batch applied in %.2f ms" % [
 		batch_times.size(), Array(batch_times).max() if batch_times.size() else 0.0, conquests, last_apply_ms])
 	get_tree().quit()
+
+
+## Prints the GPU's time in each mode, over Europe from afar and over the Alps up close.
+func _gpu_by_mode() -> void:
+	var rid := get_viewport().get_viewport_rid()
+	for view in [["europe", map.project(16.0, 47.0), 1500.0], ["alps", map.project(9.5, 46.3), 110.0]]:
+		cam.look_at_map(view[1], view[2])
+		for m in WorldMap.Mode.values():
+			_set_mode(m)
+			for i in 10:
+				await get_tree().process_frame
+			var samples := PackedFloat32Array()
+			for i in 60:
+				await get_tree().process_frame
+				samples.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+			samples.sort()
+			print("BENCH %s, %s mode: GPU median %.2f ms" % [view[0], WorldMap.Mode.keys()[m].to_lower(), samples[samples.size() / 2]])
+	_set_mode(WorldMap.Mode.TERRAIN)
 
 
 func _shoot(dir: String, name: String) -> void:

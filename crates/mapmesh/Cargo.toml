@@ -1,6 +1,6 @@
 [package]
 name = "portolan-mapmesh"
-description = "The map's meshes from the shapes scripts/map/export.ts writes (county fills, lakes and border lines, per tile), and the terrain's heights. No Godot in it."
+description = "The map's meshes from the shapes scripts/map/export.ts writes (county fills, lakes and border lines, per tile), rivers, the terrain's heights and noise, and where names and the chart's drawings go. No Godot in it."
 version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true

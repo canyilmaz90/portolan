@@ -7,9 +7,11 @@ extends Node3D
 ## fading in from the first to the second, out from the third to the fourth), and the shader hides a name whose
 ## letters are too small or too large on screen. Realms' and provinces' names are placed again when their land
 ## changes: the curves on a thread of the bridge's, the glyphs a few milliseconds a frame, so a batch of conquests
-## doesn't stall the map.
+## doesn't stall the map. On the portolan chart, counties go unnamed and the ports are named instead, as the charts
+## named them: square to the coast and running inland in IM Fell English, the great ones in red (place_ports), in three
+## sizes of letters for three bands of camera heights.
 
-enum Kind { REALM, PROVINCE, COUNTY }
+enum Kind { REALM, PROVINCE, COUNTY, PORT_FAR, PORT_MID, PORT_NEAR }
 
 const STYLE := {
 	Kind.REALM: {font = "res://fonts/Cinzel.ttf", weight = 600, spacing = 0.18, fill = 0.55, max_height = 70.0,
@@ -21,7 +23,24 @@ const STYLE := {
 	Kind.COUNTY: {font = "res://fonts/EBGaramond.ttf", weight = 450, spacing = 0.03, fill = 0.45, max_height = 1.4,
 		min_px = 10.0, max_px = 60.0, ink = Color(0.22, 0.16, 0.12), halo_alpha = 0.4,
 		heights = [0.0, 0.0, 120.0, 210.0]},
+	Kind.PORT_FAR: {font = "res://fonts/IMFellEnglish-Italic.ttf", weight = 500, spacing = 0.02, fill = 1.0,
+		max_height = INF, min_px = 7.0, max_px = 60.0, ink = Color(0.2, 0.14, 0.1), halo_alpha = 0.0,
+		heights = [340.0, 420.0, 3000.0, 3600.0], letters = 5.0},
+	Kind.PORT_MID: {font = "res://fonts/IMFellEnglish-Italic.ttf", weight = 500, spacing = 0.02, fill = 1.0,
+		max_height = INF, min_px = 7.0, max_px = 60.0, ink = Color(0.2, 0.14, 0.1), halo_alpha = 0.0,
+		heights = [130.0, 170.0, 340.0, 420.0], letters = 2.0},
+	Kind.PORT_NEAR: {font = "res://fonts/IMFellEnglish-Italic.ttf", weight = 500, spacing = 0.02, fill = 1.0,
+		max_height = INF, min_px = 7.0, max_px = 60.0, ink = Color(0.2, 0.14, 0.1), halo_alpha = 0.0,
+		heights = [0.0, 0.0, 130.0, 170.0], letters = 0.8},
 }
+## Kinds of names each mode shows (WorldMap.Mode's order).
+const SHOWN := [
+	[Kind.REALM, Kind.PROVINCE, Kind.COUNTY],
+	[Kind.REALM, Kind.PROVINCE, Kind.COUNTY],
+	[Kind.REALM, Kind.PROVINCE, Kind.PORT_FAR, Kind.PORT_MID, Kind.PORT_NEAR],
+]
+## Ports this big get their names in red.
+const GREAT_PORT := 40000
 ## The MSDF fonts' glyph size and distance range, in atlas pixels.
 const MSDF_SIZE := 48
 const MSDF_RANGE := 8
@@ -30,13 +49,13 @@ const BUDGET_USEC := 2500
 
 var placer := MapLabels.new()
 ## Per kind: each group's glyph quads per atlas page ({page: [vertices, uvs, heights]}).
-var _quads := {Kind.REALM: {}, Kind.PROVINCE: {}, Kind.COUNTY: {}}
+var _quads := {}
 ## Atlas pages by key ("font cache id:page", as a name's glyphs may come from a fallback font): [font RID, page].
 var _pages := {}
 ## Per kind: shaped names ({text: [[font RID, glyph index, advance, offset], ...], width}) and glyph metrics
 ## ({font cache id: {glyph index: [page key, uv rect, offset, size], or [] for a blank}}).
-var _shaped := {Kind.REALM: {}, Kind.PROVINCE: {}, Kind.COUNTY: {}}
-var _metrics := {Kind.REALM: {}, Kind.PROVINCE: {}, Kind.COUNTY: {}}
+var _shaped := {}
+var _metrics := {}
 ## Placements asked of the bridge ({tag: [kind, {group: name}]}), curves waiting for their glyphs ([kind, label,
 ## name]), and the kinds to redraw once those are done.
 var _asked := {}
@@ -48,10 +67,15 @@ var _materials := {}
 var _nodes := {}
 var _map_width := 0.0
 var _ts: TextServer
+var _mode := WorldMap.Mode.TERRAIN
 
 
 func setup(map: WorldMap, height_texture: Texture2D) -> void:
 	_ts = TextServerManager.get_primary_interface()
+	for kind in Kind.values():
+		_quads[kind] = {}
+		_shaped[kind] = {}
+		_metrics[kind] = {}
 	_map_width = map.width
 	var error := placer.load(map.ids, map.width, map.height, map.counties.size())
 	if error:
@@ -77,7 +101,7 @@ func setup(map: WorldMap, height_texture: Texture2D) -> void:
 		material.set_shader_parameter("ink", style.ink)
 		material.set_shader_parameter("halo_alpha", style.halo_alpha)
 		# Counties under provinces under realms.
-		material.render_priority = 3 + (2 - kind)
+		material.render_priority = 5 + (Kind.size() - kind)
 		_materials[kind] = material
 		var node := Node3D.new()
 		node.name = Kind.keys()[kind].to_lower()
@@ -85,11 +109,51 @@ func setup(map: WorldMap, height_texture: Texture2D) -> void:
 		_nodes[kind] = node
 
 
+## Shows the kinds of names the map's mode calls for.
+func set_mode(mode: WorldMap.Mode) -> void:
+	_mode = mode
+
+
+## Names the ports on the chart: each port town ({names, county, lon_lat, pop, port}, SimHost.towns) the coast field
+## (`coast`, as Terrain reads it) has room for, at each of the three sizes.
+func place_ports(map: WorldMap, towns: Dictionary, coast: PackedByteArray) -> void:
+	var error := placer.load_coast(coast, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS)
+	if error:
+		push_error("names: " + error)
+		return
+	var town_names: PackedStringArray = towns.names
+	var pops: PackedInt32Array = towns.pop
+	var ports: PackedInt32Array = towns.port
+	var lon_lat: PackedVector2Array = towns.lon_lat
+	var which := PackedInt32Array()
+	var at := PackedVector2Array()
+	var lengths := PackedFloat32Array()
+	var weights := PackedFloat32Array()
+	var cap: float = _fonts[Kind.PORT_NEAR].get_ascent(MSDF_SIZE) * 0.68
+	for i in pops.size():
+		if ports[i] == 0:
+			continue
+		which.append(i)
+		at.append(map.project(lon_lat[i].x, lon_lat[i].y))
+		lengths.append(_shape(Kind.PORT_NEAR, town_names[i])[1] / cap)
+		weights.append(pops[i])
+	for kind in [Kind.PORT_FAR, Kind.PORT_MID, Kind.PORT_NEAR]:
+		var letters: float = STYLE[kind].letters
+		for name in placer.ports(at, lengths, weights, letters):
+			var town := which[name.port]
+			var label := {origin = name.origin, axis = name.axis, bend = 0.0, slope = 0.0, length = INF,
+				thickness = letters, red = 1.0 if pops[town] >= GREAT_PORT else 0.0}
+			_set_quads(kind, town + 1, town_names[town], label)
+		_rebuild(kind)
+
+
 ## Sets how high the ground stands, as for the terrain, and which kinds of names show from the camera's height.
 func set_view(camera_height: float, scale: float) -> void:
 	for kind in _nodes:
 		var band: Array = STYLE[kind].heights
-		var opacity := _rise(band[0], band[1], camera_height) * (1.0 - _rise(band[2], band[3], camera_height))
+		var opacity := rise(band[0], band[1], camera_height) * (1.0 - rise(band[2], band[3], camera_height))
+		if not SHOWN[_mode].has(kind):
+			opacity = 0.0
 		_nodes[kind].visible = opacity > 0.01
 		for instance in _nodes[kind].get_children():
 			var material: ShaderMaterial = instance.material_override
@@ -98,7 +162,7 @@ func set_view(camera_height: float, scale: float) -> void:
 
 
 ## 0 below `from`, 1 above `to`, smooth between (a step where they meet).
-static func _rise(from: float, to: float, x: float) -> float:
+static func rise(from: float, to: float, x: float) -> float:
 	return smoothstep(from, to, x) if to > from else (1.0 if x >= from else 0.0)
 
 
@@ -207,6 +271,7 @@ func _lay_out(kind: Kind, text: String, label: Dictionary) -> Dictionary:
 	var length: float = label.length
 	var k := minf(style.fill * thickness / cap, 0.92 * length / maxf(advance, 1.0))
 	k = minf(k, style.max_height / cap)
+	var red: float = label.get("red", 0.0)
 	var origin: Vector2 = label.origin
 	var axis: Vector2 = label.axis
 	var bend: float = label.bend
@@ -243,7 +308,8 @@ func _lay_out(kind: Kind, text: String, label: Dictionary) -> Dictionary:
 			arrays[1].append_array([uv.position, Vector2(uv.end.x, uv.position.y), uv.end,
 				uv.position, uv.end, Vector2(uv.position.x, uv.end.y)])
 			var h := cap * k
-			arrays[2].append_array([h, 0.0, 0.0, 0.0, h, 0.0, 0.0, 0.0, h, 0.0, 0.0, 0.0, h, 0.0, 0.0, 0.0, h, 0.0, 0.0, 0.0, h, 0.0, 0.0, 0.0])
+			for corner in 6:
+				arrays[2].append_array([h, red, 0.0, 0.0])
 		pen += glyph_advance
 	return out
 

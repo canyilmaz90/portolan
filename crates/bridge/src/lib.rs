@@ -175,6 +175,26 @@ impl SimHost {
         }
     }
 
+    /// Every town, in the content's order: {names, county (its number), lon_lat (degrees), pop, port (1 for a port)}.
+    #[func]
+    fn towns(&self) -> VarDictionary {
+        let Some(world) = &self.world else { return VarDictionary::new() };
+        let towns = &world.content.towns;
+        let names: PackedStringArray = towns.iter().map(|t| GString::from(&t.name)).collect();
+        let county: PackedInt32Array = towns.iter().map(|t| number(t.county.0)).collect();
+        let lon_lat: PackedVector2Array =
+            towns.iter().map(|t| Vector2::new(t.lon_lat[0] as f32 / 1e6, t.lon_lat[1] as f32 / 1e6)).collect();
+        let pop: PackedInt32Array = towns.iter().map(|t| t.pop as i32).collect();
+        let port: PackedInt32Array = towns.iter().map(|t| i32::from(t.port)).collect();
+        vdict! {
+            "names" => &names.to_variant(),
+            "county" => &county.to_variant(),
+            "lon_lat" => &lon_lat.to_variant(),
+            "pop" => &pop.to_variant(),
+            "port" => &port.to_variant(),
+        }
+    }
+
     /// A nation's number by its content id ("ottomans"), or 0.
     #[func]
     fn nation_number(&self, id: GString) -> i32 {
@@ -348,6 +368,37 @@ struct MapMeshes;
 
 #[godot_api]
 impl MapMeshes {
+    /// One dictionary per tile with rivers: {tile, positions, custom (per vertex: the push direction, the river's
+    /// stroke weight, 0), indices}. Empty if the file can't be read.
+    #[func]
+    fn rivers(bytes: PackedByteArray, map_width: f32, tile_size: f32) -> Array<VarDictionary> {
+        let rivers = match portolan_mapmesh::parse_rivers(bytes.as_slice()) {
+            Ok(rivers) => rivers,
+            Err(e) => {
+                godot_error!("rivers: {e}");
+                return Array::new();
+            }
+        };
+        let mut out = Array::new();
+        for (tile, mesh) in portolan_mapmesh::build_rivers(&rivers, map_width, tile_size) {
+            let positions: PackedVector3Array = mesh.positions.iter().map(|p| Vector3::new(p[0], p[1], p[2])).collect();
+            let indices: PackedInt32Array = mesh.indices.iter().map(|&i| i as i32).collect();
+            out.push(&vdict! {
+                "tile" => &(tile as i64).to_variant(),
+                "positions" => &positions.to_variant(),
+                "custom" => &PackedFloat32Array::from(mesh.custom.as_slice()).to_variant(),
+                "indices" => &indices.to_variant(),
+            });
+        }
+        out
+    }
+
+    /// A `size` x `size` RGBA8 tile of four independent noises that repeat across its edges, for the terrain.
+    #[func]
+    fn noise(size: i32, seed: i32) -> PackedByteArray {
+        PackedByteArray::from(portolan_mapmesh::tiling_noise(size.max(1) as usize, seed as u32).as_slice())
+    }
+
     /// One dictionary per tile and kind of mesh: {tile, kind ("fills", "lakes" or "lines"), positions, custom (per
     /// vertex: 1 float for fills, none for lakes, 4 for lines), indices}. Empty if the file can't be read.
     #[func]
@@ -415,6 +466,17 @@ impl Heights {
         self.field.as_ref().map_or(0.0, |f| f.surface_at(x, y))
     }
 
+    /// The portolan chart's hill symbols about `spacing` map pixels apart (crates/mapmesh's hills), north to south:
+    /// x, y, size (map pixels) and which drawing (0 to 2), four floats a hill.
+    #[func]
+    fn hills(&self, spacing: f32, seed: i32) -> PackedFloat32Array {
+        let Some(field) = &self.field else { return PackedFloat32Array::new() };
+        portolan_mapmesh::hills(field, spacing, seed as u32)
+            .iter()
+            .flat_map(|h| [h.at[0], h.at[1], h.size, h.variant as f32])
+            .collect()
+    }
+
     /// Where a ray first meets the ground drawn `scale` world units a metre high, or null.
     #[func]
     fn raycast(&self, origin: Vector3, dir: Vector3, scale: f32) -> Variant {
@@ -430,6 +492,7 @@ impl Heights {
 #[class(base = RefCounted, init)]
 struct MapLabels {
     map: Option<Arc<portolan_mapmesh::LabelMap>>,
+    coast: Option<portolan_mapmesh::CoastField>,
     /// Where placements running on their threads report.
     done: Option<(mpsc::Sender<Placed>, mpsc::Receiver<Placed>)>,
     running: usize,
@@ -437,6 +500,47 @@ struct MapLabels {
 
 #[godot_api]
 impl MapLabels {
+    /// Reads the coast field (coast.r8.zst after zstd) for placing ports' names. Returns what went wrong, or "".
+    #[func]
+    fn load_coast(&mut self, bytes: PackedByteArray, width: i32, height: i32, zero: f32, steps: f32) -> GString {
+        match portolan_mapmesh::CoastField::new(bytes.to_vec(), width as usize, height as usize, zero, steps) {
+            Ok(coast) => {
+                self.coast = Some(coast);
+                GString::new()
+            }
+            Err(e) => GString::from(&e),
+        }
+    }
+
+    /// Names for as many ports as fit with letters `letters` map pixels high, the weightiest first (crates/mapmesh's
+    /// ports): [{port (its index), origin, axis, length}], in map pixels. `lengths` are the names' lengths in letter
+    /// heights.
+    #[func]
+    fn ports(
+        &self,
+        at: PackedVector2Array,
+        lengths: PackedFloat32Array,
+        weights: PackedFloat32Array,
+        letters: f32,
+    ) -> Array<VarDictionary> {
+        let Some(coast) = &self.coast else { return Array::new() };
+        let ports: Vec<portolan_mapmesh::Port> = (at.as_slice().iter().zip(lengths.as_slice()).zip(weights.as_slice()))
+            .map(|((p, &length), &weight)| portolan_mapmesh::Port { at: [p.x, p.y], length, weight })
+            .collect();
+        coast
+            .place(&ports, letters)
+            .iter()
+            .map(|n| {
+                vdict! {
+                    "port" => &(n.port as i64).to_variant(),
+                    "origin" => &Vector2::new(n.origin[0], n.origin[1]).to_variant(),
+                    "axis" => &Vector2::new(n.axis[0], n.axis[1]).to_variant(),
+                    "length" => &n.length.to_variant(),
+                }
+            })
+            .collect()
+    }
+
     /// Reads the county image (county_ids.rg8.zst after zstd). Returns what went wrong, or "".
     #[func]
     fn load(&mut self, ids: PackedByteArray, width: i32, height: i32, counties: i32) -> GString {

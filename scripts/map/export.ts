@@ -21,6 +21,10 @@
 //   each arc: its point count, then x, y of its first point and the deltas to each next one;
 //   each county, then each lake: its polygon count; per polygon its ring count (the outer ring first, then holes);
 //   per ring its arc count and the arcs (~i for arc i reversed).
+//
+// The rivers file, rivers.bin.zst (read by crates/mapmesh): little-endian i32s too. "RIV1", points per pixel, line
+// count; each line: Natural Earth's stroke weight in thousandths (about 150 to 2000, growing downstream), its point
+// count, then x, y of its first point and the deltas to each next one. A line never crosses the map's east-west seam.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -357,7 +361,57 @@ for (const level of LEVELS) {
       (missing.length ? `; too small for the level: ${missing.join(", ")}` : ""),
   );
 }
-writeFileSync(join(outDir, "counties.json"), JSON.stringify({ ...table, shapes: shapeFiles }));
+// --- Rivers ----------------------------------------------------------------------------------------------------
+
+/** Writes the rivers file (format above) from the finest level's rivers; returns its size and counts. */
+async function writeRivers() {
+  const out = await mapshaper.applyCommands("-i in.json -o format=geojson target=rivers out.json", {
+    "in.json": readFileSync(OUT_TOPO("max"), "utf8"),
+  });
+  type Line = [number, number][];
+  const rivers = JSON.parse(String(out["out.json"])) as {
+    features: { geometry: { type: "LineString"; coordinates: Line } | { type: "MultiLineString"; coordinates: Line[] } | null; properties: { w: number } }[];
+  };
+  // "RIV1" read as a little-endian i32.
+  const words: number[] = [0x31564952, POINTS_PER_PIXEL, 0];
+  let [lines, points] = [0, 0];
+  const push = (pts: [number, number][], weight: number) => {
+    if (pts.length < 2) return;
+    words.push(Math.round(weight * 1000), pts.length);
+    let [px, py] = [0, 0];
+    for (const [x, y] of pts) {
+      const [qx, qy] = [Math.round(x * POINTS_PER_PIXEL), Math.round(y * POINTS_PER_PIXEL)];
+      words.push(qx - px, qy - py);
+      [px, py] = [qx, qy];
+    }
+    lines++;
+    points += pts.length;
+  };
+  for (const f of rivers.features) {
+    if (!f.geometry) continue;
+    const parts = f.geometry.type === "LineString" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    for (const part of parts) {
+      // Split where a line jumps across the seam.
+      let run: [number, number][] = [];
+      for (const p of part.map(project)) {
+        if (run.length && Math.abs(p[0] - run[run.length - 1]![0]) > WIDTH / 2) {
+          push(run, f.properties.w);
+          run = [];
+        }
+        run.push(p);
+      }
+      push(run, f.properties.w);
+    }
+  }
+  words[2] = lines;
+  const packed = zstdCompressSync(Buffer.from(Int32Array.from(words).buffer));
+  writeFileSync(join(outDir, "rivers.bin.zst"), packed);
+  return { raw: words.length * 4, bytes: packed.length, lines, points };
+}
+
+const rivers = await writeRivers();
+console.log(`rivers: ${rivers.lines} lines, ${rivers.points} points, ${(rivers.bytes / 1e6).toFixed(1)} MB zstd`);
+writeFileSync(join(outDir, "counties.json"), JSON.stringify({ ...table, shapes: shapeFiles, rivers: { file: "rivers.bin.zst", bytes: rivers.raw } }));
 
 const sizes = Array.from(pixels.subarray(1)).sort((a, b) => a - b);
 console.log(

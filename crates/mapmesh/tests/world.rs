@@ -178,3 +178,27 @@ fn every_county_gets_a_name_on_its_own_land() {
     assert!(on_land * 100 > labels.len() * 95, "{on_land} of {} names start on their county", labels.len());
     assert!(took.as_secs_f32() < 2.0, "placing took {took:?}");
 }
+
+#[test]
+fn rivers_run_over_the_land() {
+    // The rivers file is projected as the county image is: nearly every river point lies on land (the rest at mouths
+    // and in lakes).
+    let path = format!("{}/../../godot/data/map/rivers.bin.zst", env!("CARGO_MANIFEST_DIR"));
+    let mut bytes = Vec::new();
+    ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(&path).unwrap())
+        .unwrap()
+        .read_to_end(&mut bytes)
+        .unwrap();
+    let rivers = portolan_mapmesh::parse_rivers(&bytes).unwrap();
+    let ids = county_image();
+    let (mut land, mut all) = (0, 0);
+    for p in rivers.iter().flat_map(|r| &r.points) {
+        all += 1;
+        let (x, y) = (p[0].floor().rem_euclid(MAP_WIDTH) as usize, p[1].floor().clamp(0.0, 4095.0) as usize);
+        land += usize::from(ids[y * MAP_WIDTH as usize + x] != 0);
+    }
+    assert!(rivers.len() > 2000, "{} rivers", rivers.len());
+    assert!(land * 100 > all * 95, "{land} of {all} river points on land");
+    let tiles = portolan_mapmesh::build_rivers(&rivers, MAP_WIDTH, 1024.0);
+    assert_eq!(tiles.iter().map(|(_, m)| m.positions.len()).sum::<usize>(), 2 * all);
+}

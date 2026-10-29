@@ -29,3 +29,10 @@ pointing/android/disable_scroll_deadzone=true
 renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="mobile"
 textures/vram_compression/import_etc2_astc=true
+
+[shader_globals]
+
+map_mode={
+"type": "int",
+"value": 0
+}

@@ -23,5 +23,11 @@
     "file": "LC100_discrete_2019.tif",
     "sha256": "b2203d6dd8b6918e27cd1413e7dfec4a9e4ce03dbf50f209d7f04c550c23cf53",
     "license": "CC BY 4.0 (Copernicus Global Land Service, Buchhorn et al. 2020, doi:10.5281/zenodo.3939050)"
+  },
+  {
+    "name": "BlueMarble_NG_2004_07",
+    "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74092/world.200407.3x21600x10800.png",
+    "sha256": "8df8e94ede40dd7af32d1751461b013d846b504a3e7788d0ec46c273ba3ff3e7",
+    "license": "Public domain (NASA Earth Observatory, Blue Marble Next Generation, Reto Stöckli)"
   }
 ]

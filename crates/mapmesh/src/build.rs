@@ -125,7 +125,7 @@ enum Kind {
 
 /// A line along `points` as a strip of vertex pairs, each pair at a point and pushed apart by the shader along the
 /// mitered normal stored with it (unit length on straight stretches, longer at corners).
-fn strip(mesh: &mut Mesh, points: &[[f32; 2]], closed: bool, a: f32, b: f32) {
+pub(crate) fn strip(mesh: &mut Mesh, points: &[[f32; 2]], closed: bool, a: f32, b: f32) {
     let mut p: Vec<[f32; 2]> = Vec::with_capacity(points.len());
     for &q in points {
         if p.last() != Some(&q) {

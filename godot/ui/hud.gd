@@ -1,8 +1,8 @@
 class_name Hud
 extends Control
 ## The interface over the map: a top bar (the player's nation, the date, pause and speed), a side panel for what's
-## selected (a nation, or a province and one of its counties), a tooltip for what's under the pointer, and, for
-## development, frame times and the conquest button. It shows what main.gd hands it and says what was pressed; it
+## selected (a nation, or a province and one of its counties), a tooltip for what's under the pointer, the map's modes
+## at the bottom right, and, for development, frame times and the conquest button. It shows what main.gd hands it and says what was pressed; it
 ## holds no game state.
 
 signal pause_pressed
@@ -11,8 +11,15 @@ signal conquer_pressed
 signal nation_pressed(nation: int)
 signal county_pressed(county: int)
 signal close_pressed
+signal mode_pressed(mode: WorldMap.Mode)
 
 const PANEL_WIDTH := 380.0
+## The map's modes in WorldMap.Mode's order: name, key, what it shows.
+const MODES := [
+	["Terrain", "1", "The land as it lies, with each realm's border in its colors"],
+	["Political", "2", "Each realm's land in its color"],
+	["Portolan", "3", "A sea chart of the age"],
+]
 
 var _player: Label
 var _swatch: ColorRect
@@ -24,6 +31,7 @@ var _rows: VBoxContainer
 var _tooltip: PanelContainer
 var _tip: Label
 var _dev: Label
+var _modes: Array[Button] = []
 
 
 func _ready() -> void:
@@ -80,14 +88,31 @@ func _ready() -> void:
 	_tip = Style.label("", "body", 17)
 	_tooltip.add_child(_tip)
 
+	var corner := VBoxContainer.new()
+	corner.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	corner.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	corner.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	corner.alignment = BoxContainer.ALIGNMENT_END
+	corner.position -= Vector2(12, 12)
+	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(corner)
 	_dev = Style.label("", "muted", 13)
 	_dev.add_theme_constant_override("outline_size", 4)
-	_dev.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_dev.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_dev.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_dev.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_dev.position -= Vector2(12, 8)
-	add_child(_dev)
+	corner.add_child(_dev)
+	var modes := HBoxContainer.new()
+	modes.alignment = BoxContainer.ALIGNMENT_END
+	modes.add_theme_constant_override("separation", 6)
+	corner.add_child(modes)
+	var group := ButtonGroup.new()
+	for i in MODES.size():
+		var button := _button(MODES[i][0], func(): mode_pressed.emit(i as WorldMap.Mode))
+		button.toggle_mode = true
+		button.button_group = group
+		button.tooltip_text = "%s (%s)" % [MODES[i][2], MODES[i][1]]
+		button.custom_minimum_size.x = 104
+		modes.add_child(button)
+		_modes.append(button)
 	var conquer := _button("500 conquests", func(): conquer_pressed.emit())
 	conquer.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	conquer.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -110,6 +135,12 @@ func set_status(date: String, paused: bool, speed: int, speeds: int) -> void:
 	_date.text = date
 	_speed.text = "▮".repeat(speed + 1) + "▯".repeat(speeds - speed - 1)
 	_pause.text = "Play" if paused else "Pause"
+
+
+## Shows which of the map's modes is on.
+func set_mode(mode: WorldMap.Mode) -> void:
+	for i in _modes.size():
+		_modes[i].set_pressed_no_signal(i == mode)
 
 
 func set_dev(text: String) -> void:

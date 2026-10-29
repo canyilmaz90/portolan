@@ -140,15 +140,26 @@ The user's model: every nation starts with the knowledge and infrastructure it r
 
 ## Art direction
 
-- **From afar, a portolan chart:**
-  - parchment, ink coastlines, rhumb lines from compass roses;
-  - realms washed in color, names in period lettering;
-  - land a nation doesn't know is blank parchment, with no coast drawn where none is known.
-- **Up close, painted terrain:**
+- **Map modes** (the user's call, 29 October): the map is one of several modes, each holding from the world view to the closest zoom, chosen at the bottom right or with the keys 1, 2 and 3. Economy, religion, diplomacy and military modes come with their systems.
+  - **Terrain** (the default): the land as it lies, after the reference pictures. Each realm's border is a thick band in its holder's color on each side; a subject's side carries two bands, its overlord's color outside its own (only its own where it meets its overlord).
+  - **Political**: the same ground, painted in each holder's color with its light and shade; subjects paler, banded in their overlord's color.
+  - **Portolan**: a sea chart of the 1300s and 1400s (Vesconte, Dulcert, the Catalan Atlas, Benincasa), flat:
+    - one aged vellum for land and sea, with grain, fibres, foxing and stains;
+    - coasts in iron-gall ink with an ochre wash on the land side;
+    - networks of rhumb lines, sixteen roses on a hidden circle and one at the center, in the eight winds (black), half winds (green) and quarter winds (red), with a painted rose at each center and a scale of leagues;
+    - realms hand-colored along the inside of their borders, a subject's edged in its overlord's color;
+    - ports named square to the coast and running inland, the great ones in red;
+    - hills in profile where the land is mountainous, castles with their holder's pennant at capitals and great towns;
+    - small islands painted red, gold or blue, the Red Sea red, shoals as red dots, lakes and rivers washed blue-green;
+    - later: land a nation doesn't know left blank, with no coast drawn where none is known.
+- **The terrain up close:**
   - real heights with the camera's tilt;
-  - painted ground, with learn-cc's ideas: water by depth, forests from land cover, a snowline by latitude, and detail that fades by pixel footprint;
-  - towns as models.
-- **Between the two:** the chart gives way to the terrain as you zoom in.
+  - the land's colors from space (NASA's Blue Marble), graded toward the pictures' palette: warmer, darker, greens less saturated;
+  - forests as a continuous canopy with ragged edges and clearings, groves from mid zoom and crowns up close, casting shade;
+  - fields as a patchwork of strips with hedges, rock and erosion gullies on steep slopes, snow lingering in gullies and on faces away from the sun, beaches along low coasts;
+  - rivers that widen downstream; water by depth with waves and foam; haze when the camera tilts;
+  - each pattern fades into its average once it's finer than a few screen pixels;
+  - later: towns as models.
 - **Borders** stay crisp vector lines at every zoom.
 - **Reference pictures** (the user's, 28 October), in `docs/art/` on the server. They're other games' screenshots, so they stay out of git:
   - Europa Universalis V: Japan (`eu5-japan-1337.jpg`), Rome and Lazio flat and tilted (`eu5-rome-1517*.jpg`), Cairo and the Nile delta (`eu5-cairo-1337.jpg`), Poland at war (`eu5-poland-1337-war.png`);
@@ -178,16 +189,17 @@ The user's model: every nation starts with the knowledge and infrastructure it r
   - **Saves and replays:** a save is a header (kind, format, the content's hash) and the state with the day's pending orders; a replay is the seed plus the command log. A save loads only with the content it was made with; both reload to the same state hash. Migrating saves across content changes comes with the first release.
   - **The AI** runs on the sim thread outside `step`. It reads the same view a player has, terra incognita included, and gives orders through the same queue.
 - **The bridge** (`crates/bridge`) runs a session on its own thread (`runner.rs`). GDScript starts or loads a game from the content file's bytes, submits and validates orders, and polls what each day changed; speed and pause are settings of the session, not commands. Whenever a day changes who holds what, the sim thread sends a snapshot of it (`Politics`: each county's holder and province, the provinces, each nation's overlord), which the UI reads between days (`nation`, `province`, `county`). Counties, nations and provinces are numbered from 1 there, as the map numbers them.
-- **Godot** draws, takes input and shows the UI; no game rule lives there. The map has four layers, all on the map's own grid (one world unit a pixel of the county image; x east and wrapping, z south):
-  - **The political map** (`map/world_map.gd`): learn-cc's vector shapes triangulated at load (`crates/mapmesh`). Fills and borders are styled on the GPU from small textures: each county's holder and province, each holder's color, overlord and realm, and what's selected, so a conquest rewrites a few bytes. Borders are lines a fixed number of screen pixels wide that know which county lies on each side, so a subject's side carries a band in its overlord's color and the selected nation's side a band of gold.
-  - **The chart** (`map/chart.gdshader`): from afar, the sea is parchment with water lining along the coasts and rhumb lines from compass roses, and the realms are washes on it.
-  - **The terrain** (`map/terrain.gd`): up close, chunks of one grid mesh, finer near the camera, raised from the height field (real heights, 12 times exaggerated, rising as the camera comes down), painted from Natural Earth II's land colors, land cover (forests as clumps of trees) and a snowline by latitude, with relief finer than the data's pixel where the land is rough; water by depth, with the shore where the coast field crosses 0. The chart's fills fade out over it; borders and names stand on its ground. The camera finds the ground it sees by casting rays against the same heights in Rust.
-  - **Names** (`map/names.gd`): realms', provinces' and counties' names along curves fitted to each one's largest stretch of land (`crates/mapmesh/src/labels.rs`), as glyph quads of MSDF fonts (Cinzel, EB Garamond), each kind over a band of camera heights. After conquests, curves are placed again on a thread of the bridge's and glyphs laid out a few milliseconds a frame.
+- **Godot** draws, takes input and shows the UI; no game rule lives there. Everything lies on the map's own grid (one world unit a pixel of the county image; x east and wrapping, z south). The map's mode is a global shader parameter (`map/map_mode.gdshaderinc`) every map shader reads; `main.gd` hands it to the layers:
+  - **Borders and rivers** (`map/world_map.gd`): learn-cc's vector shapes, the borders built into lines at load (`crates/mapmesh`) that know which county lies on each side, styled on the GPU from small textures (each county's holder and province, each holder's color, overlord and realm, and what's selected), so a conquest rewrites a few bytes. Their bands are a fixed number of screen pixels wide: the terrain mode's holder bands, the political mode's subject bands, the chart's hand-colored washes, and the selection in gold. Rivers (`map/river.gdshader`) are strips from Natural Earth's rivers of 1000 AD, as wide as their stroke weight.
+  - **The terrain** (`map/terrain.gd`): chunks of one grid mesh, finer near the camera, raised from the height field (real heights, 12 times exaggerated, rising as the camera comes down). The shader paints the land from Blue Marble, land cover and a snowline by latitude, with patterns from a tiling noise texture the bridge makes (`crates/mapmesh/src/noise.rs`); water by depth, with the shore where the coast field crosses 0. In the political mode it paints each county from the county image, so the colors follow the ground exactly. Borders, rivers and names stand on its ground. The camera finds the ground it sees by casting rays against the same heights in Rust.
+  - **The chart** (`map/chart.gdshader`, `map/marks.gd`): the portolan mode's sheet, its rhumb-line networks and painted rose (`map/art/`, SVG), and its drawings as MultiMeshes: hills placed from the heights (`crates/mapmesh/src/hills.rs`) in three tiers by zoom, and castles flying their holder's pennant. Built the first time the chart shows.
+  - **Names** (`map/names.gd`): realms', provinces' and counties' names along curves fitted to each one's largest stretch of land (`crates/mapmesh/src/labels.rs`), as glyph quads of MSDF fonts (Cinzel, EB Garamond), each kind over a band of camera heights; on the chart, the ports' names in IM Fell English, placed square to the coast by the coast field (`crates/mapmesh/src/ports.rs`), in three sizes. After conquests, curves are placed again on a thread of the bridge's and glyphs laid out a few milliseconds a frame.
   - Picking uses the county-id image, after the camera's ray meets the terrain.
   - Selection goes country first: a click picks the nation holding the county (lit with its subjects), a second click on its land picks the province and the county. The side panel, top bar and tooltip (`ui/`) show what the bridge reports.
 - **The content pipeline:**
   - learn-cc's `scripts/map/` and `scripts/terrain/` (TypeScript, with their tests) build the map and the terrain into `build/`, and `scripts/map/export.ts` writes what Godot draws into `godot/data/map/`: shapes, the county image and a coast field (each pixel's signed distance to the shore). Ported in step 3, they rebuild learn-cc's map byte for byte.
-  - `scripts/terrain/export.ts` resamples the raw rasters onto the map's grid into `godot/data/terrain/` (13 MB): heights in metres, eased at the shore so the land meets the water where the map's coast is; the sea's depth; Natural Earth II's land colors without shading; land cover; each lake's surface.
+  - `scripts/map/export.ts` also writes the rivers (`rivers.bin.zst`) from the built map's rivers of 1000 AD.
+  - `scripts/terrain/export.ts` resamples the raw rasters onto the map's grid into `godot/data/terrain/` (18 MB): heights in metres, eased at the shore so the land meets the water where the map's coast is; the sea's depth; the land's colors from NASA's Blue Marble Next Generation (July 2004, public domain), without today's water; land cover at full size (trees, conifers, crops, bare land; Copernicus LC100, CC BY 4.0); each lake's surface.
   - `crates/content` compiles `data/content/` into `godot/data/content.bin`. Its serde types are the content's format, and its checks are learn-cc's; `scripts/content/` checks the content against the map.
   - No build depends on learn-cc.
 - **Performance targets:**

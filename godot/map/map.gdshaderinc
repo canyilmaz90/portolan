@@ -1,6 +1,8 @@
 // Who holds a county, its province, a holder's color and ties, and what's selected, shared by the map's shaders. A
 // conquest only rewrites county_data.
 
+#include "res://map/map_mode.gdshaderinc"
+
 // County n at (n % 128, n / 128): its holder's number from 1 (0 for no one) in r and g (low byte, high byte), its
 // province's in b and a.
 uniform sampler2D county_data : filter_nearest;

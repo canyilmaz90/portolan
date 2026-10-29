@@ -25,9 +25,9 @@ static func theme() -> Theme:
 	t.set_color("font_outline_color", "Label", Color(0, 0, 0, 0.6))
 	t.set_stylebox("panel", "PanelContainer", panel(PANEL))
 	t.set_stylebox("panel", "Panel", panel(PANEL))
-	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
 		var box := panel({"normal": PANEL_LIGHT, "hover": Color(0.16, 0.2, 0.3), "pressed": Color(0.2, 0.17, 0.1),
-			"disabled": PANEL, "focus": PANEL_LIGHT}[state], 1)
+			"hover_pressed": Color(0.25, 0.21, 0.12), "disabled": PANEL, "focus": PANEL_LIGHT}[state], 1)
 		box.content_margin_left = 10
 		box.content_margin_right = 10
 		box.content_margin_top = 4
@@ -38,6 +38,7 @@ static func theme() -> Theme:
 	t.set_color("font_color", "Button", TEXT)
 	t.set_color("font_hover_color", "Button", GOLD_BRIGHT)
 	t.set_color("font_pressed_color", "Button", GOLD_BRIGHT)
+	t.set_color("font_hover_pressed_color", "Button", GOLD_BRIGHT)
 	t.set_font("font", "Button", title_font)
 	t.set_font_size("font_size", "Button", 16)
 	t.set_stylebox("separator", "HSeparator", _line())

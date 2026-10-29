@@ -2,6 +2,8 @@
 // stand on the same surface. Heights are metres on the map's pixel grid (x east, z south; x wraps); the ground never
 // dips below the sea. height_scale is world units a metre: 0 far out, where the map is flat.
 
+#include "res://map/map_mode.gdshaderinc"
+
 uniform sampler2D height_map : filter_linear_mipmap, repeat_enable;
 uniform float height_scale = 0.0;
 uniform vec2 map_size = vec2(8192.0, 4096.0);

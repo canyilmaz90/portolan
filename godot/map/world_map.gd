@@ -1,33 +1,39 @@
 class_name WorldMap
 extends Node3D
 ## The political map, drawn from the counties' shapes in four detail levels (built by crates/mapmesh through the
-## bridge): fills in each county's holder's color (fill.gdshader), lakes (lake.gdshader), and borders and coasts
-## (line.gdshader). Fills and lakes fade out as the terrain comes in up close; lines lie on its ground. Colors and
-## borders come from small textures (map.gdshaderinc): each county's holder and province, each holder's color, overlord
-## and realm, so a conquest only rewrites a few bytes. One world unit is one pixel of the county-id image, which is
-## kept for picking; x runs east and wraps, z runs south from the image's top edge. Three copies of the map side by
-## side keep the wrap seamless.
+## bridge): borders and coasts (line.gdshader), rivers (river.gdshader) and the portolan chart (chart.gdshader). What
+## shows depends on the map's mode (set_mode): the terrain mode draws the borders as thick bands in the holders'
+## colors; in the political mode the terrain paints each county in its holder's color from the county image
+## (terrain.gdshader), and the lines band the subjects and the selection; the portolan mode lays the chart under the
+## lines. Colors and borders come from small textures (map.gdshaderinc): each county's holder and province, each
+## holder's color, overlord and realm, so a conquest only rewrites a few bytes. One world unit is one pixel of the
+## county-id image, which is also kept for picking; x runs east and wraps, z runs south from the image's top edge. Three
+## copies of the map side by side keep the wrap seamless.
+
+## The map's modes, as map_mode.gdshaderinc numbers them.
+enum Mode { TERRAIN, POLITICAL, PORTOLAN }
 
 const DATA := "res://data/map/"
 const LEVELS := ["lo", "mid", "hi", "max"]
 ## The screen pixels per map pixel from which each level shows: learn-cc's detail levels in this map's pixels.
 const LEVEL_FROM := [0.0, 0.35, 1.1, 3.5]
 const TILE := 1024.0
-## The chart's compass roses: longitude, latitude, and how far their rhumb lines reach (map pixels).
-const ROSES := [
-	[18.0, 35.5, 900.0], # the Mediterranean
-	[3.0, 57.0, 600.0], # the North Sea
-	[34.5, 43.3, 420.0], # the Black Sea
-	[-32.0, 38.0, 1300.0], # the North Atlantic
-	[-22.0, -14.0, 1300.0], # the South Atlantic
-	[-70.0, 22.0, 700.0], # the Antilles
-	[70.0, -4.0, 1300.0], # the Indian Ocean
-	[89.0, 14.0, 650.0], # the Bay of Bengal
-	[114.0, 14.0, 900.0], # the South China Sea
-	[155.0, 25.0, 1300.0], # the western Pacific
-	[-150.0, 12.0, 1400.0], # the eastern Pacific
-	[-110.0, -28.0, 1400.0], # the southern Pacific
+## The chart's rhumb-line networks (chart.gdshader): the hidden circle's center (longitude, latitude) and radius (map
+## pixels).
+const NETWORKS := [
+	[18.0, 35.0, 560.0], # the Mediterranean
+	[-28.0, 42.0, 900.0], # the North Atlantic
+	[-14.0, 2.0, 820.0], # the Gulf of Guinea
+	[-28.0, -32.0, 900.0], # the South Atlantic
+	[-72.0, 20.0, 650.0], # the Antilles
+	[72.0, 2.0, 1100.0], # the Indian Ocean
+	[132.0, 18.0, 950.0], # the western Pacific
+	[-140.0, 4.0, 1300.0], # the eastern Pacific
 ]
+## The Red Sea, painted red on the chart: west, north, east, south (longitude, latitude).
+const RED_SEA := [32.2, 30.2, 43.6, 12.4]
+## The scale of leagues: its left end (longitude, latitude) and length (map pixels).
+const SCALE_BAR := [-44.0, 14.0, 300.0]
 ## Counties per row of the county texture, and holders per row of the holders' textures (as in map.gdshaderinc).
 const COUNTY_ROW := 128
 const HOLDER_ROW := 256
@@ -55,10 +61,9 @@ var _county_texture: ImageTexture
 ## Holder h's overlord at bytes 4h and 4h + 1, its realm's head at 4h + 2 and 4h + 3.
 var _ties_bytes: PackedByteArray
 var _ties_texture: ImageTexture
+var _color_texture: ImageTexture
 var _levels: Array[Node3D] = []
 var _materials := {}
-## The fills' and lakes' mesh instances, hidden once the terrain shows alone.
-var _flat: Array[MeshInstance3D] = []
 var _chart: MeshInstance3D
 
 
@@ -82,7 +87,7 @@ func load_map() -> void:
 	var colors := Image.create_empty(HOLDER_ROW, holder_rows, false, Image.FORMAT_RGBA8)
 	for h in range(1, holders.size() + 1):
 		colors.set_pixel(h % HOLDER_ROW, h / HOLDER_ROW, Color.html(holders[h - 1].color))
-	var color_texture := ImageTexture.create_from_image(colors)
+	_color_texture = ImageTexture.create_from_image(colors)
 	_ties_bytes.resize(HOLDER_ROW * holder_rows * 4)
 	_ties_texture = ImageTexture.create_from_image(Image.create_from_data(HOLDER_ROW, holder_rows, false, Image.FORMAT_RGBA8, _ties_bytes))
 	var start_overlords := PackedInt32Array([0])
@@ -91,16 +96,32 @@ func load_map() -> void:
 	set_overlords(start_overlords.slice(1))
 
 	var materials := _materials
-	for kind in ["fills", "lakes", "lines"]:
-		var material := ShaderMaterial.new()
-		material.shader = load("res://map/%s.gdshader" % {"fills": "fill", "lakes": "lake", "lines": "line"}[kind])
-		material.set_shader_parameter("county_data", _county_texture)
-		material.set_shader_parameter("holder_colors", color_texture)
-		material.set_shader_parameter("holder_ties", _ties_texture)
-		materials[kind] = material
-	# Lakes over the fills, lines over both.
-	materials.lakes.render_priority = 1
+	materials.lines = ShaderMaterial.new()
+	materials.lines.shader = load("res://map/line.gdshader")
+	share_politics(materials.lines)
+	# Lines over the rivers.
 	materials.lines.render_priority = 2
+	var rivers := ShaderMaterial.new()
+	rivers.shader = load("res://map/river.gdshader")
+	rivers.render_priority = 1
+	materials.rivers = rivers
+	var river_bytes := FileAccess.get_file_as_bytes(DATA + table.rivers.file).decompress(int(table.rivers.bytes), FileAccess.COMPRESSION_ZSTD)
+	for part in MapMeshes.rivers(river_bytes, width, TILE):
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = part.positions
+		arrays[Mesh.ARRAY_INDEX] = part.indices
+		arrays[Mesh.ARRAY_CUSTOM0] = part.custom
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
+			Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+		for copy in [-1, 0, 1]:
+			var instance := MeshInstance3D.new()
+			instance.mesh = mesh
+			instance.material_override = rivers
+			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			instance.position.x = copy * width
+			add_child(instance)
 
 	for name in LEVELS:
 		var start := Time.get_ticks_msec()
@@ -111,6 +132,9 @@ func load_map() -> void:
 		node.visible = false
 		add_child(node)
 		for part in MapMeshes.build(shapes, width, TILE):
+			# Lakes are the ground's (the coast field holds their shores), and so are the counties' colors.
+			if part.kind != "lines":
+				continue
 			var mesh := _mesh(part)
 			for copy in [-1, 0, 1]:
 				var instance := MeshInstance3D.new()
@@ -119,8 +143,6 @@ func load_map() -> void:
 				instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				instance.position.x = copy * width
 				node.add_child(instance)
-				if part.kind != "lines":
-					_flat.append(instance)
 		_levels.append(node)
 		build_ms[name] = Time.get_ticks_msec() - start
 
@@ -138,23 +160,35 @@ func show_level_for(pixels_per_map_pixel: float) -> void:
 		level = wanted
 
 
-## Lays the lines on the terrain's ground (terrain.gdshaderinc), and spreads the chart's sea (chart.gdshader) by the
-## terrain's coast and depths.
+## Lays the lines and rivers on the terrain's ground (terrain.gdshaderinc), gives the terrain who holds what for the
+## political mode, and spreads the chart (chart.gdshader) by the terrain's coast and depths.
 func set_ground(terrain: Terrain) -> void:
-	_materials.lines.set_shader_parameter("height_map", terrain.height_texture)
-	_materials.lines.set_shader_parameter("map_size", Vector2(width, height))
+	_materials.ground = terrain.material
+	share_politics(terrain.material)
+	var image := Image.create_from_data(width, height, false, Image.FORMAT_RG8, ids)
+	terrain.material.set_shader_parameter("county_ids", ImageTexture.create_from_image(image))
+	for kind in ["lines", "rivers"]:
+		_materials[kind].set_shader_parameter("height_map", terrain.height_texture)
+		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
 	var material := ShaderMaterial.new()
 	material.shader = load("res://map/chart.gdshader")
 	material.set_shader_parameter("coast_map", terrain.coast_texture)
 	material.set_shader_parameter("depth_map", terrain.depth_texture)
 	material.set_shader_parameter("map_size", Vector2(width, height))
-	var roses := PackedVector3Array()
-	for rose in ROSES:
-		var at := project(rose[0], rose[1])
-		roses.append(Vector3(at.x, at.y, rose[2]))
-	material.set_shader_parameter("roses", roses)
-	material.set_shader_parameter("rose_count", roses.size())
-	# Under the fills.
+	var networks := PackedVector3Array()
+	for network in NETWORKS:
+		var at := project(network[0], network[1])
+		networks.append(Vector3(at.x, at.y, network[2]))
+	material.set_shader_parameter("networks", networks)
+	material.set_shader_parameter("network_count", networks.size())
+	material.set_shader_parameter("rose_map", load("res://map/art/rose.svg"))
+	material.set_shader_parameter("scale_map", load("res://map/art/scale.svg"))
+	var north_west := project(RED_SEA[0], RED_SEA[1])
+	var south_east := project(RED_SEA[2], RED_SEA[3])
+	material.set_shader_parameter("red_sea", Vector4(north_west.x, north_west.y, south_east.x, south_east.y))
+	var bar := project(SCALE_BAR[0], SCALE_BAR[1])
+	material.set_shader_parameter("scale_bar", Vector3(bar.x, bar.y, SCALE_BAR[2]))
+	# Under the lines.
 	material.render_priority = -1
 	_materials.chart = material
 	var plane := PlaneMesh.new()
@@ -167,18 +201,23 @@ func set_ground(terrain: Terrain) -> void:
 	add_child(_chart)
 
 
-## Fades the fills and lakes to `opacity` over the terrain, and stands the lines on ground `height_scale` world units a
-## metre high.
-func set_view(opacity: float, height_scale: float) -> void:
-	_materials.fills.set_shader_parameter("opacity", opacity)
-	_materials.lakes.set_shader_parameter("opacity", opacity)
-	_materials.lines.set_shader_parameter("height_scale", height_scale)
-	_materials.lines.set_shader_parameter("chart", opacity)
-	for instance in _flat:
-		instance.visible = opacity > 0.004
+## Gives another material (map.gdshaderinc's) who holds each county, each holder's color and ties.
+func share_politics(material: ShaderMaterial) -> void:
+	material.set_shader_parameter("county_data", _county_texture)
+	material.set_shader_parameter("holder_colors", _color_texture)
+	material.set_shader_parameter("holder_ties", _ties_texture)
+
+
+## Shows what the map's mode draws: the chart in the portolan mode; lines always.
+func set_mode(mode: Mode) -> void:
 	if _chart:
-		_materials.chart.set_shader_parameter("opacity", opacity)
-		_chart.visible = opacity > 0.004
+		_chart.visible = mode == Mode.PORTOLAN
+
+
+## Stands the lines and rivers on ground `height_scale` world units a metre high.
+func set_view(height_scale: float) -> void:
+	for kind in ["lines", "rivers"]:
+		_materials[kind].set_shader_parameter("height_scale", height_scale)
 
 
 ## Sets every county's holder (0 for no one) and province, county 1 first, as the sim has them.
@@ -236,7 +275,7 @@ func apply_changes(changes: Dictionary) -> void:
 
 ## Lights a nation with its subjects and a province, and the province under the pointer (0 for none).
 func set_highlight(nation: int, province: int, hovered: int) -> void:
-	for kind in ["fills", "lines"]:
+	for kind in ["ground", "lines"]:
 		var material: ShaderMaterial = _materials[kind]
 		material.set_shader_parameter("selected_nation", nation)
 		material.set_shader_parameter("selected_province", province)
@@ -262,16 +301,10 @@ func _mesh(part: Dictionary) -> ArrayMesh:
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = part.positions
 	arrays[Mesh.ARRAY_INDEX] = part.indices
-	var flags := 0
-	match part.kind:
-		"fills":
-			arrays[Mesh.ARRAY_CUSTOM0] = part.custom
-			flags = Mesh.ARRAY_CUSTOM_R_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
-		"lines":
-			arrays[Mesh.ARRAY_CUSTOM0] = part.custom
-			flags = Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
+	arrays[Mesh.ARRAY_CUSTOM0] = part.custom
 	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, flags)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
+		Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 	return mesh
 
 

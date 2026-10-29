@@ -9,10 +9,13 @@
 //                  surface over the whole lake. Near the shore the land is eased down to the water it meets, so the
 //                  drawn shore (where the coast field crosses 0) lies at the water's edge.
 //   depth.webp     a quarter of the map's size: the sea's depth, as 255 x sqrt(metres / MAX_DEPTH_M) (grey).
-//   ground.webp    Natural Earth II's land colors without its shaded relief (the terrain shades itself), spread out
-//                  over the water and over land the source paints as sea.
-//   cover.webp     half the map's size: red the share of the land under trees, green under crops, blue the share of
-//                  the trees that are conifers (Copernicus land cover, scripts/terrain/cover.ts).
+//   ground.webp    the land's colors from space: NASA's Blue Marble Next Generation for July 2004 (Reto Stöckli,
+//                  NASA Earth Observatory; public domain), without its water (today's reservoirs and shrunken lakes
+//                  among it), spread out over the water and over land the source shows as water.
+//   cover.webp     red the share of the land under trees, green the share of the trees that are conifers, blue the
+//                  share under crops, alpha the share that isn't bare or sparsely grown (Copernicus land cover,
+//                  scripts/terrain/cover.ts). Alpha is that way round so that only deserts are transparent: an
+//                  encoder may change the colors under transparent pixels.
 //   lakes.json     each lake's surface in metres, in the shapes file's order of lakes.
 // Each map pixel is the mean of 3 x 3 samples of the sources (a minute of arc each, about 2.6 per map pixel at the
 // equator).
@@ -23,7 +26,7 @@ import { constants, zstdCompressSync, zstdDecompressSync } from "node:zlib";
 import { fromFile } from "geotiff";
 import sharp from "sharp";
 import { OUT_DIR, ROOT } from "../map/paths.ts";
-import { coverGrid } from "./cover.ts";
+import { coverGrid, WATER_UNKNOWN } from "./cover.ts";
 
 const RAW = join(ROOT, "data/raw/terrain");
 const MAP = join(ROOT, "godot/data/map");
@@ -195,17 +198,24 @@ for (let y = 0; y < H / 4; y++) {
 // --- Ground and cover --------------------------------------------------------------------------------------------
 
 t0 = performance.now();
+const lc = await coverGrid(join(RAW, "LC100_discrete_2019.tif"));
+time("land cover reduced", t0);
+
+t0 = performance.now();
 const read = async (file: string, channels: number): Promise<Uint8Array> => {
   const { data, info } = await sharp(join(RAW, file), { limitInputPixels: false }).raw().toBuffer({ resolveWithObject: true });
   if (info.width !== SW || info.height !== SH || info.channels !== channels) throw new Error(`${file}: unexpected ${info.width}x${info.height}x${info.channels}`);
   return new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
 };
-const source = await read("NE2_HR_LC/NE2_HR_LC.tif", 3);
-// The source paints the sea white: its own coast, which isn't the map's. Those cells count out of the mean: alpha
-// 0, and their color with it.
+const source = await read("world.200407.3x21600x10800.png", 3);
+// Water in the source is today's, not the map's: cells the land cover finds mostly under water, or (where it has no
+// data) as dark and blue as the sea, count out of the mean: alpha 0, and their color with it.
 const weighted = new Uint8Array(SW * SH * 4);
 for (let i = 0; i < SW * SH; i++) {
-  if (source[3 * i]! >= 245 && source[3 * i + 1]! >= 245 && source[3 * i + 2]! >= 245) continue;
+  const [r, g, b] = [source[3 * i]!, source[3 * i + 1]!, source[3 * i + 2]!];
+  const water = lc.water[i]!;
+  const seaLike = b > r + 8 && r + g + b < 240;
+  if (water === WATER_UNKNOWN ? seaLike : water > WATER_UNKNOWN) continue;
   weighted.set(source.subarray(3 * i, 3 * i + 3), 4 * i);
   weighted[4 * i + 3] = 1;
 }
@@ -237,16 +247,17 @@ while (frontier.length > 0) {
   frontier = next;
 }
 
-t0 = performance.now();
-const lc = await coverGrid(join(RAW, "LC100_discrete_2019.tif"));
-time("land cover reduced", t0);
-const coverSource = new Uint8Array(SW * SH * 3);
+const coverSource = new Uint8Array(SW * SH * 4);
 for (let i = 0; i < SW * SH; i++) {
-  coverSource[3 * i] = lc.trees[i]!;
-  coverSource[3 * i + 1] = lc.crops[i]!;
-  coverSource[3 * i + 2] = lc.conifers[i]!;
+  coverSource[4 * i] = lc.trees[i]!;
+  coverSource[4 * i + 1] = lc.conifers[i]!;
+  coverSource[4 * i + 2] = lc.crops[i]!;
+  coverSource[4 * i + 3] = 255 - lc.bare[i]!;
 }
-const coverOut = Uint8Array.from(resample(coverSource, 3, SW, SH, W / 2, H / 2), (v) => Math.round(v));
+// A loop, not Uint8Array.from: that gathers its 2^27 values in an array first, past what V8 allows.
+const coverMean = resample(coverSource, 4, SW, SH, W, H);
+const coverOut = new Uint8Array(coverMean.length);
+for (let i = 0; i < coverMean.length; i++) coverOut[i] = Math.round(coverMean[i]!);
 
 // --- Output ------------------------------------------------------------------------------------------------------
 
@@ -257,7 +268,7 @@ const depthFile = await sharp(depth, { raw: { width: W / 4, height: H / 4, chann
 writeFileSync(join(OUT, "depth.webp"), depthFile);
 const groundFile = await sharp(ground, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 85 }).toBuffer();
 writeFileSync(join(OUT, "ground.webp"), groundFile);
-const coverFile = await sharp(coverOut, { raw: { width: W / 2, height: H / 2, channels: 3 } }).webp({ quality: 80 }).toBuffer();
+const coverFile = await sharp(coverOut, { raw: { width: W, height: H, channels: 4 } }).webp({ quality: 85, alphaQuality: 90, exact: true }).toBuffer();
 writeFileSync(join(OUT, "cover.webp"), coverFile);
 writeFileSync(join(OUT, "lakes.json"), JSON.stringify({ surfaceMetres: lakeLevels.slice(1) }) + "\n");
 

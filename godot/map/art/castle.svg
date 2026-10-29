@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<line x1="128" y1="14" x2="128" y2="98" stroke="#2b2015" stroke-width="5"/>
+<path d="M131,16 L214,30 L196,44 L214,58 L131,64 Z" fill="#ff00ff" stroke="#2b2015" stroke-width="4" stroke-linejoin="round"/>
+<path d="M58,128 L198,128 L198,236 L58,236 Z" fill="#efe0bd" stroke="#2b2015" stroke-width="5"/>
+<path d="M58,128 L58,114 L72,114 L72,128 M86,128 L86,114 L100,114 L100,128 M114,128 L114,114 L142,114 L142,128 M156,128 L156,114 L170,114 L170,128 M184,128 L184,114 L198,114 L198,128" fill="#efe0bd" stroke="#2b2015" stroke-width="4"/>
+<path d="M28,236 L28,110 L74,110 L74,236 Z" fill="#e4d2a8" stroke="#2b2015" stroke-width="5"/>
+<path d="M182,236 L182,110 L228,110 L228,236 Z" fill="#e4d2a8" stroke="#2b2015" stroke-width="5"/>
+<path d="M22,112 L51,64 L80,112 Z" fill="#b8402a" stroke="#2b2015" stroke-width="5" stroke-linejoin="round"/>
+<path d="M176,112 L205,64 L234,112 Z" fill="#b8402a" stroke="#2b2015" stroke-width="5" stroke-linejoin="round"/>
+<path d="M98,100 L128,72 L158,100 L158,128 L98,128 Z" fill="#e4d2a8" stroke="#2b2015" stroke-width="5"/>
+<path d="M108,236 L108,190 C108,170 148,170 148,190 L148,236 Z" fill="#3a2a1a" stroke="#2b2015" stroke-width="4"/>
+<rect x="40" y="140" width="10" height="20" fill="#3a2a1a"/><rect x="206" y="140" width="10" height="20" fill="#3a2a1a"/>
+<line x1="12" y1="238" x2="244" y2="238" stroke="#2b2015" stroke-width="4"/>
+</svg>

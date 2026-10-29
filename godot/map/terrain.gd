@@ -6,8 +6,11 @@ extends Node3D
 ## Heights), so the camera finds the ground it sees.
 
 const DATA := "res://data/terrain/"
-## The coast field written by scripts/map/export.ts: 128 + 8 x the signed distance to the shore (as the shader reads it).
+## The coast field written by scripts/map/export.ts: COAST_ZERO + COAST_STEPS x the signed distance to the shore (as the
+## shaders read it).
 const COAST := "res://data/map/coast.r8.zst"
+const COAST_ZERO := 128.0
+const COAST_STEPS := 8.0
 ## Quads along a chunk's side, and the largest and smallest chunks' sides in map pixels.
 const QUADS := 32
 const ROOT := 1024.0
@@ -16,12 +19,16 @@ const LEAF := 16.0
 ## about 63 x SPLIT screen pixels on a view 1080 pixels high (30° field of view).
 const SPLIT := 0.2
 const MAX_CHUNKS := 4096
+## The side of the tiling noise the shader's patterns read (MapMeshes.noise), in texels.
+const NOISE_SIZE := 256
 
 var heights := Heights.new()
 var material := ShaderMaterial.new()
 var height_texture: ImageTexture
 var coast_texture: ImageTexture
 var depth_texture: Texture2D
+## The coast field's bytes, for placing the chart's port names.
+var coast_bytes: PackedByteArray
 ## Chunks drawn now.
 var chunks := 0
 var _map_size: Vector2
@@ -40,8 +47,8 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	var image := Image.create_from_data(w, h, false, Image.FORMAT_RH, heights.half_floats())
 	image.generate_mipmaps()
 	height_texture = ImageTexture.create_from_image(image)
-	var coast := Image.create_from_data(w, h, false, Image.FORMAT_R8,
-		FileAccess.get_file_as_bytes(COAST).decompress(w * h, FileAccess.COMPRESSION_ZSTD))
+	coast_bytes = FileAccess.get_file_as_bytes(COAST).decompress(w * h, FileAccess.COMPRESSION_ZSTD)
+	var coast := Image.create_from_data(w, h, false, Image.FORMAT_R8, coast_bytes)
 	coast.generate_mipmaps()
 	coast_texture = ImageTexture.create_from_image(coast)
 
@@ -54,6 +61,9 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	material.set_shader_parameter("depth_map", depth_texture)
 	material.set_shader_parameter("map_size", map_size)
 	material.set_shader_parameter("lat_top", lat_top)
+	var noise := Image.create_from_data(NOISE_SIZE, NOISE_SIZE, false, Image.FORMAT_RGBA8, MapMeshes.noise(NOISE_SIZE, 1483))
+	noise.generate_mipmaps()
+	material.set_shader_parameter("noise_map", ImageTexture.create_from_image(noise))
 
 	_multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	_multimesh.mesh = _grid()
