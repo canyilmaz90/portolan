@@ -117,11 +117,27 @@ Result (29 October):
 
 ## Step 7: Towns, buildings and resources
 
-- **Towns become state,** with their people, buildings, walls and garrison; a county's people are its towns'.
-- **The economy from learn-cc:** buildings built in a town's slots, resources produced by richness and buildings, a national stock of needs, coin minted, trade goods sold; growth with food and buildings.
-- **Walls and garrisons,** so a siege is of the county's seat.
-- **Content:** a buildings pass (walls, barracks, stables, a foundry, institutes, markets, plantations) and a resources pass for 1483.
-- **Godot:** a town panel; a resources map mode; towns drawn as models from Quaternius's Medieval Village MegaKit (CC0), with walls and keeps, and name plates with the holder's flag.
+Result (29 October):
+- **The sim:**
+  - **Towns are state:** people, buildings, a construction and a garrison each.
+  - **The economy:** learn-cc's economy and construction are ported and rebuilt from the towns up. Tax, manpower and production are summed over the towns.
+    - Buildings earn by their town's people.
+    - Needs go into a national stock; towns eat food, and go hungry without it.
+    - Trade goods and spare needs sell.
+    - Each nation's last month is kept in the state.
+  - **Towns grow:** about 0.3% a year at peace (450 million people become 474 million in ten years), and faster with buildings.
+  - **Walls and garrisons:** sieges are of the county's seat, lengthened by walls and stalled by a garrison until the besiegers are three to one.
+  - **Building:** `Build` and `CancelBuild`. The AI builds once a month whatever pays for itself soonest. A town's possible buildings are worked out when the content loads, so ten years under the AI still take about 4.3 s.
+- **Content:**
+  - **Walls:** town walls, stone walls and a citadel (1,905, 393 and 13 towns walled at the start), barracks (manpower) and a university (tax).
+  - **Income** scales with the town's people.
+  - **Resources added where history puts them:** alum (Tolfa, Phocaea, Karahisar), saltpeter (Bihar, Bengal, Debrecen), sugar (Madeira, Cyprus), woad and indigo, merino wool, the silver of Kutná Hora and Schwaz, and Styrian and Swedish iron.
+- **Godot:**
+  - **Towns as models:** houses from Quaternius's Medieval Village MegaKit (CC0), put together by `tools/build_houses.gd`, set on the land in clusters by size, with walls, towers and keeps. About 150,000 models are placed in a quarter of a second, drawn in blocks with their simpler versions. They cost about 1.5 ms of GPU up close.
+  - **A town panel:** people, walls, garrison, land, output, buildings, and what can be built with each button's reason.
+  - **The resources mode** (key 4).
+  - **The nation panel** shows goods and buildings in the budget.
+- **Not yet:** storming walls, name plates with flags, stables and foundries (they come with units in step 8).
 
 ## Step 8: Armies of 1483
 

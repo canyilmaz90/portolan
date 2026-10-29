@@ -7,7 +7,7 @@ use crate::content::Content;
 use crate::economy;
 use crate::event::Event;
 use crate::hash;
-use crate::ids::{ArmyId, CountyId, NationId, ProvinceId, WarId};
+use crate::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, WarId};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct State {
@@ -18,6 +18,8 @@ pub struct State {
     /// The provinces of 1483, then those made in the game; a province left with no county is gone (`None`).
     pub provinces: Vec<Option<ProvinceState>>,
     pub counties: Vec<CountyState>,
+    /// Every town, by id.
+    pub towns: Vec<TownState>,
     /// Every army in the field, by id.
     pub armies: Vec<Army>,
     pub next_army: u32,
@@ -44,6 +46,30 @@ pub struct NationState {
     pub manpower: i64,
     /// How tired of war its people are, in basis points: 0 at peace, rising with war, losses and occupation.
     pub exhaustion: i64,
+    /// Its needs in store (food, timber, stone, iron...), by resource id; other resources are always 0.
+    pub stock: Vec<i64>,
+    /// The food its towns lacked last month: while above 0, they go hungry.
+    pub hunger: i64,
+    /// Its last month in money, and the most men it could call up then (economy.rs); at the start, its first month's.
+    pub budget: economy::Budget,
+    pub manpower_cap: i64,
+}
+
+/// A town as it stands: its people, what's built there and being built, and the men holding its walls.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TownState {
+    pub pop: u32,
+    /// In the order they were built.
+    pub buildings: Vec<BuildingId>,
+    pub construction: Option<Construction>,
+    pub garrison: u32,
+}
+
+/// A building under way, done on day `done`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Construction {
+    pub building: BuildingId,
+    pub done: u32,
 }
 
 /// A holder's grouping of its counties, which it draws as it likes; its counties are those whose `province` is its
@@ -182,10 +208,28 @@ impl State {
                 siege: None,
             })
             .collect();
+        let mut stock = vec![0i64; content.resources.len()];
+        for &(r, n) in &rules.starting_stock {
+            stock[r.index()] = n as i64;
+        }
         let nations = content
             .nations
             .iter()
-            .map(|n| NationState { treasury: 0, overlord: n.overlord, manpower: 0, exhaustion: 0 })
+            .map(|n| NationState {
+                treasury: 0,
+                overlord: n.overlord,
+                manpower: 0,
+                exhaustion: 0,
+                stock: stock.clone(),
+                hunger: 0,
+                budget: economy::Budget::default(),
+                manpower_cap: 0,
+            })
+            .collect();
+        let towns = content
+            .towns
+            .iter()
+            .map(|t| TownState { pop: t.pop, buildings: Vec::new(), construction: None, garrison: 0 })
             .collect();
         let mut state = Self {
             seed,
@@ -193,6 +237,7 @@ impl State {
             nations,
             provinces,
             counties,
+            towns,
             armies: Vec::new(),
             next_army: 0,
             wars: Vec::new(),
@@ -202,11 +247,14 @@ impl State {
             truces: Vec::new(),
             battles: Vec::new(),
         };
-        let pops = economy::held_pops(content, &state);
+        crate::towns::start(content, &mut state);
+        let ledgers = economy::ledgers(content, &state);
         for (i, nation) in content.nations.iter().enumerate() {
-            let tax = economy::tax_of_pop(content, pops[i]);
-            let manpower = economy::manpower_of_pop(content, pops[i]);
+            let tax = ledgers[i].budget.tax;
+            let manpower = ledgers[i].manpower_cap;
             let n = &mut state.nations[i];
+            n.budget = ledgers[i].budget;
+            n.manpower_cap = manpower;
             n.treasury = tax * rules.starting_treasury_months;
             let afford = if rules.regiment_upkeep > 0 { tax / 2 / rules.regiment_upkeep } else { i64::MAX };
             let regiments = (manpower * rules.starting_army_pct / 100 / rules.regiment_men as i64).min(afford);

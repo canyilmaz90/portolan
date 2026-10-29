@@ -10,6 +10,7 @@ signal pause_pressed
 signal speed_pressed(step: int)
 signal nation_pressed(nation: int)
 signal county_pressed(county: int)
+signal town_pressed(town: int)
 signal war_pressed(war: int)
 signal army_pressed(army: int)
 signal close_pressed
@@ -31,6 +32,7 @@ const MODES := [
 	["Terrain", "1", "The land as it lies, with each realm's border in its colors"],
 	["Political", "2", "Each realm's land in its color"],
 	["Portolan", "3", "A sea chart of the age"],
+	["Resources", "4", "What each county's land yields, and each town's chief good"],
 ]
 
 var _player: Label
@@ -246,9 +248,10 @@ func show_nation(info: Dictionary, names: Callable, county_name: Callable, war_n
 	_rows.add_child(Style.label("%s counties in %s provinces" % [_number(info.counties), _number(info.provinces)]))
 	_link_row("Capital", county_name.call(info.capital), county_pressed.emit.bind(info.capital))
 	_rows.add_child(Style.label("Treasury %s ducats, %s a month" % [_number(info.treasury / 100), _signed(info.balance / 100)]))
-	_rows.add_child(Style.label("  tax %s%s, upkeep %s" % [_number(info.tax / 100),
+	_rows.add_child(Style.label("  tax %s%s, goods %s, buildings %s" % [_number(info.tax / 100),
 		(", tribute %s" % _signed((info.tribute_in - info.tribute_out) / 100)) if info.tribute_in or info.tribute_out else "",
-		_number(info.upkeep / 100)], "muted"))
+		_number((info.sold + info.minted) / 100), _signed((info.income - info.building_upkeep) / 100)], "muted"))
+	_rows.add_child(Style.label("  regiments' upkeep %s" % _number(info.upkeep / 100), "muted"))
 	_rows.add_child(Style.label("%s men in %d regiments; %s of %s to call up" % [
 		_thousands(info.men), info.regiments, _thousands(info.manpower), _thousands(info.manpower_cap)]))
 	if info.exhaustion > 0:
@@ -397,15 +400,68 @@ func show_province(province: Dictionary, selected: int, county: Dictionary, name
 	var towns: Array = county.towns
 	if towns.size():
 		_rows.add_child(Style.label("Towns", "heading"))
-		for town in towns.slice(0, 10):
-			_rows.add_child(Style.label("%s  ·  %s%s" % [town.name, _number(town.pop), "  ⚓" if town.port else ""]))
-		if towns.size() > 10:
-			_rows.add_child(Style.label("and %d more" % (towns.size() - 10), "muted"))
+		for town in towns:
+			_rows.add_child(_link("%s  ·  %s%s" % [town.name, _number(town.pop), "  ⚓" if town.port else ""],
+				town_pressed.emit.bind(town.number)))
 	var landmarks: PackedStringArray = county.landmarks
 	if landmarks.size():
 		_rows.add_child(Style.label("Landmarks", "heading"))
 		for l in landmarks:
 			_rows.add_child(Style.label(l, "italic"))
+	_panel.visible = true
+
+
+const WALLS := ["No walls", "Town walls", "Stone walls", "A citadel"]
+
+
+## A town's page: town is SimHost.town's dictionary; mine whether the player holds it.
+func show_town(town: Dictionary, county_name: Callable, mine: bool) -> void:
+	_clear()
+	_title(town.name, null)
+	_link_row("In", county_name.call(town.county), county_pressed.emit.bind(town.county))
+	var grown: int = town.pop - town.pop_1483
+	_rows.add_child(Style.label("%s people%s" % [_number(town.pop),
+		"  (%s since 1483)" % _signed(grown) if grown != 0 else ""]))
+	_rows.add_child(Style.label("%s%s · %d of %d slots built" % [WALLS[town.walls],
+		", %s of %s men holding them" % [_number(town.garrison), _number(town.garrison_cap)] if town.walls else "",
+		town.used, town.slots], "muted"))
+	var resources: Array = town.resources
+	if resources.size():
+		_rows.add_child(Style.label("Its land", "heading"))
+		var parts := []
+		for r in resources:
+			parts.append("%s %s" % [r.name, "●".repeat(r.richness)])
+		var land := Style.label(" · ".join(parts))
+		land.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_rows.add_child(land)
+	var output: Array = town.output
+	if output.size():
+		var parts := []
+		for o in output:
+			parts.append("%d %s" % [o.amount, o.name.to_lower()])
+		var made := Style.label("Makes %s a month" % ", ".join(parts), "muted")
+		made.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_rows.add_child(made)
+	var buildings: Array = town.buildings
+	if buildings.size():
+		_rows.add_child(Style.label("Built", "heading"))
+		for b in buildings:
+			_rows.add_child(Style.label(b.name))
+	var building: Dictionary = town.building
+	if not building.is_empty():
+		_rows.add_child(Style.label("Building %s: %d of %d days left" % [building.name, building.days, building.total]))
+		if mine:
+			_rows.add_child(_order_button("Stop building", {"type": "cancel_build", "town": town.number}))
+	if mine:
+		_rows.add_child(Style.label("Build", "heading"))
+		for o in town.options:
+			var button := _button("%s · %s ducats · %d days" % [o.name, _number(o.cost / 100), o.days],
+				func(): order_given.emit({"type": "build", "town": town.number, "building": o.building}))
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			if o.problem != "":
+				button.disabled = true
+				button.tooltip_text = o.problem[0].to_upper() + o.problem.substr(1)
+			_rows.add_child(button)
 	_panel.visible = true
 
 

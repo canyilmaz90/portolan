@@ -25,6 +25,7 @@ pub mod save;
 pub mod session;
 pub mod state;
 pub mod step;
+pub mod towns;
 pub mod war;
 
 #[cfg(test)]

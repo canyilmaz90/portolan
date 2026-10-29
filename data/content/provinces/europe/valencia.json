@@ -308,6 +308,10 @@
             {
               "id": "sugar",
               "richness": 1
+            },
+            {
+              "id": "dyes",
+              "richness": 2
             }
           ],
           "note": "Balansiya, orchards of the huerta"

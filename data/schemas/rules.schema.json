@@ -10,6 +10,10 @@
       ],
       "default": null
     },
+    "buildingGrowthBp": {
+      "type": "integer",
+      "format": "int64"
+    },
     "cancelRefundPct": {
       "description": "Share of the cost returned when a construction is cancelled, in percent.",
       "type": "integer",
@@ -21,6 +25,20 @@
       "type": "integer",
       "format": "uint32",
       "minimum": 0
+    },
+    "garrisonPerWall": {
+      "description": "A walled town's garrison at full strength: men for each level of its walls, plus basis points of its people.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "garrisonPopBp": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "hungerLossBp": {
+      "type": "integer",
+      "format": "int64"
     },
     "manpowerBp": {
       "description": "The men a nation can call up, in basis points of its people.",
@@ -34,6 +52,21 @@
     },
     "marchKmPerDay": {
       "description": "How far an army marches in a day on open ground, in km.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "maxNewSlots": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "occupationLossBp": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "popPerSlot": {
+      "description": "A town gains a building slot for each this many people it grows beyond its size in 1483, up to `maxNewSlots`.",
       "type": "integer",
       "format": "uint32",
       "minimum": 0
@@ -58,6 +91,10 @@
       "type": "integer",
       "format": "uint32",
       "minimum": 0
+    },
+    "siegeLossBp": {
+      "type": "integer",
+      "format": "int64"
     },
     "startingArmyPct": {
       "description": "Percent of its manpower each nation has under arms on 1 January 1483, as far as half its tax pays for them.",
@@ -84,6 +121,11 @@
       "type": "integer",
       "format": "int64"
     },
+    "stockMonths": {
+      "description": "Months of its towns' food a nation keeps in stock; needs beyond that sell at half value.",
+      "type": "integer",
+      "format": "int64"
+    },
     "straitDays": {
       "description": "Days to cross a strait.",
       "type": "integer",
@@ -95,6 +137,11 @@
       "type": "integer",
       "format": "int64"
     },
+    "townGrowthBp": {
+      "description": "How a town's people change each month, in basis points: growth at peace and fed, plus more for each building;\nlosses under siege, under occupation and in hunger.",
+      "type": "integer",
+      "format": "int64"
+    },
     "tributePct": {
       "description": "Percent of a subject's tax it pays its overlord each month.",
       "type": "integer",
@@ -102,6 +149,12 @@
     },
     "truceYears": {
       "description": "Years after a peace before the same nations may fight again.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "wallSiegePct": {
+      "description": "Percent each level of a county seat's walls adds to the days of its siege.",
       "type": "integer",
       "format": "uint32",
       "minimum": 0
@@ -123,6 +176,17 @@
     "marchKmPerDay",
     "straitDays",
     "siegeDays",
-    "truceYears"
+    "truceYears",
+    "townGrowthBp",
+    "buildingGrowthBp",
+    "siegeLossBp",
+    "occupationLossBp",
+    "hungerLossBp",
+    "popPerSlot",
+    "maxNewSlots",
+    "garrisonPerWall",
+    "garrisonPopBp",
+    "wallSiegePct",
+    "stockMonths"
   ]
 }

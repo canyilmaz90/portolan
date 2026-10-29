@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::content::Content;
 use crate::event::Event;
-use crate::ids::{ArmyId, CountyId, NationId, ProvinceId, WarId};
+use crate::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, TownId, WarId};
 use crate::military::{self, MAX_RAISE};
 use crate::rng::Rng;
 use crate::state::State;
@@ -81,6 +81,15 @@ pub enum Command {
     /// be go home.
     CancelAccess {
         with: NationId,
+    },
+    /// Starts a building in one of the issuer's towns (towns.rs).
+    Build {
+        town: TownId,
+        building: BuildingId,
+    },
+    /// Stops the building under way in a town; part of its cost comes back.
+    CancelBuild {
+        town: TownId,
     },
     /// Hands `count` random counties to random nations, for tests and the bench.
     DebugConquer {
@@ -203,6 +212,17 @@ pub fn validate(content: &Content, state: &State, issuer: NationId, command: &Co
             }
             Ok(())
         }
+        Command::Build { town, building } => crate::towns::build_problem(content, state, issuer, *town, *building),
+        Command::CancelBuild { town } => {
+            let t = content.towns.get(town.index()).ok_or("unknown town")?;
+            if state.counties[t.county.index()].holder != Some(issuer) {
+                return Err(format!("you don't hold {}", t.name));
+            }
+            if state.towns[town.index()].construction.is_none() {
+                return Err(format!("nothing is being built in {}", t.name));
+            }
+            Ok(())
+        }
         Command::RequestAccess { from } => war::access_problem(content, state, issuer, *from),
         Command::CancelAccess { with } => {
             if !state.grants_access(*with, issuer) && !state.grants_access(issuer, *with) {
@@ -315,6 +335,8 @@ pub fn apply(content: &Content, state: &mut State, queued: &Queued, events: &mut
             war::break_alliance(state, issuer, *with, events);
             war::send_home(content, state);
         }
+        Command::Build { town, building } => crate::towns::build(content, state, issuer, *town, *building),
+        Command::CancelBuild { town } => crate::towns::cancel(content, state, issuer, *town),
         Command::RequestAccess { from } => war::grant_access(state, *from, issuer, events),
         Command::CancelAccess { with } => {
             war::end_access(state, issuer, *with, events);

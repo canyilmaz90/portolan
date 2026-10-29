@@ -1,7 +1,7 @@
 //! What happened during a day. Events are for the UI, logs and the AI; they never feed back into the state.
 
 use crate::command::Command;
-use crate::ids::{ArmyId, CountyId, NationId, ProvinceId, WarId};
+use crate::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, TownId, WarId};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Event {
@@ -57,6 +57,12 @@ pub enum Event {
         army: ArmyId,
         owner: NationId,
         county: CountyId,
+    },
+    /// A building was finished.
+    BuildingDone {
+        nation: NationId,
+        town: TownId,
+        building: BuildingId,
     },
     /// `host` lets `guest`'s armies cross its realm.
     AccessGranted {

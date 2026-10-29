@@ -79,7 +79,7 @@ void bands(int county, int other, float unit, out vec4 outer, out vec4 inner, ou
 	}
 	int overlord = overlord_of(holder);
 	bool lit = selected_nation != 0 && under(holder, selected_nation) && !(other != 0 && under(other_holder, selected_nation));
-	if (map_mode == MODE_TERRAIN) {
+	if (map_mode == MODE_TERRAIN || map_mode == MODE_RESOURCES) {
 		if (other == 0) {
 			return;
 		}
@@ -127,7 +127,7 @@ void vertex() {
 	int pp = plus == 0 ? 0 : province_of(plus);
 	int pm = minus == 0 ? 0 : province_of(minus);
 	bool portolan = map_mode == MODE_PORTOLAN;
-	bool terrain = map_mode == MODE_TERRAIN;
+	bool terrain = map_mode == MODE_TERRAIN || map_mode == MODE_RESOURCES;
 	vec3 dark = portolan ? ink : border_color;
 	float width;
 	if (plus == 0 || minus == 0) {
@@ -196,7 +196,7 @@ void fragment() {
 		// Antialiased where each band ends; the political band and the portolan's wash fade inward.
 		float in_outer = ends.x > 0.0 ? 1.0 - smoothstep(ends.x - 0.5, ends.x + 0.5, off) : 0.0;
 		float in_bands = 1.0 - smoothstep(ends.y - 0.75, ends.y + 0.25, off);
-		float fading = map_mode == MODE_TERRAIN ? 1.0 : mix(1.0, 0.25, clamp(off / ends.y, 0.0, 1.0));
+		float fading = map_mode == MODE_TERRAIN || map_mode == MODE_RESOURCES ? 1.0 : mix(1.0, 0.25, clamp(off / ends.y, 0.0, 1.0));
 		band = mix(inner.a > 0.0 ? inner : vec4(outer.rgb, 0.0), outer, in_outer);
 		band.a *= in_bands * fading;
 	}

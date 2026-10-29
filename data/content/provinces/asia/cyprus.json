@@ -287,6 +287,10 @@
             {
               "id": "fish",
               "richness": 2
+            },
+            {
+              "id": "sugar",
+              "richness": 4
             }
           ],
           "note": "Lemesos, a small coastal town after Amathus"

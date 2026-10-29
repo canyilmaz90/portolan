@@ -92,6 +92,10 @@
             {
               "id": "fish",
               "richness": 1
+            },
+            {
+              "id": "sugar",
+              "richness": 5
             }
           ],
           "note": "Uninhabited island of laurel forest"

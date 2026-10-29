@@ -7,9 +7,10 @@
 //!   Each side's men inflict 1.5% of their number a day, scaled by morale and a roll of 75% to 125%; the side at home
 //!   in rough ground takes less. Morale falls with the day's losses. The broken side loses a twentieth more in the
 //!   rout and falls back to a neighboring county with no enemy in it, or is destroyed.
-//! - **Sieges:** an army of at least a regiment standing in a county its enemy controls besieges it; when the days run
-//!   out, the county is occupied (or freed, if it was its own side's). Rough ground, a province's capital and a
-//!   nation's capital take longer.
+//! - **Sieges:** an army of at least a regiment standing in a county its enemy controls besieges its seat; when the
+//!   days run out, the county is occupied (or freed, if it was its own side's, in half the time). Rough ground and
+//!   each level of the seat's walls take longer; a garrison holds out unless the besiegers are three to one, and
+//!   wears down as the siege goes on.
 //! - **Each month:** armies in their realm's land fill up from manpower and recover morale; in enemy land they lose
 //!   a hundredth of their men; beyond what a county can feed, a fiftieth of the excess.
 
@@ -54,18 +55,16 @@ pub fn link(content: &Content, from: CountyId, to: CountyId) -> Option<&Link> {
     content.counties[from.index()].links.iter().find(|l| l.to == to)
 }
 
-/// Days a siege of the county takes.
+/// Days a siege of the county takes: longer in rough ground, and for each level of its seat's walls.
 pub fn siege_days(content: &Content, state: &State, county: CountyId) -> u32 {
     let (_, siege_pct, _) = ground(content.counties[county.index()].terrain);
-    let mut days = content.rules.siege_days * siege_pct / 100;
-    let c = &state.counties[county.index()];
-    if state.province(c.province).is_some_and(|p| p.capital == county) {
-        days = days * 3 / 2;
-    }
-    if c.holder.is_some_and(|h| content.nations[h.index()].capital == county) {
-        days *= 2;
-    }
-    days
+    let walls = crate::towns::walls(content, state, crate::towns::seat(content, county));
+    content.rules.siege_days * siege_pct / 100 * (100 + walls * content.rules.wall_siege_pct) / 100
+}
+
+/// Whether besiegers of `men` are enough to invest a county seat's garrison: three to one.
+pub fn invests(state: &State, content: &Content, county: CountyId, men: u32) -> bool {
+    men >= 3 * state.towns[crate::towns::seat(content, county).index()].garrison
 }
 
 /// Who may enter which counties: their own realm's, their allies', their enemies', the realms that grant them
@@ -274,7 +273,7 @@ pub fn battles(content: &Content, state: &mut State, events: &mut Vec<Event>) {
     if fights.is_empty() {
         return;
     }
-    let caps = crate::economy::manpower_caps(content, state);
+    let caps: Vec<i64> = state.nations.iter().map(|n| n.manpower_cap).collect();
     let mut gone: Vec<ArmyId> = Vec::new();
     for (county, war, sides) in fights {
         let at = match state.battles.binary_search_by_key(&county, |b| b.county) {
@@ -415,15 +414,25 @@ pub fn sieges(content: &Content, state: &mut State, events: &mut Vec<Event>) {
         besieged.push(county);
         let freeing = !state.hostile(by, holder);
         let need = siege_days(content, state, county) / if freeing { 2 } else { 1 };
-        let c = &mut state.counties[county.index()];
-        let days = match c.siege {
-            Some(s) if s.by == by => s.days + 1,
-            _ => 1,
+        // Too few to invest the walls: the siege holds where it is. Else the garrison wears down day by day.
+        let invested = freeing || invests(state, content, county, men);
+        let seat = crate::towns::seat(content, county);
+        let days = match state.counties[county.index()].siege {
+            Some(s) if s.by == by => s.days + u32::from(invested),
+            _ => u32::from(invested),
         };
+        let garrison = &mut state.towns[seat.index()].garrison;
+        if invested && !freeing {
+            *garrison -= (*garrison).div_ceil(need.saturating_sub(days).max(1));
+        }
+        let c = &mut state.counties[county.index()];
         if days >= need.max(1) {
             c.siege = None;
             c.occupier = if freeing { None } else { Some(by) };
             events.push(Event::CountyControlChanged { county, holder, occupier: c.occupier });
+            if !freeing {
+                state.towns[seat.index()].garrison = 0;
+            }
         } else {
             c.siege = Some(crate::state::Siege { by, days });
         }

@@ -111,6 +111,10 @@
             {
               "id": "rice",
               "richness": 3
+            },
+            {
+              "id": "saltpeter",
+              "richness": 5
             }
           ],
           "note": "Pataliputra, once an empire's capital, still a Ganges river town"
@@ -215,6 +219,10 @@
             {
               "id": "rice",
               "richness": 2
+            },
+            {
+              "id": "saltpeter",
+              "richness": 4
             }
           ],
           "note": "Bhojpuri heartland of the Ujjainiya Rajputs"

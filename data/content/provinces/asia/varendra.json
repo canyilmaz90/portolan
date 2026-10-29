@@ -121,6 +121,10 @@
             {
               "id": "fruit",
               "richness": 3
+            },
+            {
+              "id": "saltpeter",
+              "richness": 3
             }
           ],
           "note": "Padma river silk country"

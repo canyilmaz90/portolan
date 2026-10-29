@@ -55,6 +55,23 @@ pub struct Rules {
     pub siege_days: u32,
     /// Years after a peace before the same nations may fight again.
     pub truce_years: u32,
+    /// How a town's people change each month, in basis points: growth at peace and fed, plus more for each building;
+    /// losses under siege, under occupation and in hunger.
+    pub town_growth_bp: i64,
+    pub building_growth_bp: i64,
+    pub siege_loss_bp: i64,
+    pub occupation_loss_bp: i64,
+    pub hunger_loss_bp: i64,
+    /// A town gains a building slot for each this many people it grows beyond its size in 1483, up to `maxNewSlots`.
+    pub pop_per_slot: u32,
+    pub max_new_slots: u32,
+    /// A walled town's garrison at full strength: men for each level of its walls, plus basis points of its people.
+    pub garrison_per_wall: u32,
+    pub garrison_pop_bp: i64,
+    /// Percent each level of a county seat's walls adds to the days of its siege.
+    pub wall_siege_pct: u32,
+    /// Months of its towns' food a nation keeps in stock; needs beyond that sell at a quarter of their value.
+    pub stock_months: i64,
 }
 
 /// links.json: which counties an army can march between, each pair once, with the distance between them; written by
@@ -137,6 +154,7 @@ pub enum Scope {
 #[derive(Clone, Copy, Deserialize, JsonSchema)]
 #[serde(rename_all = "kebab-case")]
 pub enum Capital {
+    Nation,
     Province,
     County,
 }
@@ -163,7 +181,7 @@ pub struct Building {
     pub build_days: u32,
     /// Paid monthly.
     pub upkeep: i64,
-    /// Earned monthly.
+    /// Earned monthly for each 10,000 people of its town.
     #[serde(default)]
     pub income: i64,
     /// Monthly output: perRichness times the town's richness in that resource, which it must have.
@@ -173,9 +191,18 @@ pub struct Building {
     /// Raises the tax of every town in its county or province (by its scope) by this percentage.
     #[serde(default)]
     pub tax_pct: u32,
-    /// Which towns have it when the game starts: those of `pop` people or more, or that lead their province or county
-    /// (`capital`), and, for a producer, whose resource is at least `richness`. A town takes such buildings by
-    /// `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving one free).
+    /// Raises the manpower of every town in its county or province (by its scope) by this percentage.
+    #[serde(default)]
+    pub manpower_pct: u32,
+    /// The level of walls it gives its town, 1 to 3; walls take no slot.
+    #[serde(default)]
+    pub fort: u32,
+    /// A building its town must have first.
+    pub needs: Option<String>,
+    /// Which towns have it when the game starts: those of `pop` people or more that lead their nation, province or
+    /// county (if `capital` says), and, for a producer, whose resource is at least `richness`. A town takes such
+    /// buildings by `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving
+    /// one free). Walls go by `pop` or `capital`, either, and a town takes the strongest that fits.
     pub start: Option<Start>,
 }
 

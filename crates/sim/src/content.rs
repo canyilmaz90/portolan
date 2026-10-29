@@ -24,6 +24,10 @@ pub struct Content {
     pub counties: Vec<County>,
     pub towns: Vec<Town>,
     pub landmarks: Vec<Landmark>,
+    /// Worked out at load, never stored: for each town, the buildings its place allows (its port, its resources, the
+    /// age, a county's or province's building only in a county's capital), whatever is built there.
+    #[serde(skip)]
+    pub buildable: Vec<Vec<BuildingId>>,
 }
 
 /// The game starts on 1 January 1483, in the renaissance: gunpowder, printing, the ocean-going ship.
@@ -97,6 +101,23 @@ pub struct Rules {
     pub siege_days: u32,
     /// Years after a peace before the same nations may fight again.
     pub truce_years: u32,
+    /// How a town's people change each month, in basis points: growth at peace and fed, plus more for each building;
+    /// losses under siege, under occupation and in hunger.
+    pub town_growth_bp: i64,
+    pub building_growth_bp: i64,
+    pub siege_loss_bp: i64,
+    pub occupation_loss_bp: i64,
+    pub hunger_loss_bp: i64,
+    /// A town gains a building slot for each this many people it grows beyond its size in 1483, up to `max_new_slots`.
+    pub pop_per_slot: u32,
+    pub max_new_slots: u32,
+    /// A walled town's garrison at full strength: men for each level of its walls, plus basis points of its people.
+    pub garrison_per_wall: u32,
+    pub garrison_pop_bp: i64,
+    /// Percent each level of a county seat's walls adds to the days of its siege.
+    pub wall_siege_pct: u32,
+    /// Months of its towns' food a nation keeps in stock; needs beyond that many months of food sell at a quarter of their value.
+    pub stock_months: i64,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -137,7 +158,7 @@ pub struct Building {
     pub build_days: u32,
     /// Paid monthly.
     pub upkeep: i64,
-    /// Earned monthly.
+    /// Earned monthly for each 10,000 people of its town.
     pub income: i64,
     /// Monthly output per point of the town's richness in that resource.
     pub produces: Option<(ResourceId, u32)>,
@@ -145,6 +166,12 @@ pub struct Building {
     pub boosts: Option<Boost>,
     /// Raises the tax of every town in its county or province (by its scope) by this percentage.
     pub tax_pct: u32,
+    /// Raises the manpower of every town in its county or province (by its scope) by this percentage.
+    pub manpower_pct: u32,
+    /// The level of walls it gives its town (1 to 3); walls take no slot.
+    pub fort: u32,
+    /// A building its town must have first.
+    pub needs: Option<BuildingId>,
     /// Which towns have it when the game starts.
     pub start: Option<StartRule>,
 }
@@ -155,8 +182,9 @@ pub struct Boost {
     pub pct: u32,
 }
 
-/// Towns of `pop` people or more, or that lead their province or county, and, for a producer, whose resource is at
-/// least `richness`, take such buildings by `rank`, lowest first and one per rank, until half their slots are built.
+/// Towns of `pop` people or more that lead their nation, province or county (if `capital` says), and, for a
+/// producer, whose resource is at least `richness`, take such buildings by `rank`, lowest first and one per rank,
+/// until half their slots are built. Walls go by `pop` or `capital`, either, and take the strongest that fits.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StartRule {
     pub rank: u32,
@@ -167,6 +195,7 @@ pub struct StartRule {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Capital {
+    Nation,
     Province,
     County,
 }
@@ -302,8 +331,25 @@ impl Content {
     pub fn load(bytes: &[u8]) -> Result<World, ContentError> {
         let body =
             bytes.strip_prefix(MAGIC).ok_or_else(|| ContentError("not a content file of this version".into()))?;
-        let content = postcard::from_bytes(body).map_err(|e| ContentError(e.to_string()))?;
+        let mut content: Content = postcard::from_bytes(body).map_err(|e| ContentError(e.to_string()))?;
+        content.buildable = (0..content.towns.len()).map(|t| content.buildable_in(TownId::new(t))).collect();
         Ok(World { content, hash: hash::fnv1a(bytes) })
+    }
+
+    fn buildable_in(&self, town: TownId) -> Vec<BuildingId> {
+        let t = &self.towns[town.index()];
+        let has = |r: ResourceId| t.resources.iter().any(|&(x, _)| x == r);
+        let seat = self.counties[t.county.index()].capital == town;
+        BuildingId::all(self.buildings.len())
+            .filter(|b| {
+                let b = &self.buildings[b.index()];
+                (b.scope == BuildingScope::Town || seat)
+                    && (!b.port || t.port)
+                    && b.era <= crate::towns::ERA
+                    && b.produces.is_none_or(|(r, _)| self.resources[r.index()].era <= crate::towns::ERA && has(r))
+                    && b.boosts.as_ref().is_none_or(|boost| boost.resources.iter().any(|&r| has(r)))
+            })
+            .collect()
     }
 
     pub fn nation(&self, id: &str) -> Option<NationId> {

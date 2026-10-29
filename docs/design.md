@@ -48,7 +48,20 @@ Each system says what v1 has. Numbers are tuned when the system is built.
 - **The economy is the nation's.** It keeps a treasury of integer money, collects taxes and tariffs, and pays for armies, fleets and buildings.
 - **Counties produce.** Their people work the land's resources (from the towns' resources and richness) and the county's buildings. They pay taxes to the holder and give manpower.
 - **Provinces trade.** Each province's market, at its capital town, buys its counties' output and sells them what they need; the farther a county, the more its goods pay to get there. Prices follow supply and demand. Market buildings raise what a market can handle.
-- **Step 5's lean version** (`crates/sim/src/economy.rs`): each county a nation holds and controls yields tax and manpower in proportion to its people; a subject pays a fifth of its tax to its overlord; regiments cost their upkeep each month. Markets arrive in M7. The numbers are in `data/content/rules.json`.
+- **Towns** (step 7, `crates/sim/src/towns.rs`) are where a county's people live, and they're state:
+  - **People and growth:** a town's people grow each month at peace and fed, faster with each building. They shrink under siege, under occupation and in hunger. A town that grows gains building slots.
+  - **Buildings:** they're built in a town's slots, one at a time, for money and needs (timber, stone, iron), and done after their days.
+    - A county's buildings stand in its capital town, a province's in its capital county's.
+    - Walls (three levels) take no slot.
+    - The game starts with what such a place had in 1483: about half its slots, by its size, what it leads and its land.
+  - **Walls and garrisons:** a walled town holds a garrison (men for each level, plus a share of its people) that fills up monthly. A siege is of the county's seat: each level of walls lengthens it, the besiegers must outnumber the garrison three to one, and the garrison wears down as the siege goes on.
+- **Step 7's lean economy** (`crates/sim/src/economy.rs`), from the towns up:
+  - **Tax and manpower:** each town of a county a nation holds and controls pays tax and gives manpower by its people, raised by its county's and province's buildings (a city hall, a university, barracks).
+  - **Production:** buildings earn by their town's people and cost upkeep. Producers make goods by the town's richness in their resource, raised by buildings that boost them (a mill).
+  - **Goods:** coin is minted, trade goods sell at their value, and needs go into the nation's stock. Towns eat food from it, and spare needs sell at a quarter of their value.
+  - **Subjects and regiments:** a subject pays a fifth of its tax to its overlord, and regiments cost their upkeep.
+  - **Budgets:** the state keeps each nation's last month, which the AI and the UI read.
+  - **Later:** markets arrive in M7. The numbers are in `data/content/rules.json` and `buildings.json`.
 
 ### Markets and trade
 
@@ -168,7 +181,12 @@ The user's model: every nation starts with the knowledge and infrastructure it r
   - fields as a patchwork of strips with hedges, rock and erosion gullies on steep slopes, snow lingering in gullies and on faces away from the sun, beaches along low coasts;
   - rivers that widen downstream; water by depth with waves and foam; haze when the camera tilts;
   - each pattern fades into its average once it's finer than a few screen pixels;
-  - later: towns as models.
+  - **Towns as models** (step 7, `map/towns.gd`):
+    - each town is a cluster of houses put together from Quaternius's Medieval Village MegaKit (CC0) by `tools/build_houses.gd`;
+    - more and bigger houses the more people a town has, set on its own county's land;
+    - walled towns are ringed by walls and towers, with a keep at the middle of the great ones;
+    - houses are drawn about four hundred times life size, as the reference pictures draw towns, and only up close;
+    - roofs are tinted by region.
 - **Borders** stay crisp vector lines at every zoom.
 - **Reference pictures** (the user's, 28 October), in `docs/art/` on the server. They're other games' screenshots, so they stay out of git:
   - Europa Universalis V: Japan (`eu5-japan-1337.jpg`), Rome and Lazio flat and tilted (`eu5-rome-1517*.jpg`), Cairo and the Nile delta (`eu5-cairo-1337.jpg`), Poland at war (`eu5-poland-1337-war.png`);
@@ -204,6 +222,7 @@ The user's model: every nation starts with the knowledge and infrastructure it r
   - **The chart** (`map/chart.gdshader`, `map/marks.gd`): the portolan mode's sheet, its rhumb-line networks and painted rose (`map/art/`, SVG), and its drawings as MultiMeshes: hills placed from the heights (`crates/mapmesh/src/hills.rs`) in three tiers by zoom, and castles flying their holder's pennant. Built the first time the chart shows.
   - **Names** (`map/names.gd`): realms', provinces' and counties' names along curves fitted to each one's largest stretch of land (`crates/mapmesh/src/labels.rs`), as glyph quads of MSDF fonts (Cinzel, EB Garamond), each kind over a band of camera heights; on the chart, the ports' names in IM Fell English, placed square to the coast by the coast field (`crates/mapmesh/src/ports.rs`), in three sizes. After conquests, curves are placed again on a thread of the bridge's and glyphs laid out a few milliseconds a frame.
   - Picking uses the county-id image, after the camera's ray meets the terrain.
+  - **The resources mode** (key 4): each county's land washed in its chief good's color, and each town's chief resource as its game-icons.net symbol (CC BY 3.0, credited in `godot/ui/icons/LICENSE.md`; written by `npm run content:icons`).
   - **Armies** (`ui/army_markers.gd`): a banner per army over its county on the ground, in its nation's color with its men and morale, moving along its way to the next county; crossed swords for a battle, a bar for a siege, the picked army's path ahead of it. Occupied land is striped in its occupier's color (terrain.gdshader).
   - Selection goes country first: a click picks the nation holding the county (lit with its subjects), a second click on its land picks the province and the county; a click on a banner picks the army, and a right-click marches the player's army there. The side panel, top bar, news and tooltip (`ui/`) show what the bridge reports, and each order's button is greyed with the sim's reason when it can't be given.
 - **The content pipeline:**

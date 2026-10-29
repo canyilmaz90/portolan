@@ -72,6 +72,13 @@
           "description": "The first era it can be built in.",
           "$ref": "#/$defs/Era"
         },
+        "fort": {
+          "description": "The level of walls it gives its town, 1 to 3; walls take no slot.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
         "icon": {
           "description": "Its symbol; a building that produces shows its resource's icon unless it has its own.",
           "type": [
@@ -88,6 +95,13 @@
           "format": "int64",
           "default": 0
         },
+        "manpowerPct": {
+          "description": "Raises the manpower of every town in its county or province (by its scope) by this percentage.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
         "materials": {
           "description": "Needs the construction uses up, besides money.",
           "type": "array",
@@ -97,6 +111,13 @@
         },
         "name": {
           "type": "string"
+        },
+        "needs": {
+          "description": "A building its town must have first.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "port": {
           "description": "Only at a port.",
@@ -118,7 +139,7 @@
           "$ref": "#/$defs/Scope"
         },
         "start": {
-          "description": "Which towns have it when the game starts: those of `pop` people or more, or that lead their province or county\n(`capital`), and, for a producer, whose resource is at least `richness`. A town takes such buildings by\n`rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving one free).",
+          "description": "Which towns have it when the game starts: those of `pop` people or more that lead their nation, province or\ncounty (if `capital` says), and, for a producer, whose resource is at least `richness`. A town takes such\nbuildings by `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving\none free). Walls go by `pop` or `capital`, either, and a town takes the strongest that fits.",
           "anyOf": [
             {
               "$ref": "#/$defs/Start"
@@ -153,6 +174,7 @@
     "Capital": {
       "type": "string",
       "enum": [
+        "nation",
         "province",
         "county"
       ]

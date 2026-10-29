@@ -15,5 +15,16 @@
   "marchKmPerDay": 25,
   "straitDays": 3,
   "siegeDays": 30,
-  "truceYears": 5
+  "truceYears": 5,
+  "townGrowthBp": 1,
+  "buildingGrowthBp": 1,
+  "siegeLossBp": 100,
+  "occupationLossBp": 30,
+  "hungerLossBp": 20,
+  "popPerSlot": 20000,
+  "maxNewSlots": 4,
+  "garrisonPerWall": 500,
+  "garrisonPopBp": 50,
+  "wallSiegePct": 75,
+  "stockMonths": 12
 }

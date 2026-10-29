@@ -211,6 +211,10 @@
             {
               "id": "livestock",
               "richness": 3
+            },
+            {
+              "id": "saltpeter",
+              "richness": 2
             }
           ],
           "note": "Lurqa"

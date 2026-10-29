@@ -17,13 +17,17 @@
     "map:check": "node scripts/map/check.ts",
     "map:export": "node scripts/map/export.ts",
     "terrain:download": "node scripts/map/download.ts scripts/terrain/sources.json data/raw/terrain",
+    "models:download": "node scripts/map/download.ts scripts/models/sources.json data/raw/models",
+    "models:build": "godot --headless --path godot --script tools/build_houses.gd",
     "terrain:build": "node --max-old-space-size=8192 scripts/terrain/build.ts",
     "terrain:export": "node --max-old-space-size=8192 scripts/terrain/export.ts",
     "content:build": "cargo run -q --release -p portolan-content -- build",
     "content:check": "cargo run -q --release -p portolan-content -- check && node scripts/content/check.ts",
-    "content:schemas": "cargo run -q --release -p portolan-content -- schemas"
+    "content:schemas": "cargo run -q --release -p portolan-content -- schemas",
+    "content:icons": "node scripts/content/icons.ts"
   },
   "devDependencies": {
+    "@iconify-json/game-icons": "1.2.4",
     "@types/d3-delaunay": "6.0.4",
     "@types/geojson": "7946.0.16",
     "@types/node": "24.19.2",

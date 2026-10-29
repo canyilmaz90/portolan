@@ -5,6 +5,7 @@
 //! Each nation thinks every `THINK_EVERY` days, nations staggered across the days:
 //! - **Money and men:** it keeps as many regiments as most of its tax pays for (more in war, and more again from
 //!   savings) and its manpower allows, raises them at its capital, and disbands when in debt.
+//! - **Building:** with money to spare, it starts the building that pays for itself soonest in its towns.
 //! - **War:** a nation at peace may declare war on a neighboring realm it far outmatches, counting the target's
 //!   allies; a leader makes peace when the score lets it take what it occupies, or gives up land when it is losing.
 //! - **Alliances:** a nation with a much stronger neighbor seeks an ally that also borders it.
@@ -16,11 +17,11 @@ use crate::command::{Command, validate};
 use crate::content::Content;
 use crate::economy;
 use crate::fx;
-use crate::ids::{CountyId, NationId};
+use crate::ids::{BuildingId, CountyId, NationId, TownId};
 use crate::military::{self, Blocker, FULL_MORALE, Reach};
 use crate::rng::Rng;
 use crate::state::{State, pair};
-use crate::war;
+use crate::{towns, war};
 
 /// Days between a nation's turns to think.
 pub const THINK_EVERY: u32 = 5;
@@ -28,6 +29,8 @@ pub const THINK_EVERY: u32 = 5;
 const WAR_ODDS: u32 = 150;
 /// How far (days of marching) an army looks for its next target.
 const LOOK_DAYS: u32 = 120;
+/// The longest a building may take to pay for itself for the AI to build it.
+const PAYBACK_MONTHS: i64 = 120;
 
 /// What every AI nation's turn on one day reads, worked out once for the day.
 pub struct View {
@@ -44,7 +47,7 @@ impl View {
         Self {
             borders: war::borders(content, state),
             strengths: war::strengths(state),
-            budgets: economy::budgets(content, state),
+            budgets: state.nations.iter().map(|n| n.budget).collect(),
         }
     }
 
@@ -77,6 +80,9 @@ pub fn orders(content: &Content, state: &State, view: &View, nation: NationId) -
         return out;
     }
     for command in money(content, state, view, nation) {
+        give(command, &mut out);
+    }
+    if let Some(command) = construction(content, state, view, nation) {
         give(command, &mut out);
     }
     for command in armies(content, state, nation) {
@@ -125,6 +131,101 @@ fn money(content: &Content, state: &State, view: &View, nation: NationId) -> Vec
         Some(county) if raise >= 1 => vec![Command::RaiseArmy { county, regiments: raise as u32 }],
         _ => Vec::new(),
     }
+}
+
+/// The building that pays for itself soonest in the nation's towns, if it can spare the money: at peace, keeping a
+/// year of its regiments' upkeep; at war, only from twice the cost.
+fn construction(content: &Content, state: &State, view: &View, nation: NationId) -> Option<Command> {
+    // Once a month: its first turn of the month.
+    if crate::calendar::date_of(state.day).day > THINK_EVERY {
+        return None;
+    }
+    let treasury = state.nations[nation.index()].treasury;
+    let reserve = view.budgets[nation.index()].upkeep * 12;
+    let spare = if state.at_war(nation) { treasury / 2 } else { treasury - reserve };
+    if spare <= 0 {
+        return None;
+    }
+    let stock = &state.nations[nation.index()].stock;
+    // The people of each of its provinces, for the buildings that raise their tax.
+    let mut province_pop = vec![0i64; state.provinces.len()];
+    for county in state.holdings_of(nation) {
+        province_pop[state.counties[county.index()].province.index()] += towns::county_pop(content, state, county);
+    }
+    let mut best: Option<(i64, TownId, BuildingId)> = None;
+    for county in state.holdings_of(nation) {
+        if state.counties[county.index()].occupier.is_some() {
+            continue;
+        }
+        for &town in &content.counties[county.index()].towns {
+            let t = &state.towns[town.index()];
+            if t.construction.is_some() {
+                continue;
+            }
+            let full = towns::slots_used(content, state, town) >= towns::slots(content, state, town);
+            for &id in &content.buildable[town.index()] {
+                let b = &content.buildings[id.index()];
+                // The cheap checks first; walls and buildings that earn nothing here are left to players.
+                if b.cost > spare || b.fort > 0 || full || t.buildings.contains(&id) {
+                    continue;
+                }
+                if b.materials.iter().any(|&(r, n)| stock[r.index()] < n as i64)
+                    || !towns::fits(content, state, town, id)
+                {
+                    continue;
+                }
+                let worth = monthly_worth(content, state, &province_pop, town, b) - b.upkeep;
+                if worth <= 0 {
+                    continue;
+                }
+                let months = b.cost / worth;
+                if months <= PAYBACK_MONTHS && best.is_none_or(|(m, _, _)| months < m) {
+                    best = Some((months, town, id));
+                }
+            }
+        }
+    }
+    best.map(|(_, town, building)| Command::Build { town, building })
+}
+
+/// What a building would bring its town each month, in money: its own earnings, what it makes (needs at a quarter of
+/// their value, as they sell when spare), and the tax it raises in its county's or province's towns.
+fn monthly_worth(
+    content: &Content,
+    state: &State,
+    province_pop: &[i64],
+    town: TownId,
+    b: &crate::content::Building,
+) -> i64 {
+    let t = &content.towns[town.index()];
+    let value = |r: crate::ids::ResourceId, amount: i64| {
+        let resource = &content.resources[r.index()];
+        if resource.kind == crate::content::ResourceKind::Need {
+            amount * resource.value / 4
+        } else {
+            amount * resource.value
+        }
+    };
+    let mut worth = fx::mul_div(b.income, state.towns[town.index()].pop as i64, 10_000);
+    if let Some((r, per)) = b.produces {
+        let richness = t.resources.iter().find(|&&(x, _)| x == r).map_or(0, |&(_, n)| n);
+        worth += value(r, (per * richness) as i64);
+    }
+    if let Some(boost) = &b.boosts {
+        for (r, amount) in economy::output(content, state, town) {
+            if boost.resources.contains(&r) {
+                worth += value(r, fx::of_pct(amount, boost.pct as i64));
+            }
+        }
+    }
+    if b.tax_pct > 0 {
+        let pop = match b.scope {
+            crate::content::BuildingScope::Province => province_pop[state.counties[t.county.index()].province.index()],
+            _ => towns::county_pop(content, state, t.county),
+        };
+        worth += fx::of_pct(economy::tax_of_pop(content, pop), b.tax_pct as i64);
+    }
+    worth
 }
 
 fn diplomacy(content: &Content, state: &State, view: &View, nation: NationId) -> Vec<Command> {

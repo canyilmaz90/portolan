@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use portolan_sim::content as sim;
-use portolan_sim::ids::{CountyId, LandmarkId, NationId, ProvinceId, ResourceId, TownId};
+use portolan_sim::ids::{BuildingId, CountyId, LandmarkId, NationId, ProvinceId, ResourceId, TownId};
 use serde::de::DeserializeOwned;
 
 use crate::authored::{self as au, Scope};
@@ -228,6 +228,18 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
         if b.produces.is_none() && b.icon.is_none() {
             problems.push(format!("building \"{id}\" needs an icon"));
         }
+        if b.manpower_pct > 0 && b.scope == Scope::Town {
+            problems
+                .push(format!("building \"{id}\" raises manpower, which only a county's or province's building does"));
+        }
+        if b.fort > 3 || (b.fort > 0 && (b.scope != Scope::Town || b.produces.is_some() || b.boosts.is_some())) {
+            problems.push(format!("building \"{id}\": walls are 1 to 3 levels, a town's, and do nothing else"));
+        }
+        if let Some(needs) = &b.needs
+            && (needs == id || !c.buildings.iter().any(|x| &x.id == needs))
+        {
+            problems.push(format!("building \"{id}\" needs unknown building \"{needs}\""));
+        }
         if b.icon.as_deref().is_some_and(|i| !is_id(i)) {
             problems.push(format!("building \"{id}\": its icon isn't a game-icons.net name"));
         }
@@ -425,7 +437,7 @@ fn build(c: &Parsed) -> sim::Content {
         (items, map)
     }
     let (resources, resource_ix) = index(c.resources.iter().collect(), |r| &r.id);
-    let (buildings, _) = index(c.buildings.iter().collect(), |b| &b.id);
+    let (buildings, building_ix) = index(c.buildings.iter().collect(), |b| &b.id);
     let (nations, nation_ix) = index(c.nations.iter().collect(), |n| &n.id);
     let (provinces, province_ix) = index(c.provinces.iter().collect(), |p| &p.id);
     let (counties, county_ix) = index(
@@ -486,6 +498,17 @@ fn build(c: &Parsed) -> sim::Content {
             strait_days: c.rules.strait_days,
             siege_days: c.rules.siege_days,
             truce_years: c.rules.truce_years,
+            town_growth_bp: c.rules.town_growth_bp,
+            building_growth_bp: c.rules.building_growth_bp,
+            siege_loss_bp: c.rules.siege_loss_bp,
+            occupation_loss_bp: c.rules.occupation_loss_bp,
+            hunger_loss_bp: c.rules.hunger_loss_bp,
+            pop_per_slot: c.rules.pop_per_slot,
+            max_new_slots: c.rules.max_new_slots,
+            garrison_per_wall: c.rules.garrison_per_wall,
+            garrison_pop_bp: c.rules.garrison_pop_bp,
+            wall_siege_pct: c.rules.wall_siege_pct,
+            stock_months: c.rules.stock_months,
         },
         resources: resources
             .iter()
@@ -527,10 +550,14 @@ fn build(c: &Parsed) -> sim::Content {
                     .as_ref()
                     .map(|x| sim::Boost { resources: x.resources.iter().map(|r| resource(r)).collect(), pct: x.pct }),
                 tax_pct: b.tax_pct,
+                manpower_pct: b.manpower_pct,
+                fort: b.fort,
+                needs: b.needs.as_ref().map(|n| BuildingId::new(building_ix[n.as_str()])),
                 start: b.start.as_ref().map(|s| sim::StartRule {
                     rank: s.rank,
                     pop: s.pop,
                     capital: s.capital.map(|c| match c {
+                        au::Capital::Nation => sim::Capital::Nation,
                         au::Capital::Province => sim::Capital::Province,
                         au::Capital::County => sim::Capital::County,
                     }),
@@ -622,6 +649,7 @@ fn build(c: &Parsed) -> sim::Content {
                 note: l.note.clone(),
             })
             .collect(),
+        buildable: Vec::new(),
     }
 }
 
@@ -638,7 +666,7 @@ mod tests {
                     r#"{"startingTreasuryMonths": 12, "taxPer1000Pop": 7, "foodPerSlot": 1, "cancelRefundPct": 50,
                         "tributePct": 20, "manpowerBp": 150, "manpowerRefillMonths": 60, "regimentMen": 1000,
                         "regimentCost": 2500, "regimentUpkeep": 500, "startingArmyPct": 60, "marchKmPerDay": 25,
-                        "straitDays": 3, "siegeDays": 30, "truceYears": 5}"#,
+                        "straitDays": 3, "siegeDays": 30, "truceYears": 5, "townGrowthBp": 1, "buildingGrowthBp": 1, "siegeLossBp": 100, "occupationLossBp": 30, "hungerLossBp": 20, "popPerSlot": 20000, "maxNewSlots": 4, "garrisonPerWall": 500, "garrisonPopBp": 50, "wallSiegePct": 75, "stockMonths": 12}"#,
                 ),
             ),
             (

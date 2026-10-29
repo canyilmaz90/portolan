@@ -38,6 +38,7 @@ const SHOWN := [
 	[Kind.REALM, Kind.PROVINCE, Kind.COUNTY],
 	[Kind.REALM, Kind.PROVINCE, Kind.COUNTY],
 	[Kind.REALM, Kind.PROVINCE, Kind.PORT_FAR, Kind.PORT_MID, Kind.PORT_NEAR],
+	[Kind.REALM, Kind.PROVINCE],
 ]
 ## Ports this big get their names in red.
 const GREAT_PORT := 40000

@@ -252,6 +252,10 @@
             {
               "id": "livestock",
               "richness": 2
+            },
+            {
+              "id": "dyes",
+              "richness": 4
             }
           ],
           "note": "Count's capital on the Garonne"

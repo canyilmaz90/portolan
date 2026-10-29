@@ -18,6 +18,14 @@ pub fn of_bp(x: i64, share: i64) -> i64 {
     mul_div(x, share, WHOLE)
 }
 
+/// `share` basis points of `x`, rounded to the nearest (half away from zero), so small amounts don't vanish.
+pub fn of_bp_rounded(x: i64, share: i64) -> i64 {
+    let p = x as i128 * share as i128;
+    let half = WHOLE as i128 / 2;
+    i64::try_from(if p >= 0 { (p + half) / WHOLE as i128 } else { (p - half) / WHOLE as i128 })
+        .unwrap_or_else(|_| panic!("of_bp_rounded({x}, {share}) overflows"))
+}
+
 /// `x` raised (or lowered) by `bonus` basis points: `add_bp(200, 1_500) == 230`.
 pub fn add_bp(x: i64, bonus: i64) -> i64 {
     mul_div(x, WHOLE + bonus, WHOLE)

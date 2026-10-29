@@ -212,7 +212,7 @@
           "resources": [
             {
               "id": "iron",
-              "richness": 4
+              "richness": 5
             },
             {
               "id": "timber",

@@ -37,6 +37,8 @@ const CLICK_SLOP := 6.0
 @onready var terrain: Terrain = $Terrain
 @onready var names: Names = $Names
 @onready var marks: Marks = $Marks
+var town_models := TownModels.new()
+var resource_icons := ResourceIcons.new()
 @onready var cam: MapCamera = $Camera
 @onready var hud: Hud = $Hud/Ui
 
@@ -68,6 +70,7 @@ var reach := PackedInt32Array()
 var _problem_county := 0
 var _problem := ""
 var selected_war := 0
+var selected_town := 0
 var hovered_county := 0
 ## The peace being drawn up in the selected war: the counties picked, and whether the enemy becomes a subject.
 var peace_counties := {}
@@ -109,12 +112,17 @@ func _ready() -> void:
 	if not OS.get_cmdline_user_args().has("--watch"):
 		player = sim.nation_number(PLAYER)
 	sim.set_player(player)
+	var towns_start := Time.get_ticks_msec()
+	town_models.build(map, sim, terrain.height_texture)
+	add_child(town_models)
+	print("towns: %d models placed in %d ms" % [town_models.houses, Time.get_ticks_msec() - towns_start])
 	markers.map = map
 	markers.cam = cam
 	markers.terrain = terrain
 	markers.player = player
 	$Hud.add_child(markers)
 	$Hud.move_child(markers, 0)
+	_setup_resources()
 	_update_field()
 
 	var names_start := Time.get_ticks_msec()
@@ -145,6 +153,7 @@ func _ready() -> void:
 	hud.speed_pressed.connect(_change_speed)
 	hud.nation_pressed.connect(_select_nation)
 	hud.county_pressed.connect(_select_county)
+	hud.town_pressed.connect(_select_town)
 	hud.war_pressed.connect(_select_war)
 	hud.army_pressed.connect(_select_army)
 	hud.close_pressed.connect(_clear_selection)
@@ -252,7 +261,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_change_speed(1)
 		KEY_MINUS, KEY_KP_SUBTRACT:
 			_change_speed(-1)
-		KEY_1, KEY_2, KEY_3:
+		KEY_1, KEY_2, KEY_3, KEY_4:
 			_set_mode((event.keycode - KEY_1) as WorldMap.Mode)
 		KEY_C:
 			if event.shift_pressed:
@@ -298,6 +307,16 @@ func _select_army(army: int) -> void:
 	_show_selection()
 
 
+func _select_town(town: int) -> void:
+	var county: int = sim.town(town, player).get("county", 0)
+	_clear_picks()
+	selected_town = town
+	selected_county = county
+	selected_province = map.province_of(county)
+	selected_nation = map.holder_of(county)
+	_show_selection()
+
+
 func _select_war(war: int) -> void:
 	_clear_picks()
 	selected_war = war
@@ -305,7 +324,9 @@ func _select_war(war: int) -> void:
 
 
 func _step_back() -> void:
-	if selected_county and selected_nation:
+	if selected_town:
+		_select_county(selected_county)
+	elif selected_county and selected_nation:
 		_select_nation(selected_nation)
 	else:
 		_clear_selection()
@@ -322,6 +343,7 @@ func _clear_picks() -> void:
 	selected_county = 0
 	selected_army = 0
 	selected_war = 0
+	selected_town = 0
 	peace_counties.clear()
 	peace_subjugate = false
 
@@ -349,6 +371,9 @@ func _show_selection() -> void:
 		hud.show_army(army, _nation_name, _county_name, others, army.owner == player)
 	elif selected_war:
 		_show_war()
+	elif selected_town:
+		var town := sim.town(selected_town, player)
+		hud.show_town(town, _county_name, player != 0 and map.holder_of(town.county) == player)
 	elif selected_county:
 		selected_province = map.province_of(selected_county)
 		hud.show_province(sim.province(selected_province), selected_county, sim.county(selected_county), _nation_name, _county_name, player)
@@ -469,6 +494,35 @@ func _place_names() -> void:
 
 
 ## Shows the map in one of its modes.
+## The resources mode: each county's land washed in its chief resource's color (its biggest town's), and the towns'
+## symbols.
+func _setup_resources() -> void:
+	var towns := sim.towns()
+	var resources := sim.resources()
+	var colors := ResourceIcons.colors_of(resources)
+	var county_of: PackedInt32Array = towns.county
+	var pops: PackedInt32Array = towns.pop
+	var chief_of_town: PackedInt32Array = resources.town
+	var chief := PackedInt32Array()
+	chief.resize(map.counties.size())
+	var biggest := PackedInt32Array()
+	biggest.resize(map.counties.size())
+	for i in pops.size():
+		var c := county_of[i] - 1
+		if chief_of_town[i] != 0 and pops[i] > biggest[c]:
+			biggest[c] = pops[i]
+			chief[c] = chief_of_town[i]
+	map.set_resources(chief, colors)
+	terrain.material.set_shader_parameter("resource_colors", map.resource_colors)
+	resource_icons.map = map
+	resource_icons.cam = cam
+	resource_icons.terrain = terrain
+	resource_icons.setup(towns, resources, colors)
+	resource_icons.visible = false
+	$Hud.add_child(resource_icons)
+	$Hud.move_child(resource_icons, 0)
+
+
 func _set_mode(new_mode: WorldMap.Mode) -> void:
 	mode = new_mode
 	RenderingServer.global_shader_parameter_set("map_mode", mode)
@@ -478,6 +532,7 @@ func _set_mode(new_mode: WorldMap.Mode) -> void:
 		marks.build(terrain.heights, map, sim)
 		names.place_ports(map, sim.towns(), terrain.coast_bytes)
 	marks.visible = chart
+	resource_icons.visible = mode == WorldMap.Mode.RESOURCES
 	map.set_mode(mode)
 	names.set_mode(mode)
 	hud.set_mode(mode)
@@ -492,7 +547,9 @@ func _update_view() -> void:
 	terrain.set_height_scale(scale)
 	names.set_view(cam.height, scale)
 	marks.set_view(cam.height)
+	town_models.set_view(cam.height, scale, flat)
 	markers.height_scale = scale
+	resource_icons.height_scale = scale
 	terrain.material.set_shader_parameter("stripe_period", 10.0 / cam.pixels_per_map_pixel())
 	map.set_view(scale)
 	cam.set_height_scale(scale)
@@ -717,6 +774,15 @@ func _war_views(dir: String) -> void:
 			_select_army(army)
 			cam.look_at_map(markers.county_point(sim.army(army).county), 1100.0)
 			await _shoot(dir, prefix + "army")
+	# Istanbul's town, as the Ottomans see it.
+	for c in map.counties.size():
+		if map.counties[c].id == "istanbul":
+			_select_town(sim.county(c + 1).towns[0].number)
+			for m in [WorldMap.Mode.TERRAIN, WorldMap.Mode.POLITICAL]:
+				_set_mode(m)
+				for h in [40.0, 120.0, 250.0]:
+					cam.look_at_map(markers.county_point(c + 1), h)
+					await _shoot(dir, "town-%s-%d" % [WorldMap.Mode.keys()[m].to_lower(), h])
 	get_tree().quit()
 
 

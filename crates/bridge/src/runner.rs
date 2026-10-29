@@ -6,7 +6,7 @@ use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
 use portolan_sim::command::{Check, Command};
-use portolan_sim::economy::{self, Budget};
+use portolan_sim::economy::Budget;
 use portolan_sim::event::Event;
 use portolan_sim::ids::{CountyId, NationId, WarId};
 use portolan_sim::session::Session;
@@ -112,8 +112,8 @@ impl Field {
             battles: state.battles.iter().map(|b| b.county).collect(),
             sieges,
             nations: state.nations.clone(),
-            budgets: economy::budgets(content, state),
-            caps: economy::manpower_caps(content, state),
+            budgets: state.nations.iter().map(|n| n.budget).collect(),
+            caps: state.nations.iter().map(|n| n.manpower_cap).collect(),
             scores: state.wars.iter().map(|w| (w.id, war::score(content, state, w))).collect(),
         }
     }

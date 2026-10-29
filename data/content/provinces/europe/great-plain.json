@@ -178,6 +178,10 @@
             {
               "id": "livestock",
               "richness": 3
+            },
+            {
+              "id": "saltpeter",
+              "richness": 3
             }
           ]
         }

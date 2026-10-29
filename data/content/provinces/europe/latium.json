@@ -59,6 +59,10 @@
             {
               "id": "salt",
               "richness": 1
+            },
+            {
+              "id": "alum",
+              "richness": 5
             }
           ],
           "note": "Centumcellae, rebuilt after Saracen raids"

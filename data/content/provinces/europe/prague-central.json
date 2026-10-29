@@ -74,7 +74,7 @@
           "resources": [
             {
               "id": "silver",
-              "richness": 3
+              "richness": 5
             },
             {
               "id": "grain",

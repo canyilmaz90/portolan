@@ -501,6 +501,10 @@
             {
               "id": "coal",
               "richness": 3
+            },
+            {
+              "id": "saltpeter",
+              "richness": 3
             }
           ],
           "note": "Bingzhou, Song's strategic fortress rebuilt as Taiyuan"

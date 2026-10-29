@@ -28,6 +28,10 @@
             {
               "id": "livestock",
               "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 3
             }
           ],
           "note": "Gnjilane"

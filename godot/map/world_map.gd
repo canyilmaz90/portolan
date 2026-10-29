@@ -11,7 +11,7 @@ extends Node3D
 ## Three copies of the map side by side keep the wrap seamless.
 
 ## The map's modes, as map_mode.gdshaderinc numbers them.
-enum Mode { TERRAIN, POLITICAL, PORTOLAN }
+enum Mode { TERRAIN, POLITICAL, PORTOLAN, RESOURCES }
 
 const DATA := "res://data/map/"
 const LEVELS := ["lo", "mid", "hi", "max"]
@@ -58,7 +58,10 @@ var ids: PackedByteArray
 var _county_bytes: PackedByteArray
 var _county_image: Image
 var _county_texture: ImageTexture
-## County n's occupier at bytes 4n and 4n + 1, and at 4n + 2 whether the selected army may march there.
+## County n's occupier at bytes 4n and 4n + 1, at 4n + 2 whether the selected army may march there, and at 4n + 3
+## its chief resource.
+## The resources' colors, resource n at (n, 0), for the terrain's resources mode.
+var resource_colors: ImageTexture
 var _occupier_bytes: PackedByteArray
 var _occupier_image: Image
 var _occupier_texture: ImageTexture
@@ -242,6 +245,19 @@ func set_occupiers(numbers: PackedInt32Array) -> void:
 		_set_pair(_occupier_bytes, 4 * n, numbers[n - 1])
 	_occupier_image.set_data(COUNTY_ROW, _occupier_image.get_height(), false, Image.FORMAT_RGBA8, _occupier_bytes)
 	_occupier_texture.update(_occupier_image)
+
+
+## Tints each county's land by its chief resource (county 1 first: the resource's number, 0 for none), the resources'
+## colors by number (1 first).
+func set_resources(chief: PackedInt32Array, colors: PackedColorArray) -> void:
+	for n in range(1, mini(chief.size() + 1, _occupier_bytes.size() / 4)):
+		_occupier_bytes[4 * n + 3] = chief[n - 1]
+	_occupier_image.set_data(COUNTY_ROW, _occupier_image.get_height(), false, Image.FORMAT_RGBA8, _occupier_bytes)
+	_occupier_texture.update(_occupier_image)
+	var palette := Image.create(64, 1, false, Image.FORMAT_RGBA8)
+	for r in colors.size():
+		palette.set_pixel(r + 1, 0, colors[r])
+	resource_colors = ImageTexture.create_from_image(palette)
 
 
 ## Marks where the selected army may march, from SimHost.reach (county 1 first): land it can reach stays as it is,

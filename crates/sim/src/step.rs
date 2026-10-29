@@ -6,7 +6,7 @@ use crate::command::{self, Queued};
 use crate::content::Content;
 use crate::event::Event;
 use crate::state::State;
-use crate::{economy, military, war};
+use crate::{economy, military, towns, war};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Cadence {
@@ -36,7 +36,9 @@ pub const SYSTEMS: &[System] = &[
     System { name: "march", cadence: Cadence::Daily, run: military::march },
     System { name: "battles", cadence: Cadence::Daily, run: military::battles },
     System { name: "sieges", cadence: Cadence::Daily, run: military::sieges },
+    System { name: "construction", cadence: Cadence::Daily, run: towns::construction },
     System { name: "economy", cadence: Cadence::Monthly, run: economy::monthly },
+    System { name: "towns", cadence: Cadence::Monthly, run: towns::monthly },
     System { name: "armies", cadence: Cadence::Monthly, run: military::monthly },
     System { name: "war", cadence: Cadence::Monthly, run: war::monthly },
 ];

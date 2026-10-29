@@ -28,6 +28,14 @@
             {
               "id": "grain",
               "richness": 3
+            },
+            {
+              "id": "saltpeter",
+              "richness": 2
+            },
+            {
+              "id": "dyes",
+              "richness": 4
             }
           ],
           "note": "Ashaval, Bhil town beside the Sabarmati"

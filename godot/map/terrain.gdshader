@@ -28,6 +28,8 @@ uniform sampler2D county_ids : filter_nearest, repeat_enable;
 uniform vec3 pale : source_color = vec3(0.93, 0.91, 0.86);
 // The spacing of the stripes on occupied land, in map pixels (set as the camera moves).
 uniform float stripe_period = 4.0;
+// Resource n's color at (n, 0), for the resources mode.
+uniform sampler2D resource_colors : source_color, filter_nearest;
 // Height exaggeration for shading only, so relief shows before the ground rises.
 uniform float shade_relief = 0.0042;
 uniform float lat_top = 84.0;
@@ -352,6 +354,13 @@ void fragment() {
 		float stripe = mix(1.0 - smoothstep(0.22 - aa, 0.22 + aa, band), 0.44, smoothstep(0.15, 0.4, aa));
 		vec3 ink = color_of(occupier) * (0.58 + 0.42 * sun);
 		land_color = mix(land_color, ink, stripe * (map_mode == MODE_POLITICAL ? 0.85 : 0.6));
+	}
+	// The resources mode: the land greyed, washed in the color of its county's chief resource.
+	if (map_mode == MODE_RESOURCES) {
+		float grey = dot(land_color, vec3(0.3, 0.59, 0.11));
+		int chief = county == 0 ? 0 : chief_resource_of(county);
+		vec3 wash = chief == 0 ? vec3(0.62) : texelFetch(resource_colors, ivec2(chief, 0), 0).rgb;
+		land_color = mix(vec3(grey), wash * (0.55 + 0.6 * grey), chief == 0 ? 0.2 : 0.62);
 	}
 	// Where the selected army can't march, the land is dimmed and greyed.
 	if (county != 0 && reach_of(county) >= 2) {
