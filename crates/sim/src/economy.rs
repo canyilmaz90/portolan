@@ -161,7 +161,7 @@ pub fn ledgers(content: &Content, state: &State) -> Vec<Ledger> {
         }
     }
     for army in &state.armies {
-        out[army.owner.index()].budget.upkeep += army.regiments as i64 * rules.regiment_upkeep;
+        out[army.owner.index()].budget.upkeep += crate::military::upkeep(content, army);
     }
     out
 }

@@ -36,6 +36,7 @@ ids! {
     LandmarkId;
     ResourceId;
     BuildingId;
+    UnitId;
     /// An army's number, given in order as armies are raised and never reused.
     ArmyId;
     /// A war's number, given in order as wars are declared and never reused.

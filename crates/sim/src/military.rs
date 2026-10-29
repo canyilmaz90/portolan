@@ -23,8 +23,43 @@ use crate::state::{Battle, Side, State};
 
 /// Morale at its fullest, in basis points.
 pub const FULL_MORALE: i64 = 10_000;
-/// The most regiments one order raises.
-pub const MAX_RAISE: u32 = 500;
+/// The most regiments one order trains.
+pub const MAX_TRAIN: u32 = 50;
+
+/// `regiments` split by a template's shares (percent by unit id), the largest remainders rounded up.
+pub fn by_template(template: &[u32], regiments: u32) -> Vec<u32> {
+    let total: u32 = template.iter().sum::<u32>().max(1);
+    let mut out: Vec<u32> = template.iter().map(|&s| regiments * s / total).collect();
+    let mut rest: Vec<(u32, usize)> = template.iter().enumerate().map(|(i, &s)| (regiments * s % total, i)).collect();
+    rest.sort_by(|a, b| b.cmp(a));
+    let short = regiments - out.iter().sum::<u32>();
+    for &(_, i) in rest.iter().take(short as usize) {
+        out[i] += 1;
+    }
+    out
+}
+
+/// A regiment's monthly upkeep in a template's mix.
+pub fn template_upkeep(content: &Content, template: &[u32]) -> i64 {
+    let total: u32 = template.iter().sum::<u32>().max(1);
+    template.iter().zip(&content.units).map(|(&s, u)| u.upkeep * s as i64).sum::<i64>() / total as i64
+}
+
+/// An army's monthly upkeep.
+pub fn upkeep(content: &Content, army: &crate::state::Army) -> i64 {
+    army.units.iter().zip(&content.units).map(|(&n, u)| n as i64 * u.upkeep).sum()
+}
+
+/// An army's marching speed: its slowest unit's, in percent of a day's march.
+pub fn speed_pct(content: &Content, army: &crate::state::Army) -> u32 {
+    army.units.iter().zip(&content.units).filter(|(n, _)| **n > 0).map(|(_, u)| u.speed_pct).min().unwrap_or(100)
+}
+
+/// An army's men in each unit, in proportion to its regiments.
+fn men_by_unit(army: &crate::state::Army) -> impl Iterator<Item = i64> + '_ {
+    let regiments = army.regiments().max(1) as i64;
+    army.units.iter().map(move |&n| army.men as i64 * n as i64 / regiments)
+}
 
 /// What a county's ground does to armies: percent of the time to march in, percent of the time to besiege it, and
 /// percent fewer losses its defenders take.
@@ -43,10 +78,15 @@ pub fn ground(terrain: Terrain) -> (u32, u32, i64) {
     }
 }
 
-/// Days to march a link into the county it leads to.
+/// Days to march a link into the county it leads to, at the usual pace.
 pub fn leg_days(content: &Content, link: &Link) -> u32 {
+    leg_days_at(content, link, 100)
+}
+
+/// Days to march a link at `speed_pct` of the usual pace.
+pub fn leg_days_at(content: &Content, link: &Link, speed_pct: u32) -> u32 {
     let (march_pct, _, _) = ground(content.counties[link.to.index()].terrain);
-    let per_day = content.rules.march_km_per_day * 100;
+    let per_day = content.rules.march_km_per_day * speed_pct.max(1);
     (link.km * march_pct).div_ceil(per_day).max(1) + if link.strait { content.rules.strait_days } else { 0 }
 }
 
@@ -247,7 +287,8 @@ pub fn march(content: &Content, state: &mut State, _events: &mut Vec<Event>) {
             continue;
         };
         army.marched += 1;
-        if army.marched >= leg_days(content, &link) {
+        let speed = speed_pct(content, army);
+        if army.marched >= leg_days_at(content, &link, speed) {
             army.county = next;
             army.path.remove(0);
             army.marched = 0;
@@ -288,6 +329,47 @@ pub fn battles(content: &Content, state: &mut State, events: &mut Vec<Event>) {
             }
         };
         let men = [0, 1].map(|k| sides[k].iter().map(|&i| state.armies[i].men as i64).sum::<i64>());
+        // Each side's men in each unit.
+        let mix = [0, 1].map(|k| {
+            let mut mix = vec![0i64; content.units.len()];
+            for &i in &sides[k] {
+                for (t, n) in men_by_unit(&state.armies[i]).enumerate() {
+                    mix[t] += n;
+                }
+            }
+            mix
+        });
+        let terrain = content.counties[county.index()].terrain;
+        // Horse charges harder in the open and worse in rough ground, and against pikes.
+        let horse_pct: i64 = match terrain {
+            Terrain::Plains | Terrain::Steppe | Terrain::Desert => 125,
+            Terrain::Plateau | Terrain::Tundra => 100,
+            _ => 60,
+        };
+        let pike_share = [0, 1].map(|k| {
+            let pikes: i64 = content.units.iter().zip(&mix[k]).filter(|(u, _)| u.anti_horse).map(|(_, n)| *n).sum();
+            pikes * 100 / men[k].max(1)
+        });
+        // What each side's men deal, in hundredths of a levy spearman's, and how much of it the other side takes.
+        let attack = [0, 1].map(|k| {
+            let points: i64 = content
+                .units
+                .iter()
+                .zip(&mix[k])
+                .map(|(u, &n)| {
+                    let mut shock = u.shock as i64 * 100;
+                    if u.arm == crate::content::Arm::Horse {
+                        shock = shock * horse_pct / 100 * (100 - pike_share[1 - k] / 2) / 100;
+                    }
+                    n * (u.fire as i64 * 100 + shock)
+                })
+                .sum();
+            points / 2 / men[k].max(1)
+        });
+        let exposure = [0, 1].map(|k| {
+            let taken: i64 = content.units.iter().zip(&mix[k]).map(|(u, &n)| n * 300 / (1 + u.defence as i64)).sum();
+            taken / men[k].max(1)
+        });
         let morale = [0, 1].map(|k| {
             let weighted: i64 = sides[k].iter().map(|&i| state.armies[i].men as i64 * state.armies[i].morale).sum();
             weighted / men[k].max(1)
@@ -301,6 +383,7 @@ pub fn battles(content: &Content, state: &mut State, events: &mut Vec<Event>) {
         let hits = [1, 0].map(|k: usize| {
             let mut hits = fx::mul_div(men[k] * 150, rolls[k], 100 * fx::WHOLE);
             hits = fx::mul_div(hits, 5_000 + morale[k].max(0) / 2, fx::WHOLE);
+            hits = fx::mul_div(hits, attack[k] * exposure[1 - k], 100 * 100);
             if home.is_some_and(|h| h.index() != k) {
                 hits = fx::mul_div(hits, 100, 100 + defense);
             }
@@ -341,10 +424,19 @@ pub fn battles(content: &Content, state: &mut State, events: &mut Vec<Event>) {
             [true, true] => usize::from(home == Some(Side::Attackers)),
         };
         let battle = state.battles.remove(at);
+        // The winner's horse cuts down the fleeing: a twentieth of the loser's men, and up to twice that.
+        let horse: i64 = content
+            .units
+            .iter()
+            .zip(&mix[1 - loser])
+            .filter(|(u, _)| u.arm == crate::content::Arm::Horse)
+            .map(|(_, n)| *n)
+            .sum();
+        let pursuit = 100 + horse * 100 / men[1 - loser].max(1);
         let mut rout = 0i64;
         for &i in &sides[loser] {
             let army = &mut state.armies[i];
-            let fled = army.men / 20;
+            let fled = (army.men as i64 / 20 * pursuit / 100) as u32;
             army.men -= fled;
             rout += fled as i64;
         }
@@ -413,7 +505,12 @@ pub fn sieges(content: &Content, state: &mut State, events: &mut Vec<Event>) {
         let by = state.armies[first].owner;
         besieged.push(county);
         let freeing = !state.hostile(by, holder);
-        let need = siege_days(content, state, county) / if freeing { 2 } else { 1 };
+        // Guns: each regiment's siege power cuts the time by 3%, by at most 60%.
+        let guns: u32 = besiegers
+            .iter()
+            .flat_map(|&i| state.armies[i].units.iter().zip(&content.units).map(|(&n, u)| n * u.siege))
+            .sum();
+        let need = siege_days(content, state, county) * (100 - (3 * guns).min(60)) / 100 / if freeing { 2 } else { 1 };
         // Too few to invest the walls: the siege holds where it is. Else the garrison wears down day by day.
         let invested = freeing || invests(state, content, county, men);
         let seat = crate::towns::seat(content, county);
@@ -461,7 +558,7 @@ pub fn monthly(content: &Content, state: &mut State, _events: &mut Vec<Event>) {
         let army = &state.armies[i];
         let mut men = army.men;
         if home && army.path.is_empty() {
-            let want = (army.regiments * full).saturating_sub(men).min(army.regiments * full / 4);
+            let want = (army.regiments() * full).saturating_sub(men).min(army.regiments() * full / 4);
             let take = (want as i64).min(state.nations[owner.index()].manpower.max(0)) as u32;
             men += take;
             state.nations[owner.index()].manpower -= take as i64;
@@ -573,8 +670,8 @@ mod tests {
         let c = |id| tiny_id::county(&world, id);
         at_war(&mut state, vec![alba], vec![brem]);
         state.armies.clear();
-        let big = state.add_army(alba, c("brem-1"), 30, 30_000);
-        let small = state.add_army(brem, c("brem-1"), 10, 10_000);
+        let big = state.add_army(alba, c("brem-1"), vec![0, 30], 30_000);
+        let small = state.add_army(brem, c("brem-1"), vec![0, 10], 10_000);
         let mut events = Vec::new();
         let mut days = 0;
         while state.battles.is_empty() == (days == 0) && days < 30 {
@@ -599,6 +696,30 @@ mod tests {
     }
 
     #[test]
+    fn horse_beats_as_many_levies_in_the_open() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 3);
+        let (alba, brem) = (tiny_id::nation(&world, "alba"), tiny_id::nation(&world, "brem"));
+        at_war(&mut state, vec![alba], vec![brem]);
+        state.armies.clear();
+        let horse = state.add_army(alba, tiny_id::county(&world, "brem-1"), vec![10, 0], 10_000);
+        state.add_army(brem, tiny_id::county(&world, "brem-1"), vec![0, 10], 10_000);
+        let mut events = Vec::new();
+        for _ in 0..30 {
+            battles(content, &mut state, &mut events);
+        }
+        let winner = events.iter().find_map(|e| match e {
+            Event::BattleFought { winner, .. } => Some(*winner),
+            _ => None,
+        });
+        assert_eq!(winner, Some(alba));
+        // Its charge cut down the fleeing, more than a twentieth.
+        assert!(state.army(horse).is_some());
+        assert_eq!(speed_pct(content, state.army(horse).unwrap()), 130);
+    }
+
+    #[test]
     fn a_siege_occupies_the_county_and_its_side_frees_it_again() {
         let world = tiny();
         let content = &world.content;
@@ -607,7 +728,7 @@ mod tests {
         let brem_2 = tiny_id::county(&world, "brem-2");
         at_war(&mut state, vec![alba], vec![brem]);
         state.armies.clear();
-        let army = state.add_army(alba, brem_2, 2, 2_000);
+        let army = state.add_army(alba, brem_2, vec![0, 2], 2_000);
         let mut events = Vec::new();
         let need = siege_days(content, &state, brem_2);
         // Brem-2 isn't a capital: the plain siege of 30 days.
@@ -617,7 +738,7 @@ mod tests {
         }
         assert_eq!(state.counties[brem_2.index()].occupier, Some(alba));
         state.armies.retain(|a| a.id != army);
-        state.add_army(brem, brem_2, 1, 1_000);
+        state.add_army(brem, brem_2, vec![0, 1], 1_000);
         for _ in 0..need / 2 {
             sieges(content, &mut state, &mut events);
         }

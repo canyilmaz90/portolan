@@ -35,6 +35,8 @@ struct Parsed {
     rules: au::Rules,
     resources: Vec<au::Resource>,
     buildings: Vec<au::Building>,
+    units: Vec<au::Unit>,
+    armies: au::Armies,
     nations: Vec<au::Nation>,
     provinces: Vec<au::Province>,
     links: au::Links,
@@ -132,12 +134,16 @@ fn parse(files: &Files) -> Result<Parsed, Vec<String>> {
     let rules = one(files, "rules.json", &mut problems);
     let resources = one(files, "resources.json", &mut problems);
     let buildings = one(files, "buildings.json", &mut problems);
+    let units = one(files, "units.json", &mut problems);
+    let armies = one(files, "armies.json", &mut problems);
     let nations = under(files, "nations", &mut problems);
     let provinces = under(files, "provinces", &mut problems);
     let links = one(files, "links.json", &mut problems);
-    match (rules, resources, buildings, links) {
-        (Some(rules), Some(resources), Some(buildings), Some(links)) if problems.is_empty() => {
-            Ok(Parsed { rules, resources, buildings, nations, provinces, links })
+    match (rules, resources, buildings, units, armies, links) {
+        (Some(rules), Some(resources), Some(buildings), Some(units), Some(armies), Some(links))
+            if problems.is_empty() =>
+        {
+            Ok(Parsed { rules, resources, buildings, units, armies, nations, provinces, links })
         }
         _ => Err(problems),
     }
@@ -188,6 +194,7 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
     ids("county", counties_of().map(|(_, county)| county.id.as_str()).collect());
     ids("town", counties_of().flat_map(|(_, county)| county.towns.iter().map(|t| t.id.as_str())).collect());
     ids("landmark", counties_of().flat_map(|(_, county)| county.landmarks.iter().map(|l| l.id.as_str())).collect());
+    let units = ids("unit", c.units.iter().map(|u| u.id.as_str()).collect());
 
     let resource_kind = |id: &str| c.resources.iter().find(|r| r.id == id).map(|r| r.kind);
     for r in &c.resources {
@@ -340,11 +347,61 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
     if !(0..=100).contains(&r.tribute_pct) || !(0..=100).contains(&r.starting_army_pct) {
         problems.push("rules: tribute and the starting army are 0 to 100 percent".into());
     }
-    if r.manpower_bp < 0 || r.regiment_cost < 0 || r.regiment_upkeep < 0 {
+    if r.manpower_bp < 0 {
         problems.push("rules: manpower and money no less than nothing".into());
     }
     if r.manpower_refill_months <= 0 || r.regiment_men == 0 || r.march_km_per_day == 0 || r.siege_days == 0 {
         problems.push("rules: refill months, regiment men, a day's march and siege days must be positive".into());
+    }
+    for u in &c.units {
+        let id = &u.id;
+        if !is_id(&u.icon) {
+            problems.push(format!("unit \"{id}\": its icon isn't a game-icons.net name"));
+        }
+        if u.cost < 0 || u.upkeep < 0 || u.train_days == 0 || u.speed_pct == 0 {
+            problems.push(format!(
+                "unit \"{id}\": training days and speed must be positive, and money no less than nothing"
+            ));
+        }
+        if [u.fire, u.shock, u.defence, u.siege].iter().any(|&x| x > 5) {
+            problems.push(format!("unit \"{id}\": fire, shock, defence and siege are 0 to 5"));
+        }
+        if let Some(b) = &u.building
+            && !c.buildings.iter().any(|x| &x.id == b)
+        {
+            problems.push(format!("unit \"{id}\" needs unknown building \"{b}\""));
+        }
+        for m in &u.materials {
+            if resource_kind(&m.id) != Some(au::ResourceKind::Need) {
+                problems.push(format!("unit \"{id}\" uses {}, which isn't a known need", m.id));
+            }
+        }
+        for l in &u.local_names {
+            for n in l.nations.iter().filter(|n| !nations.contains(*n)) {
+                problems.push(format!("unit \"{id}\": \"{}\" names unknown nation \"{n}\"", l.name));
+            }
+        }
+    }
+    for (name, shares) in &c.armies.templates {
+        for u in shares.keys().filter(|u| !units.contains(*u)) {
+            problems.push(format!("armies: template \"{name}\" has unknown unit \"{u}\""));
+        }
+        if shares.values().sum::<u32>() != 100 {
+            problems.push(format!("armies: template \"{name}\"'s shares don't add up to 100"));
+        }
+    }
+    for n in &nations {
+        match c.armies.nations.get(n) {
+            None => problems.push(format!("armies: nation \"{n}\" has no entry")),
+            Some(a) => {
+                if !c.armies.templates.contains_key(&a.template) {
+                    problems.push(format!("armies: nation \"{n}\" has unknown template \"{}\"", a.template));
+                }
+                for u in a.forces.keys().filter(|u| !units.contains(*u)) {
+                    problems.push(format!("armies: nation \"{n}\" has unknown unit \"{u}\""));
+                }
+            }
+        }
     }
     let holder_of_county: BTreeMap<&str, Option<&String>> =
         counties_of().map(|(p, county)| (county.id.as_str(), p.holder.as_ref())).collect();
@@ -438,6 +495,7 @@ fn build(c: &Parsed) -> sim::Content {
     }
     let (resources, resource_ix) = index(c.resources.iter().collect(), |r| &r.id);
     let (buildings, building_ix) = index(c.buildings.iter().collect(), |b| &b.id);
+    let (units, _) = index(c.units.iter().collect(), |u| &u.id);
     let (nations, nation_ix) = index(c.nations.iter().collect(), |n| &n.id);
     let (provinces, province_ix) = index(c.provinces.iter().collect(), |p| &p.id);
     let (counties, county_ix) = index(
@@ -491,8 +549,6 @@ fn build(c: &Parsed) -> sim::Content {
             manpower_bp: c.rules.manpower_bp,
             manpower_refill_months: c.rules.manpower_refill_months,
             regiment_men: c.rules.regiment_men,
-            regiment_cost: c.rules.regiment_cost,
-            regiment_upkeep: c.rules.regiment_upkeep,
             starting_army_pct: c.rules.starting_army_pct,
             march_km_per_day: c.rules.march_km_per_day,
             strait_days: c.rules.strait_days,
@@ -524,6 +580,39 @@ fn build(c: &Parsed) -> sim::Content {
                 era: era(r.era),
                 value: r.value,
                 icon: r.icon.clone(),
+            })
+            .collect(),
+        units: units
+            .iter()
+            .map(|u| sim::Unit {
+                id: u.id.clone(),
+                name: u.name.clone(),
+                arm: match u.arm {
+                    au::Arm::Foot => sim::Arm::Foot,
+                    au::Arm::Horse => sim::Arm::Horse,
+                    au::Arm::Guns => sim::Arm::Guns,
+                },
+                icon: u.icon.clone(),
+                cost: u.cost,
+                upkeep: u.upkeep,
+                train_days: u.train_days,
+                fire: u.fire,
+                shock: u.shock,
+                defence: u.defence,
+                siege: u.siege,
+                speed_pct: u.speed_pct,
+                anti_horse: u.anti_horse,
+                building: u.building.as_ref().map(|b| BuildingId::new(building_ix[b.as_str()])),
+                materials: u.materials.iter().map(|m| (resource(&m.id), m.amount)).collect(),
+                local_names: {
+                    let mut names: Vec<(NationId, String)> = u
+                        .local_names
+                        .iter()
+                        .flat_map(|l| l.nations.iter().map(|n| (nation(n), l.name.clone())))
+                        .collect();
+                    names.sort();
+                    names
+                },
             })
             .collect(),
         buildings: buildings
@@ -581,6 +670,16 @@ fn build(c: &Parsed) -> sim::Content {
                 capital: county(&n.capital),
                 overlord: n.overlord.as_deref().map(nation),
                 playable: n.playable,
+                template: {
+                    let army = &c.armies.nations[&n.id];
+                    let shares = &c.armies.templates[&army.template];
+                    units.iter().map(|u| shares.get(&u.id).copied().unwrap_or(0)).collect()
+                },
+                forces: {
+                    let army = &c.armies.nations[&n.id];
+                    (!army.forces.is_empty())
+                        .then(|| units.iter().map(|u| army.forces.get(&u.id).copied().unwrap_or(0)).collect())
+                },
             })
             .collect(),
         provinces: provinces
@@ -665,7 +764,7 @@ mod tests {
                 file(
                     r#"{"startingTreasuryMonths": 12, "taxPer1000Pop": 7, "foodPerSlot": 1, "cancelRefundPct": 50,
                         "tributePct": 20, "manpowerBp": 150, "manpowerRefillMonths": 60, "regimentMen": 1000,
-                        "regimentCost": 2500, "regimentUpkeep": 500, "startingArmyPct": 60, "marchKmPerDay": 25,
+                        "startingArmyPct": 60, "marchKmPerDay": 25,
                         "straitDays": 3, "siegeDays": 30, "truceYears": 5, "townGrowthBp": 1, "buildingGrowthBp": 1, "siegeLossBp": 100, "occupationLossBp": 30, "hungerLossBp": 20, "popPerSlot": 20000, "maxNewSlots": 4, "garrisonPerWall": 500, "garrisonPopBp": 50, "wallSiegePct": 75, "stockMonths": 12}"#,
                 ),
             ),
@@ -683,6 +782,21 @@ mod tests {
                 "buildings.json".into(),
                 file(
                     r#"[{"id": "farm", "name": "Farm", "cost": 1, "buildDays": 1, "upkeep": 1, "produces": {"resource": "grain", "perRichness": 2}}]"#,
+                ),
+            ),
+            (
+                "units.json".into(),
+                file(
+                    r#"[{"id": "levy", "name": "Levy", "arm": "foot", "icon": "spears", "cost": 1, "upkeep": 1, "trainDays": 30,
+                        "fire": 0, "shock": 2, "defence": 2, "siege": 0, "speedPct": 100,
+                        "localNames": [{"name": "Fyrd", "nations": ["alba"]}]}]"#,
+                ),
+            ),
+            (
+                "armies.json".into(),
+                file(
+                    r#"{"note": "", "templates": {"all": {"levy": 100}},
+                        "nations": {"alba": {"template": "all"}, "brem": {"template": "all", "forces": {"levy": 3}}}}"#,
                 ),
             ),
             (

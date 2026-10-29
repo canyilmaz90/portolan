@@ -14,8 +14,8 @@
 use crate::content::{BuildingScope, Capital, Content, Era};
 use crate::event::Event;
 use crate::fx;
-use crate::ids::{BuildingId, CountyId, NationId, TownId};
-use crate::state::{Construction, State};
+use crate::ids::{BuildingId, CountyId, NationId, TownId, UnitId};
+use crate::state::{Construction, State, Training};
 
 /// The era the world is in: the renaissance until knowledge comes (M8).
 pub const ERA: Era = Era::Renaissance;
@@ -192,9 +192,11 @@ pub fn cancel(content: &Content, state: &mut State, issuer: NationId, town: Town
     }
 }
 
-/// Daily: constructions whose day has come are done.
+/// Daily: constructions and trainings whose day has come are done. Trained regiments go to the county's holder, into
+/// its army standing there or a new one.
 pub fn construction(content: &Content, state: &mut State, events: &mut Vec<Event>) {
     let day = state.day;
+    let mut trained = Vec::new();
     for (i, town) in state.towns.iter_mut().enumerate() {
         if let Some(c) = town.construction.filter(|c| c.done <= day) {
             town.construction = None;
@@ -204,7 +206,98 @@ pub fn construction(content: &Content, state: &mut State, events: &mut Vec<Event
                 events.push(Event::BuildingDone { nation, town: TownId::new(i), building: c.building });
             }
         }
+        if let Some(t) = town.training.filter(|t| t.done <= day) {
+            town.training = None;
+            trained.push((TownId::new(i), t));
+        }
     }
+    for (town, t) in trained {
+        let county = content.towns[town.index()].county;
+        let Some(owner) = state.counties[county.index()].holder else { continue };
+        let men = t.count * content.rules.regiment_men;
+        match state.armies.iter_mut().find(|a| a.owner == owner && a.county == county && a.path.is_empty()) {
+            Some(army) => {
+                army.morale = (army.morale * army.men as i64 + crate::military::FULL_MORALE * men as i64)
+                    / (army.men + men).max(1) as i64;
+                army.units[t.unit.index()] += t.count;
+                army.men += men;
+            }
+            None => {
+                let mut units = vec![0; content.units.len()];
+                units[t.unit.index()] = t.count;
+                state.add_army(owner, county, units, men);
+            }
+        }
+        events.push(Event::Trained { nation: owner, town, unit: t.unit, count: t.count });
+    }
+}
+
+/// The most regiments a town trains at once: one for each 25,000 people, at least one.
+pub fn training_limit(state: &State, town: TownId) -> u32 {
+    (state.towns[town.index()].pop / 25_000).clamp(1, crate::military::MAX_TRAIN)
+}
+
+/// Why `issuer` can't train `count` regiments of a unit in a town now; `Ok` if it can.
+pub fn train_problem(
+    content: &Content,
+    state: &State,
+    issuer: NationId,
+    town: TownId,
+    unit: UnitId,
+    count: u32,
+) -> Result<(), String> {
+    let t = content.towns.get(town.index()).ok_or("unknown town")?;
+    let u = content.units.get(unit.index()).ok_or("unknown unit")?;
+    let county = &state.counties[t.county.index()];
+    let name = u.name_for(issuer).to_lowercase();
+    if county.holder != Some(issuer) {
+        return Err(format!("you don't hold {}", t.name));
+    }
+    if county.occupier.is_some() || crate::military::enemy_in(state, issuer, t.county) {
+        return Err(format!("the enemy holds {}", t.name));
+    }
+    if state.towns[town.index()].training.is_some() {
+        return Err(format!("{} is already training", t.name));
+    }
+    if let Some(b) = u.building
+        && !state.towns[town.index()].buildings.contains(&b)
+    {
+        return Err(format!("{name} train only where there are {}", content.buildings[b.index()].name.to_lowercase()));
+    }
+    let limit = training_limit(state, town);
+    if !(1..=limit).contains(&count) {
+        return Err(format!("{} trains 1 to {limit} regiments at once", t.name));
+    }
+    let nation = &state.nations[issuer.index()];
+    let cost = u.cost * count as i64;
+    if nation.treasury < cost {
+        return Err(format!("{count} regiments of {name} cost {}", fx::format_money(cost)));
+    }
+    let men = (content.rules.regiment_men * count) as i64;
+    if nation.manpower < men {
+        return Err(format!("{count} regiments need {men} men; you can call up {}", nation.manpower.max(0)));
+    }
+    for &(r, amount) in &u.materials {
+        let need = (amount * count) as i64;
+        let have = nation.stock[r.index()];
+        if have < need {
+            let resource = content.resources[r.index()].name.to_lowercase();
+            return Err(format!("{count} regiments of {name} need {need} {resource}; you have {have}"));
+        }
+    }
+    Ok(())
+}
+
+/// Starts a training that passed `train_problem`: paid for and its men called up now.
+pub fn train(content: &Content, state: &mut State, issuer: NationId, town: TownId, unit: UnitId, count: u32) {
+    let u = &content.units[unit.index()];
+    let nation = &mut state.nations[issuer.index()];
+    nation.treasury -= u.cost * count as i64;
+    nation.manpower -= (content.rules.regiment_men * count) as i64;
+    for &(r, amount) in &u.materials {
+        nation.stock[r.index()] -= (amount * count) as i64;
+    }
+    state.towns[town.index()].training = Some(Training { unit, count, done: state.day + u.train_days });
 }
 
 /// A town's garrison at full strength: none without walls.
@@ -432,7 +525,7 @@ mod tests {
             losses: [0, 0],
         });
         state.armies.clear();
-        let small = state.add_army(alba, brem_2, 2, 2_000);
+        let small = state.add_army(alba, brem_2, vec![0, 2], 2_000);
         let mut events = Vec::new();
         for _ in 0..60 {
             military::sieges(content, &mut state, &mut events);

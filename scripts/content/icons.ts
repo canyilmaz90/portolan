@@ -1,4 +1,4 @@
-// Writes the game-icons.net symbols that content names (resources' and buildings' icons) as white SVGs into
+// Writes the game-icons.net symbols that content names (resources', buildings' and units' icons) as white SVGs into
 // godot/ui/icons/, for Godot to tint. game-icons.net is CC BY 3.0: its credit is in godot/ui/icons/LICENSE.md.
 // Usage: npm run content:icons
 
@@ -14,7 +14,7 @@ const set = JSON.parse(readFileSync(join(root, "node_modules/@iconify-json/game-
 };
 const content = join(root, "data/content");
 const names = new Set<string>();
-for (const file of ["resources.json", "buildings.json"]) {
+for (const file of ["resources.json", "buildings.json", "units.json"]) {
   for (const item of JSON.parse(readFileSync(join(content, file), "utf8")) as { icon?: string }[]) {
     if (item.icon) names.add(item.icon);
   }

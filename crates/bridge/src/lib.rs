@@ -13,7 +13,7 @@ use portolan_sim::command::Command;
 use portolan_sim::content::{Content, World};
 use portolan_sim::event::Event;
 use portolan_sim::fx;
-use portolan_sim::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, ResourceId, TownId, WarId};
+use portolan_sim::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, ResourceId, TownId, UnitId, WarId};
 use portolan_sim::session::Session;
 use portolan_sim::state::Side;
 use portolan_sim::{economy, military, towns, war};
@@ -133,7 +133,7 @@ impl SimHost {
         let hosts: PackedInt32Array = p.access.iter().filter(|&&(_, g)| g == id).map(|&(h, _)| number(h.0)).collect();
         let guests: PackedInt32Array = p.access.iter().filter(|&&(h, _)| h == id).map(|&(_, g)| number(g.0)).collect();
         let men: i64 = f.armies.iter().filter(|(a, _)| a.owner == id).map(|(a, _)| a.men as i64).sum();
-        let regiments: i64 = f.armies.iter().filter(|(a, _)| a.owner == id).map(|(a, _)| a.regiments as i64).sum();
+        let regiments: i64 = f.armies.iter().filter(|(a, _)| a.owner == id).map(|(a, _)| a.regiments() as i64).sum();
         vdict! {
             "number" => &n.to_variant(),
             "id" => &nation.id.to_variant(),
@@ -213,7 +213,8 @@ impl SimHost {
     }
 
     /// Every army as of the last poll, as parallel arrays: {id, owner, county, next (the county it marches to, or
-    /// 0), along (0 to 1 of the way there), men, regiments, morale (0 to 1), battle (1 if fighting)}.
+    /// 0), along (0 to 1 of the way there), men, regiments, morale (0 to 1), battle (1 if fighting), arms (each army's
+    /// regiments of foot, horse and guns)}.
     #[func]
     fn armies(&self) -> VarDictionary {
         let list = &self.field.armies;
@@ -228,14 +229,32 @@ impl SimHost {
             "next" => &ints(&|a| a.path.first().map_or(0, |c| number(c.0))).to_variant(),
             "along" => &list.iter().map(|(_, along)| *along).collect::<PackedFloat32Array>().to_variant(),
             "men" => &ints(&|a| a.men as i32).to_variant(),
-            "regiments" => &ints(&|a| a.regiments as i32).to_variant(),
+            "regiments" => &ints(&|a| a.regiments() as i32).to_variant(),
             "morale" => &list.iter().map(|(a, _)| a.morale as f32 / 10_000.0).collect::<PackedFloat32Array>().to_variant(),
             "battle" => &ints(&battle).to_variant(),
+            "arms" => &self.arms().to_variant(),
         }
     }
 
+    /// Each army's regiments of foot, horse and guns, as of the last poll.
+    fn arms(&self) -> Array<PackedInt32Array> {
+        let Some(world) = &self.world else { return Array::new() };
+        self.field
+            .armies
+            .iter()
+            .map(|(a, _)| {
+                let mut arms = [0i32; 3];
+                for (&n, u) in a.units.iter().zip(&world.content.units) {
+                    arms[u.arm as usize] += n as i32;
+                }
+                PackedInt32Array::from(arms.as_slice())
+            })
+            .collect()
+    }
+
     /// An army as of the last poll: {id, owner, county, men, regiments, morale (0 to 1), path (counties still to
-    /// march through), battle}; empty if it's gone.
+    /// march through), battle, units ([{name, icon, regiments}]), speed (percent of a day's march)}; empty if it's
+    /// gone.
     #[func]
     fn army(&self, id: i32) -> VarDictionary {
         let Some((a, _)) = self.field.armies.iter().find(|(a, _)| a.id.0 as i32 == id) else {
@@ -247,11 +266,30 @@ impl SimHost {
             "owner" => &number(a.owner.0).to_variant(),
             "county" => &number(a.county.0).to_variant(),
             "men" => &(a.men as i64).to_variant(),
-            "regiments" => &(a.regiments as i64).to_variant(),
+            "regiments" => &(a.regiments() as i64).to_variant(),
             "morale" => &(a.morale as f32 / 10_000.0).to_variant(),
             "path" => &path.to_variant(),
             "battle" => &self.field.battles.contains(&a.county).to_variant(),
+            "units" => &self.units_of(a.owner, &a.units).to_variant(),
+            "speed" => &self.world.as_ref().map_or(100, |w| military::speed_pct(&w.content, a) as i64).to_variant(),
         }
+    }
+
+    /// An army's regiments by unit, as the owner calls them: [{name, icon, regiments}], the units it has.
+    fn units_of(&self, owner: NationId, units: &[u32]) -> Array<VarDictionary> {
+        let Some(world) = &self.world else { return Array::new() };
+        units
+            .iter()
+            .zip(&world.content.units)
+            .filter(|(n, _)| **n > 0)
+            .map(|(&n, u)| {
+                vdict! {
+                    "name" => &u.name_for(owner).to_variant(),
+                    "icon" => &u.icon.to_variant(),
+                    "regiments" => &(n as i64).to_variant(),
+                }
+            })
+            .collect()
     }
 
     /// Where an army may march, asked of the sim now: for each county (county 1 first) the days to reach it plus 1, or
@@ -440,8 +478,35 @@ impl SimHost {
                 }
             })
             .collect();
+        let training = view.training.as_ref().map_or_else(VarDictionary::new, |(unit, count, days, total)| {
+            let u = &content.units[unit.index()];
+            let name = issuer.map_or(u.name.as_str(), |n| u.name_for(n));
+            vdict! {
+                "name" => &name.to_variant(), "count" => &count.to_variant(),
+                "days" => &days.to_variant(), "total" => &total.to_variant(),
+            }
+        });
+        let units: Array<VarDictionary> = view
+            .units
+            .iter()
+            .map(|(unit, problem)| {
+                let u = &content.units[unit.index()];
+                vdict! {
+                    "unit" => &number(unit.0).to_variant(),
+                    "name" => &issuer.map_or(u.name.as_str(), |n| u.name_for(n)).to_variant(),
+                    "icon" => &u.icon.to_variant(),
+                    "cost" => &u.cost.to_variant(),
+                    "upkeep" => &u.upkeep.to_variant(),
+                    "days" => &(u.train_days as i64).to_variant(),
+                    "problem" => &problem.to_variant(),
+                }
+            })
+            .collect();
         vdict! {
             "number" => &t.to_variant(),
+            "training" => &training.to_variant(),
+            "units" => &units.to_variant(),
+            "train_limit" => &view.train_limit.to_variant(),
             "name" => &town.name.to_variant(),
             "county" => &number(town.county.0).to_variant(),
             "pop" => &view.pop.to_variant(),
@@ -724,6 +789,11 @@ impl SimHost {
             Event::AllianceBroken { a, b } if mine(a) || mine(b) => {
                 Some(format!("{} and {} part ways", name(a), name(b)))
             }
+            Event::Trained { nation, town, unit, count } if mine(nation) => Some(format!(
+                "{count} {} trained in {}",
+                world.content.units[unit.index()].name_for(*nation).to_lowercase(),
+                world.content.towns[town.index()].name
+            )),
             Event::BuildingDone { nation, town, building } if mine(nation) => Some(format!(
                 "{} built in {}",
                 world.content.buildings[building.index()].name,
@@ -762,6 +832,11 @@ struct TownView {
     output: Vec<(String, String, i64)>,
     /// What the place allows, with why the player can't build it now ("" if they can).
     options: Vec<(BuildingId, String)>,
+    /// What it's training: the unit, regiments, days left and in all.
+    training: Option<(UnitId, i64, i64, i64)>,
+    /// Each unit, with why the player can't train a regiment of it here now ("" if they can).
+    units: Vec<(UnitId, String)>,
+    train_limit: i64,
 }
 
 impl TownView {
@@ -808,6 +883,21 @@ impl TownView {
                 .collect(),
             output: economy::output(content, state, town).into_iter().map(|(r, n)| resource(r, n)).collect(),
             options,
+            training: t.training.map(|x| {
+                let days = content.units[x.unit.index()].train_days as i64;
+                (x.unit, x.count as i64, x.done.saturating_sub(state.day) as i64, days)
+            }),
+            units: (0..content.units.len())
+                .map(|u| {
+                    let unit = UnitId(u as u32);
+                    let problem = match issuer {
+                        Some(n) => towns::train_problem(content, state, n, town, unit, 1).err().unwrap_or_default(),
+                        None => "you are watching".into(),
+                    };
+                    (unit, problem)
+                })
+                .collect(),
+            train_limit: towns::training_limit(state, town) as i64,
         }
     }
 }
@@ -845,9 +935,11 @@ fn command_of(d: &VarDictionary) -> Result<Command, String> {
     let nation = |key: &str| id(key).map(NationId);
     match text("type")?.as_str() {
         "debug_conquer" => Ok(Command::DebugConquer { count: u32::try_from(int("count")?).unwrap_or(0) }),
-        "raise_army" => Ok(Command::RaiseArmy { county: county("county")?, regiments: count("regiments")? }),
+        "train" => {
+            Ok(Command::Train { town: id("town").map(TownId)?, unit: id("unit").map(UnitId)?, count: count("count")? })
+        }
         "move_army" => Ok(Command::MoveArmy { army: army("army")?, to: county("to")? }),
-        "split_army" => Ok(Command::SplitArmy { army: army("army")?, regiments: count("regiments")? }),
+        "split_army" => Ok(Command::SplitArmy { army: army("army")? }),
         "merge_armies" => Ok(Command::MergeArmies { into: army("into")?, from: army("from")? }),
         "disband_army" => Ok(Command::DisbandArmy { army: army("army")? }),
         "declare_war" => Ok(Command::DeclareWar { target: nation("target")? }),

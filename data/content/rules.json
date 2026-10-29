@@ -9,8 +9,6 @@
   "manpowerBp": 150,
   "manpowerRefillMonths": 60,
   "regimentMen": 1000,
-  "regimentCost": 2500,
-  "regimentUpkeep": 500,
   "startingArmyPct": 60,
   "marchKmPerDay": 25,
   "straitDays": 3,

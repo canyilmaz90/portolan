@@ -71,20 +71,11 @@
       "format": "uint32",
       "minimum": 0
     },
-    "regimentCost": {
-      "description": "What raising a regiment costs, and its monthly upkeep.",
-      "type": "integer",
-      "format": "int64"
-    },
     "regimentMen": {
       "description": "Men in a regiment at full strength.",
       "type": "integer",
       "format": "uint32",
       "minimum": 0
-    },
-    "regimentUpkeep": {
-      "type": "integer",
-      "format": "int64"
     },
     "siegeDays": {
       "description": "Days to take a county by siege, before its rank and ground make it longer.",
@@ -122,7 +113,7 @@
       "format": "int64"
     },
     "stockMonths": {
-      "description": "Months of its towns' food a nation keeps in stock; needs beyond that sell at half value.",
+      "description": "Months of its towns' food a nation keeps in stock; needs beyond that sell at a quarter of their value.",
       "type": "integer",
       "format": "int64"
     },
@@ -170,8 +161,6 @@
     "manpowerBp",
     "manpowerRefillMonths",
     "regimentMen",
-    "regimentCost",
-    "regimentUpkeep",
     "startingArmyPct",
     "marchKmPerDay",
     "straitDays",

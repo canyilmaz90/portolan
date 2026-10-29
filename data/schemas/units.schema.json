@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Array_of_Unit",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Unit"
+  },
+  "$defs": {
+    "Amount": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "amount"
+      ]
+    },
+    "Arm": {
+      "type": "string",
+      "enum": [
+        "foot",
+        "horse",
+        "guns"
+      ]
+    },
+    "LocalName": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "nations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "nations"
+      ]
+    },
+    "Unit": {
+      "description": "units.json: the kinds of regiment every nation can train.",
+      "type": "object",
+      "properties": {
+        "antiHorse": {
+          "description": "Blunts horse charging it.",
+          "type": "boolean",
+          "default": false
+        },
+        "arm": {
+          "$ref": "#/$defs/Arm"
+        },
+        "building": {
+          "description": "A building the training town must have.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cost": {
+          "description": "What training a regiment costs, and its monthly upkeep.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "defence": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "fire": {
+          "description": "What its men do in battle each day, 0 to 5: harm from afar, harm at close quarters, and how well they stand\nharm.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "icon": {
+          "description": "Its symbol: a game-icons.net name.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "localNames": {
+          "description": "What some nations call it.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LocalName"
+          }
+        },
+        "materials": {
+          "description": "Needs a regiment's training uses up, besides money.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Amount"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "shock": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "siege": {
+          "description": "How much it shortens a siege, 0 to 5.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "speedPct": {
+          "description": "Its marching speed, in percent of a day's march.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "trainDays": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "upkeep": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "arm",
+        "icon",
+        "cost",
+        "upkeep",
+        "trainDays",
+        "fire",
+        "shock",
+        "defence",
+        "siege",
+        "speedPct"
+      ]
+    }
+  }
+}

@@ -5,8 +5,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::content::Content;
 use crate::event::Event;
-use crate::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, TownId, WarId};
-use crate::military::{self, MAX_RAISE};
+use crate::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, TownId, UnitId, WarId};
+use crate::military;
 use crate::rng::Rng;
 use crate::state::State;
 use crate::war::{self, Terms};
@@ -31,21 +31,21 @@ pub enum Command {
         province: ProvinceId,
         county: CountyId,
     },
-    /// Raises regiments in one of the issuer's counties from its manpower and treasury; they join an army of its
-    /// standing there, or form a new one.
-    RaiseArmy {
-        county: CountyId,
-        regiments: u32,
+    /// Trains regiments of a unit in one of the issuer's towns, paid for and called up now; when they're done they
+    /// join an army of the issuer's standing in its county, or form a new one (towns.rs).
+    Train {
+        town: TownId,
+        unit: UnitId,
+        count: u32,
     },
     /// Sends an army to a county by the quickest way it may march; to its own county, it stops.
     MoveArmy {
         army: ArmyId,
         to: CountyId,
     },
-    /// Takes regiments out of an army into a new one in the same county.
+    /// Splits an army in two in the same county: half of each unit's regiments (rounded down) go to the new one.
     SplitArmy {
         army: ArmyId,
-        regiments: u32,
     },
     /// Joins `from` into `into`, both standing in the same county.
     MergeArmies {
@@ -142,32 +142,8 @@ pub fn validate(content: &Content, state: &State, issuer: NationId, command: &Co
             }
             Ok(())
         }
-        Command::RaiseArmy { county, regiments } => {
-            let rules = &content.rules;
-            let c = state.counties.get(county.index()).ok_or("unknown county")?;
-            let name = &content.counties[county.index()].name;
-            if c.holder != Some(issuer) {
-                return Err(format!("you don't hold {name}"));
-            }
-            if c.occupier.is_some() || military::enemy_in(state, issuer, *county) {
-                return Err(format!("the enemy holds {name}"));
-            }
-            if !(1..=MAX_RAISE).contains(regiments) {
-                return Err(format!("an order raises 1 to {MAX_RAISE} regiments"));
-            }
-            let nation = &state.nations[issuer.index()];
-            let cost = rules.regiment_cost * *regiments as i64;
-            if nation.treasury < cost {
-                return Err(format!("{regiments} regiments cost {}", crate::fx::format_money(cost)));
-            }
-            let men = rules.regiment_men as i64 * *regiments as i64;
-            if nation.manpower < men {
-                return Err(format!(
-                    "{regiments} regiments need {men} men; you can call up {}",
-                    nation.manpower.max(0)
-                ));
-            }
-            Ok(())
+        Command::Train { town, unit, count } => {
+            crate::towns::train_problem(content, state, issuer, *town, *unit, *count)
         }
         Command::MoveArmy { army, to } => {
             let a = own_army(state, issuer, *army)?;
@@ -183,10 +159,10 @@ pub fn validate(content: &Content, state: &State, issuer: NationId, command: &Co
                 None => Ok(()),
             }
         }
-        Command::SplitArmy { army, regiments } => {
+        Command::SplitArmy { army } => {
             let a = own_army(state, issuer, *army)?;
-            if *regiments == 0 || *regiments >= a.regiments {
-                return Err(format!("split off 1 to {} regiments", a.regiments.saturating_sub(1)));
+            if a.units.iter().all(|&n| n < 2) {
+                return Err("no unit has two regiments to split".into());
             }
             if military::enemy_in(state, issuer, a.county) {
                 return Err("the army is in battle".into());
@@ -271,24 +247,7 @@ pub fn apply(content: &Content, state: &mut State, queued: &Queued, events: &mut
                 province: *province,
             });
         }
-        Command::RaiseArmy { county, regiments } => {
-            let rules = &content.rules;
-            let nation = &mut state.nations[issuer.index()];
-            nation.treasury -= rules.regiment_cost * *regiments as i64;
-            nation.manpower -= rules.regiment_men as i64 * *regiments as i64;
-            let men = rules.regiment_men * regiments;
-            match state.armies.iter_mut().find(|a| a.owner == issuer && a.county == *county && a.path.is_empty()) {
-                Some(army) => {
-                    army.morale =
-                        (army.morale * army.men as i64 + military::FULL_MORALE * men as i64) / (army.men + men) as i64;
-                    army.regiments += regiments;
-                    army.men += men;
-                }
-                None => {
-                    state.add_army(issuer, *county, *regiments, men);
-                }
-            }
-        }
+        Command::Train { town, unit, count } => crate::towns::train(content, state, issuer, *town, *unit, *count),
         Command::MoveArmy { army, to } => {
             let at = state.army(*army).expect("validated").county;
             let path = if at == *to {
@@ -302,20 +261,25 @@ pub fn apply(content: &Content, state: &mut State, queued: &Queued, events: &mut
             }
             a.path = path;
         }
-        Command::SplitArmy { army, regiments } => {
+        Command::SplitArmy { army } => {
             let a = state.army_mut(*army).expect("validated");
-            let men = (a.men as u64 * *regiments as u64 / a.regiments as u64) as u32;
-            a.regiments -= regiments;
+            let half: Vec<u32> = a.units.iter().map(|&n| n / 2).collect();
+            let men = (a.men as u64 * half.iter().sum::<u32>() as u64 / a.regiments() as u64) as u32;
+            for (n, h) in a.units.iter_mut().zip(&half) {
+                *n -= h;
+            }
             a.men -= men;
             let (county, morale) = (a.county, a.morale);
-            let id = state.add_army(issuer, county, *regiments, men);
+            let id = state.add_army(issuer, county, half, men);
             state.army_mut(id).expect("just raised").morale = morale;
         }
         Command::MergeArmies { into, from } => {
             let b = state.army(*from).expect("validated").clone();
             let a = state.army_mut(*into).expect("validated");
             a.morale = (a.morale * a.men as i64 + b.morale * b.men as i64) / (a.men + b.men).max(1) as i64;
-            a.regiments += b.regiments;
+            for (n, m) in a.units.iter_mut().zip(&b.units) {
+                *n += m;
+            }
             a.men += b.men;
             a.path.clear();
             a.marched = 0;
@@ -480,7 +444,7 @@ mod tests {
     }
 
     #[test]
-    fn armies_are_raised_marched_split_merged_and_disbanded() {
+    fn armies_are_trained_marched_split_merged_and_disbanded() {
         let world = tiny();
         let content = &world.content;
         let mut state = State::start(content, 1);
@@ -493,16 +457,29 @@ mod tests {
             Ok::<(), String>(())
         };
         let treasury = state.nations[alba.index()].treasury;
-        // Raised at Alba's capital, the regiments join the army standing there.
-        run(&mut state, alba, Command::RaiseArmy { county: c("alba-1"), regiments: 3 }).unwrap();
-        let army = state.armies.iter().find(|a| a.owner == alba).unwrap().id;
-        assert_eq!((state.army(army).unwrap().regiments, state.army(army).unwrap().men), (5, 5_000));
+        let levy = content.unit("levy").unwrap();
+        let town = |id| content.counties[c(id).index()].capital;
+        // Trained at Alba's capital, the regiments join the army standing there when they're done.
+        run(&mut state, alba, Command::Train { town: town("alba-1"), unit: levy, count: 3 }).unwrap();
         assert_eq!(state.nations[alba.index()].treasury, treasury - 3 * 2_500);
         assert_eq!(
-            run(&mut state, alba, Command::RaiseArmy { county: c("brem-1"), regiments: 1 }),
+            run(&mut state, alba, Command::Train { town: town("alba-1"), unit: levy, count: 1 }),
+            Err("Alba One is already training".into())
+        );
+        for _ in 0..30 {
+            state.day += 1;
+            crate::towns::construction(content, &mut state, &mut Vec::new());
+        }
+        let army = state.armies.iter().find(|a| a.owner == alba).unwrap().id;
+        assert_eq!((state.army(army).unwrap().regiments(), state.army(army).unwrap().men), (5, 5_000));
+        assert_eq!(
+            run(&mut state, alba, Command::Train { town: town("brem-1"), unit: levy, count: 1 }),
             Err("you don't hold Brem One".into())
         );
-        assert!(run(&mut state, alba, Command::RaiseArmy { county: c("alba-1"), regiments: 400 }).is_err());
+        assert_eq!(
+            run(&mut state, alba, Command::Train { town: town("alba-2"), unit: levy, count: 40 }),
+            Err("Alba Two trains 1 to 4 regiments at once".into())
+        );
         // Brem's land is closed to Alba in peace.
         assert_eq!(
             run(&mut state, alba, Command::MoveArmy { army, to: c("brem-2") }),
@@ -511,9 +488,9 @@ mod tests {
         assert!(run(&mut state, brem, Command::MoveArmy { army, to: c("alba-2") }).is_err());
         run(&mut state, alba, Command::MoveArmy { army, to: c("wild-1") }).unwrap();
         assert_eq!(state.army(army).unwrap().path, vec![c("cora-1"), c("wild-1")]);
-        run(&mut state, alba, Command::SplitArmy { army, regiments: 2 }).unwrap();
+        run(&mut state, alba, Command::SplitArmy { army }).unwrap();
         let split = state.armies.last().unwrap().id;
-        assert_eq!((state.army(split).unwrap().men, state.army(army).unwrap().regiments), (2_000, 3));
+        assert_eq!((state.army(split).unwrap().men, state.army(army).unwrap().regiments()), (2_000, 3));
         run(&mut state, alba, Command::MergeArmies { into: split, from: army }).unwrap();
         assert!(state.army(army).is_none());
         let manpower = state.nations[alba.index()].manpower;

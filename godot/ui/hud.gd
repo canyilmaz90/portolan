@@ -336,7 +336,9 @@ func show_army(army: Dictionary, names: Callable, county_name: Callable, others:
 	_title("Army of %s" % names.call(army.owner), null)
 	_link_row("Of", names.call(army.owner), nation_pressed.emit.bind(army.owner))
 	_rows.add_child(Style.label("%s men in %d regiments" % [_number(army.men), army.regiments]))
-	_rows.add_child(Style.label("Morale %d%%" % roundi(army.morale * 100.0), "muted"))
+	for u in army.units:
+		_rows.add_child(_icon_row(u.icon, "%d %s" % [u.regiments, u.name]))
+	_rows.add_child(Style.label("Morale %d%% · marches at %d%% pace" % [roundi(army.morale * 100.0), army.speed], "muted"))
 	_link_row("At", county_name.call(army.county), county_pressed.emit.bind(army.county))
 	var path: PackedInt32Array = army.path
 	if path.size():
@@ -353,7 +355,7 @@ func show_army(army: Dictionary, names: Callable, county_name: Callable, others:
 	if path.size():
 		actions.add_child(_order_button("Halt", {"type": "move_army", "army": army.id, "to": army.county}))
 	if army.regiments > 1:
-		actions.add_child(_order_button("Split in two", {"type": "split_army", "army": army.id, "regiments": army.regiments / 2}))
+		actions.add_child(_order_button("Split in two", {"type": "split_army", "army": army.id}))
 	for other in others:
 		actions.add_child(_order_button("Join the %s here" % _thousands(other[1]), {"type": "merge_armies", "into": army.id, "from": other[0]}))
 	actions.add_child(_order_button("Disband", {"type": "disband_army", "army": army.id}))
@@ -362,7 +364,7 @@ func show_army(army: Dictionary, names: Callable, county_name: Callable, others:
 
 
 ## A province's page with one of its counties (number `selected`): province and county are SimHost's dictionaries;
-## player is the nation played (0 for none), who may raise regiments in their own county.
+## player is the nation played (0 for none), who is pointed to its towns to build and train.
 func show_province(province: Dictionary, selected: int, county: Dictionary, names: Callable, county_name: Callable,
 		player: int) -> void:
 	_clear()
@@ -391,12 +393,7 @@ func show_province(province: Dictionary, selected: int, county: Dictionary, name
 	if not siege.is_empty():
 		_rows.add_child(Style.label("Besieged by %s: %d of %d days" % [names.call(siege.by), siege.days, siege.need]))
 	if player != 0 and county.holder == player:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 6)
-		for regiments in [1, 5, 20]:
-			row.add_child(_order_button("Raise %d" % regiments, {"type": "raise_army", "county": selected, "regiments": regiments}))
-		_rows.add_child(row)
-		_rows.add_child(Style.label("A regiment is 1,000 men for 25 ducats, and 5 a month.", "muted"))
+		_rows.add_child(Style.label("Pick a town to build or train regiments there.", "italic"))
 	var towns: Array = county.towns
 	if towns.size():
 		_rows.add_child(Style.label("Towns", "heading"))
@@ -412,6 +409,23 @@ func show_province(province: Dictionary, selected: int, county: Dictionary, name
 
 
 const WALLS := ["No walls", "Town walls", "Stone walls", "A citadel"]
+
+
+## A row with a game-icons.net symbol (ui/icons/<name>.svg) before its text.
+func _icon_row(icon: String, text: String) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	var path := "res://ui/icons/%s.svg" % icon
+	if ResourceLoader.exists(path):
+		var picture := TextureRect.new()
+		picture.texture = load(path)
+		picture.custom_minimum_size = Vector2(22, 22)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.modulate = Style.GOLD
+		row.add_child(picture)
+	row.add_child(Style.label(text))
+	return row
 
 
 ## A town's page: town is SimHost.town's dictionary; mine whether the player holds it.
@@ -452,7 +466,26 @@ func show_town(town: Dictionary, county_name: Callable, mine: bool) -> void:
 		_rows.add_child(Style.label("Building %s: %d of %d days left" % [building.name, building.days, building.total]))
 		if mine:
 			_rows.add_child(_order_button("Stop building", {"type": "cancel_build", "town": town.number}))
+	var training: Dictionary = town.training
+	if not training.is_empty():
+		_rows.add_child(Style.label("Training %d %s: %d of %d days left" % [training.count, training.name.to_lower(), training.days, training.total]))
 	if mine:
+		_rows.add_child(Style.label("Train · up to %d regiments at once, 1,000 men each" % town.train_limit, "heading"))
+		for u in town.units:
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override("separation", 6)
+			var label := _icon_row(u.icon, "%s · %s ducats, %s a month · %d days" % [u.name, _number(u.cost / 100), _number(u.upkeep / 100), u.days])
+			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(label)
+			for count in [1, town.train_limit]:
+				if count == 1 and town.train_limit == 1 and row.get_child_count() > 1:
+					continue
+				var button := _button("×%d" % count, func(): order_given.emit({"type": "train", "town": town.number, "unit": u.unit, "count": count}))
+				if u.problem != "":
+					button.disabled = true
+					button.tooltip_text = u.problem[0].to_upper() + u.problem.substr(1)
+				row.add_child(button)
+			_rows.add_child(row)
 		_rows.add_child(Style.label("Build", "heading"))
 		for o in town.options:
 			var button := _button("%s · %s ducats · %d days" % [o.name, _number(o.cost / 100), o.days],

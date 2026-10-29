@@ -7,7 +7,7 @@ use crate::content::Content;
 use crate::economy;
 use crate::event::Event;
 use crate::hash;
-use crate::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, WarId};
+use crate::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, UnitId, WarId};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct State {
@@ -63,6 +63,15 @@ pub struct TownState {
     pub buildings: Vec<BuildingId>,
     pub construction: Option<Construction>,
     pub garrison: u32,
+    /// Regiments being trained, done on day `done`.
+    pub training: Option<Training>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Training {
+    pub unit: UnitId,
+    pub count: u32,
+    pub done: u32,
 }
 
 /// A building under way, done on day `done`.
@@ -104,8 +113,9 @@ pub struct Army {
     pub id: ArmyId,
     pub owner: NationId,
     pub county: CountyId,
-    pub regiments: u32,
-    /// Its men now, at most `regiments` full regiments.
+    /// Its regiments of each unit, by unit id.
+    pub units: Vec<u32>,
+    /// Its men now, at most its regiments at full strength, spread over them in proportion.
     pub men: u32,
     /// Its will to fight, in basis points: an army breaks at 0.
     pub morale: i64,
@@ -113,6 +123,12 @@ pub struct Army {
     pub path: Vec<CountyId>,
     /// Days marched toward the next county.
     pub marched: u32,
+}
+
+impl Army {
+    pub fn regiments(&self) -> u32 {
+        self.units.iter().sum()
+    }
 }
 
 /// Two sides, each led by its first nation; every member's subjects are in it too, and the defenders' allies.
@@ -229,7 +245,7 @@ impl State {
         let towns = content
             .towns
             .iter()
-            .map(|t| TownState { pop: t.pop, buildings: Vec::new(), construction: None, garrison: 0 })
+            .map(|t| TownState { pop: t.pop, buildings: Vec::new(), construction: None, garrison: 0, training: None })
             .collect();
         let mut state = Self {
             seed,
@@ -256,16 +272,19 @@ impl State {
             n.budget = ledgers[i].budget;
             n.manpower_cap = manpower;
             n.treasury = tax * rules.starting_treasury_months;
-            let afford = if rules.regiment_upkeep > 0 { tax / 2 / rules.regiment_upkeep } else { i64::MAX };
-            let regiments = (manpower * rules.starting_army_pct / 100 / rules.regiment_men as i64).min(afford);
-            n.manpower = manpower - regiments * rules.regiment_men as i64;
+            // Its forces of 1483 where content gives them; else as many as its manpower and half its tax allow, in
+            // its template's mix.
+            let units = nation.forces.clone().unwrap_or_else(|| {
+                let upkeep = crate::military::template_upkeep(content, &nation.template).max(1);
+                let afford = tax / 2 / upkeep;
+                let regiments = (manpower * rules.starting_army_pct / 100 / rules.regiment_men as i64).min(afford);
+                crate::military::by_template(&nation.template, regiments.max(0) as u32)
+            });
+            let regiments: u32 = units.iter().sum();
+            let men = regiments * rules.regiment_men;
+            n.manpower = (manpower - men as i64).max(0);
             if regiments > 0 && state.counties[nation.capital.index()].holder == Some(NationId::new(i)) {
-                state.add_army(
-                    NationId::new(i),
-                    nation.capital,
-                    regiments as u32,
-                    regiments as u32 * rules.regiment_men,
-                );
+                state.add_army(NationId::new(i), nation.capital, units, men);
             }
         }
         state
@@ -326,14 +345,14 @@ impl State {
     }
 
     /// Puts a new army in the field; returns its id.
-    pub fn add_army(&mut self, owner: NationId, county: CountyId, regiments: u32, men: u32) -> ArmyId {
+    pub fn add_army(&mut self, owner: NationId, county: CountyId, units: Vec<u32>, men: u32) -> ArmyId {
         let id = ArmyId(self.next_army);
         self.next_army += 1;
         self.armies.push(Army {
             id,
             owner,
             county,
-            regiments,
+            units,
             men,
             morale: crate::military::FULL_MORALE,
             path: Vec::new(),
@@ -516,8 +535,8 @@ mod tests {
         assert_eq!(state.nations[alba.index()].treasury, 3 * 700 * 12);
         let army = &state.armies[0];
         assert_eq!(
-            (army.owner, army.county, army.regiments, army.men),
-            (alba, tiny_id::county(&world, "alba-1"), 2, 2_000)
+            (army.owner, army.county, army.units.clone(), army.men),
+            (alba, tiny_id::county(&world, "alba-1"), vec![0, 2], 2_000)
         );
         assert_eq!(state.nations[alba.index()].manpower, 28_000);
     }

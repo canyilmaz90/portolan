@@ -86,6 +86,11 @@ func _draw() -> void:
 			_draw_siege(screen, sieges[county])
 
 
+## Army i's place on the map (an index into `armies`): its county's, or part way to the next.
+func army_point(i: int) -> Vector2:
+	return _where(i)
+
+
 ## An army's place on the map: its county's, or part way to the next.
 func _where(i: int) -> Vector2:
 	var from := county_point(armies.county[i])

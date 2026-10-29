@@ -4,7 +4,8 @@
 //!
 //! Each nation thinks every `THINK_EVERY` days, nations staggered across the days:
 //! - **Money and men:** it keeps as many regiments as most of its tax pays for (more in war, and more again from
-//!   savings) and its manpower allows, raises them at its capital, and disbands when in debt.
+//!   savings) and its manpower allows, trains them in its biggest towns in its template's mix (building the stables
+//!   and foundry its units need at its capital), and disbands when in debt.
 //! - **Building:** with money to spare, it starts the building that pays for itself soonest in its towns.
 //! - **War:** a nation at peace may declare war on a neighboring realm it far outmatches, counting the target's
 //!   allies; a leader makes peace when the score lets it take what it occupies, or gives up land when it is losing.
@@ -92,45 +93,90 @@ pub fn orders(content: &Content, state: &State, view: &View, nation: NationId) -
 }
 
 /// The regiments a nation keeps: what most of its tax pays for (all of it at war), and as many more as its savings
-/// would keep for ten years.
+/// would keep for ten years, at its template's upkeep.
 fn regiment_goal(content: &Content, state: &State, view: &View, nation: NationId) -> i64 {
     let budget = &view.budgets[nation.index()];
     let income = budget.tax + budget.tribute_in - budget.tribute_out;
     let pct = if state.at_war(nation) { 95 } else { 60 };
-    let upkeep = content.rules.regiment_upkeep.max(1);
+    let upkeep = military::template_upkeep(content, &content.nations[nation.index()].template).max(1);
     let savings = state.nations[nation.index()].treasury.max(0) / (upkeep * 120);
     fx::of_pct(income, pct) / upkeep + savings
 }
+
+/// How many towns train at once for the AI.
+const TRAINING_TOWNS: usize = 3;
 
 fn money(content: &Content, state: &State, view: &View, nation: NationId) -> Vec<Command> {
     let rules = &content.rules;
     let n = &state.nations[nation.index()];
     let mine: Vec<_> = state.armies.iter().filter(|a| a.owner == nation).collect();
-    let regiments: i64 = mine.iter().map(|a| a.regiments as i64).sum();
-    let goal = regiment_goal(content, state, view, nation);
     if n.treasury < 0 && view.budgets[nation.index()].balance() < 0 {
         // In debt and losing money: the smallest army goes.
         return mine
             .iter()
-            .min_by_key(|a| (a.regiments, a.id))
+            .min_by_key(|a| (a.regiments(), a.id))
             .map(|a| Command::DisbandArmy { army: a.id })
             .into_iter()
             .collect();
     }
-    let affordable = (n.treasury / rules.regiment_cost.max(1)).min(n.manpower / rules.regiment_men as i64);
-    let raise = (goal - regiments).min(affordable).min(crate::military::MAX_RAISE as i64);
-    let capital = content.nations[nation.index()].capital;
-    let at = if state.counties[capital.index()].holder == Some(nation)
-        && state.counties[capital.index()].occupier.is_none()
-    {
-        Some(capital)
-    } else {
-        state.holdings_of(nation).find(|c| state.counties[c.index()].occupier.is_none())
-    };
-    match at {
-        Some(county) if raise >= 1 => vec![Command::RaiseArmy { county, regiments: raise as u32 }],
-        _ => Vec::new(),
+    // What it has and is training, by unit.
+    let mut have = vec![0i64; content.units.len()];
+    for a in &mine {
+        for (t, &k) in a.units.iter().enumerate() {
+            have[t] += k as i64;
+        }
     }
+    let mut towns: Vec<TownId> = Vec::new();
+    for county in state.holdings_of(nation) {
+        for &town in &content.counties[county.index()].towns {
+            match state.towns[town.index()].training {
+                Some(t) => have[t.unit.index()] += t.count as i64,
+                None => towns.push(town),
+            }
+        }
+    }
+    let goal = regiment_goal(content, state, view, nation);
+    let total: i64 = have.iter().sum();
+    let mut short = goal - total;
+    if short <= 0 {
+        return Vec::new();
+    }
+    // The biggest free towns train, each the unit furthest below the template's share that it can.
+    towns.sort_by_key(|t| (std::cmp::Reverse(state.towns[t.index()].pop), *t));
+    let template = &content.nations[nation.index()].template;
+    let want = military::by_template(template, goal.max(0) as u32);
+    let (mut money, mut men) = (n.treasury, n.manpower);
+    let mut stock = n.stock.clone();
+    let mut out = Vec::new();
+    for town in towns.into_iter().take(TRAINING_TOWNS * 4) {
+        if out.len() >= TRAINING_TOWNS || short <= 0 {
+            break;
+        }
+        let built = &state.towns[town.index()].buildings;
+        let unit = (0..content.units.len())
+            .filter(|&u| want[u] as i64 > have[u])
+            .filter(|&u| content.units[u].building.is_none_or(|b| built.contains(&b)))
+            .max_by_key(|&u| (want[u] as i64 - have[u], std::cmp::Reverse(u)));
+        let Some(u) = unit else { continue };
+        let kind = &content.units[u];
+        let mut count = (want[u] as i64 - have[u]).min(short).min(towns::training_limit(state, town) as i64);
+        count = count.min(money / kind.cost.max(1)).min(men / rules.regiment_men as i64);
+        for &(r, amount) in &kind.materials {
+            count = count.min(stock[r.index()] / amount.max(1) as i64);
+        }
+        if count < 1 {
+            continue;
+        }
+        money -= kind.cost * count;
+        men -= rules.regiment_men as i64 * count;
+        for &(r, amount) in &kind.materials {
+            stock[r.index()] -= amount as i64 * count;
+        }
+        have[u] += count;
+        short -= count;
+        out.push(Command::Train { town, unit: crate::ids::UnitId::new(u), count: count as u32 });
+    }
+    out
 }
 
 /// The building that pays for itself soonest in the nation's towns, if it can spare the money: at peace, keeping a
@@ -147,6 +193,23 @@ fn construction(content: &Content, state: &State, view: &View, nation: NationId)
         return None;
     }
     let stock = &state.nations[nation.index()].stock;
+    // A building its template's units need and none of its towns has: at its capital first.
+    let capital = towns::seat(content, content.nations[nation.index()].capital);
+    if state.counties[content.nations[nation.index()].capital.index()].holder == Some(nation) {
+        let template = &content.nations[nation.index()].template;
+        let needed = content.units.iter().zip(template).filter(|(_, s)| **s > 0).filter_map(|(u, _)| u.building);
+        for b in needed {
+            let anywhere = state.holdings_of(nation).any(|c| {
+                content.counties[c.index()].towns.iter().any(|t| {
+                    let t = &state.towns[t.index()];
+                    t.buildings.contains(&b) || t.construction.is_some_and(|x| x.building == b)
+                })
+            });
+            if !anywhere && content.buildings[b.index()].cost <= spare {
+                return Some(Command::Build { town: capital, building: b });
+            }
+        }
+    }
     // The people of each of its provinces, for the buildings that raise their tax.
     let mut province_pop = vec![0i64; state.provinces.len()];
     for county in state.holdings_of(nation) {

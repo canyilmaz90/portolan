@@ -39,6 +39,7 @@ const CLICK_SLOP := 6.0
 @onready var marks: Marks = $Marks
 var town_models := TownModels.new()
 var resource_icons := ResourceIcons.new()
+var army_figures := ArmyFigures.new()
 @onready var cam: MapCamera = $Camera
 @onready var hud: Hud = $Hud/Ui
 
@@ -123,6 +124,8 @@ func _ready() -> void:
 	$Hud.add_child(markers)
 	$Hud.move_child(markers, 0)
 	_setup_resources()
+	army_figures.build(map, markers, terrain.height_texture)
+	add_child(army_figures)
 	_update_field()
 
 	var names_start := Time.get_ticks_msec()
@@ -548,6 +551,7 @@ func _update_view() -> void:
 	names.set_view(cam.height, scale)
 	marks.set_view(cam.height)
 	town_models.set_view(cam.height, scale, flat)
+	army_figures.update(cam.height, scale, flat)
 	markers.height_scale = scale
 	resource_icons.height_scale = scale
 	terrain.material.set_shader_parameter("stripe_period", 10.0 / cam.pixels_per_map_pixel())
@@ -774,6 +778,14 @@ func _war_views(dir: String) -> void:
 			_select_army(army)
 			cam.look_at_map(markers.county_point(sim.army(army).county), 1100.0)
 			await _shoot(dir, prefix + "army")
+			var ids: PackedInt32Array = markers.armies.id
+			var at := markers.county_point(sim.army(army).county)
+			for i in ids.size():
+				if ids[i] == army:
+					at = markers.army_point(i)
+			_clear_selection()
+			cam.look_at_map(at, 90.0)
+			await _shoot(dir, prefix + "army-close")
 	# Istanbul's town, as the Ottomans see it.
 	for c in map.counties.size():
 		if map.counties[c].id == "istanbul":

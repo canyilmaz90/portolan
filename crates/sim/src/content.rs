@@ -12,13 +12,14 @@
 use serde::{Deserialize, Serialize};
 
 use crate::hash;
-use crate::ids::{BuildingId, CountyId, LandmarkId, NationId, ProvinceId, ResourceId, TownId};
+use crate::ids::{BuildingId, CountyId, LandmarkId, NationId, ProvinceId, ResourceId, TownId, UnitId};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Content {
     pub rules: Rules,
     pub resources: Vec<Resource>,
     pub buildings: Vec<Building>,
+    pub units: Vec<Unit>,
     pub nations: Vec<Nation>,
     pub provinces: Vec<Province>,
     pub counties: Vec<County>,
@@ -88,9 +89,6 @@ pub struct Rules {
     pub manpower_refill_months: i64,
     /// Men in a regiment at full strength.
     pub regiment_men: u32,
-    /// What raising a regiment costs (hundredths), and its monthly upkeep.
-    pub regiment_cost: i64,
-    pub regiment_upkeep: i64,
     /// Percent of its manpower each nation has under arms on 1 January 1483, as far as half its tax pays for them.
     pub starting_army_pct: i64,
     /// How far an army marches in a day on open ground, in km.
@@ -200,6 +198,48 @@ pub enum Capital {
     County,
 }
 
+/// A kind of regiment.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Unit {
+    pub id: String,
+    pub name: String,
+    pub arm: Arm,
+    pub icon: String,
+    /// What training a regiment costs, and its monthly upkeep (hundredths).
+    pub cost: i64,
+    pub upkeep: i64,
+    pub train_days: u32,
+    /// Harm from afar, harm at close quarters, and how well its men stand harm, 0 to 5.
+    pub fire: u32,
+    pub shock: u32,
+    pub defence: u32,
+    /// How much it shortens a siege, 0 to 5.
+    pub siege: u32,
+    /// Its marching speed, in percent of a day's march.
+    pub speed_pct: u32,
+    /// Blunts horse charging it.
+    pub anti_horse: bool,
+    /// A building the training town must have.
+    pub building: Option<BuildingId>,
+    pub materials: Vec<(ResourceId, u32)>,
+    /// What some nations call it.
+    pub local_names: Vec<(NationId, String)>,
+}
+
+impl Unit {
+    /// Its name for `nation`.
+    pub fn name_for(&self, nation: NationId) -> &str {
+        self.local_names.iter().find(|(n, _)| *n == nation).map_or(&self.name, |(_, name)| name)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Arm {
+    Foot,
+    Horse,
+    Guns,
+}
+
 /// A color as red, green and blue.
 pub type Rgb = [u8; 3];
 
@@ -216,6 +256,10 @@ pub struct Nation {
     pub overlord: Option<NationId>,
     /// A major country a player may choose; never a subject.
     pub playable: bool,
+    /// The share of each unit it keeps, in percent, by unit id.
+    pub template: Vec<u32>,
+    /// Regiments of each unit at its capital on 1 January 1483, by unit id; without them its manpower and tax decide.
+    pub forces: Option<Vec<u32>>,
 }
 
 /// A nation's banner, drawn as heraldry is: a field, parted in two colors or not; an ordinary, a band across it; and
@@ -370,6 +414,10 @@ impl Content {
 
     pub fn resource(&self, id: &str) -> Option<ResourceId> {
         find(&self.resources, id, |r| &r.id).map(ResourceId::new)
+    }
+
+    pub fn unit(&self, id: &str) -> Option<UnitId> {
+        find(&self.units, id, |u| &u.id).map(UnitId::new)
     }
 
     pub fn building(&self, id: &str) -> Option<BuildingId> {

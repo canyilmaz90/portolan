@@ -94,8 +94,20 @@ Each system says what v1 has. Numbers are tuned when the system is built.
 - **War score** comes from occupation, battles and the war's goal.
 - **Peace** takes counties, makes subjects, takes money or releases nations, and is followed by a truce. Long wars bring war exhaustion.
 - **Claims and reasons for war** (casus belli) decide what a war may take.
+- **Units** (step 8, `data/content/units.json`): one roster for every nation, with local names, the user's call.
+  - **The roster:** levy spearmen, pikemen, archers, handgunners, light cavalry, men-at-arms and bombards.
+  - **Each has:** a cost, upkeep, training days, needs (iron), fire, shock, defence, siege power and speed.
+  - **Local names:** janissaries, sipahis and akıncıs for the Ottomans, stradiots for Venice, francs-archers for France, and so on.
+  - **Armies keep their mix:** regiments by unit. An army marches at its slowest unit's pace, so bombards slow it.
+  - **Battles weigh the mix:**
+    - each side's men deal harm by their fire and shock, and take it by their defence;
+    - horse charges harder in the open and against foot without pikes;
+    - the winner's horse cuts down more of the fleeing;
+    - guns shorten sieges.
+  - **Training replaces raising:** regiments are trained in a town over days, more at once in bigger towns. Men-at-arms need stables, and handgunners and bombards a foundry.
+  - **Starting armies** (`data/content/armies.json`): estimates for the 46 playable nations, for the user to review; the rest raise what their manpower and tax allow, in their region's mix (European, steppe, Islamic, Indian, East Asian, South-east Asian, African, American). The AI trains toward its region's mix.
 - **Step 5's lean version** (`crates/sim/src/military.rs`, `war.rs`):
-  - armies of 1,000-man regiments, raised from manpower and money, with no regiment types or generals yet;
+  - armies of 1,000-man regiments, raised from manpower and money (trained by unit from step 8), with no generals yet;
   - marching over the counties' links (shared borders, and the straits in `data/map/adjacency-overrides.json`), longer into rough ground; an army may enter its realm's land, its allies', its enemies', the realms that grant it military access, and land no state holds (trespassing would be a cause of war). With an army selected, the land it can't enter is dimmed, and a refused march names the realm in its way or the sea (step 6);
   - battles lasting days until a side's morale breaks; the loser falls back to a neighboring county or is destroyed;
   - sieges of a month and more, longer for rough ground and capitals; attrition in enemy land and beyond what a county can feed;
@@ -223,6 +235,7 @@ The user's model: every nation starts with the knowledge and infrastructure it r
   - **Names** (`map/names.gd`): realms', provinces' and counties' names along curves fitted to each one's largest stretch of land (`crates/mapmesh/src/labels.rs`), as glyph quads of MSDF fonts (Cinzel, EB Garamond), each kind over a band of camera heights; on the chart, the ports' names in IM Fell English, placed square to the coast by the coast field (`crates/mapmesh/src/ports.rs`), in three sizes. After conquests, curves are placed again on a thread of the bridge's and glyphs laid out a few milliseconds a frame.
   - Picking uses the county-id image, after the camera's ray meets the terrain.
   - **The resources mode** (key 4): each county's land washed in its chief good's color, and each town's chief resource as its game-icons.net symbol (CC BY 3.0, credited in `godot/ui/icons/LICENSE.md`; written by `npm run content:icons`).
+  - **Soldiers on the map** (step 8, `map/army_figures.gd`): up close, each army is a small group of figures built from boxes in its nation's color: a standard-bearer, and foot, horse and guns in its mix's shares. They bob as they march.
   - **Armies** (`ui/army_markers.gd`): a banner per army over its county on the ground, in its nation's color with its men and morale, moving along its way to the next county; crossed swords for a battle, a bar for a siege, the picked army's path ahead of it. Occupied land is striped in its occupier's color (terrain.gdshader).
   - Selection goes country first: a click picks the nation holding the county (lit with its subjects), a second click on its land picks the province and the county; a click on a banner picks the army, and a right-click marches the player's army there. The side panel, top bar, news and tooltip (`ui/`) show what the bridge reports, and each order's button is greyed with the sim's reason when it can't be given.
 - **The content pipeline:**

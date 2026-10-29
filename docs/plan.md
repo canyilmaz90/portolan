@@ -141,11 +141,22 @@ Result (29 October):
 
 ## Step 8: Armies of 1483
 
-- **A shared roster** of seven unit types with local names: levy spearmen, pikemen, crossbowmen, handgunners, light cavalry, men-at-arms and bombards.
-- **Battles by type,** with fire and shock phases.
-- **Training in towns.**
-- **Starting armies:** researched for the 46 playable nations, a formula for the rest.
-- **Soldiers on the map** as small groups of CC0 figures with their banner.
+Result (29 October):
+- **The roster:** seven units (levy spearmen, pikemen, archers, handgunners, light cavalry, men-at-arms, bombards) with local names. Armies keep regiments by unit and march at their slowest unit's pace.
+- **Battles weigh the mix:** fire, shock and defence; horse in the open and against pikes; pursuit by horse; guns in sieges.
+- **Training in towns:**
+  - `Train` replaces `RaiseArmy`: money and men up front, done after the unit's days, joining the army standing there or forming a new one;
+  - stables and a foundry are needed for men-at-arms and guns;
+  - the AI trains in its three biggest free towns toward its region's mix, and builds the stables and foundry it lacks at its capital.
+- **Starting armies:**
+  - estimates for the 46 playable nations in `data/content/armies.json`, each with a note on what it stands for, for the user to review: the Ottomans 78 regiments, France 43, Hungary's Black Army 30, the Ming's northern armies 185;
+  - the rest by manpower and tax in one of eight regional mixes.
+- **Godot:**
+  - the army panel lists regiments by unit and shows its pace;
+  - the town panel trains, up to the town's limit;
+  - up close, armies stand as figures (standard-bearer, foot, horse, guns) in their nation's color, bobbing as they march.
+- **Costs:** ten years under the AI now take 7.2 s, and Godot's top speed is about 450 days a second, against 700 before. More, smaller armies are on the move.
+- **Not yet:** imported soldier models (the figures are built from boxes), smoke and facing in battle, and generals.
 
 ## Step 9: Reasons for war
 

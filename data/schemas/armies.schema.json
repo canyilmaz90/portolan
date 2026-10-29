@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Armies",
+  "description": "armies.json: what each nation had under arms on 1 January 1483, and the mix of regiments it keeps.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "nations": {
+      "description": "Every nation's.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/NationArmy"
+      }
+    },
+    "note": {
+      "type": "string"
+    },
+    "templates": {
+      "description": "Each template's share of each unit, in percent.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "templates",
+    "nations"
+  ],
+  "$defs": {
+    "NationArmy": {
+      "type": "object",
+      "properties": {
+        "forces": {
+          "description": "Regiments of each unit at its capital on 1 January 1483; without them, its manpower and tax decide.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          },
+          "default": {}
+        },
+        "note": {
+          "description": "What the forces stand for, and the sources' word on them.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "template": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "template"
+      ]
+    }
+  }
+}

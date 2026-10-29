@@ -180,7 +180,7 @@ mod tests {
         assert_eq!(crate::hash::hex(play(1483, 0).0.hash()), GOLDEN);
     }
 
-    const GOLDEN: &str = "cc357f3458775fe4";
+    const GOLDEN: &str = "c02e120e8caf1ef8";
 
     #[test]
     fn a_save_reloads_to_the_same_game_and_carries_its_days_orders() {

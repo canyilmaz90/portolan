@@ -1,0 +1,1159 @@
+{
+  "$schema": "../schemas/armies.schema.json",
+  "note": "What each nation had under arms on 1 January 1483, in regiments of 1,000: estimates for the playable nations, with what they stand for; the rest raise as many as their manpower and tax allow, in their region's mix. The AI keeps to its template when it trains.",
+  "templates": {
+    "europe": {
+      "levy-spearmen": 35,
+      "pikemen": 10,
+      "archers": 20,
+      "handgunners": 5,
+      "light-cavalry": 10,
+      "men-at-arms": 15,
+      "bombards": 5
+    },
+    "steppe": {
+      "levy-spearmen": 10,
+      "archers": 10,
+      "light-cavalry": 65,
+      "men-at-arms": 15
+    },
+    "islamic": {
+      "levy-spearmen": 25,
+      "archers": 20,
+      "light-cavalry": 25,
+      "men-at-arms": 20,
+      "handgunners": 5,
+      "bombards": 5
+    },
+    "india": {
+      "levy-spearmen": 45,
+      "archers": 25,
+      "light-cavalry": 10,
+      "men-at-arms": 15,
+      "handgunners": 3,
+      "bombards": 2
+    },
+    "east-asia": {
+      "levy-spearmen": 40,
+      "pikemen": 10,
+      "archers": 25,
+      "light-cavalry": 10,
+      "men-at-arms": 5,
+      "handgunners": 8,
+      "bombards": 2
+    },
+    "southeast-asia": {
+      "levy-spearmen": 55,
+      "archers": 25,
+      "light-cavalry": 5,
+      "men-at-arms": 10,
+      "handgunners": 5
+    },
+    "africa": {
+      "levy-spearmen": 50,
+      "archers": 25,
+      "light-cavalry": 15,
+      "men-at-arms": 10
+    },
+    "americas": {
+      "levy-spearmen": 60,
+      "pikemen": 15,
+      "archers": 25
+    }
+  },
+  "nations": {
+    "abkhazia": {
+      "template": "islamic"
+    },
+    "adal": {
+      "template": "africa"
+    },
+    "ahom": {
+      "template": "east-asia"
+    },
+    "air": {
+      "template": "africa"
+    },
+    "ajuran": {
+      "template": "africa"
+    },
+    "akamatsu": {
+      "template": "east-asia"
+    },
+    "allada": {
+      "template": "africa"
+    },
+    "alwa": {
+      "template": "africa"
+    },
+    "ando": {
+      "template": "east-asia"
+    },
+    "ankole": {
+      "template": "africa"
+    },
+    "aq-qoyunlu": {
+      "template": "islamic",
+      "forces": {
+        "light-cavalry": 25,
+        "men-at-arms": 10,
+        "archers": 5,
+        "levy-spearmen": 8
+      },
+      "note": "Ya'qub Beg's Turkmen tribal horse"
+    },
+    "aragon": {
+      "template": "europe",
+      "forces": {
+        "men-at-arms": 2,
+        "light-cavalry": 2,
+        "archers": 3,
+        "levy-spearmen": 5
+      },
+      "note": "Ferdinand's own retinues; most of the crown's strength went to Castile's war on Granada"
+    },
+    "archipelago": {
+      "template": "islamic"
+    },
+    "aru": {
+      "template": "southeast-asia"
+    },
+    "asakura": {
+      "template": "east-asia"
+    },
+    "ashina": {
+      "template": "east-asia"
+    },
+    "austria": {
+      "template": "europe"
+    },
+    "ava": {
+      "template": "southeast-asia",
+      "forces": {
+        "levy-spearmen": 15,
+        "archers": 5,
+        "men-at-arms": 3,
+        "light-cavalry": 2
+      },
+      "note": "The king's levies and elephants"
+    },
+    "ayutthaya": {
+      "template": "southeast-asia",
+      "forces": {
+        "levy-spearmen": 20,
+        "archers": 6,
+        "men-at-arms": 4,
+        "light-cavalry": 2
+      },
+      "note": "Trailokanat's corvée levies and elephants"
+    },
+    "aztecs": {
+      "template": "americas",
+      "forces": {
+        "levy-spearmen": 40,
+        "archers": 15,
+        "pikemen": 10
+      },
+      "note": "The Triple Alliance's levies, with eagle and jaguar warriors as the spears"
+    },
+    "bahmanis": {
+      "template": "india",
+      "forces": {
+        "men-at-arms": 8,
+        "light-cavalry": 8,
+        "archers": 8,
+        "levy-spearmen": 20,
+        "handgunners": 1,
+        "bombards": 1
+      },
+      "note": "The Deccan sultanate under Mahmud Shah, its nobles' horse and elephants"
+    },
+    "banjar": {
+      "template": "southeast-asia"
+    },
+    "bengal": {
+      "template": "india",
+      "forces": {
+        "men-at-arms": 4,
+        "light-cavalry": 3,
+        "archers": 10,
+        "levy-spearmen": 20
+      },
+      "note": "The sultan's paiks (foot), elephants and river fleets"
+    },
+    "benin": {
+      "template": "africa"
+    },
+    "bohemia": {
+      "template": "europe"
+    },
+    "bone": {
+      "template": "southeast-asia"
+    },
+    "bono": {
+      "template": "africa"
+    },
+    "bornu": {
+      "template": "africa",
+      "forces": {
+        "light-cavalry": 6,
+        "men-at-arms": 4,
+        "levy-spearmen": 10,
+        "archers": 4
+      },
+      "note": "Ali Gaji's armoured horse and levies"
+    },
+    "brittany": {
+      "template": "europe"
+    },
+    "brunei": {
+      "template": "southeast-asia"
+    },
+    "buganda": {
+      "template": "africa"
+    },
+    "bulala": {
+      "template": "africa"
+    },
+    "bunyoro-kitara": {
+      "template": "africa"
+    },
+    "cambodia": {
+      "template": "southeast-asia"
+    },
+    "canpech": {
+      "template": "americas"
+    },
+    "castile": {
+      "template": "europe",
+      "forces": {
+        "men-at-arms": 5,
+        "light-cavalry": 8,
+        "archers": 6,
+        "handgunners": 2,
+        "levy-spearmen": 10,
+        "bombards": 2
+      },
+      "note": "The Santa Hermandad's companies, royal guards and jinetes, gathering for the war on Granada (1482-1492)"
+    },
+    "ceh-pech": {
+      "template": "americas"
+    },
+    "champa": {
+      "template": "southeast-asia"
+    },
+    "chetumal": {
+      "template": "americas"
+    },
+    "clanricarde": {
+      "template": "europe"
+    },
+    "connacht": {
+      "template": "europe"
+    },
+    "courland-bishopric": {
+      "template": "europe"
+    },
+    "crimea": {
+      "template": "steppe"
+    },
+    "cupul": {
+      "template": "americas"
+    },
+    "cuzcatlan": {
+      "template": "americas"
+    },
+    "cyprus": {
+      "template": "islamic"
+    },
+    "dagbon": {
+      "template": "africa"
+    },
+    "dai-viet": {
+      "template": "southeast-asia",
+      "forces": {
+        "levy-spearmen": 30,
+        "archers": 10,
+        "handgunners": 3,
+        "men-at-arms": 2
+      },
+      "note": "Lê Thánh Tông's large army, fresh from the wars on Champa (1471) and Laos (1479)"
+    },
+    "darfur": {
+      "template": "africa"
+    },
+    "date": {
+      "template": "east-asia"
+    },
+    "delhi": {
+      "template": "india",
+      "forces": {
+        "men-at-arms": 10,
+        "light-cavalry": 8,
+        "archers": 10,
+        "levy-spearmen": 20
+      },
+      "note": "Bahlul Lodi's Afghan horse, war elephants and foot"
+    },
+    "denmark": {
+      "template": "europe",
+      "forces": {
+        "men-at-arms": 2,
+        "levy-spearmen": 6,
+        "archers": 2,
+        "handgunners": 1,
+        "pikemen": 1
+      },
+      "note": "The Kalmar king's retinues and German mercenaries"
+    },
+    "desmond": {
+      "template": "europe"
+    },
+    "dorpat": {
+      "template": "islamic"
+    },
+    "dulkadir": {
+      "template": "islamic"
+    },
+    "england": {
+      "template": "europe",
+      "forces": {
+        "men-at-arms": 2,
+        "archers": 6,
+        "levy-spearmen": 4
+      },
+      "note": "No standing army: the lords' retinues of men-at-arms and longbowmen"
+    },
+    "ethiopia": {
+      "template": "africa",
+      "forces": {
+        "levy-spearmen": 25,
+        "light-cavalry": 5,
+        "men-at-arms": 3,
+        "archers": 5
+      },
+      "note": "The negus's regiments (chewa) and provincial levies"
+    },
+    "ferrara": {
+      "template": "europe"
+    },
+    "florence": {
+      "template": "europe"
+    },
+    "france": {
+      "template": "europe",
+      "forces": {
+        "men-at-arms": 9,
+        "light-cavalry": 6,
+        "archers": 12,
+        "pikemen": 5,
+        "handgunners": 2,
+        "levy-spearmen": 5,
+        "bombards": 4
+      },
+      "note": "Louis XI's compagnies d'ordonnance (about 3,000 lances), francs-archers, Swiss pikes in pay, Europe's best artillery"
+    },
+    "gajapatis": {
+      "template": "india"
+    },
+    "gelgel": {
+      "template": "southeast-asia"
+    },
+    "genoa": {
+      "template": "europe"
+    },
+    "gilan": {
+      "template": "islamic"
+    },
+    "gowa": {
+      "template": "southeast-asia"
+    },
+    "granada": {
+      "template": "islamic"
+    },
+    "great-horde": {
+      "template": "steppe",
+      "forces": {
+        "light-cavalry": 30,
+        "men-at-arms": 3,
+        "archers": 2
+      },
+      "note": "The Horde's horse archers, weakened after the Ugra"
+    },
+    "gujarat": {
+      "template": "india",
+      "forces": {
+        "men-at-arms": 5,
+        "light-cavalry": 4,
+        "archers": 6,
+        "levy-spearmen": 12,
+        "handgunners": 1,
+        "bombards": 1
+      },
+      "note": "Mahmud Begada's army, fresh from taking Champaner (1484)"
+    },
+    "guria": {
+      "template": "islamic"
+    },
+    "gurma": {
+      "template": "africa"
+    },
+    "hafsids": {
+      "template": "islamic",
+      "forces": {
+        "light-cavalry": 6,
+        "men-at-arms": 2,
+        "archers": 2,
+        "levy-spearmen": 6
+      },
+      "note": "The Hafsid sultan's guard and Arab horse"
+    },
+    "hanthawaddy": {
+      "template": "southeast-asia"
+    },
+    "hatakeyama": {
+      "template": "east-asia"
+    },
+    "holstein": {
+      "template": "europe"
+    },
+    "hormuz": {
+      "template": "islamic"
+    },
+    "hosokawa": {
+      "template": "east-asia"
+    },
+    "hospitallers": {
+      "template": "islamic"
+    },
+    "hre": {
+      "template": "europe",
+      "forces": {
+        "levy-spearmen": 15,
+        "pikemen": 4,
+        "men-at-arms": 6,
+        "light-cavalry": 3,
+        "handgunners": 3,
+        "archers": 4,
+        "bombards": 2
+      },
+      "note": "The Emperor's and the princes' contingents; the Landsknechte come from 1487"
+    },
+    "hsenwi": {
+      "template": "east-asia"
+    },
+    "hsipaw": {
+      "template": "east-asia"
+    },
+    "hungary": {
+      "template": "europe",
+      "forces": {
+        "men-at-arms": 6,
+        "light-cavalry": 8,
+        "pikemen": 2,
+        "handgunners": 4,
+        "archers": 2,
+        "levy-spearmen": 6,
+        "bombards": 2
+      },
+      "note": "Matthias Corvinus's Black Army, about 20,000 to 28,000, one man in four with a handgun"
+    },
+    "ife": {
+      "template": "africa"
+    },
+    "igala": {
+      "template": "africa"
+    },
+    "imagawa": {
+      "template": "east-asia"
+    },
+    "imereti": {
+      "template": "islamic"
+    },
+    "inca": {
+      "template": "americas",
+      "forces": {
+        "levy-spearmen": 40,
+        "archers": 10,
+        "pikemen": 10
+      },
+      "note": "Topa Inca's levies by the mit'a, with slingers counted as archers"
+    },
+    "isles": {
+      "template": "europe"
+    },
+    "itza": {
+      "template": "americas"
+    },
+    "jabrids": {
+      "template": "islamic"
+    },
+    "jaffna": {
+      "template": "india"
+    },
+    "japan": {
+      "template": "east-asia",
+      "forces": {
+        "levy-spearmen": 8,
+        "archers": 4,
+        "men-at-arms": 2,
+        "pikemen": 4
+      },
+      "note": "The Ashikaga shogun's own forces, small among the warring daimyo"
+    },
+    "jolof": {
+      "template": "africa"
+    },
+    "joseon": {
+      "template": "east-asia",
+      "forces": {
+        "archers": 10,
+        "light-cavalry": 5,
+        "levy-spearmen": 15,
+        "handgunners": 2,
+        "men-at-arms": 2
+      },
+      "note": "Seongjong's Five Garrisons"
+    },
+    "kaffa": {
+      "template": "africa"
+    },
+    "kakheti": {
+      "template": "islamic"
+    },
+    "kakongo": {
+      "template": "africa"
+    },
+    "kandy": {
+      "template": "india"
+    },
+    "kano": {
+      "template": "africa"
+    },
+    "kaqchikel": {
+      "template": "americas"
+    },
+    "kara-del": {
+      "template": "east-asia"
+    },
+    "kartli": {
+      "template": "islamic"
+    },
+    "kashmir": {
+      "template": "india"
+    },
+    "kathiri": {
+      "template": "africa"
+    },
+    "katsina": {
+      "template": "africa"
+    },
+    "kazakh": {
+      "template": "steppe"
+    },
+    "kazan": {
+      "template": "steppe",
+      "forces": {
+        "light-cavalry": 12,
+        "men-at-arms": 2,
+        "archers": 2,
+        "levy-spearmen": 2
+      },
+      "note": "The khan's Tatar horse"
+    },
+    "kedah": {
+      "template": "southeast-asia"
+    },
+    "kelantan": {
+      "template": "southeast-asia"
+    },
+    "kengtung": {
+      "template": "southeast-asia"
+    },
+    "khandesh": {
+      "template": "india"
+    },
+    "kikuchi": {
+      "template": "east-asia"
+    },
+    "kildare": {
+      "template": "europe"
+    },
+    "kilwa": {
+      "template": "africa"
+    },
+    "kitabatake": {
+      "template": "east-asia"
+    },
+    "koga-kubo": {
+      "template": "east-asia"
+    },
+    "kongo": {
+      "template": "africa",
+      "forces": {
+        "levy-spearmen": 20,
+        "archers": 5
+      },
+      "note": "The manikongo's levies, before the Portuguese came (1483)"
+    },
+    "kotte": {
+      "template": "india"
+    },
+    "kwararafa": {
+      "template": "africa"
+    },
+    "kyogoku": {
+      "template": "east-asia"
+    },
+    "lan-na": {
+      "template": "southeast-asia"
+    },
+    "lan-xang": {
+      "template": "southeast-asia"
+    },
+    "liege": {
+      "template": "europe"
+    },
+    "lithuania": {
+      "template": "europe",
+      "forces": {
+        "light-cavalry": 8,
+        "men-at-arms": 2,
+        "levy-spearmen": 6,
+        "archers": 2
+      },
+      "note": "The grand duke's horse and the boyars' retinues"
+    },
+    "livonian-order": {
+      "template": "islamic"
+    },
+    "loango": {
+      "template": "africa"
+    },
+    "lucca": {
+      "template": "europe"
+    },
+    "luwu": {
+      "template": "southeast-asia"
+    },
+    "luxembourg": {
+      "template": "europe"
+    },
+    "mahra": {
+      "template": "islamic"
+    },
+    "majapahit": {
+      "template": "southeast-asia",
+      "forces": {
+        "levy-spearmen": 15,
+        "archers": 5,
+        "men-at-arms": 1
+      },
+      "note": "A waning court's levies"
+    },
+    "malacca": {
+      "template": "southeast-asia",
+      "forces": {
+        "levy-spearmen": 8,
+        "archers": 3,
+        "handgunners": 1
+      },
+      "note": "The sultanate's guards and Orang Laut"
+    },
+    "mali": {
+      "template": "africa",
+      "forces": {
+        "levy-spearmen": 12,
+        "light-cavalry": 4,
+        "archers": 4,
+        "men-at-arms": 2
+      },
+      "note": "A shrinking empire's levies and horse"
+    },
+    "malindi": {
+      "template": "africa"
+    },
+    "malwa": {
+      "template": "india",
+      "forces": {
+        "men-at-arms": 4,
+        "light-cavalry": 4,
+        "archers": 6,
+        "levy-spearmen": 12
+      },
+      "note": "Ghiyath Shah's quiet court and its guard"
+    },
+    "mamluks": {
+      "template": "islamic",
+      "forces": {
+        "men-at-arms": 12,
+        "light-cavalry": 8,
+        "archers": 5,
+        "levy-spearmen": 8,
+        "handgunners": 1,
+        "bombards": 1
+      },
+      "note": "Qaitbay's mamluks, about 10,000 to 15,000, with Bedouin horse and the halqa"
+    },
+    "mani": {
+      "template": "americas"
+    },
+    "mantua": {
+      "template": "europe"
+    },
+    "masovia": {
+      "template": "europe"
+    },
+    "mazandaran": {
+      "template": "islamic"
+    },
+    "mccarthy-mor": {
+      "template": "europe"
+    },
+    "mecca": {
+      "template": "islamic"
+    },
+    "medri-bahri": {
+      "template": "africa"
+    },
+    "mewar": {
+      "template": "india"
+    },
+    "milan": {
+      "template": "europe"
+    },
+    "ming": {
+      "template": "east-asia",
+      "forces": {
+        "men-at-arms": 30,
+        "light-cavalry": 20,
+        "archers": 40,
+        "levy-spearmen": 60,
+        "pikemen": 10,
+        "handgunners": 20,
+        "bombards": 5
+      },
+      "note": "Of a nominal million and more in the guards, the field armies on the northern frontier; firearms were common"
+    },
+    "modena": {
+      "template": "europe"
+    },
+    "moghulistan": {
+      "template": "islamic"
+    },
+    "mohnyin": {
+      "template": "east-asia"
+    },
+    "moldavia": {
+      "template": "islamic"
+    },
+    "mombasa": {
+      "template": "africa"
+    },
+    "mong-nai": {
+      "template": "southeast-asia"
+    },
+    "montferrat": {
+      "template": "europe"
+    },
+    "morocco": {
+      "template": "islamic",
+      "forces": {
+        "light-cavalry": 8,
+        "men-at-arms": 2,
+        "archers": 3,
+        "levy-spearmen": 6
+      },
+      "note": "The Wattasid regent's horse and tribal levies"
+    },
+    "mrauk-u": {
+      "template": "southeast-asia"
+    },
+    "muisca": {
+      "template": "americas"
+    },
+    "multan": {
+      "template": "india"
+    },
+    "muscovy": {
+      "template": "islamic",
+      "forces": {
+        "light-cavalry": 20,
+        "men-at-arms": 3,
+        "archers": 5,
+        "levy-spearmen": 6,
+        "handgunners": 1,
+        "bombards": 1
+      },
+      "note": "Ivan III's pomestie horse after the stand on the Ugra (1480), with the first guns cast by Italians"
+    },
+    "mushasha": {
+      "template": "islamic"
+    },
+    "mutapa": {
+      "template": "africa"
+    },
+    "nanbu": {
+      "template": "east-asia"
+    },
+    "naples": {
+      "template": "europe",
+      "forces": {
+        "men-at-arms": 5,
+        "light-cavalry": 2,
+        "archers": 3,
+        "levy-spearmen": 4,
+        "handgunners": 1,
+        "bombards": 1
+      },
+      "note": "Ferrante's army in the War of Ferrara, after retaking Otranto in 1481"
+    },
+    "navarre": {
+      "template": "europe"
+    },
+    "ndongo": {
+      "template": "africa"
+    },
+    "ngoyo": {
+      "template": "africa"
+    },
+    "nogai": {
+      "template": "steppe"
+    },
+    "northern-yuan": {
+      "template": "east-asia"
+    },
+    "nri": {
+      "template": "africa"
+    },
+    "nupe": {
+      "template": "africa"
+    },
+    "offaly": {
+      "template": "europe"
+    },
+    "ogasawara": {
+      "template": "east-asia"
+    },
+    "ogigayatsu-uesugi": {
+      "template": "east-asia"
+    },
+    "oirat": {
+      "template": "steppe"
+    },
+    "oman": {
+      "template": "islamic"
+    },
+    "ormond": {
+      "template": "europe"
+    },
+    "osel-wiek": {
+      "template": "europe"
+    },
+    "otomo": {
+      "template": "east-asia"
+    },
+    "ottomans": {
+      "template": "islamic",
+      "forces": {
+        "handgunners": 10,
+        "men-at-arms": 25,
+        "light-cavalry": 20,
+        "levy-spearmen": 15,
+        "archers": 5,
+        "bombards": 3
+      },
+      "note": "Janissaries about 10,000; the Porte's and the timar sipahis about 25,000 under arms; akıncı raiders, azaps and the Porte's guns"
+    },
+    "ouchi": {
+      "template": "east-asia"
+    },
+    "oyo": {
+      "template": "africa"
+    },
+    "pagaruyung": {
+      "template": "southeast-asia"
+    },
+    "papal-states": {
+      "template": "europe",
+      "forces": {
+        "men-at-arms": 3,
+        "light-cavalry": 1,
+        "archers": 2,
+        "levy-spearmen": 3,
+        "handgunners": 1
+      },
+      "note": "Sixtus IV's condottieri"
+    },
+    "pasai": {
+      "template": "southeast-asia"
+    },
+    "pate": {
+      "template": "africa"
+    },
+    "pattani": {
+      "template": "southeast-asia"
+    },
+    "phagmodrupa": {
+      "template": "india"
+    },
+    "piombino": {
+      "template": "europe"
+    },
+    "poland": {
+      "template": "europe",
+      "forces": {
+        "light-cavalry": 4,
+        "men-at-arms": 3,
+        "archers": 2,
+        "levy-spearmen": 8,
+        "handgunners": 1
+      },
+      "note": "The standing guard of the south-east (obrona potoczna) and the crown's retinues; the general levy is not standing"
+    },
+    "portugal": {
+      "template": "europe",
+      "forces": {
+        "men-at-arms": 2,
+        "light-cavalry": 2,
+        "archers": 3,
+        "levy-spearmen": 5,
+        "handgunners": 1,
+        "bombards": 1
+      },
+      "note": "John II's household and the garrisons of the Moroccan fortresses"
+    },
+    "pskov": {
+      "template": "islamic"
+    },
+    "purepecha": {
+      "template": "americas",
+      "forces": {
+        "levy-spearmen": 15,
+        "archers": 8
+      },
+      "note": "The cazonci's levies and bowmen"
+    },
+    "quiche": {
+      "template": "americas"
+    },
+    "ragusa": {
+      "template": "europe"
+    },
+    "ramadan": {
+      "template": "islamic"
+    },
+    "riga": {
+      "template": "europe"
+    },
+    "rinpungpa": {
+      "template": "india"
+    },
+    "rokkaku": {
+      "template": "east-asia"
+    },
+    "rwanda": {
+      "template": "africa"
+    },
+    "ryazan": {
+      "template": "islamic"
+    },
+    "ryukyu": {
+      "template": "east-asia"
+    },
+    "saluzzo": {
+      "template": "europe"
+    },
+    "salzburg": {
+      "template": "europe"
+    },
+    "samtskhe": {
+      "template": "islamic"
+    },
+    "san-marino": {
+      "template": "europe"
+    },
+    "savoy": {
+      "template": "europe"
+    },
+    "scotland": {
+      "template": "europe",
+      "forces": {
+        "levy-spearmen": 8,
+        "pikemen": 3,
+        "light-cavalry": 2,
+        "archers": 1
+      },
+      "note": "The common army of spearmen in schiltrons, Border horse"
+    },
+    "shaki": {
+      "template": "islamic"
+    },
+    "shiba": {
+      "template": "east-asia"
+    },
+    "shimazu": {
+      "template": "east-asia"
+    },
+    "shirvan": {
+      "template": "islamic"
+    },
+    "shoni": {
+      "template": "east-asia"
+    },
+    "sibir": {
+      "template": "steppe"
+    },
+    "siena": {
+      "template": "europe"
+    },
+    "sindh": {
+      "template": "india"
+    },
+    "songhai": {
+      "template": "africa",
+      "forces": {
+        "light-cavalry": 10,
+        "men-at-arms": 5,
+        "levy-spearmen": 15,
+        "archers": 6
+      },
+      "note": "Sunni Ali's horse and the river fleet's men"
+    },
+    "sotuta": {
+      "template": "americas"
+    },
+    "sulu": {
+      "template": "southeast-asia"
+    },
+    "sunda": {
+      "template": "southeast-asia"
+    },
+    "sweden": {
+      "template": "europe",
+      "forces": {
+        "levy-spearmen": 6,
+        "archers": 2,
+        "pikemen": 1,
+        "men-at-arms": 1
+      },
+      "note": "Sten Sture's peasant levies and the lords' horse"
+    },
+    "swiss": {
+      "template": "europe"
+    },
+    "tahirids": {
+      "template": "africa"
+    },
+    "takeda": {
+      "template": "east-asia"
+    },
+    "tarki": {
+      "template": "islamic"
+    },
+    "ternate": {
+      "template": "southeast-asia"
+    },
+    "teutonic-order": {
+      "template": "europe"
+    },
+    "thomond": {
+      "template": "europe"
+    },
+    "tidore": {
+      "template": "southeast-asia"
+    },
+    "timurids": {
+      "template": "islamic",
+      "forces": {
+        "light-cavalry": 20,
+        "men-at-arms": 6,
+        "archers": 4,
+        "levy-spearmen": 8
+      },
+      "note": "Sultan Husayn Bayqara's horse in Khorasan"
+    },
+    "tir-conaill": {
+      "template": "europe"
+    },
+    "tir-eoghain": {
+      "template": "europe"
+    },
+    "tlaxcala": {
+      "template": "americas"
+    },
+    "tlemcen": {
+      "template": "islamic"
+    },
+    "togashi": {
+      "template": "east-asia"
+    },
+    "toki": {
+      "template": "east-asia"
+    },
+    "tondo": {
+      "template": "southeast-asia"
+    },
+    "torwa": {
+      "template": "africa"
+    },
+    "trent": {
+      "template": "europe"
+    },
+    "tututepec": {
+      "template": "americas"
+    },
+    "tver": {
+      "template": "islamic"
+    },
+    "uesugi": {
+      "template": "east-asia"
+    },
+    "venice": {
+      "template": "europe",
+      "forces": {
+        "men-at-arms": 8,
+        "light-cavalry": 4,
+        "archers": 3,
+        "handgunners": 2,
+        "levy-spearmen": 3,
+        "bombards": 2
+      },
+      "note": "Condottieri in the Republic's pay during the War of Ferrara (1482-1484), and Albanian and Greek stradiots"
+    },
+    "vijayanagara": {
+      "template": "india",
+      "forces": {
+        "men-at-arms": 10,
+        "light-cavalry": 6,
+        "archers": 15,
+        "levy-spearmen": 40
+      },
+      "note": "The rayas' great host of foot, with elephants and imported horse"
+    },
+    "vyatka": {
+      "template": "islamic"
+    },
+    "wallachia": {
+      "template": "islamic"
+    },
+    "wogodogo": {
+      "template": "africa"
+    },
+    "yamana": {
+      "template": "east-asia"
+    },
+    "yatenga": {
+      "template": "africa"
+    },
+    "zapotecs": {
+      "template": "americas"
+    },
+    "zaydi-imamate": {
+      "template": "africa"
+    },
+    "zazzau": {
+      "template": "africa"
+    }
+  }
+}

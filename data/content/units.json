@@ -1,0 +1,18 @@
+[
+  {"id": "levy-spearmen", "name": "Levy spearmen", "arm": "foot", "icon": "spears", "cost": 1200, "upkeep": 250, "trainDays": 30, "fire": 0, "shock": 2, "defence": 2, "siege": 0, "speedPct": 100,
+   "localNames": [{"name": "Azaps", "nations": ["ottomans"]}, {"name": "Ashigaru", "nations": ["japan"]}]},
+  {"id": "pikemen", "name": "Pikemen", "arm": "foot", "icon": "pikeman", "cost": 2500, "upkeep": 450, "trainDays": 90, "fire": 0, "shock": 3, "defence": 4, "siege": 0, "speedPct": 100, "antiHorse": true,
+   "materials": [{"id": "iron", "amount": 2}]},
+  {"id": "archers", "name": "Archers", "arm": "foot", "icon": "bow-arrow", "cost": 2000, "upkeep": 400, "trainDays": 60, "fire": 3, "shock": 1, "defence": 2, "siege": 0, "speedPct": 100,
+   "localNames": [{"name": "Crossbowmen", "nations": ["castile", "aragon", "portugal", "venice", "naples", "papal-states", "hre", "hungary", "poland", "denmark", "sweden"]}, {"name": "Francs-archers", "nations": ["france"]}, {"name": "Longbowmen", "nations": ["england"]}]},
+  {"id": "handgunners", "name": "Handgunners", "arm": "foot", "icon": "musket", "cost": 3500, "upkeep": 600, "trainDays": 120, "fire": 4, "shock": 1, "defence": 2, "siege": 1, "speedPct": 100, "building": "foundry",
+   "materials": [{"id": "iron", "amount": 3}],
+   "localNames": [{"name": "Janissaries", "nations": ["ottomans"]}, {"name": "Espingarderos", "nations": ["castile", "aragon"]}]},
+  {"id": "light-cavalry", "name": "Light cavalry", "arm": "horse", "icon": "horse-head", "cost": 3000, "upkeep": 550, "trainDays": 90, "fire": 1, "shock": 3, "defence": 1, "siege": 0, "speedPct": 130,
+   "localNames": [{"name": "Akıncıs", "nations": ["ottomans"]}, {"name": "Stradiots", "nations": ["venice", "naples"]}, {"name": "Hussars", "nations": ["hungary"]}, {"name": "Jinetes", "nations": ["castile", "aragon", "portugal"]}, {"name": "Horse archers", "nations": ["great-horde", "kazan", "timurids", "aq-qoyunlu", "muscovy", "lithuania", "ming"]}]},
+  {"id": "men-at-arms", "name": "Men-at-arms", "arm": "horse", "icon": "mounted-knight", "cost": 6000, "upkeep": 1000, "trainDays": 180, "fire": 0, "shock": 5, "defence": 3, "siege": 0, "speedPct": 110, "building": "stables",
+   "materials": [{"id": "iron", "amount": 4}],
+   "localNames": [{"name": "Sipahis", "nations": ["ottomans"]}, {"name": "Mamluks", "nations": ["mamluks"]}, {"name": "Gendarmes", "nations": ["france"]}, {"name": "Samurai", "nations": ["japan"]}, {"name": "War elephants", "nations": ["delhi", "bahmanis", "vijayanagara", "bengal", "malwa", "gujarat", "ayutthaya", "ava"]}]},
+  {"id": "bombards", "name": "Bombards", "arm": "guns", "icon": "cannon", "cost": 8000, "upkeep": 1200, "trainDays": 240, "fire": 5, "shock": 0, "defence": 0, "siege": 3, "speedPct": 70, "building": "foundry",
+   "materials": [{"id": "iron", "amount": 10}]}
+]

@@ -42,9 +42,6 @@ pub struct Rules {
     pub manpower_refill_months: i64,
     /// Men in a regiment at full strength.
     pub regiment_men: u32,
-    /// What raising a regiment costs, and its monthly upkeep.
-    pub regiment_cost: i64,
-    pub regiment_upkeep: i64,
     /// Percent of its manpower each nation has under arms on 1 January 1483, as far as half its tax pays for them.
     pub starting_army_pct: i64,
     /// How far an army marches in a day on open ground, in km.
@@ -204,6 +201,80 @@ pub struct Building {
     /// buildings by `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving
     /// one free). Walls go by `pop` or `capital`, either, and a town takes the strongest that fits.
     pub start: Option<Start>,
+}
+
+/// units.json: the kinds of regiment every nation can train.
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Unit {
+    pub id: String,
+    pub name: String,
+    pub arm: Arm,
+    /// Its symbol: a game-icons.net name.
+    pub icon: String,
+    /// What training a regiment costs, and its monthly upkeep.
+    pub cost: i64,
+    pub upkeep: i64,
+    pub train_days: u32,
+    /// What its men do in battle each day, 0 to 5: harm from afar, harm at close quarters, and how well they stand
+    /// harm.
+    pub fire: u32,
+    pub shock: u32,
+    pub defence: u32,
+    /// How much it shortens a siege, 0 to 5.
+    pub siege: u32,
+    /// Its marching speed, in percent of a day's march.
+    pub speed_pct: u32,
+    /// Blunts horse charging it.
+    #[serde(default)]
+    pub anti_horse: bool,
+    /// A building the training town must have.
+    pub building: Option<String>,
+    /// Needs a regiment's training uses up, besides money.
+    #[serde(default)]
+    pub materials: Vec<Amount>,
+    /// What some nations call it.
+    #[serde(default)]
+    pub local_names: Vec<LocalName>,
+}
+
+#[derive(Clone, Copy, Deserialize, JsonSchema)]
+#[serde(rename_all = "lowercase")]
+pub enum Arm {
+    Foot,
+    Horse,
+    Guns,
+}
+
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct LocalName {
+    pub name: String,
+    pub nations: Vec<String>,
+}
+
+/// armies.json: what each nation had under arms on 1 January 1483, and the mix of regiments it keeps.
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Armies {
+    #[serde(rename = "$schema", default)]
+    pub schema: Option<String>,
+    pub note: String,
+    /// Each template's share of each unit, in percent.
+    pub templates: BTreeMap<String, BTreeMap<String, u32>>,
+    /// Every nation's.
+    pub nations: BTreeMap<String, NationArmy>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct NationArmy {
+    pub template: String,
+    /// Regiments of each unit at its capital on 1 January 1483; without them, its manpower and tax decide.
+    #[serde(default)]
+    pub forces: BTreeMap<String, u32>,
+    /// What the forces stand for, and the sources' word on them.
+    pub note: Option<String>,
 }
 
 #[derive(Deserialize, JsonSchema)]
