@@ -369,7 +369,8 @@ func show_army(army: Dictionary, names: Callable, county_name: Callable, others:
 	if not mine:
 		_panel.visible = true
 		return
-	_rows.add_child(Style.label("Right-click a county to march there.", "italic"))
+	var how := "Tap" if OS.has_feature("mobile") else "Right-click"
+	_rows.add_child(Style.label("%s a county to march there." % how, "italic"))
 	var actions := HFlowContainer.new()
 	actions.add_theme_constant_override("h_separation", 6)
 	actions.add_theme_constant_override("v_separation", 6)

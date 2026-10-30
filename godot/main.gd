@@ -2,8 +2,8 @@ extends Node3D
 ## The map of 1483 and the game running on the sim's own thread (the bridge's SimHost), the AI playing every nation
 ## but the player's. Selecting goes country first: a click picks the nation holding the county (lit with its
 ## subjects), a second click on its land picks the province and the county; a click on a banner picks an army, and
-## with one of the player's armies picked, a right-click on a county marches it there; otherwise right-click or Escape
-## steps back. The C key hands 500 random counties to random nations, for the bench.
+## with one of the player's armies picked, a right-click on a county marches it there (on a touch screen, which has no
+## right-click, a tap does); otherwise right-click, Escape or Android's back steps back. The C key hands 500 random counties to random nations, for the bench.
 ##
 ##   godot --path godot -- --bench <dir>
 ## saves screenshots into <dir>, times a pan with conquests, prints the result and quits;
@@ -30,8 +30,9 @@ const PLAYER := "ottomans"
 const PANEL_EVERY_MS := 1000
 ## The least time between placing names again after borders change.
 const NAMES_EVERY_MS := 500
-## How far a press may move and still count as a click (screen pixels).
+## How far a press may move and still count as a click (screen pixels), with the mouse and with a finger.
 const CLICK_SLOP := 6.0
+const TAP_SLOP := 20.0
 
 @onready var map: WorldMap = $Map
 @onready var terrain: Terrain = $Terrain
@@ -245,7 +246,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Touch arrives as touch events; the mouse events Godot makes from them are left to the camera to ignore.
 	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
 		return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT or event is InputEventScreenTouch:
+	if event is InputEventScreenTouch:
+		# A finger: a tap on a banner picks its army; with one of the player's armies picked, a tap elsewhere marches it.
+		if event.pressed:
+			_press_at = event.position if event.index == 0 else null
+		elif _press_at != null and event.position.distance_to(_press_at) < TAP_SLOP:
+			_press_at = null
+			if markers.army_at(event.position, true) or not _march_to(event.position):
+				_select_at(event.position, true)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_press_at = event.position
 		elif _press_at != null and event.position.distance_to(_press_at) < CLICK_SLOP:
@@ -254,6 +263,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		if not _march_to(event.position):
 			_step_back()
+
+
+func _notification(what: int) -> void:
+	# Android's back button or gesture (project.godot keeps it from quitting the game).
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_step_back()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -277,8 +292,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 ## A banner picks its army. Otherwise country first: a county of another nation picks that nation; one of the picked
 ## nation's, or land no state holds, picks the province and the county.
-func _select_at(screen: Vector2) -> void:
-	var army := markers.army_at(screen)
+func _select_at(screen: Vector2, finger := false) -> void:
+	var army := markers.army_at(screen, finger)
 	if army:
 		_select_army(army)
 		return

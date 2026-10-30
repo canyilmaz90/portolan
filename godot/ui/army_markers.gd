@@ -37,10 +37,10 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 
-## The army whose banner is under a screen point, or 0.
-func army_at(screen: Vector2) -> int:
+## The army whose banner is under a screen point, or 0; a finger gets a wider margin than the mouse.
+func army_at(screen: Vector2, finger := false) -> int:
 	for id in _drawn:
-		if Rect2(_drawn[id] - Vector2(PLATE.x / 2.0, PLATE.y), PLATE).grow(3.0).has_point(screen):
+		if Rect2(_drawn[id] - Vector2(PLATE.x / 2.0, PLATE.y), PLATE).grow(10.0 if finger else 3.0).has_point(screen):
 			return id
 	return 0
 
