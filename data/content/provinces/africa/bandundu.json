@@ -131,26 +131,6 @@
               "richness": 2
             }
           ]
-        },
-        {
-          "id": "nioki",
-          "name": "Nioki",
-          "lonLat": [
-            17.68,
-            -2.72
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
         }
       ],
       "landmarks": []
@@ -198,6 +178,26 @@
             },
             {
               "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "nioki",
+          "name": "Nioki",
+          "lonLat": [
+            17.68,
+            -2.72
+          ],
+          "pop": 12800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
               "richness": 2
             }
           ]

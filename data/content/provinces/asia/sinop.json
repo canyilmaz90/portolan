@@ -85,6 +85,16 @@
             42.03
           ],
           "note": "Sea walls on the isthmus of the peninsula"
+        },
+        {
+          "id": "cape-ince",
+          "name": "İnce Burun",
+          "kind": "natural",
+          "lonLat": [
+            35.18,
+            42.04
+          ],
+          "note": "The northernmost point of Anatolia"
         }
       ]
     },

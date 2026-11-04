@@ -31,28 +31,6 @@
             }
           ],
           "note": "Skrunda hill-fort"
-        },
-        {
-          "id": "pavilosta",
-          "name": "Pāvilosta",
-          "lonLat": [
-            21.19,
-            56.89
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "amber",
-              "richness": 2
-            }
-          ],
-          "note": "Coast of Curonia"
         }
       ],
       "landmarks": []
@@ -104,6 +82,28 @@
             }
           ],
           "note": "Cape Kolka, Livonian coast"
+        },
+        {
+          "id": "pavilosta",
+          "name": "Pāvilosta",
+          "lonLat": [
+            21.19,
+            56.89
+          ],
+          "pop": 6500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "amber",
+              "richness": 2
+            }
+          ],
+          "note": "Coast of Curonia"
         }
       ],
       "landmarks": []

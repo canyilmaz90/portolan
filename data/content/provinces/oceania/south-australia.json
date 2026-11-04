@@ -289,31 +289,6 @@
             }
           ],
           "note": "Adnyamathanha country"
-        },
-        {
-          "id": "roxby-downs-australia",
-          "name": "Roxby Downs",
-          "lonLat": [
-            136.89,
-            -30.56
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "uranium",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 3
-            }
-          ],
-          "note": "Olympic Dam, ores unknown"
         }
       ],
       "landmarks": []
@@ -421,6 +396,31 @@
           ],
           "port": true,
           "note": "Mirning coast"
+        },
+        {
+          "id": "roxby-downs-australia",
+          "name": "Roxby Downs",
+          "lonLat": [
+            136.89,
+            -30.56
+          ],
+          "pop": 1400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "uranium",
+              "richness": 4
+            },
+            {
+              "id": "copper",
+              "richness": 3
+            }
+          ],
+          "note": "Olympic Dam, ores unknown"
         },
         {
           "id": "andamooka-australia",

@@ -55,28 +55,6 @@
           "note": "Harbor and coal country"
         },
         {
-          "id": "mackay-australia",
-          "name": "Mackay",
-          "lonLat": [
-            149.19,
-            -21.14
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Yuibera country"
-        },
-        {
           "id": "emerald-australia",
           "name": "Emerald",
           "lonLat": [
@@ -708,6 +686,28 @@
             }
           ],
           "note": "Wet coast of the Warrgamay"
+        },
+        {
+          "id": "mackay-australia",
+          "name": "Mackay",
+          "lonLat": [
+            149.19,
+            -21.14
+          ],
+          "pop": 3400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "port": true,
+          "note": "Yuibera country"
         },
         {
           "id": "charters-towers-australia",

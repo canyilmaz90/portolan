@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "tarsus",
   "name": "Tarsus",
-  "holder": "mamluks",
+  "holder": "ramadan",
   "capital": "tarsus",
   "counties": [
     {

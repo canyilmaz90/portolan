@@ -181,6 +181,27 @@
           "note": "Finke river"
         },
         {
+          "id": "yulara-australia",
+          "name": "Yulara",
+          "lonLat": [
+            130.99,
+            -25.24
+          ],
+          "pop": 1700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 1
+            },
+            {
+              "id": "stone",
+              "richness": 1
+            }
+          ],
+          "note": "Anangu around Uluru"
+        },
+        {
           "id": "papunya-australia",
           "name": "Papunya",
           "lonLat": [
@@ -392,27 +413,6 @@
             }
           ],
           "note": "McArthur river"
-        },
-        {
-          "id": "yulara-australia",
-          "name": "Yulara",
-          "lonLat": [
-            130.99,
-            -25.24
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Anangu around Uluru"
         },
         {
           "id": "palmerston-australia",

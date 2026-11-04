@@ -188,11 +188,13 @@ Result (4 November):
 - **64 provinces and 234 counties** in and around Anatolia (before step 10: 30 and 119), named as the Ottomans and their neighbors named them:
   - **Ottoman Anatolia:** the seventeen sanjaks of the Anadolu beylerbeylik in Bayezid II's register (Kütahya with Denizli as its kaza Lâdik, Hüdavendigâr, Saruhan, Aydın, Menteşe with Bodrum, Karesi with Bergama, Biga, Koca-ili, Sultanönü, Karahisar-ı Sahib, Hamid, Teke, Alaiye, Ankara, Kangırı, Kastamonu, Bolu), the Rum beylerbeylik (Amasya, Çorum, Tokat, Sivas with Gürün, Karahisar-ı Şarki, Canik, Trabzon with Arhavi), the Karaman beylerbeylik (Konya, Akşehir, Beyşehir, Larende, İçel, Aksaray, Niğde, Kayseri with Zamantı, Kırşehir), Sinop, Thrace's Edirne, Vize and Gelibolu, and the upper Euphrates: Bozok, Malatya with Darende, Arapgir and Divriği, Hısn-ı Mansur with Kâhta, Çemişgezek with Dersim, Kiğı and Çapakçur, Erzincan with Kemah, Bayburt and Kelkit, and Erzurum with Aşkale and İspir;
   - **Dulkadir:** Elbistan with Göksun, and Maraş with Andırın and Behisni;
-  - **the Mamluks:** Adana and the Çukurova (the Ramazanid beylik, which held it under them, is gone: the map shows it Mamluk), Tarsus with Korgos, Sis with Ayas and Kars-ı Zülkadriye, Antakya, Ayntab with Kilis, Birecik and Rumkale, and Ruha with Harran, Suruç and Ras al-Ayn;
+  - **the Ramazanids,** the Mamluks' vassals (worldhist draws their land as the Mamluks'; the user's call): Adana with Karaisalı and Ayas, Tarsus with Korgos, and Sis with Kars-ı Zülkadriye and Tell Hamdun;
+  - **the Mamluks:** Antakya, Ayntab with Kilis, Birecik and Rumkale, and Ruha with Harran, Suruç and Ras al-Ayn;
   - **the Aq Qoyunlu:** Harput, Diyarbakır with Siverek, Mardin with Viranşehir, Hısn Keyfa, Bohtan, Bitlis, Van, Hakkari, and Bayezid with Karakilise and Hınıs; Erivan gains Iğdır's plain (Sürmeli) and Şüregel (Ani's side of the Arpaçay);
-  - **Samtskhe:** Tao-Klarjeti (Artvin, Ardahan, Oltu, Tortum) and Kars with Kağızman and Pasin.
+  - **Samtskhe:** Tao-Klarjeti (Artvin, Ardahan, Oltu, Tortum) and Kars with Kağızman and Pasin (Köprüköy with it: the Aras valley between Pasinler and Horasan, through which worldhist's Samtskhe runs).
 - **Across today's borders:** Kilis with A'zaz and Afrin, Birecik with Jarablus, Suruç with Kobani, Harran with Tell Abyad, Ras al-Ayn on both sides, Nusaybin with Qamishli, Cizre with al-Malikiyah, Antakya with Harim, Edirne with Dimetoka, Şüregel with Ani and Gyumri's plain; Amasia goes with Kartli's Lori.
 - **How:** `subregion-splits.json` names each county's districts and province, unit by unit; the towns and landmarks of the old provinces moved to the county they stand in, and 15 small counties got their chief town.
+- **No scraps of land inside others, worldwide:** cutting units between seeds left 9,349 stray pieces (256,000 km²) of counties inside their neighbors' land (land the districts don't cover went to the nearest seed even when its county lay elsewhere: a Dulkadir scrap inside Adana, a piece of Sis's Ayas inside Adana, Yahyalı cut off from Karaisalı). `map:build` now hands each stray to the county it borders most, before provinces are made of counties (`subregions.ts`, `dropStrays`). It never moves land a content town or landmark stands on (within 3 km), and a piece of 1,000 km² or more only if it is enclosed and only within its realm. Twenty-three towns stranded in such slivers moved to the county around them where the realm stays or worldhist agrees (Padang to Pesisir, Nafpaktos and Missolonghi to Aitoloakarnania, Tinnis to Sharqiyah...). Tbilisi, which a strip of Gardabani cut off from its own county, gets Gardabani and Rustavi. What remains detached is history (Venice's ports, Avignon, Montferrat, Tlaxcala, Ceuta and Tangier, Scania), land across a strait or a lake (Üsküdar), or one of 105 big pieces that are a matter of who held them, left for their own regions' turn.
 
 ## v1
 
@@ -200,7 +202,7 @@ Result (4 November):
 - **M7: Markets and trade.** A market per province with prices, trade between markets along land links (goods and buildings come in step 7).
 - **M8: Knowledge and infrastructure, lean.** The field graph with the fields of 1483, their endowments, investment and practice, and what v1 needs unlocked (ships that cross oceans, bastion forts).
 - **M9: Seas and discovery.** Sea zones and coastal waters, fleets, naval battles, sea routes, terra incognita and its 1483 content, exploration, colonies.
-- **M10: The whole world.** All 46 playable nations, the AI for every system, 248 nations at top speed on the laptop and the phone, and a balance harness.
+- **M10: The whole world.** All 46 playable nations, the AI for every system, 249 nations at top speed on the laptop and the phone, and a balance harness.
 - **M11: Polish.** The art pass on the chart and the terrain, the UI pass, saves and settings.
 
 ## After v1

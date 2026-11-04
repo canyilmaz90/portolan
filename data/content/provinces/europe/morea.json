@@ -12,6 +12,28 @@
       "capital": "agrinio",
       "towns": [
         {
+          "id": "nafpaktos",
+          "name": "Nafpaktos",
+          "lonLat": [
+            21.85,
+            38.395
+          ],
+          "pop": 9700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Naupaktos, a naval base"
+        },
+        {
           "id": "agrinio",
           "name": "Agrinio",
           "lonLat": [
@@ -31,6 +53,28 @@
             }
           ],
           "note": "Aitolia plain"
+        },
+        {
+          "id": "missolonghi",
+          "name": "Missolonghi",
+          "lonLat": [
+            21.43,
+            38.37
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 3
+            }
+          ],
+          "note": "Lagoon fisheries"
         }
       ],
       "landmarks": []
@@ -346,50 +390,6 @@
             }
           ],
           "note": "Patrai, Byzantine metropolis with silk and wine"
-        },
-        {
-          "id": "nafpaktos",
-          "name": "Nafpaktos",
-          "lonLat": [
-            21.85,
-            38.395
-          ],
-          "pop": 9700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Naupaktos, a naval base"
-        },
-        {
-          "id": "missolonghi",
-          "name": "Missolonghi",
-          "lonLat": [
-            21.43,
-            38.37
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Lagoon fisheries"
         }
       ],
       "landmarks": []

@@ -65,16 +65,6 @@
       ],
       "landmarks": [
         {
-          "id": "cape-ince",
-          "name": "İnce Burun",
-          "kind": "natural",
-          "lonLat": [
-            35.18,
-            42.04
-          ],
-          "note": "The northernmost point of Anatolia"
-        },
-        {
           "id": "bafra-delta",
           "name": "Kızılırmak delta lakes",
           "kind": "natural",

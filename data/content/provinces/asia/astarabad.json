@@ -53,26 +53,6 @@
           ]
         },
         {
-          "id": "azadshahr",
-          "name": "Azadshahr",
-          "lonLat": [
-            55.17,
-            37.09
-          ],
-          "pop": 19900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
           "id": "bandar-torkaman",
           "name": "Bandar-e Torkaman",
           "lonLat": [

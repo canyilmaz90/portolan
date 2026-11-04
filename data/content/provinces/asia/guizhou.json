@@ -75,6 +75,27 @@
           "note": "Waterfalls and Buyi farms"
         },
         {
+          "id": "liupanshui",
+          "name": "Liupanshui",
+          "lonLat": [
+            104.83,
+            26.59
+          ],
+          "pop": 30300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 5
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Coal-rich Liuzhi hills"
+        },
+        {
           "id": "wangmo",
           "name": "Wangmo",
           "lonLat": [
@@ -177,27 +198,6 @@
             }
           ],
           "note": "Lacquer trees and Yi fields"
-        },
-        {
-          "id": "liupanshui",
-          "name": "Liupanshui",
-          "lonLat": [
-            104.83,
-            26.59
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Coal-rich Liuzhi hills"
         },
         {
           "id": "hezhang",

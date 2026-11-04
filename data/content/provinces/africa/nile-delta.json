@@ -224,28 +224,6 @@
             }
           ],
           "note": "Delta Daqahliyya's farmland"
-        },
-        {
-          "id": "tinnis",
-          "name": "Tinnis",
-          "lonLat": [
-            32.215,
-            31.28
-          ],
-          "pop": 36100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Island city of Lake Manzala famous for its fine linens"
         }
       ],
       "landmarks": []

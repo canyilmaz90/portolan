@@ -33,6 +33,28 @@
       "capital": "padangsidimpuan",
       "towns": [
         {
+          "id": "barus",
+          "name": "Barus",
+          "lonLat": [
+            98.4,
+            2.005
+          ],
+          "pop": 25500,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "spices",
+              "richness": 4
+            },
+            {
+              "id": "fish",
+              "richness": 3
+            }
+          ],
+          "note": "Fansur, port for camphor and benzoin sold to the Arabs, Persians, and Indians"
+        },
+        {
           "id": "padangsidimpuan",
           "name": "Padangsidimpuan",
           "lonLat": [
@@ -52,6 +74,28 @@
             }
           ],
           "note": "Angkola"
+        },
+        {
+          "id": "sibolga",
+          "name": "Sibolga",
+          "lonLat": [
+            98.78,
+            1.74
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Tapian Nauli bay"
         }
       ],
       "landmarks": []
@@ -103,28 +147,6 @@
             }
           ],
           "note": "Toba lakeside"
-        },
-        {
-          "id": "barus",
-          "name": "Barus",
-          "lonLat": [
-            98.4,
-            2.005
-          ],
-          "pop": 25500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fansur, port for camphor and benzoin sold to the Arabs, Persians, and Indians"
         },
         {
           "id": "kabanjahe",
@@ -188,28 +210,6 @@
             }
           ],
           "note": "Silindung valley"
-        },
-        {
-          "id": "sibolga",
-          "name": "Sibolga",
-          "lonLat": [
-            98.78,
-            1.74
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Tapian Nauli bay"
         }
       ],
       "landmarks": [

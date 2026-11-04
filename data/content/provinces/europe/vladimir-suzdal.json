@@ -50,6 +50,26 @@
               "richness": 2
             }
           ]
+        },
+        {
+          "id": "kovrov",
+          "name": "Kovrov",
+          "lonLat": [
+            41.32,
+            56.36
+          ],
+          "pop": 10800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
         }
       ],
       "landmarks": []
@@ -409,26 +429,6 @@
             }
           ],
           "note": "Kideksha, old village on the Nerl"
-        },
-        {
-          "id": "kovrov",
-          "name": "Kovrov",
-          "lonLat": [
-            41.32,
-            56.36
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
         }
       ],
       "landmarks": [

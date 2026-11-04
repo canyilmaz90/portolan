@@ -1,4 +1,5 @@
-// Build the world map from Natural Earth admin-1 + our mapping, sea-zone seeds and remote-island decisions:
+// Build the world map from Natural Earth admin-1 + our mapping, sea-zone seeds and remote-island decisions (and the
+// content's towns, landmarks and holders, which stray pieces of counties may not take with them):
 //   build/map/world-<level>.topo.json   lon/lat TopoJSON per detail level (detail.ts) with six objects:
 //                                       "regions" (land), "seas" (open sea, by sea zone), "waters" (coastal
 //                                       waters: a coastal region's sea near its coast, one piece per sea zone it
@@ -8,6 +9,7 @@
 //                                       scale `rank`, stroke weight `w`; coarser levels keep fewer lakes and
 //                                       rivers) and "subregions" (`id`, `region`: the parts regions are made of)
 //   build/map/meta.json                 names, continents, areas, labels, adjacency, lakes, landforms
+//   build/map/strays.json               the counties' stray pieces handed to their neighbors (subregions.ts), biggest first
 // A sea zone is all the sea nearest its seed, coastal waters included: coastal waters say who owns the water,
 // the sea zone which sea it is. The whole globe, pole to pole, cut at 180°. scripts/map/export.ts projects it for
 // Godot.
@@ -23,7 +25,8 @@ import type { GeometryCollection, GeometryObject, Topology } from "topojson-spec
 import { DETAIL_LEVELS, type DetailName, FINEST_SCALE } from "./detail.ts";
 import type { MapLake, MapMeta, MapNeighbor, MapPhysical, MapPlace, MapRegion, MapSea, MapSubregion } from "./meta.ts";
 import { WORLD_WIDTH } from "./projection.ts";
-import { districtsOf, readDistricts } from "./districts.ts";
+import { readContentFiles } from "../content/load.ts";
+import { readDistricts } from "./districts.ts";
 import { containsPoint, disc, edgeSpans, polygonsOf, type Ring, spansOverlap } from "./geom.ts";
 import { assembleLand, MIN_ISLAND_KM2, selectIslands } from "./islands.ts";
 import { type Continent, haversineKm, type MappingRow, readMapping, SPLIT, toCsv } from "./lib.ts";
@@ -33,7 +36,7 @@ import { ADJACENCY_OVERRIDES, ADMIN1, GEO_REGIONS, LAKE_RULES, OUT_META, OUT_TOP
 import { type NamedArea, namePlaces } from "./places.ts";
 import { MinHeap } from "./heap.ts";
 import { detachRemote, type RemoteDecision } from "./remote.ts";
-import { cutBySeeds, type Splits, subregionShapes } from "./subregions.ts";
+import { cutSubregions, type Splits, subregionShapes } from "./subregions.ts";
 import { heightGrid, physicalStats } from "./terrain-stats.ts";
 import { areaKm2, KM_PER_DEG, lineKm, mercatorLat, mercatorY, sampleKm, sphericalVoronoi } from "./sphere.ts";
 import { inlandWaters, type LakeRules, lakesInRegions, MIN_LAKE_KM2 } from "./water.ts";
@@ -104,6 +107,23 @@ const seamSpans = (s: Shape, side: -1 | 1) => edgeSpans(s, (p) => (Math.abs(p[0]
 const acrossSeam = (a: { west: [number, number][]; east: [number, number][] }, b: typeof a) =>
   spansOverlap(a.west, b.east, 0.05) || spansOverlap(a.east, b.west, 0.05);
 
+/**
+ * From the content: its towns and landmarks by county id (a county never loses the land they stand on to a stray
+ * rule), and each province's holder by region id ("" for none).
+ */
+function contentFacts(): { places: Map<string, [number, number][]>; holders: Map<string, string> } {
+  const places = new Map<string, [number, number][]>();
+  const holders = new Map<string, string>();
+  type Place = { lonLat: [number, number] };
+  for (const [path, file] of Object.entries(readContentFiles())) {
+    if (!path.startsWith("provinces/")) continue;
+    const province = file as { id: string; holder?: string | null; counties: { id: string; towns: Place[]; landmarks?: Place[] }[] };
+    holders.set(province.id, province.holder ?? "");
+    for (const county of province.counties) places.set(county.id, [...county.towns, ...(county.landmarks ?? [])].map((p) => p.lonLat));
+  }
+  return { places, holders };
+}
+
 // ---------------------------------------------------------------- 1. mapping and coverage
 const mapping = readMapping();
 if (mapping.length === 0) throw new Error("no region mapping: run `npm run map:draft` first");
@@ -111,8 +131,6 @@ const coverage = await mappingProblems(mapping);
 if (coverage.length > 0) throw new Error(`region mapping problems (run npm run map:check):\n${coverage.slice(0, 20).join("\n")}`);
 const splits: Splits = existsSync(SUBREGION_SPLITS) ? readJson<Splits>(SUBREGION_SPLITS) : {};
 const seedsOf = (row: MappingRow) => (row.subregion_id === SPLIT ? (splits[row.adm1_code] ?? []) : []);
-// A unit whose seeds put counties in several regions: a border of 1481 runs through it.
-const divided = mapping.filter((row) => seedsOf(row).some((s) => (s.region ?? row.region_id) !== row.region_id));
 const regionInfo = new Map<string, RegionInfo>();
 /** Every row's region name: a region whose rows' units all went to other regions' seeds may still be named by them. */
 const rowNames = new Map(mapping.map((r) => [r.region_id, r.region_name]));
@@ -129,31 +147,24 @@ for (const row of mapping) for (const s of seedsOf(row)) if (s.region && s.regio
 const playable = (id: string) => regionInfo.get(id)!.playable;
 const districts = readDistricts();
 
-// ---------------------------------------------------------------- 2. dissolve admin-1 into regions
-// A divided unit goes in as its seeds' parts (subregions.ts cuts it the same way again for its subregions).
-const pieces: Feature<Shape, { region_id: string }>[] = [];
-if (divided.length > 0) {
-  const codes = JSON.stringify(divided.map((r) => r.adm1_code)).replace(/"/g, "'");
-  const out = await mapshaper.applyCommands(`-i "${ADMIN1}" -filter "${codes}.includes(adm1_code)" -filter-fields adm1_code -o format=geojson units.json`);
-  for (const unit of (JSON.parse(String(out["units.json"])) as FeatureCollection<Shape, { adm1_code: string }>).features) {
-    const row = divided.find((r) => r.adm1_code === unit.properties.adm1_code)!;
-    for (const part of await cutBySeeds(unit.geometry, row.region_id, seedsOf(row), districtsOf(districts, row.adm1_code))) {
-      pieces.push({ type: "Feature", properties: { region_id: part.properties.region }, geometry: part.geometry });
-    }
-  }
-}
-const dividedCodes = new Set(divided.map((r) => r.adm1_code));
+// ---------------------------------------------------------------- 2. subregions, dissolved into regions
+// Subregions first (subregions.ts): units grouped or cut between seeds, and their strays handed to the neighbors
+// around them. A region is its subregions' land, so the two agree; a unit with no subregion goes in whole.
+const facts = contentFacts();
+const cut = await cutSubregions(mapping, splits, districts, facts.places, facts.holders);
+if (cut.problems.length > 0) throw new Error(`subregions (run npm run map:check):\n${cut.problems.join("\n")}`);
+const pieces = cut.parts.map((f): Feature<Shape, { region_id: string }> => ({ type: "Feature", properties: { region_id: f.properties.region }, geometry: f.geometry }));
 const dissolved = await mapshaper.applyCommands(
   `-i "${ADMIN1}" pieces.json combine-files snap ` +
     `-join mapping.csv keys=adm1_code,adm1_code fields=region_id string-fields=adm1_code,region_id target=ne_10m_admin_1_states_provinces ` +
     `-filter-fields region_id target=ne_10m_admin_1_states_provinces -filter "!!region_id" target=ne_10m_admin_1_states_provinces ` +
     `-merge-layers target=ne_10m_admin_1_states_provinces,pieces force name=land ` +
-    // Cracks between a divided unit's parts and its neighbors would become sea: close them.
+    // Cracks between a cut unit's parts and its neighbors would become sea: close them.
     `-dissolve2 region_id gap-width=3000m target=land -each "area_km2=Math.round(this.area / 1e6)" target=land -o format=geojson target=land land.json`,
   {
     "mapping.csv": toCsv(
       ["adm1_code", "region_id"],
-      mapping.map((r) => ({ adm1_code: r.adm1_code, region_id: dividedCodes.has(r.adm1_code) ? "" : r.region_id })),
+      mapping.map((r) => ({ adm1_code: r.adm1_code, region_id: r.subregion_id ? "" : r.region_id })),
     ),
     "pieces.json": { type: "FeatureCollection", features: pieces },
   },
@@ -198,7 +209,7 @@ const lakeWater = await lakesInRegions(land, inland.lakes);
 
 // ---------------------------------------------------------------- 6. subregions (subregions.ts, terrain-stats.ts)
 // Fitted to the land drawn, with their physical facts from the terrain tiles' heights, the rivers and the lakes.
-const subregions = await subregionShapes(mapping, splits, land, districts);
+const subregions = await subregionShapes(cut, mapping, splits, land);
 if (subregions.problems.length > 0) throw new Error(`subregions (run npm run map:check):\n${subregions.problems.join("\n")}`);
 const subLakeWater = await lakesInRegions(subregions.shapes, inland.lakes);
 const lakeNames = new Map(inland.lakes.features.filter((f) => f.properties.name).map((f) => [f.properties.id, f.properties.name]));
@@ -381,8 +392,10 @@ console.log(
     `${inland.lakes.features.length} lakes (${meta.lakes.length} named), ` +
     `${inland.rivers.features.length} river lines, ${meta.landforms.length} landforms; ${islands.small} islands under ${MIN_ISLAND_KM2} km² (${islands.smallKm2} km² in all) ` +
     `dropped or drawn in groups; ${coastXY.length} coast samples; ${settled.joined} pieces of open sea cut off from their seed joined ` +
-    `a neighboring zone, ${settled.lakes} lakes left out`,
+    `a neighboring zone, ${settled.lakes} lakes left out; ${subregions.strays.length} stray pieces of subregions ` +
+    `(${subregions.strays.reduce((sum, s) => sum + s.km2, 0)} km²) joined the one around them (build/map/strays.json)`,
 );
+writeFileSync(`${dirname(OUT_META)}/strays.json`, JSON.stringify(subregions.strays.toSorted((a, b) => b.km2 - a.km2).map(({ geometry: _, ...s }) => s), null, 1) + "\n");
 if (settled.small.length > 0) {
   console.log(`sea zones with too little sea, under ${MIN_ZONE_KM2} km² (remove them from ${SEA_SEEDS.replace(/.*\/data\//, "data/")}): ${settled.small.join(", ")}`);
 }

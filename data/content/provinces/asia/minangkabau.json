@@ -63,6 +63,28 @@
       "capital": "pariaman",
       "towns": [
         {
+          "id": "padang",
+          "name": "Padang",
+          "lonLat": [
+            100.35,
+            -0.95
+          ],
+          "pop": 20400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "spices",
+              "richness": 3
+            }
+          ],
+          "note": "Western port"
+        },
+        {
           "id": "pariaman",
           "name": "Pariaman",
           "lonLat": [
@@ -166,28 +188,6 @@
             }
           ],
           "note": "Tanah Datar, Pagaruyung's land"
-        },
-        {
-          "id": "padang",
-          "name": "Padang",
-          "lonLat": [
-            100.35,
-            -0.95
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "spices",
-              "richness": 3
-            }
-          ],
-          "note": "Western port"
         },
         {
           "id": "solok",

@@ -405,15 +405,6 @@
     "continent": "antarctica"
   },
   {
-    "name": "Mahé",
-    "at": [
-      75.54,
-      11.7
-    ],
-    "to": "kolathunadu-prov",
-    "note": "Puducherry's enclave on the Malabar coast; Kolathunadu's land in 1481"
-  },
-  {
     "name": "Novaya Zemlya",
     "at": [
       58.99,
@@ -423,12 +414,12 @@
     "note": "ice and tundra no one held in 1481; Pomor and Nenets hunters only"
   },
   {
-    "name": "Tambelan Islands",
+    "name": "Sula Islands",
     "at": [
-      107.58,
-      1.0
+      125.0,
+      -1.85
     ],
-    "to": "unplayable",
-    "note": "15 km² of islets far off Johor's coast"
+    "to": "keep",
+    "note": "Ternate's in 1483, 330 km from its own island"
   }
 ]

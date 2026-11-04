@@ -94,6 +94,27 @@
             }
           ],
           "note": "Arctic coast hunters"
+        },
+        {
+          "id": "dikson",
+          "name": "Dikson",
+          "lonLat": [
+            80.51,
+            73.5
+          ],
+          "pop": 600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "furs",
+              "richness": 2
+            }
+          ],
+          "note": "Kara Sea hunters"
         }
       ],
       "landmarks": []
@@ -145,27 +166,6 @@
             }
           ],
           "note": "Ore-rich plateau"
-        },
-        {
-          "id": "dikson",
-          "name": "Dikson",
-          "lonLat": [
-            80.51,
-            73.5
-          ],
-          "pop": 600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Kara Sea hunters"
         }
       ],
       "landmarks": []

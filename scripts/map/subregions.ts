@@ -5,20 +5,45 @@
 // (districts.ts), each district goes whole to its nearest seed, or to the seed that names it, so the cut follows
 // district borders; only land no district covers is cut by distance alone. Remote land with no units of its own
 // (the Azores) is cut by distance, keyed by its region id.
+// Cutting leaves strays: a seed's share of land the districts don't cover, or a district nearest a seed whose other
+// land lies elsewhere, can fall inside a neighbor's land. A stray goes to the subregion it borders most (strays),
+// before regions are made of the subregions, so a region never has a scrap of land inside another.
 // The shapes are then fitted to the land the map draws: cut to their region's final land (islands dropped, remote
 // land moved away), and land no subregion covers (an atoll group's outline, remote land joining this region) goes
-// to the nearest subregion of its region.
+// to the nearest subregion of its region, then to the one it borders most if that left it astray.
 
 import { Delaunay } from "d3-delaunay";
 import type { Feature, FeatureCollection, MultiPolygon, Polygon, Position } from "geojson";
 import mapshaper from "mapshaper";
+import { feature } from "topojson-client";
+import type { GeometryCollection, GeometryObject, Topology } from "topojson-specification";
 import { type District, districtsOf } from "./districts.ts";
-import { polygonsOf } from "./geom.ts";
+import { containsPoint, polygonsOf } from "./geom.ts";
 import { haversineKm, type MappingRow, SPLIT, toCsv } from "./lib.ts";
 import { ADMIN1 } from "./paths.ts";
 import { interiorPoint } from "./places.ts";
+import { areaKm2, KM_PER_DEG, lineKm } from "./sphere.ts";
 
 type Shape = Polygon | MultiPolygon;
+type Part = Feature<Shape, { id: string; region: string }>;
+
+/**
+ * A piece of a subregion lying apart from its main one (the one with a seat, else its largest) is a stray if it has
+ * no seat, is smaller than the main piece, and this much of its outline is others' land...
+ */
+const ENCLOSED = 0.9;
+/** ...or, under MAX_STRAY_KM2, if it is smaller than this share of the main piece and half its outline is others' land... */
+const STRAY_SHARE = 0.5;
+const HALF_LAND = 0.5;
+/** ...or it is smaller than this (km²): a sliver along a coast. */
+const SLIVER_KM2 = 50;
+/**
+ * A stray this big (km²) or bigger must be enclosed, and goes only to a neighbor of its own realm: past this size,
+ * where it goes is a matter of who held it, not of drawing.
+ */
+const MAX_STRAY_KM2 = 1000;
+/** A piece this near one of its subregion's seats (km) has it: content places its towns to the map's finest lines. */
+const SEAT_KM = 3;
 
 export interface SubregionSeed {
   id: string;
@@ -111,12 +136,179 @@ export async function cutBySeeds(shape: Shape, region: string, seeds: SubregionS
   return parts.flatMap((f) => (f.geometry ? [{ type: "Feature" as const, properties: { id: f.properties.id, region: regionOf.get(f.properties.id) ?? region }, geometry: f.geometry }] : []));
 }
 
-export async function subregionShapes(
+/** A stray piece of a subregion, handed to the neighbor it borders most. */
+export interface Stray {
+  from: string;
+  to: string;
+  km2: number;
+  /** A point inside it, [lon, lat]. */
+  at: [number, number];
+  geometry: MultiPolygon;
+}
+
+/** Whether a point is inside a shape or within `km` of its outline (local equirectangular distances). */
+function withinKm(g: Shape, at: readonly number[], km: number): boolean {
+  if (containsPoint(g, at)) return true;
+  const k = Math.cos((at[1]! * Math.PI) / 180);
+  const deg = km / KM_PER_DEG;
+  for (const rings of polygonsOf(g)) {
+    for (const ring of rings) {
+      for (let i = 1; i < ring.length; i++) {
+        const [ax, ay] = [(ring[i - 1]![0]! - at[0]!) * k, ring[i - 1]![1]! - at[1]!];
+        const [bx, by] = [(ring[i]![0]! - at[0]!) * k, ring[i]![1]! - at[1]!];
+        if (Math.min(ax, bx) > deg || Math.max(ax, bx) < -deg || Math.min(ay, by) > deg || Math.max(ay, by) < -deg) continue;
+        const [dx, dy] = [bx - ax, by - ay];
+        const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+        if (Math.hypot(ax + t * dx, ay + t * dy) <= deg) return true;
+      }
+    }
+  }
+  return false;
+}
+
+const arcsOf = (g: GeometryObject) => ("arcs" in g ? (g.arcs as number[][] | number[][][]).flat(2) : []).map((a) => (a < 0 ? ~a : a));
+
+/**
+ * Hands each subregion's stray pieces (see ENCLOSED and the rest) to the neighbor it shares the most border with:
+ * with `sameRegion`, only to one of its own region, which leaves the regions' land as it was. Islands, which border
+ * no one, stay. Pieces of one subregion that touch count as one, whichever parts they came in. `seats` are the
+ * subregions' seed points: the piece with one is never a stray. `realms` gives each region's holder, for big pieces.
+ */
+export async function dropStrays(
+  parts: Part[],
+  {
+    sameRegion = false,
+    seats = new Map<string, [number, number][]>(),
+    realms = new Map<string, string>(),
+  }: { sameRegion?: boolean; seats?: Map<string, [number, number][]>; realms?: Map<string, string> } = {},
+): Promise<{ parts: Part[]; strays: Stray[] }> {
+  const out = await mapshaper.applyCommands("-i parts.json snap -explode -o format=topojson no-quantization out.json", {
+    "parts.json": { type: "FeatureCollection", features: parts },
+  });
+  const topo = JSON.parse(String(out["out.json"])) as Topology;
+  const geoms = (Object.values(topo.objects)[0] as GeometryCollection<{ id: string; region: string }>).geometries.filter((g) => g.type);
+  const shapes = geoms.map((g) => (feature(topo, g) as Part).geometry);
+  const area = shapes.map(areaKm2);
+  const arcKm = topo.arcs.map((arc) => lineKm(arc));
+  const arcs = geoms.map((g) => [...new Set(arcsOf(g))]);
+  const users = new Map<number, number[]>();
+  arcs.forEach((list, i) => list.forEach((a) => users.set(a, [...(users.get(a) ?? []), i])));
+  const outline = arcs.map((list) => list.reduce((sum, a) => sum + arcKm[a]!, 0));
+  // Border between polygons, by pair: [i, j, km] with i < j.
+  const pairs = new Map<string, [number, number, number]>();
+  for (const [a, list] of users) {
+    for (const i of list) for (const j of list) if (i < j) {
+      const key = `${i},${j}`;
+      const pair = pairs.get(key) ?? [i, j, 0];
+      pair[2] += arcKm[a]!;
+      pairs.set(key, pair);
+    }
+  }
+  const borders: [number, number][][] = geoms.map(() => []);
+  for (const [i, j, km] of pairs.values()) {
+    borders[i]!.push([j, km]);
+    borders[j]!.push([i, km]);
+  }
+  const props = geoms.map((g) => g.properties as { id: string; region: string });
+  const id = props.map((p) => p.id);
+  const regionOf = new Map(props.map((p) => [p.id, p.region]));
+  const was = [...id];
+  const seated = shapes.map((g, i) => (seats.get(id[i]!) ?? []).some((at) => withinKm(g, at, SEAT_KM)));
+  for (let changed = true; changed; ) {
+    changed = false;
+    // Pieces: polygons of one subregion joined by their borders.
+    const piece = geoms.map((_, i) => i);
+    const root = (i: number): number => (piece[i] === i ? i : (piece[i] = root(piece[i]!)));
+    for (const [i, j] of pairs.values()) if (id[i] === id[j]) piece[root(i)] = root(j);
+    const members = new Map<number, number[]>();
+    geoms.forEach((_, i) => members.set(root(i), [...(members.get(root(i)) ?? []), i]));
+    const pieceArea = new Map([...members].map(([r, list]) => [r, list.reduce((sum, i) => sum + area[i]!, 0)]));
+    const hasSeat = new Map([...members].map(([r, list]) => [r, list.some((i) => seated[i] && id[i] === was[i])]));
+    const rank = (r: number) => (hasSeat.get(r) ? 1e12 : 0) + pieceArea.get(r)!;
+    const largest = new Map<string, number>();
+    for (const [r, list] of members) {
+      const sub = id[list[0]!]!;
+      const best = largest.get(sub);
+      if (best === undefined || rank(r) > rank(best) || (rank(r) === rank(best) && r < best)) largest.set(sub, r);
+    }
+    for (const [r, list] of [...members].sort((a, b) => pieceArea.get(a[0])! - pieceArea.get(b[0])! || a[0] - b[0])) {
+      const sub = id[list[0]!]!;
+      if (largest.get(sub) === r || hasSeat.get(r) || list.some((i) => id[i] !== sub)) continue; // a main piece, or already moved
+      const inside = new Set(list);
+      const shared = new Map<string, number>();
+      let own = 0;
+      for (const i of list) {
+        for (const [j, km] of borders[i]!) {
+          if (inside.has(j)) own += km;
+          else shared.set(id[j]!, (shared.get(id[j]!) ?? 0) + km);
+        }
+      }
+      shared.delete(sub);
+      const land = [...shared.values()].reduce((sum, km) => sum + km, 0);
+      if (land === 0) continue; // an island
+      const km2 = pieceArea.get(r)!;
+      const main = pieceArea.get(largest.get(sub)!)!;
+      const share = land / (list.reduce((sum, i) => sum + outline[i]!, 0) - own);
+      const big = km2 >= MAX_STRAY_KM2;
+      const stray = km2 < main && (share >= ENCLOSED || (!big && km2 < STRAY_SHARE * main && (share >= HALF_LAND || km2 < SLIVER_KM2)));
+      if (!stray) continue;
+      const realm = (sub: string) => realms.get(regionOf.get(sub)!) ?? "";
+      const to = [...shared]
+        .filter(([other]) => !sameRegion || regionOf.get(other) === regionOf.get(sub))
+        .filter(([other]) => !big || realm(other) === realm(sub))
+        .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0];
+      if (!to) continue;
+      for (const i of list) id[i] = to;
+      changed = true;
+    }
+  }
+  // What moved, as connected pieces from one subregion to another (a piece may have passed through a third).
+  const moved = geoms.map((_, i) => i);
+  const top = (i: number): number => (moved[i] === i ? i : (moved[i] = top(moved[i]!)));
+  for (const [i, j] of pairs.values()) if (was[i] === was[j] && id[i] === id[j]) moved[top(i)] = top(j);
+  const groups = new Map<number, number[]>();
+  geoms.forEach((_, i) => {
+    if (was[i] !== id[i]) groups.set(top(i), [...(groups.get(top(i)) ?? []), i]);
+  });
+  const strays = [...groups.values()].map((list): Stray => {
+    const big = list.reduce((a, b) => (area[b]! > area[a]! ? b : a));
+    return {
+      from: was[big]!,
+      to: id[big]!,
+      km2: Math.round(list.reduce((sum, i) => sum + area[i]!, 0)),
+      at: interiorPoint(polygonsOf(shapes[big]!)[0]!),
+      geometry: { type: "MultiPolygon", coordinates: list.flatMap((i) => polygonsOf(shapes[i]!)) },
+    };
+  });
+  return {
+    parts: shapes.map((geometry, i) => ({ type: "Feature", properties: { id: id[i]!, region: regionOf.get(id[i]!)! }, geometry })),
+    strays,
+  };
+}
+
+/** The subregions' land before it is fitted to the map: each a group of units or seeds' shares of units, strays dropped. */
+export interface CutSubregions {
+  parts: Part[];
+  names: Map<string, string>;
+  /** The region of each subregion: its units' row's, or its seed's. */
+  regionOf: Map<string, string>;
+  /** Each subregion's seats: its seed points, and the known seats given. */
+  seats: Map<string, [number, number][]>;
+  strays: Stray[];
+  problems: string[];
+}
+
+/**
+ * `known` are seats besides the seeds' points: the content's towns, whose land a stray rule must not move; `realms`
+ * the regions' holders in the content.
+ */
+export async function cutSubregions(
   mapping: MappingRow[],
   splits: Splits,
-  land: FeatureCollection<Shape, { id: string }>,
   districts: Map<string, District[]> = new Map(),
-): Promise<{ shapes: FeatureCollection<Shape, SubregionProps>; names: Map<string, string>; problems: string[] }> {
+  known: Map<string, [number, number][]> = new Map(),
+  realms: Map<string, string> = new Map(),
+): Promise<CutSubregions> {
   const problems: string[] = [];
   const names = new Map<string, string>();
   const regionOfSub = new Map<string, string>();
@@ -130,15 +322,9 @@ export async function subregionShapes(
   const grouped = mapping.filter((r) => r.subregion_id && r.subregion_id !== SPLIT);
   for (const r of grouped) claim(r.subregion_id, r.subregion_name, r.region_id, r.adm1_code);
   const splitRows = mapping.filter((r) => r.subregion_id === SPLIT);
-  const rowRegions = new Set(mapping.map((r) => r.region_id));
   for (const r of splitRows) if (!splits[r.adm1_code]) problems.push(`${r.adm1_code} (${r.adm1_name}) is marked split but has no seeds in subregion-splits.json`);
-  for (const key of Object.keys(splits)) {
-    if (!splitRows.some((r) => r.adm1_code === key) && (rowRegions.has(key) || !land.features.some((f) => f.properties.id === key))) {
-      problems.push(`subregion-splits.json: "${key}" is neither a unit marked split nor remote land with no units`);
-    }
-  }
 
-  // Grouped units, dissolved; then each unit or remote region cut between its seeds.
+  // Grouped units, dissolved; then each unit cut between its seeds.
   const out = await mapshaper.applyCommands(
     `-i "${ADMIN1}" -join rows.csv keys=adm1_code,adm1_code fields=subregion_id,region_id string-fields=adm1_code,subregion_id,region_id ` +
       `-filter "!!subregion_id" -dissolve2 subregion_id copy-fields=region_id -o format=geojson grouped.json`,
@@ -161,10 +347,38 @@ export async function subregionShapes(
       if (seeds.length > 0) features.push(...(await cutBySeeds(unit.geometry, row.region_id, seeds, own)));
     }
   }
+  const seats = new Map([...known].map(([id, points]) => [id, [...points]]));
+  for (const r of splitRows) for (const s of splits[r.adm1_code] ?? []) seats.set(s.id, [...(seats.get(s.id) ?? []), s.at]);
+  const { parts, strays } = await dropStrays(features, { seats, realms });
+  return { parts, names, regionOf: regionOfSub, seats, strays, problems };
+}
+
+export async function subregionShapes(
+  cut: CutSubregions,
+  mapping: MappingRow[],
+  splits: Splits,
+  land: FeatureCollection<Shape, { id: string }>,
+): Promise<{ shapes: FeatureCollection<Shape, SubregionProps>; names: Map<string, string>; strays: Stray[]; problems: string[] }> {
+  const problems = [...cut.problems];
+  const names = new Map(cut.names);
+  const splitRows = mapping.filter((r) => r.subregion_id === SPLIT);
+  const rowRegions = new Set(mapping.map((r) => r.region_id));
+  for (const key of Object.keys(splits)) {
+    if (!splitRows.some((r) => r.adm1_code === key) && (rowRegions.has(key) || !land.features.some((f) => f.properties.id === key))) {
+      problems.push(`subregion-splits.json: "${key}" is neither a unit marked split nor remote land with no units`);
+    }
+  }
+  // Remote land with no units of its own, cut between its seeds.
+  const features = [...cut.parts];
   for (const region of land.features) {
     const seeds = rowRegions.has(region.properties.id) ? undefined : splits[region.properties.id];
     if (!seeds) continue;
-    for (const s of seeds) claim(s.id, s.name, region.properties.id, region.properties.id);
+    for (const s of seeds) {
+      const known = cut.regionOf.get(s.id);
+      if (known !== undefined && known !== region.properties.id) problems.push(`subregion ${s.id} (${region.properties.id}) is in both ${known} and ${region.properties.id}`);
+      if (names.has(s.id) && names.get(s.id) !== s.name) problems.push(`subregion ${s.id} is named both "${names.get(s.id)}" and "${s.name}"`);
+      names.set(s.id, s.name);
+    }
     features.push(...(await cutBySeeds(region.geometry, region.properties.id, seeds)));
   }
 
@@ -176,9 +390,15 @@ export async function subregionShapes(
     { "land.json": land, "subs.json": { type: "FeatureCollection", features } },
   );
   const pieces = (JSON.parse(String(mosaic["pieces.json"])) as FeatureCollection<Polygon | null, { id: string | null; sub: string | null; home: string | null }>).features;
-  const anchors = new Map(features.map((f) => [f.properties.id, { region: f.properties.region, at: anchor(f.geometry) }]));
+  // Each subregion's anchor is in its largest part.
+  const largest = new Map<string, { region: string; geometry: Shape; km2: number }>();
+  for (const f of features) {
+    const km2 = areaKm2(f.geometry);
+    if ((largest.get(f.properties.id)?.km2 ?? -1) < km2) largest.set(f.properties.id, { region: f.properties.region, geometry: f.geometry, km2 });
+  }
+  const anchors = new Map([...largest].map(([id, l]) => [id, { region: l.region, at: anchor(l.geometry) }]));
   const withSubregions = new Set(features.map((f) => f.properties.region));
-  const fitted: Feature<Polygon, { id: string; region: string }>[] = [];
+  const fitted: Part[] = [];
   for (const piece of pieces) {
     const region = piece.properties.id;
     if (!piece.geometry || !region || !withSubregions.has(region)) continue;
@@ -193,11 +413,12 @@ export async function subregionShapes(
     }
     if (sub) fitted.push({ type: "Feature", properties: { id: sub, region }, geometry: piece.geometry });
   }
+  const kept = await dropStrays(fitted, { sameRegion: true, seats: cut.seats });
   const dissolved = await mapshaper.applyCommands('-i subs.json -dissolve2 id copy-fields=region -each "km2=Math.round(this.area / 1e6)" -o format=geojson out.json', {
-    "subs.json": { type: "FeatureCollection", features: fitted },
+    "subs.json": { type: "FeatureCollection", features: kept.parts },
   });
   const shapes = JSON.parse(String(dissolved["out.json"])) as FeatureCollection<Shape, SubregionProps>;
   shapes.features.sort((a, b) => (a.properties.id < b.properties.id ? -1 : 1));
   for (const id of names.keys()) if (!shapes.features.some((f) => f.properties.id === id)) problems.push(`subregion ${id} has no land left on the map`);
-  return { shapes, names, problems };
+  return { shapes, names, strays: [...cut.strays, ...kept.strays], problems };
 }

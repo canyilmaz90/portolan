@@ -34,28 +34,6 @@
           "note": "Sami fishing on the White Sea's Kandalaksha Gulf"
         },
         {
-          "id": "umba",
-          "name": "Umba",
-          "lonLat": [
-            34.34,
-            66.68
-          ],
-          "pop": 1900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Pomor and Sami fishing at the river mouth"
-        },
-        {
           "id": "apatity",
           "name": "Apatity",
           "lonLat": [
@@ -303,6 +281,28 @@
             }
           ],
           "note": "Sami reindeer herders on the lake"
+        },
+        {
+          "id": "umba",
+          "name": "Umba",
+          "lonLat": [
+            34.34,
+            66.68
+          ],
+          "pop": 1900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Pomor and Sami fishing at the river mouth"
         },
         {
           "id": "ponoy",

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "sis",
   "name": "Sis",
-  "holder": "mamluks",
+  "holder": "ramadan",
   "capital": "kozan",
   "counties": [
     {
@@ -43,36 +43,6 @@
             37.26
           ],
           "note": "Anazarbus, a great ruined Cilician city"
-        }
-      ]
-    },
-    {
-      "id": "ayas",
-      "name": "Ayas",
-      "terrain": "plains",
-      "capital": "yumurtalik",
-      "towns": [
-        {
-          "id": "yumurtalik",
-          "name": "Yumurtalık",
-          "lonLat": [
-            35.775,
-            36.77
-          ],
-          "pop": 8200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Ayas, the Gulf of Alexandretta's harbor"
         }
       ]
     },

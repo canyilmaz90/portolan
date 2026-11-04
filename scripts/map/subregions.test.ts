@@ -1,7 +1,7 @@
 import type { Polygon } from "geojson";
 import { describe, expect, it } from "vitest";
 import type { District } from "./districts.ts";
-import { cutBySeeds } from "./subregions.ts";
+import { cutBySeeds, dropStrays } from "./subregions.ts";
 import { areaKm2 } from "./sphere.ts";
 
 const square = (w: number, s: number, e: number, n: number): Polygon => ({
@@ -58,5 +58,57 @@ describe("cutBySeeds", () => {
 
     const named = await cutBySeeds(shape, "anatolia", [{ ...seeds[0]!, districts: ["d2"] }, seeds[1]!], districts);
     expect(named.map((p) => p.properties.id)).toEqual(["west"]);
+  });
+});
+
+describe("dropStrays", () => {
+  const part = (id: string, region: string, geometry: Polygon) => ({ type: "Feature" as const, properties: { id, region }, geometry });
+  // Two counties side by side; west has a scrap inside east's land, and an island off the coast.
+  const west = { type: "Polygon" as const, coordinates: [[[30, 38], [31, 38], [31, 39], [30, 39], [30, 38]]] };
+  const east = {
+    type: "Polygon" as const,
+    coordinates: [
+      [[31, 38], [32, 38], [32, 39], [31, 39], [31, 38]],
+      [[31.5, 38.5], [31.5, 38.6], [31.6, 38.6], [31.6, 38.5], [31.5, 38.5]],
+    ],
+  };
+  const scrap = square(31.5, 38.5, 31.6, 38.6);
+  const island = square(29, 38.2, 29.2, 38.4);
+
+  it("hands a scrap inside another's land to it, and keeps islands", async () => {
+    const { parts, strays } = await dropStrays([part("west", "a", west), part("west", "a", scrap), part("west", "a", island), part("east", "b", east)]);
+    expect(strays).toHaveLength(1);
+    expect(strays[0]).toMatchObject({ from: "west", to: "east" });
+    const km2 = (id: string) => parts.filter((p) => p.properties.id === id).reduce((sum, p) => sum + areaKm2(p.geometry), 0);
+    expect(km2("east")).toBeCloseTo(areaKm2(square(31, 38, 32, 39)), -1);
+    expect(km2("west")).toBeCloseTo(areaKm2(west) + areaKm2(island), -1);
+    expect(parts.find((p) => p.properties.id === "east" && areaKm2(p.geometry) < 200)?.properties.region).toBe("b");
+  });
+
+  it("keeps a scrap in its region when asked to", async () => {
+    const { strays } = await dropStrays([part("west", "a", west), part("west", "a", scrap), part("east", "b", east)], { sameRegion: true });
+    expect(strays).toHaveLength(0);
+  });
+
+  it("moves a big enclosed piece only within its realm", async () => {
+    // A 1° square of west's inside east's land: well over the size a rule may move across realms.
+    const wide = { type: "Polygon" as const, coordinates: [[[30, 38], [31, 38], [31, 41], [30, 41], [30, 38]]] };
+    const around = {
+      type: "Polygon" as const,
+      coordinates: [
+        [[31, 38], [34, 38], [34, 41], [31, 41], [31, 38]],
+        [[32, 39], [32, 40], [33, 40], [33, 39], [32, 39]],
+      ],
+    };
+    const inside = square(32, 39, 33, 40);
+    const parts = [part("west", "a", wide), part("west", "a", inside), part("east", "b", around)];
+    expect((await dropStrays(parts, { realms: new Map([["a", "x"], ["b", "y"]]) })).strays).toHaveLength(0);
+    expect((await dropStrays(parts, { realms: new Map([["a", "x"], ["b", "x"]]) })).strays).toHaveLength(1);
+  });
+
+  it("never moves the piece with a subregion's seat", async () => {
+    const seats = new Map([["west", [[31.55, 38.55] as [number, number]]]]);
+    const { strays } = await dropStrays([part("west", "a", west), part("west", "a", scrap), part("east", "b", east)], { seats });
+    expect(strays).toHaveLength(0);
   });
 });

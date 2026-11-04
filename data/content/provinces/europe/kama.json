@@ -151,6 +151,31 @@
           "note": "River crossing below the ice caves"
         },
         {
+          "id": "kudymkar",
+          "name": "Kudymkar",
+          "lonLat": [
+            54.66,
+            58.985
+          ],
+          "pop": 12100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Komi-Permyak homeland"
+        },
+        {
           "id": "osa",
           "name": "Osa",
           "lonLat": [
@@ -274,31 +299,6 @@
             }
           ],
           "note": "Great Perm, the Biarmians' trading land"
-        },
-        {
-          "id": "kudymkar",
-          "name": "Kudymkar",
-          "lonLat": [
-            54.66,
-            58.985
-          ],
-          "pop": 12100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Komi-Permyak homeland"
         },
         {
           "id": "berezniki",

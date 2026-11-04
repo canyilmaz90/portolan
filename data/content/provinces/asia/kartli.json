@@ -77,6 +77,27 @@
           ]
         },
         {
+          "id": "rustavi",
+          "name": "Rustavi",
+          "lonLat": [
+            44.99,
+            41.55
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plains downriver of Tbilisi"
+        },
+        {
           "id": "tetritskaro",
           "name": "Tetritskaro",
           "lonLat": [

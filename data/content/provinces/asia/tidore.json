@@ -76,6 +76,28 @@
             }
           ],
           "note": "Maba"
+        },
+        {
+          "id": "weda",
+          "name": "Weda",
+          "lonLat": [
+            127.925,
+            0.455
+          ],
+          "pop": 5100,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Weda Bay"
         }
       ],
       "landmarks": []

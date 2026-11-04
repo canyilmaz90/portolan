@@ -58,27 +58,6 @@
           "note": "Vyatka's upper river"
         },
         {
-          "id": "kotelnich",
-          "name": "Kotelnich",
-          "lonLat": [
-            48.34,
-            58.3
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Kotelnich, Permian-reptile fossil beds"
-        },
-        {
           "id": "nolinsk",
           "name": "Nolinsk",
           "lonLat": [
@@ -170,6 +149,27 @@
               "richness": 3
             }
           ]
+        },
+        {
+          "id": "kotelnich",
+          "name": "Kotelnich",
+          "lonLat": [
+            48.34,
+            58.3
+          ],
+          "pop": 10800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Kotelnich, Permian-reptile fossil beds"
         },
         {
           "id": "tuzha",

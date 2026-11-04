@@ -83,6 +83,26 @@
       "capital": "novosil",
       "towns": [
         {
+          "id": "mtsensk",
+          "name": "Mtsensk",
+          "lonLat": [
+            36.58,
+            53.28
+          ],
+          "pop": 19200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
           "id": "novosil",
           "name": "Novosil",
           "lonLat": [
@@ -131,26 +151,6 @@
             }
           ],
           "note": "Founded later on the Oka and Orlik"
-        },
-        {
-          "id": "mtsensk",
-          "name": "Mtsensk",
-          "lonLat": [
-            36.58,
-            53.28
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
         }
       ],
       "landmarks": []

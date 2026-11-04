@@ -280,6 +280,27 @@
             }
           ],
           "note": "Taiga north of the Konda"
+        },
+        {
+          "id": "nyagan",
+          "name": "Nyagan",
+          "lonLat": [
+            65.645,
+            62.045
+          ],
+          "pop": 3000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "furs",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Taiga of the Konda and Sosva"
         }
       ],
       "landmarks": []

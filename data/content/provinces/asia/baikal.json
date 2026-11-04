@@ -337,27 +337,6 @@
             }
           ],
           "note": "South Baikal marble and mica"
-        },
-        {
-          "id": "zima",
-          "name": "Zima",
-          "lonLat": [
-            102.05,
-            53.92
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Oka river steppe"
         }
       ],
       "landmarks": [
@@ -462,6 +441,27 @@
             }
           ],
           "note": "Birchen forests"
+        },
+        {
+          "id": "zima",
+          "name": "Zima",
+          "lonLat": [
+            102.05,
+            53.92
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Oka river steppe"
         },
         {
           "id": "tofalaria",

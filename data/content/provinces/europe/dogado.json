@@ -109,6 +109,28 @@
       "capital": "rovigo",
       "towns": [
         {
+          "id": "chioggia",
+          "name": "Chioggia",
+          "lonLat": [
+            12.28,
+            45.215
+          ],
+          "pop": 18600,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 4
+            },
+            {
+              "id": "salt",
+              "richness": 4
+            }
+          ],
+          "note": "Lagoon port in the south"
+        },
+        {
           "id": "rovigo",
           "name": "Rovigo",
           "lonLat": [
@@ -206,28 +228,6 @@
             }
           ],
           "note": "Lagoon island, first center of Venetian power"
-        },
-        {
-          "id": "chioggia",
-          "name": "Chioggia",
-          "lonLat": [
-            12.28,
-            45.215
-          ],
-          "pop": 18600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 4
-            }
-          ],
-          "note": "Lagoon port in the south"
         },
         {
           "id": "jesolo",
