@@ -13,7 +13,7 @@ A grand strategy game on the real world map, in real time with pause, from 1 Jan
 | Players | Single player against the AI. The sim is deterministic, so multiplayer stays possible |
 | Victory | World domination: one nation controls every land county. Whether its subjects' land counts is settled with the diplomacy rules |
 | Core loop | A balanced realm: economy, trade, diplomacy, subjects, stability and war each take real attention |
-| Nations | The 249 states of 1483. A country is one realm with all its land, and its vassals and tributaries are subject nations inside it. Only the major countries (46) are playable |
+| Nations | The 248 states of 1483. A country is one realm with all its land, and its vassals and tributaries are subject nations inside it. Only the major countries (46) are playable |
 | Unowned land | Peoples with no state live on land no one holds, named by their people. It can be explored, settled and conquered |
 | Known world | Terra incognita: each nation knows its own region and the lands it dealt with in 1483. The rest is blank until explorers, ships and contact reveal it. The AI plays by the same rule |
 | Economy | The nation's, on two levels: each province runs a market, and its counties contribute their people, resources, production and taxes. The nation draws its own provinces, of any size |
@@ -27,15 +27,15 @@ A grand strategy game on the real world map, in real time with pause, from 1 Jan
 ## The world of 1483
 
 - **Counties** (4,534) are what changes hands: conquered, ceded, settled or revolting one by one. Each has its land, its towns, its people and its buildings.
-- **Provinces** (1,271 in 1483) are how a nation runs its counties, and each runs a market. They aren't independent: the economy is the nation's.
+- **Provinces** (1,270 in 1483) are how a nation runs its counties, and each runs a market. They aren't independent: the economy is the nation's.
   - The nation draws its provinces as it likes, with no limit on size or shape. The whole country can be one province, every county run directly by the central government, or it can be cut into many small ones.
   - It can move a county to another of its provinces, make a new province, rename one, or choose its capital (as learn-cc did).
   - The game starts with the provinces of 1483.
   - What each layout costs comes from the systems, not from a rule (proposed): a province's capital reaches its far counties less well, and goods pay transport by distance to its market. One big province is cheap to run but loose; many small ones cost more administration but hold tighter.
 - **Nations:**
-  - 249 of them, from learn-cc's `data/content/nations/`: name, color, capital, overlord, playable or not, banner.
+  - 248 of them, from learn-cc's `data/content/nations/`: name, color, capital, overlord, playable or not, banner.
   - The Holy Roman Empire is one nation on its main soil; the members drawn apart (Austria, Bohemia, Milan, the Swiss...) are its subjects. The Ottomans' vassals and tributaries (Wallachia, Moldavia, Crimea, Ragusa) are subjects too.
-- **Unowned land:** 315 of the 1,271 provinces of 1483 belong to no state: most of North America, Siberia, Australia, and much of Africa and the Amazon. Their people are there and are named.
+- **Unowned land:** 315 of the 1,270 provinces of 1483 belong to no state: most of North America, Siberia, Australia, and much of Africa and the Amazon. Their people are there and are named.
 - **Towns** (14,434) name the places of each county and hold its people. Players don't manage them one by one.
 - **Accuracy matters to the user.** Borders are checked against several sources. Departures from the reference map are argued in learn-cc's lessons, and its open calls (Corvinus's Austrian conquests, Astrakhan in the Great Horde, the Lordship of the Isles) wait for the user.
 

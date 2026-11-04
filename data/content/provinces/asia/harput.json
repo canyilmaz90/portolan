@@ -51,27 +51,6 @@
               "richness": 2
             }
           ]
-        },
-        {
-          "id": "keban",
-          "name": "Keban",
-          "lonLat": [
-            38.75,
-            38.8
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Silver and lead on the Euphrates"
         }
       ],
       "landmarks": [
@@ -84,34 +63,6 @@
             38.48
           ],
           "note": "The source of the Tigris, with the Holy Cross monastery"
-        }
-      ]
-    },
-    {
-      "id": "kigi",
-      "name": "Kiğı",
-      "terrain": "mountains",
-      "capital": "kigi",
-      "towns": [
-        {
-          "id": "kigi",
-          "name": "Kiğı",
-          "lonLat": [
-            40.35,
-            39.31
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
         }
       ]
     },
@@ -158,75 +109,6 @@
             {
               "id": "livestock",
               "richness": 2
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "capakcur",
-      "name": "Çapakçur",
-      "terrain": "mountains",
-      "capital": "bingol",
-      "towns": [
-        {
-          "id": "bingol",
-          "name": "Bingöl",
-          "lonLat": [
-            40.5,
-            38.88
-          ],
-          "pop": 13300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "A thousand lakes among the Armenian highlands"
-        },
-        {
-          "id": "solhan",
-          "name": "Solhan",
-          "lonLat": [
-            41.07,
-            38.96
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "karliova",
-          "name": "Karlıova",
-          "lonLat": [
-            41.01,
-            39.3
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
             }
           ]
         }

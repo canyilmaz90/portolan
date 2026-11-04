@@ -184,17 +184,15 @@ One step at a time this time, Anatolia first.
 
 Result (4 November):
 - **Provinces and counties from 1483, not from today's map:** the 81 provinces of today no longer shape anything. Each county is built from today's districts (972 in Turkey), so borders follow district lines, and they cross today's borders where 1483's did.
-- **65 provinces and 231 counties** in and around Anatolia (before: 30 and 119), named as the Ottomans and their neighbors named them:
-  - **Ottoman Anatolia:** the seventeen sanjaks of the Anadolu beylerbeylik in Bayezid II's register (Kütahya with Denizli as its kaza Lâdik, Hüdavendigâr, Saruhan, Aydın, Menteşe, Karesi with Bergama, Biga, Koca-ili, Sultanönü, Karahisar-ı Sahib, Hamid, Teke, Alaiye, Ankara, Kangırı, Kastamonu, Bolu), the Rum beylerbeylik (Amasya, Çorum, Tokat, Sivas, Karahisar-ı Şarki, Canik, Trabzon), the Karaman beylerbeylik (Konya, Akşehir, Beyşehir, Larende, İçel, Aksaray, Niğde, Kayseri, Kırşehir), Sinop, and Thrace's Edirne, Vize and Gelibolu;
-  - **Dulkadir:** Bozok, Elbistan with Zamantı and Gürün, and Maraş with Andırın and Kars-ı Zülkadriye;
-  - **the Ramazanids:** Adana and the Çukurova;
-  - **the Mamluks' northern marches:** Tarsus, Sis and Ayas, Antakya, Ayntab with Kilis, Birecik and Rumkale, Malatya with Darende, Arapgir and Divriği, and Behisni;
-  - **the Aq Qoyunlu:** Erzincan with Kemah, Bayburt and Kelkit (Ottoman only from 1514–15), Erzurum, Kars with Şüregel (Ani and Gyumri), Alashkert, Van, Bitlis, Hakkari, Harput, Çemişgezek, Diyarbakır, Mardin, Hısn Keyfa, Bohtan and Ruha; Iğdır's plain goes to Erivan as Sürmeli;
-  - **Samtskhe:** Tao-Klarjeti (Artvin, Ardahan, Oltu, Tortum, İspir);
-  - **the Knights Hospitaller:** Bodrum, their castle of St Peter.
-- **Across today's borders:** Kilis with A'zaz and Afrin, Birecik with Jarablus, Suruç with Kobani, Harran with Tell Abyad, Viranşehir with Ras al-Ayn, Nusaybin with Qamishli, Cizre with al-Malikiyah, Antakya with Harim, Edirne with Dimetoka.
+- **The holders follow worldhist.org's 1483 map,** district by district: each district goes to the state whose 1483 land covers most of it. A first draft weighed other sources (the TDV İslâm Ansiklopedisi, DergiPark) and left Bozok a Dulkadir island inside Ottoman land; the user judged worldhist's map right, so it rules.
+- **64 provinces and 234 counties** in and around Anatolia (before step 10: 30 and 119), named as the Ottomans and their neighbors named them:
+  - **Ottoman Anatolia:** the seventeen sanjaks of the Anadolu beylerbeylik in Bayezid II's register (Kütahya with Denizli as its kaza Lâdik, Hüdavendigâr, Saruhan, Aydın, Menteşe with Bodrum, Karesi with Bergama, Biga, Koca-ili, Sultanönü, Karahisar-ı Sahib, Hamid, Teke, Alaiye, Ankara, Kangırı, Kastamonu, Bolu), the Rum beylerbeylik (Amasya, Çorum, Tokat, Sivas with Gürün, Karahisar-ı Şarki, Canik, Trabzon with Arhavi), the Karaman beylerbeylik (Konya, Akşehir, Beyşehir, Larende, İçel, Aksaray, Niğde, Kayseri with Zamantı, Kırşehir), Sinop, Thrace's Edirne, Vize and Gelibolu, and the upper Euphrates: Bozok, Malatya with Darende, Arapgir and Divriği, Hısn-ı Mansur with Kâhta, Çemişgezek with Dersim, Kiğı and Çapakçur, Erzincan with Kemah, Bayburt and Kelkit, and Erzurum with Aşkale and İspir;
+  - **Dulkadir:** Elbistan with Göksun, and Maraş with Andırın and Behisni;
+  - **the Mamluks:** Adana and the Çukurova (the Ramazanid beylik, which held it under them, is gone: the map shows it Mamluk), Tarsus with Korgos, Sis with Ayas and Kars-ı Zülkadriye, Antakya, Ayntab with Kilis, Birecik and Rumkale, and Ruha with Harran, Suruç and Ras al-Ayn;
+  - **the Aq Qoyunlu:** Harput, Diyarbakır with Siverek, Mardin with Viranşehir, Hısn Keyfa, Bohtan, Bitlis, Van, Hakkari, and Bayezid with Karakilise and Hınıs; Erivan gains Iğdır's plain (Sürmeli) and Şüregel (Ani's side of the Arpaçay);
+  - **Samtskhe:** Tao-Klarjeti (Artvin, Ardahan, Oltu, Tortum) and Kars with Kağızman and Pasin.
+- **Across today's borders:** Kilis with A'zaz and Afrin, Birecik with Jarablus, Suruç with Kobani, Harran with Tell Abyad, Ras al-Ayn on both sides, Nusaybin with Qamishli, Cizre with al-Malikiyah, Antakya with Harim, Edirne with Dimetoka, Şüregel with Ani and Gyumri's plain; Amasia goes with Kartli's Lori.
 - **How:** `subregion-splits.json` names each county's districts and province, unit by unit; the towns and landmarks of the old provinces moved to the county they stand in, and 15 small counties got their chief town.
-- **Sources:** the TDV İslâm Ansiklopedisi (Anadolu Eyaleti, Bayburt, Divriği, Silifke), DergiPark studies of the Dulkadir beylik under Alaüddevle and of Denizli and Karesi, and worldhist.org's 1483 map as a cross-check.
 
 ## v1
 
@@ -202,7 +200,7 @@ Result (4 November):
 - **M7: Markets and trade.** A market per province with prices, trade between markets along land links (goods and buildings come in step 7).
 - **M8: Knowledge and infrastructure, lean.** The field graph with the fields of 1483, their endowments, investment and practice, and what v1 needs unlocked (ships that cross oceans, bastion forts).
 - **M9: Seas and discovery.** Sea zones and coastal waters, fleets, naval battles, sea routes, terra incognita and its 1483 content, exploration, colonies.
-- **M10: The whole world.** All 46 playable nations, the AI for every system, 249 nations at top speed on the laptop and the phone, and a balance harness.
+- **M10: The whole world.** All 46 playable nations, the AI for every system, 248 nations at top speed on the laptop and the phone, and a balance harness.
 - **M11: Polish.** The art pass on the chart and the terrain, the UI pass, saves and settings.
 
 ## After v1

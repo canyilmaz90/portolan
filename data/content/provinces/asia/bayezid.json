@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bayezid",
+  "name": "Bayezid",
+  "holder": "aq-qoyunlu",
+  "capital": "dogubayazit",
+  "counties": [
+    {
+      "id": "bayezid",
+      "name": "Bayezid",
+      "terrain": "mountains",
+      "capital": "dogubayazit",
+      "towns": [
+        {
+          "id": "dogubayazit",
+          "name": "Doğubayazıt",
+          "lonLat": [
+            44.08,
+            39.55
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "horses",
+              "richness": 2
+            }
+          ],
+          "note": "Beyazıt, a pass toward Persia"
+        },
+        {
+          "id": "diyadin",
+          "name": "Diyadin",
+          "lonLat": [
+            43.67,
+            39.54
+          ],
+          "pop": 5400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Hot springs and herds"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-ararat",
+          "name": "Mount Ararat",
+          "kind": "natural",
+          "lonLat": [
+            44.325,
+            39.645
+          ],
+          "note": "Masis, the snowy mountain where the ark came to rest"
+        }
+      ]
+    },
+    {
+      "id": "hinis",
+      "name": "Hınıs",
+      "terrain": "plateau",
+      "capital": "hinis-seat",
+      "towns": [
+        {
+          "id": "hinis-seat",
+          "name": "Hınıs",
+          "lonLat": [
+            41.85,
+            39.45
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ]
+    },
+    {
+      "id": "karakilise",
+      "name": "Karakilise",
+      "terrain": "mountains",
+      "capital": "agri",
+      "towns": [
+        {
+          "id": "agri",
+          "name": "Ağrı",
+          "lonLat": [
+            43.05,
+            39.72
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tutak",
+          "name": "Tutak",
+          "lonLat": [
+            42.78,
+            39.54
+          ],
+          "pop": 5400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

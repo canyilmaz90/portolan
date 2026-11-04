@@ -77,6 +77,67 @@
       ]
     },
     {
+      "id": "kars-dulkadir",
+      "name": "Kars-ı Zülkadriye",
+      "terrain": "plains",
+      "capital": "kadirli",
+      "towns": [
+        {
+          "id": "kadirli",
+          "name": "Kadirli",
+          "lonLat": [
+            36.1,
+            37.37
+          ],
+          "pop": 12300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Flatlands beneath Karatepe"
+        },
+        {
+          "id": "duzici",
+          "name": "Düziçi",
+          "lonLat": [
+            36.45,
+            37.25
+          ],
+          "pop": 8200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "karatepe-aslantas",
+          "name": "Karatepe-Aslantaş",
+          "kind": "built",
+          "lonLat": [
+            36.25,
+            37.28
+          ],
+          "note": "A Neo-Hittite hill fortress with carved gates"
+        }
+      ]
+    },
+    {
       "id": "hamdun",
       "name": "Tell Hamdun",
       "terrain": "plains",

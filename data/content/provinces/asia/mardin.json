@@ -195,6 +195,35 @@
           "note": "Founded 397, one of the oldest Syriac monasteries"
         }
       ]
+    },
+    {
+      "id": "viransehir",
+      "name": "Viranşehir",
+      "terrain": "plains",
+      "capital": "viransehir",
+      "towns": [
+        {
+          "id": "viransehir",
+          "name": "Viranşehir",
+          "lonLat": [
+            39.76,
+            37.23
+          ],
+          "pop": 11400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ],
+          "note": "Constantina, now half-ruined"
+        }
+      ]
     }
   ]
 }

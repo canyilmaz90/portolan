@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "adana",
   "name": "Adana",
-  "holder": "ramadan",
+  "holder": "mamluks",
   "capital": "adana",
   "counties": [
     {
@@ -95,6 +95,26 @@
       "terrain": "plains",
       "capital": "pozanti",
       "towns": [
+        {
+          "id": "yahyali",
+          "name": "Yahyalı",
+          "lonLat": [
+            35.36,
+            38.1
+          ],
+          "pop": 10700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ]
+        },
         {
           "id": "pozanti",
           "name": "Pozantı",

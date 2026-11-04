@@ -55,6 +55,48 @@
           "note": "A fishing hamlet"
         }
       ]
+    },
+    {
+      "id": "korgos",
+      "name": "Korgos",
+      "terrain": "hills",
+      "capital": "kizkalesi",
+      "towns": [
+        {
+          "id": "kizkalesi",
+          "name": "Kızkalesi",
+          "lonLat": [
+            34.145,
+            36.46
+          ],
+          "pop": 6600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Korykos, a harbor castle"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cennet-cehennem",
+          "name": "Cennet and Cehennem sinkholes",
+          "kind": "natural",
+          "lonLat": [
+            34.21,
+            36.52
+          ],
+          "note": "The Corycian Cave, a sacred chasm"
+        }
+      ]
     }
   ]
 }

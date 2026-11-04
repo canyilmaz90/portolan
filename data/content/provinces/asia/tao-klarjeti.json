@@ -174,6 +174,28 @@
             }
           ],
           "note": "Ardanuji, a Georgian royal fortress"
+        },
+        {
+          "id": "hopa",
+          "name": "Hopa",
+          "lonLat": [
+            41.415,
+            41.395
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "A harbor of Colchis"
         }
       ],
       "landmarks": [
@@ -272,69 +294,6 @@
             }
           ],
           "note": "Georgian monasteries in the Çoruh gorge"
-        },
-        {
-          "id": "hopa",
-          "name": "Hopa",
-          "lonLat": [
-            41.415,
-            41.395
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "A harbor of Colchis"
-        },
-        {
-          "id": "arhavi",
-          "name": "Arhavi",
-          "lonLat": [
-            41.3,
-            41.35
-          ],
-          "pop": 7900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ispir",
-          "name": "İspir",
-          "lonLat": [
-            40.99,
-            40.48
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
         },
         {
           "id": "tortum",

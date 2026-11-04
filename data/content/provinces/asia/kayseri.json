@@ -93,26 +93,6 @@
           ]
         },
         {
-          "id": "yahyali",
-          "name": "Yahyalı",
-          "lonLat": [
-            35.36,
-            38.1
-          ],
-          "pop": 10700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ]
-        },
-        {
           "id": "tomarza",
           "name": "Tomarza",
           "lonLat": [
@@ -169,6 +149,34 @@
             {
               "id": "grain",
               "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zamanti",
+      "name": "Zamantı",
+      "terrain": "plateau",
+      "capital": "pinarbasi",
+      "towns": [
+        {
+          "id": "pinarbasi",
+          "name": "Pınarbaşı",
+          "lonLat": [
+            36.39,
+            38.72
+          ],
+          "pop": 10700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
             }
           ]
         }

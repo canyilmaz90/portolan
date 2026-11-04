@@ -956,7 +956,7 @@ THA-448,Udon Thani,Thailand,vientiane,Vientiane,udon-thani,Udon Thani
 THA-449,Nong Bua Lam Phu,Thailand,vientiane,Vientiane,udon-thani,Udon Thani
 THA-5499,Bueng Kan,Thailand,vientiane,Vientiane,nong-khai,Nong Khai
 TUR-3018,Adana,Turkey,adana,Adana,split,split
-TUR-4842,Osmaniye,Turkey,maras,Maraş,split,split
+TUR-4842,Osmaniye,Turkey,sis,Sis,split,split
 TUR-2290,Amasya,Turkey,amasya,Amasya,split,split
 TUR-2291,Çorum,Turkey,corum,Çorum,split,split
 TUR-2295,Sivas,Turkey,sivas,Sivas,split,split
@@ -982,15 +982,15 @@ TUR-2309,Diyarbakir,Turkey,diyarbakir,Diyarbakır,split,split
 TUR-3017,Sanliurfa,Turkey,ruha,Ruha,split,split
 TUR-3041,Mardin,Turkey,mardin,Mardin,split,split
 TUR-3042,Batman,Turkey,hisn-keyfa,Hısn Keyfa,split,split
-TUR-2281,Adiyaman,Turkey,behisni,Behisni,split,split
-TUR-2283,K. Maras,Turkey,maras,Maraş,split,split
+TUR-2281,Adiyaman,Turkey,hisn-mansur,Hısn-ı Mansur,split,split
+TUR-2283,K. Maras,Turkey,elbistan,Elbistan,split,split
 TUR-2240,Edirne,Turkey,edirne,Edirne,split,split
 TUR-2241,Kirklareli,Turkey,vize,Vize,split,split
 TUR-2242,Tekirdag,Turkey,gelibolu,Gelibolu,split,split
 TUR-2300,Erzincan,Turkey,erzincan,Erzincan,split,split
 TUR-3045,Tunceli,Turkey,cemisgezek,Çemişgezek,split,split
 TUR-2299,Erzurum,Turkey,erzurum,Erzurum,split,split
-TUR-2307,Agri,Turkey,alashkert,Alashkert,split,split
+TUR-2307,Agri,Turkey,bayezid,Bayezid,split,split
 TUR-3040,Kars,Turkey,kars,Kars,split,split
 TUR-4840,Iğdir,Turkey,erivan,Erivan,surmeli,Sürmeli
 TUR-2272,Afyonkarahisar,Turkey,karahisar-sahib,Karahisar-ı Sahib,split,split
@@ -1015,7 +1015,7 @@ TUR-2286,Kirsehir,Turkey,kirsehir,Kırşehir,kirsehir,Kırşehir
 TUR-3019,Kinkkale,Turkey,kirsehir,Kırşehir,keskin,Keskin
 TUR-3026,Yozgat,Turkey,bozok,Bozok,split,split
 TUR-2282,Elazig,Turkey,harput,Harput,split,split
-TUR-2308,Bingöl,Turkey,harput,Harput,split,split
+TUR-2308,Bingöl,Turkey,cemisgezek,Çemişgezek,split,split
 TUR-2310,Mus,Turkey,bitlis,Bitlis,split,split
 TUR-2311,Bitlis,Turkey,bitlis,Bitlis,split,split
 TUR-3043,Siirt,Turkey,hisn-keyfa,Hısn Keyfa,split,split

@@ -83,40 +83,19 @@
       ]
     },
     {
-      "id": "kars-dulkadir",
-      "name": "Kars-ı Zülkadriye",
-      "terrain": "plains",
-      "capital": "kadirli",
+      "id": "behisni",
+      "name": "Behisni",
+      "terrain": "hills",
+      "capital": "besni",
       "towns": [
         {
-          "id": "kadirli",
-          "name": "Kadirli",
+          "id": "besni",
+          "name": "Besni",
           "lonLat": [
-            36.1,
-            37.37
+            37.86,
+            37.69
           ],
-          "pop": 12300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Flatlands beneath Karatepe"
-        },
-        {
-          "id": "duzici",
-          "name": "Düziçi",
-          "lonLat": [
-            36.45,
-            37.25
-          ],
-          "pop": 8200,
+          "pop": 11400,
           "slots": 2,
           "resources": [
             {
@@ -124,22 +103,30 @@
               "richness": 2
             },
             {
-              "id": "timber",
-              "richness": 1
+              "id": "livestock",
+              "richness": 2
             }
           ]
-        }
-      ],
-      "landmarks": [
+        },
         {
-          "id": "karatepe-aslantas",
-          "name": "Karatepe-Aslantaş",
-          "kind": "built",
+          "id": "araban",
+          "name": "Araban",
           "lonLat": [
-            36.25,
-            37.28
+            37.69,
+            37.42
           ],
-          "note": "A Neo-Hittite hill fortress with carved gates"
+          "pop": 9800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
         }
       ]
     }

@@ -103,6 +103,46 @@
           "note": "Taron, Armenian plain of monasteries"
         },
         {
+          "id": "solhan",
+          "name": "Solhan",
+          "lonLat": [
+            41.07,
+            38.96
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "karliova",
+          "name": "Karlıova",
+          "lonLat": [
+            41.01,
+            39.3
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
           "id": "bulanik",
           "name": "Bulanık",
           "lonLat": [

@@ -31,26 +31,6 @@
             }
           ],
           "note": "Antep, a border town of olives and pistachios"
-        },
-        {
-          "id": "araban",
-          "name": "Araban",
-          "lonLat": [
-            37.69,
-            37.42
-          ],
-          "pop": 9800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
         }
       ]
     },

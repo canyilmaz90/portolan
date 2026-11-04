@@ -35,6 +35,34 @@
       ]
     },
     {
+      "id": "gurun",
+      "name": "Gürün",
+      "terrain": "plateau",
+      "capital": "gurun",
+      "towns": [
+        {
+          "id": "gurun",
+          "name": "Gürün",
+          "lonLat": [
+            37.28,
+            38.72
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "kangal",
       "name": "Kangal",
       "terrain": "plateau",

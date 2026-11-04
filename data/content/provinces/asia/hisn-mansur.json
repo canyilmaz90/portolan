@@ -1,38 +1,10 @@
 {
   "$schema": "../../../schemas/province.schema.json",
-  "id": "behisni",
-  "name": "Behisni",
-  "holder": "mamluks",
-  "capital": "besni",
+  "id": "hisn-mansur",
+  "name": "Hısn-ı Mansur",
+  "holder": "ottomans",
+  "capital": "adiyaman",
   "counties": [
-    {
-      "id": "behisni",
-      "name": "Behisni",
-      "terrain": "hills",
-      "capital": "besni",
-      "towns": [
-        {
-          "id": "besni",
-          "name": "Besni",
-          "lonLat": [
-            37.86,
-            37.69
-          ],
-          "pop": 11400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
-      ]
-    },
     {
       "id": "hisn-mansur",
       "name": "Hısn-ı Mansur",

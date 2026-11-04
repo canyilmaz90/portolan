@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "malatya",
   "name": "Malatya",
-  "holder": "mamluks",
+  "holder": "ottomans",
   "capital": "malatya",
   "counties": [
     {
@@ -111,6 +111,27 @@
               "richness": 2
             }
           ]
+        },
+        {
+          "id": "keban",
+          "name": "Keban",
+          "lonLat": [
+            38.75,
+            38.8
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Silver and lead on the Euphrates"
         }
       ]
     },

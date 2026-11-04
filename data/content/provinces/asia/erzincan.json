@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "erzincan",
   "name": "Erzincan",
-  "holder": "aq-qoyunlu",
+  "holder": "ottomans",
   "capital": "erzincan",
   "counties": [
     {

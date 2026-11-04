@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "ruha",
   "name": "Ruha",
-  "holder": "aq-qoyunlu",
+  "holder": "mamluks",
   "capital": "sanliurfa",
   "counties": [
     {
@@ -126,19 +126,19 @@
       ]
     },
     {
-      "id": "siverek",
-      "name": "Siverek",
+      "id": "ras-al-ayn",
+      "name": "Ras al-Ayn",
       "terrain": "plains",
-      "capital": "siverek",
+      "capital": "ras-al-ayn",
       "towns": [
         {
-          "id": "siverek",
-          "name": "Siverek",
+          "id": "ras-al-ayn",
+          "name": "Ras al-Ayn",
           "lonLat": [
-            39.31,
-            37.76
+            40.07,
+            36.85
           ],
-          "pop": 11400,
+          "pop": 16600,
           "slots": 3,
           "resources": [
             {
@@ -146,10 +146,28 @@
               "richness": 3
             },
             {
-              "id": "livestock",
+              "id": "fish",
               "richness": 2
             }
-          ]
+          ],
+          "note": "Resaina, by the Khabur springs"
+        },
+        {
+          "id": "tell-halaf",
+          "name": "Tell Halaf",
+          "lonLat": [
+            40.03,
+            36.83
+          ],
+          "pop": 5500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Ancient Guzana's mound by the springs"
         }
       ]
     },
@@ -198,73 +216,6 @@
               "richness": 2
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "viransehir",
-      "name": "Viranşehir",
-      "terrain": "plains",
-      "capital": "viransehir",
-      "towns": [
-        {
-          "id": "ras-al-ayn",
-          "name": "Ras al-Ayn",
-          "lonLat": [
-            40.07,
-            36.85
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Resaina, by the Khabur springs"
-        },
-        {
-          "id": "viransehir",
-          "name": "Viranşehir",
-          "lonLat": [
-            39.76,
-            37.23
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ],
-          "note": "Constantina, now half-ruined"
-        },
-        {
-          "id": "tell-halaf",
-          "name": "Tell Halaf",
-          "lonLat": [
-            40.03,
-            36.83
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient Guzana's mound by the springs"
         }
       ]
     }

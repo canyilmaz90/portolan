@@ -281,6 +281,27 @@
             }
           ],
           "note": "Hamshen, Armenian highland villages"
+        },
+        {
+          "id": "arhavi",
+          "name": "Arhavi",
+          "lonLat": [
+            41.3,
+            41.35
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
         }
       ],
       "landmarks": [

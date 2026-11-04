@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "erzurum",
   "name": "Erzurum",
-  "holder": "aq-qoyunlu",
+  "holder": "ottomans",
   "capital": "erzurum",
   "counties": [
     {
@@ -63,69 +63,28 @@
       ]
     },
     {
-      "id": "hinis",
-      "name": "Hınıs",
-      "terrain": "plateau",
-      "capital": "hinis-seat",
+      "id": "ispir",
+      "name": "İspir",
+      "terrain": "mountains",
+      "capital": "ispir",
       "towns": [
         {
-          "id": "hinis-seat",
-          "name": "Hınıs",
+          "id": "ispir",
+          "name": "İspir",
           "lonLat": [
-            41.85,
-            39.45
+            40.99,
+            40.48
           ],
-          "pop": 2000,
+          "pop": 6600,
           "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
-      ]
-    },
-    {
-      "id": "pasin",
-      "name": "Pasin",
-      "terrain": "plateau",
-      "capital": "pasinler",
-      "towns": [
-        {
-          "id": "pasinler",
-          "name": "Pasinler",
-          "lonLat": [
-            41.69,
-            39.99
-          ],
-          "pop": 10100,
-          "slots": 3,
           "resources": [
             {
-              "id": "grain",
-              "richness": 2
+              "id": "iron",
+              "richness": 1
             },
             {
               "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Basean, the plain of the Aras"
-        },
-        {
-          "id": "horasan",
-          "name": "Horasan",
-          "lonLat": [
-            42.17,
-            40.04
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
               "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
             }
           ]
         }

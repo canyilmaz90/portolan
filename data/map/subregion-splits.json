@@ -494,13 +494,12 @@
         40.797
       ],
       "districts": [
-        "60910142B34664375079844",
         "60910142B49287471238977",
         "60910142B59809350478166",
         "60910142B74255853155978"
       ],
-      "region": "kars",
-      "region_name": "Kars"
+      "region": "erivan",
+      "region_name": "Erivan"
     },
     {
       "id": "lori",
@@ -510,6 +509,7 @@
         41.02
       ],
       "districts": [
+        "60910142B34664375079844",
         "60910142B45158711902694"
       ]
     }
@@ -42751,8 +42751,8 @@
       "region_name": "Mardin"
     },
     {
-      "id": "viransehir",
-      "name": "Viranşehir",
+      "id": "ras-al-ayn",
+      "name": "Ras al-Ayn",
       "at": [
         39.938,
         36.611
@@ -44467,8 +44467,8 @@
       "districts": [
         "54988432B68647212812297"
       ],
-      "region": "petronion",
-      "region_name": "Petronion"
+      "region": "mentese",
+      "region_name": "Menteşe"
     },
     {
       "id": "istanos",
@@ -44554,11 +44554,10 @@
       ],
       "districts": [
         "54988432B34754350739794",
-        "54988432B45526631886391",
-        "54988432B66516402107678"
+        "54988432B45526631886391"
       ],
-      "region": "behisni",
-      "region_name": "Behisni"
+      "region": "maras",
+      "region_name": "Maraş"
     },
     {
       "id": "hisn-mansur",
@@ -44569,12 +44568,13 @@
       ],
       "districts": [
         "54988432B21974085302576",
+        "54988432B66516402107678",
         "54988432B67214587682111",
         "54988432B70424898114793",
         "54988432B89653427211969"
       ],
-      "region": "behisni",
-      "region_name": "Behisni"
+      "region": "hisn-mansur",
+      "region_name": "Hısn-ı Mansur"
     },
     {
       "id": "kahta",
@@ -44587,11 +44587,38 @@
         "54988432B41213332539670",
         "54988432B9057851226548"
       ],
-      "region": "behisni",
-      "region_name": "Behisni"
+      "region": "hisn-mansur",
+      "region_name": "Hısn-ı Mansur"
     }
   ],
   "TUR-2282": [
+    {
+      "id": "arapgir",
+      "name": "Arapgir",
+      "at": [
+        38.761,
+        38.766
+      ],
+      "districts": [
+        "54988432B18439797691554",
+        "54988432B6366714807225"
+      ],
+      "region": "malatya",
+      "region_name": "Malatya"
+    },
+    {
+      "id": "capakcur",
+      "name": "Çapakçur",
+      "at": [
+        40.058,
+        38.993
+      ],
+      "districts": [
+        "54988432B66992053729181"
+      ],
+      "region": "cemisgezek",
+      "region_name": "Çemişgezek"
+    },
     {
       "id": "ergani",
       "name": "Ergani",
@@ -44613,8 +44640,6 @@
         38.666
       ],
       "districts": [
-        "54988432B18439797691554",
-        "54988432B6366714807225",
         "54988432B72387127190617",
         "54988432B89158159538815",
         "54988432B93270610822610"
@@ -44626,12 +44651,11 @@
       "id": "palu-harput",
       "name": "Palu",
       "at": [
-        40.058,
-        38.993
+        39.783,
+        38.738
       ],
       "districts": [
         "54988432B65637439254468",
-        "54988432B66992053729181",
         "54988432B75596931390993",
         "54988432B76024124703750"
       ],
@@ -44652,6 +44676,19 @@
       ],
       "region": "maras",
       "region_name": "Maraş"
+    },
+    {
+      "id": "darbsak",
+      "name": "Darbsak",
+      "at": [
+        36.806,
+        37.36
+      ],
+      "districts": [
+        "54988432B94361787420306"
+      ],
+      "region": "antakya",
+      "region_name": "Antakya"
     },
     {
       "id": "elbistan",
@@ -44693,7 +44730,6 @@
         "54988432B14467270081386",
         "54988432B31747989283018",
         "54988432B43626736255275",
-        "54988432B94361787420306",
         "54988432B98307515925592"
       ],
       "region": "maras",
@@ -44768,6 +44804,19 @@
       "region_name": "İçel"
     },
     {
+      "id": "korgos",
+      "name": "Korgos",
+      "at": [
+        34.142,
+        36.772
+      ],
+      "districts": [
+        "54988432B92573303470858"
+      ],
+      "region": "tarsus",
+      "region_name": "Tarsus"
+    },
+    {
       "id": "mut",
       "name": "Mut",
       "at": [
@@ -44789,8 +44838,7 @@
         36.543
       ],
       "districts": [
-        "54988432B33535114810594",
-        "54988432B92573303470858"
+        "54988432B33535114810594"
       ],
       "region": "icel",
       "region_name": "İçel"
@@ -44825,11 +44873,36 @@
       "districts": [
         "54988432B58902751390248",
         "54988432B59996123139029",
-        "54988432B75199317168320",
-        "54988432B8876383914528"
+        "54988432B75199317168320"
       ],
       "region": "kayseri",
       "region_name": "Kayseri"
+    },
+    {
+      "id": "goksun",
+      "name": "Göksun",
+      "at": [
+        36.535,
+        38.474
+      ],
+      "districts": [
+        "54988432B2727016024210"
+      ],
+      "region": "elbistan",
+      "region_name": "Elbistan"
+    },
+    {
+      "id": "karaisali",
+      "name": "Karaisalı",
+      "at": [
+        35.403,
+        37.964
+      ],
+      "districts": [
+        "54988432B8876383914528"
+      ],
+      "region": "adana",
+      "region_name": "Adana"
     },
     {
       "id": "kayseri",
@@ -44873,11 +44946,10 @@
         38.848
       ],
       "districts": [
-        "54988432B2727016024210",
         "54988432B54526822258807"
       ],
-      "region": "elbistan",
-      "region_name": "Elbistan"
+      "region": "kayseri",
+      "region_name": "Kayseri"
     }
   ],
   "TUR-2288": [
@@ -45270,8 +45342,8 @@
       "districts": [
         "54988432B72298129420798"
       ],
-      "region": "elbistan",
-      "region_name": "Elbistan"
+      "region": "sivas",
+      "region_name": "Sivas"
     },
     {
       "id": "kangal",
@@ -45490,13 +45562,41 @@
         "54988432B31165455278537",
         "54988432B45520240817550",
         "54988432B55907978535703",
-        "54988432B58047018778260",
         "54988432B76694666867888",
         "54988432B9206806134552",
         "54988432B96920408348513"
       ],
       "region": "tao-klarjeti",
-      "region_name": "Tao-Klarjeti"
+      "region_name": "Tao-Klarjeti",
+      "more": [
+        [
+          41.43,
+          41.4
+        ],
+        [
+          41.47,
+          41.43
+        ]
+      ]
+    },
+    {
+      "id": "rize",
+      "name": "Rize",
+      "at": [
+        41.406,
+        41.237
+      ],
+      "districts": [
+        "54988432B58047018778260"
+      ],
+      "region": "trabzon",
+      "region_name": "Trabzon",
+      "more": [
+        [
+          41.3,
+          41.345
+        ]
+      ]
     },
     {
       "id": "shavsheti",
@@ -45565,9 +45665,23 @@
       ],
       "districts": [
         "54988432B14282860472632",
+        "54988432B18897698290342",
         "54988432B36267085321319",
         "54988432B38658846076",
         "54988432B59383828552044"
+      ],
+      "region": "bayezid",
+      "region_name": "Bayezid"
+    },
+    {
+      "id": "ispir",
+      "name": "İspir",
+      "at": [
+        41.022,
+        40.53
+      ],
+      "districts": [
+        "54988432B22127329253106"
       ],
       "region": "erzurum",
       "region_name": "Erzurum"
@@ -45596,22 +45710,20 @@
         40.045
       ],
       "districts": [
-        "54988432B18897698290342",
         "54988432B74200485211602",
         "54988432B78882156403317"
       ],
-      "region": "erzurum",
-      "region_name": "Erzurum"
+      "region": "kars",
+      "region_name": "Kars"
     },
     {
       "id": "tao",
       "name": "Tao",
       "at": [
-        41.022,
-        40.53
+        41.423,
+        40.384
       ],
       "districts": [
-        "54988432B22127329253106",
         "54988432B2651757206264",
         "54988432B93760304684016"
       ],
@@ -45734,25 +45846,8 @@
         "54988432B59251116366587",
         "54988432B79438437943955"
       ],
-      "region": "alashkert",
-      "region_name": "Alashkert"
-    },
-    {
-      "id": "eleskirt",
-      "name": "Eleşkirt",
-      "at": [
-        43.149,
-        39.808
-      ],
-      "districts": [
-        "54988432B69584017445691",
-        "54988432B71225398808763",
-        "54988432B7371544527763",
-        "54988432B81567150601582",
-        "54988432B97639118870532"
-      ],
-      "region": "alashkert",
-      "region_name": "Alashkert"
+      "region": "bayezid",
+      "region_name": "Bayezid"
     },
     {
       "id": "ercis",
@@ -45766,6 +45861,35 @@
       ],
       "region": "van",
       "region_name": "Van"
+    },
+    {
+      "id": "karakilise",
+      "name": "Karakilise",
+      "at": [
+        43.149,
+        39.808
+      ],
+      "districts": [
+        "54988432B69584017445691",
+        "54988432B71225398808763",
+        "54988432B81567150601582",
+        "54988432B97639118870532"
+      ],
+      "region": "bayezid",
+      "region_name": "Bayezid"
+    },
+    {
+      "id": "pasin",
+      "name": "Pasin",
+      "at": [
+        42.643,
+        39.813
+      ],
+      "districts": [
+        "54988432B7371544527763"
+      ],
+      "region": "kars",
+      "region_name": "Kars"
     }
   ],
   "TUR-2308": [
@@ -45778,12 +45902,10 @@
       ],
       "districts": [
         "54988432B13359639505311",
-        "54988432B42781548815333",
-        "54988432B79616482779548",
         "54988432B88117784045273"
       ],
-      "region": "harput",
-      "region_name": "Harput"
+      "region": "cemisgezek",
+      "region_name": "Çemişgezek"
     },
     {
       "id": "kigi",
@@ -45797,8 +45919,22 @@
         "54988432B55145438477707",
         "54988432B81810188934288"
       ],
-      "region": "harput",
-      "region_name": "Harput"
+      "region": "cemisgezek",
+      "region_name": "Çemişgezek"
+    },
+    {
+      "id": "mus",
+      "name": "Muş",
+      "at": [
+        40.95,
+        39.259
+      ],
+      "districts": [
+        "54988432B42781548815333",
+        "54988432B79616482779548"
+      ],
+      "region": "bitlis",
+      "region_name": "Bitlis"
     },
     {
       "id": "palu-harput",
@@ -46315,11 +46451,23 @@
         "54988432B19771634656837",
         "54988432B26387222249237",
         "54988432B61004264745956",
-        "54988432B72028378604273",
-        "54988432B99023740963316"
+        "54988432B72028378604273"
       ],
       "region": "ayntab",
       "region_name": "Ayntab"
+    },
+    {
+      "id": "behisni",
+      "name": "Behisni",
+      "at": [
+        37.747,
+        37.441
+      ],
+      "districts": [
+        "54988432B99023740963316"
+      ],
+      "region": "maras",
+      "region_name": "Maraş"
     },
     {
       "id": "birecik",
@@ -46379,6 +46527,19 @@
       "region_name": "Ruha"
     },
     {
+      "id": "ras-al-ayn",
+      "name": "Ras al-Ayn",
+      "at": [
+        39.892,
+        36.931
+      ],
+      "districts": [
+        "54988432B18155993888482"
+      ],
+      "region": "ruha",
+      "region_name": "Ruha"
+    },
+    {
       "id": "ruha",
       "name": "Ruha",
       "at": [
@@ -46386,6 +46547,7 @@
         37.202
       ],
       "districts": [
+        "54988432B13336850419353",
         "54988432B20444305553089",
         "54988432B2483198976675",
         "54988432B57432661063863",
@@ -46415,11 +46577,10 @@
         37.676
       ],
       "districts": [
-        "54988432B13336850419353",
         "54988432B23191513902101"
       ],
-      "region": "ruha",
-      "region_name": "Ruha"
+      "region": "diyarbakir",
+      "region_name": "Diyarbakır"
     },
     {
       "id": "suruc",
@@ -46442,11 +46603,10 @@
         37.282
       ],
       "districts": [
-        "54988432B18155993888482",
         "54988432B84852030517373"
       ],
-      "region": "ruha",
-      "region_name": "Ruha"
+      "region": "mardin",
+      "region_name": "Mardin"
     }
   ],
   "TUR-3018": [
@@ -46485,12 +46645,13 @@
       "id": "goksun",
       "name": "Göksun",
       "at": [
-        36.097,
-        37.944
+        35.818,
+        37.874
       ],
       "districts": [
         "54988432B5911690801414",
-        "54988432B71285314938898"
+        "54988432B71285314938898",
+        "54988432B98169837554418"
       ],
       "region": "elbistan",
       "region_name": "Elbistan"
@@ -46519,8 +46680,7 @@
       ],
       "districts": [
         "54988432B64680094373147",
-        "54988432B92605767261652",
-        "54988432B98169837554418"
+        "54988432B92605767261652"
       ],
       "region": "sis",
       "region_name": "Sis"
@@ -46715,7 +46875,8 @@
         "54988432B10923405291908",
         "54988432B23049550027928",
         "54988432B51178823005905",
-        "54988432B54705083603952"
+        "54988432B54705083603952",
+        "54988432B91755987711190"
       ],
       "region": "kars",
       "region_name": "Kars"
@@ -46724,15 +46885,14 @@
       "id": "shuregel",
       "name": "Şüregel",
       "at": [
-        43.374,
-        40.9
+        43.624,
+        40.779
       ],
       "districts": [
-        "54988432B29874817302279",
-        "54988432B91755987711190"
+        "54988432B29874817302279"
       ],
-      "region": "kars",
-      "region_name": "Kars"
+      "region": "erivan",
+      "region_name": "Erivan"
     }
   ],
   "TUR-3041": [
@@ -47023,19 +47183,6 @@
   ],
   "TUR-4842": [
     {
-      "id": "andirin",
-      "name": "Andırın",
-      "at": [
-        36.038,
-        37.528
-      ],
-      "districts": [
-        "54988432B36427542576396"
-      ],
-      "region": "maras",
-      "region_name": "Maraş"
-    },
-    {
       "id": "hamdun",
       "name": "Tell Hamdun",
       "at": [
@@ -47059,11 +47206,12 @@
         37.382
       ],
       "districts": [
+        "54988432B36427542576396",
         "54988432B5693993852815",
         "54988432B95310559341669"
       ],
-      "region": "maras",
-      "region_name": "Maraş"
+      "region": "sis",
+      "region_name": "Sis"
     }
   ],
   "TUR-5519": [

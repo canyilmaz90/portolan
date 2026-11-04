@@ -175,6 +175,34 @@
       ]
     },
     {
+      "id": "siverek",
+      "name": "Siverek",
+      "terrain": "plains",
+      "capital": "siverek",
+      "towns": [
+        {
+          "id": "siverek",
+          "name": "Siverek",
+          "lonLat": [
+            39.31,
+            37.76
+          ],
+          "pop": 11400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cermik",
       "name": "Çermik",
       "terrain": "plateau",

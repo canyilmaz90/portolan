@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "bozok",
   "name": "Bozok",
-  "holder": "dulkadir",
+  "holder": "ottomans",
   "capital": "yozgat",
   "counties": [
     {

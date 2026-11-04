@@ -415,6 +415,108 @@
           "note": "Monastery carved partly from a cliff"
         }
       ]
+    },
+    {
+      "id": "shuregel",
+      "name": "Şüregel",
+      "terrain": "hills",
+      "capital": "gyumri",
+      "towns": [
+        {
+          "id": "gyumri",
+          "name": "Gyumri",
+          "lonLat": [
+            43.85,
+            40.79
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Kumayri, a village on the Shirak plain near Ani"
+        },
+        {
+          "id": "artik",
+          "name": "Artik",
+          "lonLat": [
+            43.99,
+            40.62
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tuff quarries"
+        },
+        {
+          "id": "shirakavan",
+          "name": "Shirakavan",
+          "lonLat": [
+            43.89,
+            40.89
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "maralik",
+          "name": "Maralik",
+          "lonLat": [
+            43.87,
+            40.57
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "marmashen",
+          "name": "Marmashen Monastery",
+          "kind": "built",
+          "lonLat": [
+            43.85,
+            40.68
+          ],
+          "note": "Built 988-1029 on the Akhurian"
+        }
+      ]
     }
   ]
 }

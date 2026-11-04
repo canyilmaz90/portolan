@@ -50,7 +50,7 @@ fn every_county_is_covered_by_its_triangles() {
     let mut report = Vec::new();
     for level in ["lo", "mid", "hi", "max"] {
         let shapes = load(level);
-        assert_eq!(shapes.counties.len(), 4647, "{level}");
+        assert_eq!(shapes.counties.len(), 4650, "{level}");
         let n = shapes.counties.len() + 1;
         let mut rings: Vec<Vec<Vec<[f32; 2]>>> = vec![Vec::new(); n];
         let mut expected = vec![0f64; n];

@@ -96,6 +96,48 @@
       ]
     },
     {
+      "id": "bodrum",
+      "name": "Bodrum",
+      "terrain": "mountains",
+      "capital": "bodrum",
+      "towns": [
+        {
+          "id": "bodrum",
+          "name": "Bodrum",
+          "lonLat": [
+            27.43,
+            37.04
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Halicarnassus"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mausoleum-at-halicarnassus",
+          "name": "Mausoleum at Halicarnassus",
+          "kind": "built",
+          "lonLat": [
+            27.424,
+            37.038
+          ],
+          "note": "A wonder of the ancient world, still partly standing"
+        }
+      ]
+    },
+    {
       "id": "marmaris",
       "name": "Marmaris",
       "terrain": "mountains",
