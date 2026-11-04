@@ -106,6 +106,36 @@ pub fn output(content: &Content, state: &State, county: CountyId) -> Vec<(Resour
     out
 }
 
+/// What a county gives its holder each month: tax and manpower by its people, raised by its own and its province's
+/// buildings, and its buildings' earnings and upkeep. Nothing while it's occupied or no state holds it.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Yield {
+    pub tax: i64,
+    pub manpower: i64,
+    pub income: i64,
+    pub upkeep: i64,
+}
+
+pub fn county_yield(content: &Content, state: &State, county: CountyId) -> Yield {
+    let c = &state.counties[county.index()];
+    if c.holder.is_none() || c.occupier.is_some() {
+        return Yield::default();
+    }
+    let (tax_pct, men_pct) = bonuses(content, state, county);
+    let pop = c.pop as i64;
+    let mut out = Yield {
+        tax: fx::of_pct(tax_of_pop(content, pop), 100 + tax_pct),
+        manpower: fx::of_pct(manpower_of_pop(content, pop), 100 + men_pct),
+        ..Yield::default()
+    };
+    for b in &c.buildings {
+        let b = &content.buildings[b.index()];
+        out.income += fx::mul_div(b.income, pop, 10_000);
+        out.upkeep += b.upkeep;
+    }
+    out
+}
+
 /// Every nation's month, as things stand.
 pub fn ledgers(content: &Content, state: &State) -> Vec<Ledger> {
     let rules = &content.rules;
@@ -115,17 +145,13 @@ pub fn ledgers(content: &Content, state: &State) -> Vec<Ledger> {
     for (c, county) in state.counties.iter().enumerate() {
         let (Some(holder), None) = (county.holder, county.occupier) else { continue };
         let id = CountyId::new(c);
-        let (tax_pct, men_pct) = bonuses(content, state, id);
+        let y = county_yield(content, state, id);
         let ledger = &mut out[holder.index()];
-        let pop = county.pop as i64;
-        ledger.budget.tax += fx::of_pct(tax_of_pop(content, pop), 100 + tax_pct);
-        ledger.manpower_cap += fx::of_pct(manpower_of_pop(content, pop), 100 + men_pct);
+        ledger.budget.tax += y.tax;
+        ledger.manpower_cap += y.manpower;
+        ledger.budget.income += y.income;
+        ledger.budget.buildings += y.upkeep;
         ledger.appetite += (content.counties[c].slots * rules.food_per_slot) as i64;
-        for b in &county.buildings {
-            let b = &content.buildings[b.index()];
-            ledger.budget.income += fx::mul_div(b.income, pop, 10_000);
-            ledger.budget.buildings += b.upkeep;
-        }
         for_each_output(content, state, id, |resource, amount| {
             let r = &content.resources[resource.index()];
             match r.kind {
@@ -234,6 +260,24 @@ mod tests {
         assert_eq!(state.nations[alba.index()].treasury, before + 1_400 + 140 - 1_000 + 110);
         assert_eq!(state.nations[alba.index()].stock[0], 72);
         assert_eq!(state.nations[alba.index()].hunger, 0);
+    }
+
+    #[test]
+    fn a_nations_counties_yield_what_its_ledger_counts() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 1);
+        let alba = tiny_id::nation(&world, "alba");
+        let alba_1 = tiny_id::county(&world, "alba-1");
+        state.counties[alba_1.index()].buildings.push(content.building("farm").unwrap());
+        state.counties[tiny_id::county(&world, "alba-2").index()].occupier = Some(tiny_id::nation(&world, "brem"));
+        let ledger = &ledgers(content, &state)[alba.index()];
+        let yields: Vec<Yield> = state.holdings_of(alba).map(|c| county_yield(content, &state, c)).collect();
+        assert_eq!(yields.iter().map(|y| y.tax).sum::<i64>(), ledger.budget.tax);
+        assert_eq!(yields.iter().map(|y| y.manpower).sum::<i64>(), ledger.manpower_cap);
+        assert_eq!(yields.iter().map(|y| y.upkeep).sum::<i64>(), ledger.budget.buildings);
+        assert_eq!(county_yield(content, &state, tiny_id::county(&world, "alba-2")), Yield::default());
+        assert_eq!(county_yield(content, &state, alba_1), Yield { tax: 700, manpower: 10_000, income: 0, upkeep: 100 });
     }
 
     #[test]

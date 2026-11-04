@@ -207,6 +207,21 @@ Result (4 November):
 - **The province panel:** its counties, the capital first, each with its people, resources, walls and buildings; the one clicked unfolds with its land, output and Build and Train menus (greyed items say why). The province is outlined on the map, its county borders drawn clearly, the clicked county edged in gold.
 - **The map:** one settlement per county at its seat; the chart's castles, port names and the resources mode's symbols come from the counties.
 
+## Step 12: Panels that look like a grand strategy game
+
+The user's list asked for professional visuals: panels, settlements and armies, one at a time, panels first. The model is EU5's interface.
+
+Result (4 November):
+- **Banners:** all 249 nations' heraldry is painted in Godot (`ui/banners.gd`) and shown wherever a nation is named.
+- **The top bar:** readouts with symbols and their monthly change, and the wars as crossed swords that open the first.
+- **Framed panels** with banner heads, ruled sections, chips and bars:
+  - the province's counties as cards with their slots as tiles, free ones opening the Build menu;
+  - the nation's treasury line by line, its army and manpower, its diplomacy as buttons with symbols;
+  - the army's regiments as cards;
+  - the war's score in the two sides' colors, with both sides' banners and losses.
+- **The rest:** the peace offer framed with the offerer's banner; the news at the bottom right with banners and symbols; the tooltip with the holder's banner; the map's modes as buttons with symbols.
+- **The sim's numbers:** a county's tax and manpower come from the sim (`economy::county_yield`, which the ledgers now use too).
+
 ## v1
 
 - **M6: Pops and unrest.** Culture and religion groups per county, growth, migration, conversion, assimilation, revolts. New content: each county's culture and religion in 1483, written with checkers and reviewed by the user.

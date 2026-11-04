@@ -110,6 +110,7 @@ func _ready() -> void:
 		push_error(error)
 	map.set_politics(sim.holders(), sim.province_numbers())
 	map.set_overlords(sim.overlords())
+	Banners.setup(sim.flags())
 	if not OS.get_cmdline_user_args().has("--watch"):
 		player = sim.nation_number(PLAYER)
 	sim.set_player(player)
@@ -230,9 +231,9 @@ func _process(delta: float) -> void:
 	names.process()
 	for offer in sim.take_offers():
 		hud.show_offer(offer, _nation_name, _county_name)
-	for line in sim.take_messages():
-		message = line
-		hud.add_news(line)
+	for news in sim.take_messages():
+		message = news.text
+		hud.add_news(news)
 	_update_view()
 	map.show_level_for(cam.pixels_per_map_pixel())
 	_show_hover()
@@ -622,7 +623,7 @@ func _show_hover() -> void:
 				_problem = sim.march_problem(selected_army, county)
 			if _problem:
 				text += "\nYour army can't march here:\n" + _problem[0].to_upper() + _problem.substr(1)
-	hud.show_tooltip(text, mouse)
+	hud.show_tooltip(text, mouse, holder)
 
 
 func _bench(dir: String, views_only: bool) -> void:
@@ -778,6 +779,13 @@ func _war_views(dir: String) -> void:
 			_clear_selection()
 			cam.look_at_map(at, 90.0)
 			await _shoot(dir, prefix + "army-close")
+	# A peace offered to the Ottomans by their first war's enemy, as its box shows.
+	if wars.size():
+		var war := sim.war(wars[0])
+		var enemy: int = war.defenders[0] if Array(war.attackers).has(ottomans) else war.attackers[0]
+		hud.show_offer({"from": enemy, "war": wars[0], "take": PackedInt32Array(), "give": PackedInt32Array(),
+			"counties": PackedInt32Array()}, _nation_name, _county_name)
+		await _shoot(dir, "offer")
 	# Hungary as the Ottomans see it: their claims and its anger.
 	_select_nation(sim.nation_number("hungary"))
 	cam.look_at_map(map.project(20.0, 46.0), 900.0)

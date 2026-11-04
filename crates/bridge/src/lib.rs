@@ -37,7 +37,8 @@ struct SimHost {
     /// The nation the player plays, if any.
     player: Option<NationId>,
     /// What happened that GDScript hasn't taken yet, in words.
-    messages: Vec<String>,
+    /// News for the player: the line, a symbol's name and the nation it's about (0 for none).
+    messages: Vec<(String, &'static str, i32)>,
     /// Peace offered to the player, waiting for them to answer.
     offers: Vec<portolan_sim::session::PeaceOffer>,
 }
@@ -169,6 +170,43 @@ impl SimHost {
             "access_from" => &hosts.to_variant(),
             "access_to" => &guests.to_variant(),
         }
+    }
+
+    /// Every nation's banner, in the content's order (nation 1 first): {field (a color), parted ([kind, color], or
+    /// empty), ordinary ([kind, color], or empty), charge ([icon, color], or empty), image ("flags/<name>.png", or "")}.
+    #[func]
+    fn flags(&self) -> Array<VarDictionary> {
+        let Some(world) = &self.world else { return Array::new() };
+        let color = |[r, g, b]: [u8; 3]| Color::from_rgba8(r, g, b, 255);
+        let pair = |p: &Option<(String, [u8; 3])>| -> VarArray {
+            let mut out = VarArray::new();
+            if let Some((kind, c)) = p {
+                out.push(&kind.to_variant());
+                out.push(&color(*c).to_variant());
+            }
+            out
+        };
+        world
+            .content
+            .nations
+            .iter()
+            .map(|n| match &n.flag {
+                Some(f) => vdict! {
+                    "field" => &color(f.field).to_variant(),
+                    "parted" => &pair(&f.parted).to_variant(),
+                    "ordinary" => &pair(&f.ordinary).to_variant(),
+                    "charge" => &pair(&f.charge).to_variant(),
+                    "image" => &f.image.clone().unwrap_or_default().to_variant(),
+                },
+                None => vdict! {
+                    "field" => &color(n.color).to_variant(),
+                    "parted" => &VarArray::new().to_variant(),
+                    "ordinary" => &VarArray::new().to_variant(),
+                    "charge" => &VarArray::new().to_variant(),
+                    "image" => &"".to_variant(),
+                },
+            })
+            .collect()
     }
 
     /// A war as of the last poll: {id, name, attackers, defenders (nations, leaders first), score (for the
@@ -594,8 +632,9 @@ impl SimHost {
                 if let Event::CountyTaken { county, to, .. } = event {
                     holders.extend([number(county.0), number(to.0)]);
                 }
-                if let Some(line) = self.describe(event) {
-                    self.messages.push(format!("{}: {line}", calendar::format(self.day)));
+                if let Some((line, icon, nation)) = self.describe(event) {
+                    let nation = nation.map_or(0, |n| number(n.0));
+                    self.messages.push((format!("{}: {line}", calendar::format(self.day)), icon, nation));
                 }
             }
             self.offers.extend(update.offers.into_iter().filter(|o| self.player == Some(o.to)));
@@ -689,8 +728,13 @@ impl SimHost {
 
     /// Messages for the player since the last call, oldest first.
     #[func]
-    fn take_messages(&mut self) -> PackedStringArray {
-        std::mem::take(&mut self.messages).iter().map(GString::from).collect()
+    fn take_messages(&mut self) -> Array<VarDictionary> {
+        std::mem::take(&mut self.messages)
+            .iter()
+            .map(|(text, icon, nation)| {
+                vdict! { "text" => &text.to_variant(), "icon" => &icon.to_variant(), "nation" => &nation.to_variant() }
+            })
+            .collect()
     }
 
     /// The sim's date as of the last poll, for example "1 Feb 1483".
@@ -741,16 +785,19 @@ impl SimHost {
     }
 
     /// An event in words for the player: what touches the nation they play, and the world's wars and peaces.
-    fn describe(&self, event: &Event) -> Option<String> {
+    fn describe(&self, event: &Event) -> Option<(String, &'static str, Option<NationId>)> {
         let world = self.world.as_ref()?;
         let name = |n: &NationId| world.content.nations[n.index()].name.clone();
         let county = |c: &CountyId| world.content.counties[c.index()].name.clone();
         let mine = |n: &NationId| self.player == Some(*n);
         let thousands = |men: &i64| format!("{:.1}k", *men as f64 / 1000.0);
+        let news = |text: String, icon: &'static str, nation: &NationId| Some((text, icon, Some(*nation)));
         match event {
-            Event::CommandRejected { issuer, reason, .. } if mine(issuer) => Some(format!("Order refused: {reason}")),
+            Event::CommandRejected { issuer, reason, .. } if mine(issuer) => {
+                news(format!("Order refused: {reason}"), "tired-eye", issuer)
+            }
             Event::WarDeclared { attacker, defender, .. } => {
-                Some(format!("{} declares war on {}", name(attacker), name(defender)))
+                news(format!("{} declares war on {}", name(attacker), name(defender)), "crossed-swords", attacker)
             }
             Event::PeaceMade { attacker, defender, counties, subject, .. } => {
                 let mut line = format!("Peace between {} and {}", name(attacker), name(defender));
@@ -761,51 +808,60 @@ impl SimHost {
                 if let Some(s) = subject {
                     line += &format!("; {} becomes a subject", name(s));
                 }
-                Some(line)
+                news(line, "dove", attacker)
             }
             Event::BattleFought { county: c, winner, loser, winner_losses, loser_losses }
                 if mine(winner) || mine(loser) || self.player.is_none() && winner_losses + loser_losses >= 10_000 =>
             {
-                Some(format!(
+                let line = format!(
                     "Battle of {}: {} beat {} (losses {} to {})",
                     county(c),
                     name(winner),
                     name(loser),
                     thousands(winner_losses),
                     thousands(loser_losses)
-                ))
+                );
+                news(line, "sword-clash", winner)
             }
             Event::CountyControlChanged { county: c, holder, occupier: Some(o) } if mine(holder) || mine(o) => {
-                Some(format!("{} takes {} from {}", name(o), county(c), name(holder)))
+                news(format!("{} takes {} from {}", name(o), county(c), name(holder)), "flying-flag", o)
             }
             Event::CountyControlChanged { county: c, holder, occupier: None } if mine(holder) => {
-                Some(format!("{} is freed", county(c)))
+                news(format!("{} is freed", county(c)), "flying-flag", holder)
             }
             Event::ArmyDestroyed { owner, county: c, .. } if mine(owner) => {
-                Some(format!("Your army at {} was destroyed", county(c)))
+                news(format!("Your army at {} was destroyed", county(c)), "sword-clash", owner)
             }
-            Event::AllianceMade { a, b } => Some(format!("{} and {} ally", name(a), name(b))),
+            Event::AllianceMade { a, b } => news(format!("{} and {} ally", name(a), name(b)), "shaking-hands", a),
             Event::AllianceBroken { a, b } if mine(a) || mine(b) => {
-                Some(format!("{} and {} part ways", name(a), name(b)))
+                news(format!("{} and {} part ways", name(a), name(b)), "shaking-hands", a)
             }
             Event::ClaimMade { nation, county: c } if mine(nation) => {
-                Some(format!("Your claim on {} is ready", county(c)))
+                news(format!("Your claim on {} is ready", county(c)), "scales", nation)
             }
-            Event::Trained { nation, county: c, unit, count } if mine(nation) => Some(format!(
-                "{count} {} trained in {}",
-                world.content.units[unit.index()].name_for(*nation).to_lowercase(),
-                county(c)
-            )),
-            Event::BuildingDone { nation, county: c, building } if mine(nation) => {
-                Some(format!("{} built in {}", world.content.buildings[building.index()].name, county(c)))
-            }
+            Event::Trained { nation, county: c, unit, count } if mine(nation) => news(
+                format!(
+                    "{count} {} trained in {}",
+                    world.content.units[unit.index()].name_for(*nation).to_lowercase(),
+                    county(c)
+                ),
+                "rally-the-troops",
+                nation,
+            ),
+            Event::BuildingDone { nation, county: c, building } if mine(nation) => news(
+                format!("{} built in {}", world.content.buildings[building.index()].name, county(c)),
+                "hammer-nails",
+                nation,
+            ),
             Event::AccessGranted { host, guest } if mine(host) || mine(guest) => {
-                Some(format!("{} lets {}'s armies cross its land", name(host), name(guest)))
+                news(format!("{} lets {}'s armies cross its land", name(host), name(guest)), "walking-boot", host)
             }
-            Event::AccessEnded { host, guest } if mine(host) || mine(guest) => {
-                Some(format!("{}'s armies may no longer cross {}'s land", name(guest), name(host)))
-            }
-            Event::NationFell { nation } => Some(format!("{} has fallen", name(nation))),
+            Event::AccessEnded { host, guest } if mine(host) || mine(guest) => news(
+                format!("{}'s armies may no longer cross {}'s land", name(guest), name(host)),
+                "walking-boot",
+                host,
+            ),
+            Event::NationFell { nation } => news(format!("{} has fallen", name(nation)), "crown", nation),
             _ => None,
         }
     }
@@ -837,6 +893,9 @@ struct CountyView {
     /// Each unit, with why the player can't train a regiment of it here now ("" if they can).
     units: Vec<(UnitId, String)>,
     train_limit: i64,
+    /// What it gives its holder a month (economy::county_yield).
+    tax: i64,
+    manpower: i64,
 }
 
 impl CountyView {
@@ -896,6 +955,8 @@ impl CountyView {
                 })
                 .collect(),
             train_limit: counties::training_limit(state, county) as i64,
+            tax: economy::county_yield(content, state, county).tax,
+            manpower: economy::county_yield(content, state, county).manpower,
         }
     }
 }
@@ -988,6 +1049,8 @@ fn county_dict(content: &Content, id: CountyId, view: &CountyView, issuer: Optio
         "options" => &options.to_variant(),
         "units" => &units.to_variant(),
         "train_limit" => &view.train_limit.to_variant(),
+        "tax" => &view.tax.to_variant(),
+        "manpower" => &view.manpower.to_variant(),
     }
 }
 

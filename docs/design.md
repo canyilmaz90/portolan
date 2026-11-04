@@ -220,6 +220,14 @@ The user's model: every nation starts with the knowledge and infrastructure it r
   - desktop first, dense panels in the manner of EU5;
   - EU5's dark navy panels with gold edges, close to learn-cc's look (dark panels, bronze edges, gold accents), with Cinzel and EB Garamond;
   - from the pictures: a top bar of resources, alerts as hanging pennants, a side panel with a painted picture of the selected town, demography as colored bars by class, culture and religion, an event log at the bottom right, and a minimap drawn as the chart;
+  - **step 12's panels** (`ui/hud.gd`, `ui/style.gd`, `ui/banners.gd`):
+    - **Banners:** every nation's banner is painted in Godot from its heraldry in content (field, parted, ordinary, game-icons charge), with folds and an edge. It shows wherever a nation is named: the top bar, panel heads, rows of allies and wars, the news, the tooltip and the peace offer.
+    - **The top bar:** the player's banner, then readouts as symbol and value with their change (treasury, manpower, men, war weariness, wars), the date, speed, and pause as a symbol.
+    - **Panels:** framed in a painted nine-patch (a navy gradient with grain, a gold double rule, gold corners).
+      - Each opens with a banner head and runs in sections under ruled headings.
+      - Facts are chips (symbol and value, explained on hover), and progress is bars (morale, manpower, sieges, the war score in the two sides' colors).
+      - A province's counties are cards, their slots a grid of tiles: what's built, what's under way with its progress, and free slots that open the Build menu.
+    - **The news** lines carry the nation's banner and a symbol, at the bottom right over the map's modes, which are buttons with symbols.
   - touch layouts come after v1, and Android keeps building as a check.
 
 ## Architecture
